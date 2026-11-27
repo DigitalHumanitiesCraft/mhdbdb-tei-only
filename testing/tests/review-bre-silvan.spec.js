@@ -6,7 +6,8 @@ import { resolve } from 'node:path';
 // Prueft den Fragebogen fuer Silvan Wagner (#147) als lokale Datei, ohne Server.
 // Erzeugt von scripts/ingest/bre/25-silvan-blatt.py; nach einer Aenderung am Template neu bauen.
 const url = pathToFileURL(resolve(import.meta.dirname, '../../ingest/bre/pruefung/silvan-blatt.html')).href;
-const KARTEN = 9;
+const KARTEN = 29;
+const STELLEN = 87;
 
 test.beforeEach(async ({ page }) => {
   await page.goto(url);
@@ -20,13 +21,14 @@ async function exported(page) {
   return JSON.parse(await readFile(await download.path(), 'utf8'));
 }
 
-test('neun Karten, nichts vorausgewaehlt, Export ohne Antworten', async ({ page }) => {
+test('alle Karten, nichts vorausgewaehlt, Export ohne Antworten', async ({ page }) => {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.reload();
   await expect(page.locator('[data-case]')).toHaveCount(KARTEN);
   await expect(page.locator('input[type=radio]:checked')).toHaveCount(0);
   await expect(page.locator('#anzahl')).toHaveText(String(KARTEN));
+  await expect(page.locator('#stellen')).toHaveText(String(STELLEN));
   const out = await exported(page);
   expect(out.schema).toBe('mhdbdb-bre-147-silvan-v1');
   expect(out.decisions).toHaveLength(KARTEN);

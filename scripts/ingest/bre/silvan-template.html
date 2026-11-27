@@ -55,7 +55,7 @@ footer{padding-bottom:50px;font-size:.9rem}
 <header>
 <div class="eyebrow">MHDBDB, Weingrüße (Brevitas-Edition)</div>
 <h1>Offene Fragen zu einzelnen Wörtern</h1>
-<p>Die 21 Überlieferungszeugen der Weingrüße sind im MHDBDB online. Bei <strong id="anzahl"></strong> Stellen kann die Datenbank nicht sicher sagen, welches Wort der Text meint. Dazu braucht es Ihre Sachkenntnis. Die Transkriptionen stammen aus dem Brevitas-Wiki, die Zuordnung der Wörter zu Lexikoneinträgen (Lemmata) hat die MHDBDB zum Teil maschinell vorgenommen.</p>
+<p>Die 21 Überlieferungszeugen der Weingrüße sind in der MHDBDB online. Zu <strong id="anzahl"></strong> Fragen (<span id="stellen"></span> Belegstellen) bitten wir um Ihr Urteil. Bei den ersten kann die Datenbank nicht sicher sagen, welches Wort der Text meint. Bei den übrigen hat sie eine Lesart, die wir gern bestätigt hätten, oder die Zeugen sind an derselben Stelle unterschiedlich zugeordnet. Die Transkriptionen stammen aus dem Brevitas-Wiki, die Zuordnung der Wörter zu Lexikoneinträgen (Lemmata) hat die MHDBDB zum Teil maschinell vorgenommen.</p>
 <section class="panel">
 <h2>So gehen Sie vor</h2>
 <ol class="schritte">
@@ -160,7 +160,7 @@ function download(name,text,type){const url=URL.createObjectURL(new Blob([text],
 $('json').addEventListener('click',()=>download('weingruesse-147-silvan-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(payload(),null,2),'application/json;charset=utf-8'));
 $('importButton').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const next=validate(JSON.parse(await f.text()));if(Object.keys(state.answers).length&&!confirm('Das Laden ersetzt die Antworten, die jetzt in dieser Seite stehen. Vorher bei Bedarf sichern. Fortfahren?'))return;state=next;$('reviewer').value=state.reviewer;render();save();$('save').textContent='Datei geladen';}catch(err){alert(err.message);}finally{e.target.value='';}});
-$('anzahl').textContent=DATA.cases.length;
+$('anzahl').textContent=DATA.cases.length;$('stellen').textContent=DATA.cases.reduce((n,c)=>n+c.xmlIds.length,0);
 $('datensatz').textContent='Gebaut am '+DATA.date+' aus Commit '+DATA.commit.slice(0,12)+', Kennung dieses Fragenbogens '+DATA.fingerprint+'.';
 $('date').textContent=DATA.date;render();
 </script>
