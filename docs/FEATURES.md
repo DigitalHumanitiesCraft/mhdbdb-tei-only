@@ -103,7 +103,8 @@ Full-text immersive reader with multi-lemma highlighting and rich metadata.
 - Layout markers: `<pb>` (page breaks), `<lb>` (line breaks), `<cb>` (column breaks)
 - Verse elements: `<caesura>` (metrical pauses)
 - Editorial markup: `<hi>` (highlighting with @rend), `<supplied>` (editor insertions)
-- Special elements: `<num>` (numbers), `<pc>` (punctuation with `@join`)
+- Special elements: `<num>` (numbers), `<pc>` (punctuation with `@join`), `<gap>` (transmission gaps as „[…]"), `<milestone>` (verse markers, book headings, #358), `<note type="date|year">` (badges)
+- Not rendered: `<note type="transcription">` and `<note type="editorial">`, the transcription notes of the Weingrüße (62 in 14 files on 2026-11-30); they stay in the TEI but not in the reading text (KZW, 2026-11-27, #147/#760)
 
 **Visual design:**
 - Side-by-side 3-column grid (search + results + reading)
