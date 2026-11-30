@@ -538,7 +538,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.reading-body` | `Georgia, serif; 1.125rem; line-height: 1.8` | Container |
 | `.section-head` | `sans-serif; 1.25rem; font-weight: 600; color: accent` | `<head>` |
 | `.section-head.book-heading` | larger than `.section-head`, 2px rule (values in `korpus.css`) | `<milestone unit="book" n="…"/>`, rendered as „Buch N" (#358) |
-| `.tei-div`, `.tei-div-{type}` | `margin: space-4 0`; per-type variants for song / chapter / recipe / number / section / colophon / parallel | `<div>` |
+| `.tei-div`, `.tei-div-{type}` | `margin: space-4 0`; the renderer emits `.tei-div-{type}` for every type, but `korpus.css` has rules only for `section` and `colophon`; `.tei-div-header-above-head` puts the synthetic label above an own `<head>` (#250) | `<div>` |
 | `.tei-div-header`, `.tei-div-header.tei-div-{type}` | German label + counter (e.g. „Lied 3", „Kapitel 12", „Strophe 58" for `subtype="dreissiger"`) | first child of `<div>`, below a book heading that opens the same `<div>` |
 | `.verse-group` | `margin: space-4 0` | `<lg>` |
 | `.stanza-label` | inline „Strophe N" prefix | first child of `<lg>` |
