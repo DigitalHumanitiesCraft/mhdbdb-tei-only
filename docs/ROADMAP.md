@@ -137,7 +137,7 @@ journal-archive.md under 2026-07-08, 2026-07-09, 2026-07-29 and 2026-07-31.
 
 ## Strategic Direction
 
-1. **TEI model consolidation done** – the target model (#32) is fully implemented, the #32 follow-up is complete at 17/17 (P1-5 with 3 context-specific enum patterns for `idno/@type`, plus the WZB shelfmark, the stage 1 PI cleanup, the CI push trigger). Both schemas written (`mhdbdb.rnc`, `mhdbdb-authority.rnc`), all 667 corpus + 8 authority files validated. Target models: [TEI-MODEL.md](TEI-MODEL.md) + [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md). Architecture Decision Record: [ADR-013 "Data Consolidation Before Schema Relaxation"](DECISIONS.md#adr-013-data-consolidation-before-schema-relaxation).
+1. **TEI model consolidation done** – the target model (#32) is fully implemented, the #32 follow-up is complete at 17/17 (P1-5 with 3 context-specific enum patterns for `idno/@type`, plus the WZB shelfmark, the stage 1 PI cleanup, the CI push trigger). Both schemas written (`mhdbdb.rnc`, `mhdbdb-authority.rnc`), every corpus and authority file validated (CI, `data-integrity.yml`). Target models: [TEI-MODEL.md](TEI-MODEL.md) + [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md). Architecture Decision Record: [ADR-013 "Data Consolidation Before Schema Relaxation"](DECISIONS.md#adr-013-data-consolidation-before-schema-relaxation).
 
 2. **TEI data quality** – the structural fixes of the first half of 2026 (#23, #26, #30, #85, #110) and the Wenzelsbibel ingest (#34) are closed. The active workstreams are the content-word homograph series (#216, and #371 after `stat` #369 was closed on 2026-10-10), corpus cleanup tickets such as #252, #390 and #470, and the ingests waiting in the table above (#92, #139, #141).
 
