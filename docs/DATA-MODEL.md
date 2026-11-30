@@ -553,7 +553,7 @@ Build properties: deterministic on the #125 principle (no timestamps, compact JS
 | | | `.//tei:idno[@type="handschriftencensus"]` | Handschriftencensus URL |
 | | | `./tei:ptr[contains(@target,"genres.xml#")]` | Genre pointers (label from genres.xml lookup) |
 | | | `./tei:author` (direct child only, see the note below the table) | `work.attributions`: every author with `@ref`, name, `@ana` → `status`, `@role` → `role`, and the text of the `./tei:note[@type="attribution"]` whose `@target` is the author's `@xml:id` → `note`. `work.author`/`authorRef` are the first author without `@role` and without `@ana="rejected"` (#452) |
-| | | `.//tei:biblStruct` | `work.biblStructs`: `key` (`@key`), `corresp` (`@corresp`), `textContent` (flattened `itertext()`). All 681 elements carry an `@type` and an `@xml:id`; **neither is read** |
+| | | `.//tei:biblStruct` | `work.biblStructs`: `key` (`@key`), `corresp` (`@corresp`), `textContent` (flattened `itertext()`). Every element carries an `@type` and an `@xml:id`; **neither is read** |
 | | concepts.xml | `//tei:category` (filter ID starts with `concept_`) | Concept entries |
 | | genres.xml | `//tei:category` (filter ID starts with `genre_`) | Genre entries |
 | | names.xml | `//tei:category` (filter ID starts with `name_`) | Name entries |
