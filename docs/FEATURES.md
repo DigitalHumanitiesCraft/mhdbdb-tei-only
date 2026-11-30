@@ -412,6 +412,10 @@ Where a lemma carries curated prose from `lexicon.xml` (origin, a stated meaning
 
 Under the title block, a lemma page shows „Als Wortbestandteil erfasst; kein eigenständiger Beleg im aktuellen Korpus." for exactly those entries the dictionary tags as „nur als Wortbestandteil" (same rule, see Dictionary above). The Belegstellen section stays hidden for them, as for any lemma without attestations.
 
+### What „Im Korpus suchen" searches (#698)
+
+The button „Im Korpus suchen" opens the corpus search, and a line under it says what that search does. For a lemma whose headword is a word, the search goes by the spelling, so attestations of further lemmata with the same spelling come along (three-stage resolution, CONTRACTS §C); the line says so and names the lemma id as the input that finds only this lemma. For a lemma whose headword would itself be read as a lemma id (a numeral), the search goes by the id, and the line says it searches exactly this lemma (`korpusSuchbegriff` in `lemma/lemma-page.js`).
+
 ### Similar Lemmata
 
 Concept-based similarity section on each lemma page.
