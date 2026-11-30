@@ -183,13 +183,14 @@ Browse and search the controlled vocabularies with consistent interface patterns
 - Resting state is the typology as an expandable tree, from its two roots
   (*Epik, Lyrik und Dramatik*, *Wissensliteratur und Gebrauchsliteratur*),
   9 levels deep. Each node names the works of its whole branch and, where fewer, how many are assigned to it directly (#433); branches leading to no work at all are dimmed and labelled, because
-  482 of the 615 categories are in that position (#361)
+  480 of the 615 categories are in that position (#361; 2026-11-30, counted over
+  `genres[].parents` and `works[].genres` of the authority index)
 - The 171 categories with more than one parent are shown at every one of those
   positions, and each position opens and closes on its own. A *Predigtmärlein*
   is a *Märe* and a *Predigt*, and the tree says both
 - The #119 filter applies to the tree as well, and there it drops the empty
-  branches rather than dimming them: 1,167 tree positions become 246, behind
-  them the 133 categories that lead anywhere. Dropping cannot tear the tree
+  branches rather than dimming them: 1,167 tree positions become 248, behind
+  them the 135 categories that lead anywhere (2026-11-30, same count). Dropping cannot tear the tree
   apart, because a parent's work set is the superset of every child branch;
   both roots survive. Since #433 the checkbox means the same in both views: the category has works somewhere in its branch. Until then the result list counted only works assigned directly, which #433 revised after KZW's decision of 2026-09-15 that subgenres always come along; „Werke anzeigen" now lists the whole branch
 - Detail panel per category: every root-to-category path (up to 9), plus the works of its whole branch, with the number assigned directly
