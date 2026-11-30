@@ -626,8 +626,8 @@ function searchDocumentLevel(lemmaIds, corpusData):
     includedTexts = corpusData.includedTexts or empty set
 
     for each text in corpusData.texts:
-        // Honours the playground's text selection, unlike the analysis tools
-        // in section H (see the scope note there)
+        // Honours the playground's text selection, like H.4 and H.5 and
+        // unlike H.1 to H.3 (see the scope note in section H)
         if text.id not in includedTexts: continue
 
         // Require ALL lemmata present (intersection, not union). Each id is
@@ -1030,7 +1030,7 @@ Same committed index state → byte-identical `api/` output (no timestamps, no r
 
 **Why this section exists:** §A to §C cover the search chain, which is where wrong behavior is *visible*. Analysis output is different: a keyness value computed against the wrong reference corpus looks exactly like one computed against the right one. The rebuild test ("could I delete every `.js`/`.py` and reconstruct it from the docs?") failed for these four, while it passed for search, build pipeline and reader.
 
-**Scope note that applies to all four:** none of them reads the corpus-search text selection. The main-site checkbox selection (`corpusData.includedTexts`) filters *search results*; every tool here works on the full corpus index and defines its own scope. This is intentional and is the single most misreadable property of the whole section.
+**Scope note, the single most misreadable property of the whole section:** the main-site checkbox selection filters *search results* and nothing here. Keyness (H.1) always counts against every text in the corpus index, the hapax list (H.2) is corpus-wide by definition, and the rhyme dictionary (H.3) is corpus-wide with a text filter of its own. Since #204 (2026-09-15) the verse-ending profile (H.4) and the tools of H.5 work on the **playground's** text selection instead (`selectedTextsThunk` in `playground/js/playground-main.js`, as against `corpusTextsThunk` for text comparison, hapax and rhyme).
 
 ### H.1 Keyness (signed log-likelihood, #114)
 
@@ -1129,7 +1129,7 @@ rhymesWith(a, b):
 
 ### H.4 Verse-ending profile and "Reim-Druck" (#106 points 2 and 3)
 
-Source: `playground/js/ui/tei/verse-ending-profile.js`. Scope: verse texts only (`lineEnds[]` non-empty), then all of them, or one author, or one text.
+Source: `playground/js/ui/tei/verse-ending-profile.js`. Scope: the verse texts (`lineEnds[]` non-empty) of the playground's text selection (#204), then all of them, or one author, or one text.
 
 ```
 verseCount  = sum(len(text.lineEnds) for text in scope)
