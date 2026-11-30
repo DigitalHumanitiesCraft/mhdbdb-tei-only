@@ -39,7 +39,7 @@ Every TEI file follows this structure:
 
 ## 2. Header Template (`<teiHeader>`)
 
-The header is already largely standardized across all 667 files. This section documents the canonical structure.
+The header is already largely standardized across the corpus. This section documents the canonical structure.
 
 ### 2.1 `<fileDesc>`
 
@@ -113,7 +113,7 @@ Attribution of the people who worked on the MHDBDB runs centrally through `autho
 | Information | Place in the header | Pattern |
 |-------------|-----------------|--------|
 | collective team attribution | `<titleStmt>/<respStmt>` | `<orgName ref="contributors.xml#mhdbdb-team">` |
-| founders + coordinator (always the same, all 667 files since 2026-10-05) | `<publicationStmt>/<authority>` | `<persName role="founder\|coordinator" ref="contributors.xml#contrib_00X">` |
+| founders + coordinator (always the same, in every file since 2026-10-05; 688 of 688 on 2026-11-30) | `<publicationStmt>/<authority>` | `<persName role="founder\|coordinator" ref="contributors.xml#contrib_00X">` |
 | prominent lead editor (only for JT/PUC/TKA/TKR/VTC) | second `<titleStmt>/<respStmt>` | `<name role="lead-editor" ref="contributors.xml#contrib_00X">` |
 | a named contribution that is *not* a lead editorship (only WZB) | second `<titleStmt>/<respStmt>` | `<name ref="contributors.xml#contrib_00X">`, no `@role` |
 
@@ -433,7 +433,7 @@ No effect on the indexes: the corpus index reads `<w>` and `<l>` in document ord
 
 The `<w>` element is the central unit of annotation. In the target model all its attributes come from TEI P5 `att.linguistic` and `att.global.analytic` (since TEI 3.3.0, Jan 2018).
 
-> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, **667/667** files use `@ana`, and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
+> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, **688/688** files use `@ana` (2026-11-30), and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
 
 **Before** (existing data up to phase B1/B2):
 ```xml
@@ -465,7 +465,7 @@ The `<w>` element is the central unit of annotation. In the target model all its
 
 Corpus at the time of the audit (#32, 2026-04, before WZB): 9,282,982 `<w>` elements in 666 files; 20.4% without `@lemmaRef` (unannotated words, skipped by the corpus index, see CONTRACTS.md sec. B). Current state: 667 files, 9,431,311 `<w>`, of which 7,545,736 with `@lemmaRef` and 1,885,575 without (19.99%), measured 2026-10-05 with `scripts/audit/quantify-unannotated-tokens.py` (on 2026-07-31: 9,431,294, 7,532,982 and 1,898,312). The figure 9,432,130 from 2026-06-10 (Code4Lib article, #142) predates the token removals from #138 and #236.
 
-> **Important:** `@lemmaRef` has been a standard attribute of the class `att.linguistic` since TEI P5 3.3.0 and did **not** have to be migrated. `@meaningRef` and `@wordRef` **were** the validation blockers (not TEI standard attributes); they were migrated corpus-wide to `@ana` and `@corresp` respectively (phase B1/B2, completed, 0 remaining occurrences, 667/667 files with `@ana`).
+> **Important:** `@lemmaRef` has been a standard attribute of the class `att.linguistic` since TEI P5 3.3.0 and did **not** have to be migrated. `@meaningRef` and `@wordRef` **were** the validation blockers (not TEI standard attributes); they were migrated corpus-wide to `@ana` and `@corresp` respectively (phase B1/B2, completed, 0 remaining occurrences, every file with `@ana`).
 
 ### 4.1a Multi-word lemma units (#425)
 
@@ -529,9 +529,9 @@ The format varies for historical reasons. New texts should use a consistent sche
 **`@lemma` deliberately not implemented:** TEI P5 allows `@lemma` (att.linguistic) as a human-readable base form directly on the word. We do not set it. Reasons:
 
 - **Denormalization.** The source of truth for the base form is `lexicon.xml` → `<form type="lemma"><orth>`. `@lemma` would be a redundant copy next to `@lemmaRef`. That contradicts the principle from [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md) sec. 2.2 ("bidirectional links: one direction is master, the other one is derived"), which holds for the authority files and is carried through here.
-- **Data volume.** ~9.3M `<w>` elements × ~10 bytes → around 90 MB of additional raw XML across 667 files with no functional gain.
+- **Data volume.** ~9.3M `<w>` elements × ~10 bytes → around 90 MB of additional raw XML across the corpus with no functional gain.
 - **No consumer.** Neither `build-corpus-index.py` (which reads only `@lemmaRef` and extracts the ID) nor the JS renderer (`tei-text-reader.js`) reads `@lemma`. Displaying the base form happens in the browser through the authority index.
-- **Sync risk.** Every orthographic correction in the lexicon would have to propagate into all 667 corpus files, otherwise they drift apart.
+- **Sync risk.** Every orthographic correction in the lexicon would have to propagate into every corpus file, otherwise they drift apart.
 
 The human-readable base form stays accessible through the lookup `@lemmaRef` → `lexicon.xml`: for debug inspection via `xmllint`/`grep`, for tooling via the authority index.
 
@@ -1025,7 +1025,7 @@ When new texts are ingested, the following defaults hold for editor attribution 
 2. **Collective team attribution** in `<titleStmt>/<respStmt>`:
    - `<orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>`
 
-These building blocks were set by the migration script `scripts/_archived/migrate-header-credits.py` on 2026-04-15, in every corpus file of that day; WZB was not yet among them. It received only the team attribution at the branch merge on 2026-05-06 (`48204f386`) and got the authority block on 2026-10-05, copied unchanged from the other files. Since then both building blocks are identical in all 667 files. For new ingests simply copy them from an existing file or from `schema/examples/corpus.example.tei.xml`.
+These building blocks were set by the migration script `scripts/_archived/migrate-header-credits.py` on 2026-04-15, in every corpus file of that day; WZB was not yet among them. It received only the team attribution at the branch merge on 2026-05-06 (`48204f386`) and got the authority block on 2026-10-05, copied unchanged from the other files. Since then both building blocks are identical in every file (688 on 2026-11-30, the 21 Weingrüße of #147 included). For new ingests simply copy them from an existing file or from `schema/examples/corpus.example.tei.xml`.
 
 **Do not write the full contributor list into the header.** The 50+ editors who historically worked on the existing texts live in `contributors.xml` and are covered by the collective `mhdbdb-team` reference. The header stays lean.
 
