@@ -97,7 +97,7 @@ Located in `/publications/` (outside `docs/`):
 - `BLOG-POST-POS-WORKFLOW.md` – DHCraft blog draft on PoS disambiguation
 - `BLOG-POST-WZB-PIPELINE.md` – DHCraft blog draft on the WZB (Wenzelsbibel) ingest pipeline (unpublished, v3)
 - `JAHRESBERICHT-2025.md` – CLARIAH-AT annual report
-- `BERICHT-REKTORAT-MITTELVERWENDUNG-2026.md` – voluntary report and letter of thanks to the rectorate about the funds released in October 2025 (#145, draft, KZW review before sending)
+- `BERICHT-REKTORAT-MITTELVERWENDUNG-2026.md` – voluntary report and letter of thanks to the rectorate about the funds released in October 2025 (#145, sent)
 
 ### Example review pages
 
