@@ -322,6 +322,14 @@ Completeness against `testing/tests/` is gated by `scripts/audit/check-doc-inven
 | `corpus.spec.js` | Data integrity | Corpus index structure validation |
 | `visual-mobile-test.spec.js` | Visual | Responsive screenshots + touch target size across several viewports (iPhone SE 375px … desktop 1440px) |
 
+### Review pages: generators and tests
+
+The archived example review pages, their scope and what each returns are listed in [INDEX.md → Example review pages](INDEX.md#example-review-pages). How they are built and tested (moved here from INDEX.md on 2026-11-30):
+
+The #554 page is built by [`pruefseite-bauen.py`](../scripts/ingest/glossar-554/pruefseite-bauen.py) from its template next to it (call in the script's docstring) and tested by `npm test -- review-glossar-554.spec.js`. Generators for new working snapshots: [`build-review-364.py`](../scripts/audit/build-review-364.py) and [`build-review-klaus.py`](../scripts/audit/build-review-klaus.py), each with its HTML template in the same folder. Run from the repository: `python scripts/audit/build-review-364.py` or `python scripts/audit/build-review-klaus.py`. They read the local TEI and authority files and write working files into the repository root; the archived examples are not overwritten. The Klaus template uses the base styling of the 364 template. There is no generator for stat here; the external Kuratorik app documents its build in its own repository.
+
+Browser tests for the archived newer examples: `npm test -- review-364.spec.js review-klaus.spec.js` (Windows: `npm.cmd`). Do not add `--reporter`: it replaces the JSON reporter from the config, and the run then ends in `VERDICT: KEIN ERGEBNIS` even when every test passes. **The specs test the archived copies, not the templates.** After changing a template, regenerate the page and replace the archived example, or the green tests keep vouching for the old version. That only works while the generator still passes its scope asserts (35/66/29 for #364, 39/264/22 for #390/#115); once the issue has been worked off, it aborts and the archived copy is the last instance. A regenerated page embeds today's date and the current commit, so the "Data snapshot" column of the table in INDEX.md changes with it, and the specs check counts from the data, not only the template.
+
 ### CI: Data Integrity
 
 **Workflow:** `.github/workflows/data-integrity.yml` (since #125 it consolidates the former `schema-validation.yml` + `index-version-check.yml`)
