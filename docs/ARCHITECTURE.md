@@ -66,7 +66,7 @@ The MHDBDB project follows a **client-only architecture** with no backend server
 **SearchEngine** (`assets/js/search/search-engine.js`)
 1. User enters search term
 2. Normalize MHG characters (â→a, ô→o, ü→ue)
-3. Resolve variants via dictionary (e.g., "brot" → lemma_879)
+3. Resolve the term to lemma ids in three stages: exact match, variants dictionary (e.g., "brot" → lemma_879), prefix fallback; `resolveLemmaIds`, algorithm in [CONTRACTS §C](CONTRACTS.md#c-3-stage-lemma-resolution-algorithm)
 4. Filter corpus by selected texts
 5. Search for lemma in filtered texts
 6. **Multi-lemma deduplication:** When search resolves to multiple lemmata, aggregate results by textId
@@ -81,7 +81,7 @@ The KWIC lines (±10 words) are not part of the SearchEngine: `assets/js/search/
 - Benefits: Cleaner UI, accurate counts, transparent disambiguation with lemma badges
 
 **Key features:**
-- Variant resolution via flat dictionary lookup (O(1))
+- Variant resolution (stage 2) via flat dictionary lookup (O(1)); stage 3 only runs when stages 1 and 2 find nothing
 - Text filtering respects user selection
 - Deduplication by textId for multi-lemma results
 
