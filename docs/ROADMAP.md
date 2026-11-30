@@ -99,7 +99,7 @@ been since its relabelling on 2026-09-23.
 |---|------|-------------|
 | #92 | ARITHMETIC ingest: stage 0 is built and the six manuscripts are converted in `ingest/ari/`, the schema extension (PD-001) is on `main` | Carina's metadata per manuscript, open since 2026-05-16 |
 | #139 | ingest the CoReMA corpus: pilot of Bs1, GR1, M11 and W1 as proposed by Helmut Klug; H2 left the pilot on 2026-10-09 and nothing replaces it, the sigles stay `COR_*` (both chsteiner, 2026-11-05); stage 0 is built in `ingest/cor/` (#689, 2026-11-08), licence CC BY 4.0 (#695) | the content questions of the ingest, in a joint session with Chris |
-| #141 | Borte ingest: task 0 (the borte.md metadata template) is delivered in the issue | Alan's metadata; scheduled after #139 |
+| #141 | Borte ingest: Alan's metadata arrived on 2026-11-11 and are complete against the required fields (2026-11-13) | whether the edition text (Ridder/Ziegeler 2020) may go in under CC BY 4.0 or stays `restricted` (asked 2026-11-17); KZW has handed that question and the ingest, as a teaching project, to Alan (2026-11-18) |
 | #118 | language stages in the TEI headers: the two first-ranked sources of the concept are empty (no header dating, only print years in `works.xml`), the virgule marks 16 texts as a calibration set | KZW's four format and threshold questions; then it is a procurement project |
 | #109 | FWF single project (deep corpus analysis, NER pipeline, phonetic rhyme analysis, visualizations): proposal by KZW, small budget, max. 50 % external funds | whether the proposal has been submitted and still needs technical clarifications from us (asked 2026-10-09) |
 
