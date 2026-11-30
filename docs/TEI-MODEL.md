@@ -781,10 +781,10 @@ All references to controlled vocabularies use relative paths:
 | Reference | TEI status | Target | Example |
 |----------|------------|------|----------|
 | `@lemmaRef` | standard | lexicon.xml | `lexicon.xml#lemma_879` |
-| `@ana` (target) | standard | lexicon.xml (sense) | `lexicon.xml#lemma_879_sense_1449` |
-| ~~`@meaningRef`~~ (current) | not standard | lexicon.xml (sense) | → becomes `@ana` |
-| `@corresp` (target) | standard | variants.xml (type) | `variants.xml#type_8717` |
-| ~~`@wordRef`~~ (current) | not standard | lexicon.xml (synthetic) | → becomes `@corresp` |
+| `@ana` | standard | lexicon.xml (sense) | `lexicon.xml#lemma_879_sense_1449` |
+| ~~`@meaningRef`~~ (migrated, phase B1, 0 left) | not standard | lexicon.xml (sense) | → became `@ana` |
+| `@corresp` | standard | variants.xml (type) | `variants.xml#type_8717` |
+| ~~`@wordRef`~~ (migrated, phase B2, 0 left) | not standard | lexicon.xml (synthetic) | → became `@corresp` |
 | `@ref` (author) | standard | document-internal `<person>` in profileDesc (-> persons.xml via `@corresp`) | `#person_445` |
 | `@corresp` (msIdentifier) | standard | works.xml | `works.xml#work_89` |
 | `@corresp` (genre) | standard | genres.xml | `genres.xml#genre_0480b285` |
