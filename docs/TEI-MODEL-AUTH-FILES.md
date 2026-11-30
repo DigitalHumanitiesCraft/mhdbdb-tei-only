@@ -238,7 +238,7 @@ TEI Ch. 9 (Dictionaries). Each entry corresponds to one lemma and lists all atte
 
 `@n` is required (authority schema 1.2.0, #378): the number of corpus tokens of this type under the lemma, written by `extract-variants.py`. It ranks the candidates of an ambiguous written form (ADR-021).
 
-**Design decision:** variants in a separate file instead of in lexicon.xml (256k forms would inflate the 33 MB lexicon past 60 MB). Linked via `@corresp`.
+**Design decision:** variants in a separate file instead of in lexicon.xml (256k forms would inflate the 34 MB lexicon past 60 MB). Linked via `@corresp`.
 
 **Referential integrity:** all lemma references valid (154 orphaned entries cleaned up 2026-04-10).
 
