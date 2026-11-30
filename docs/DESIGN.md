@@ -462,7 +462,7 @@ Columns collapse at `max-width: 1279px` to single column.
 
 ### Sticky Header
 
-`sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200` – identical across all pages.
+`sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200`: identical across all pages, because it is injected from `includes/_nav.html` by `scripts/build-pages.py`. The one exception is `404.html`, a redirect shim that renders no header at all.
 
 ## Loading and Error States
 
