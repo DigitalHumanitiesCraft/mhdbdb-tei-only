@@ -185,7 +185,8 @@ The content model of `<monogr>` in tei_all places the title in two ways (a third
     <!-- standard block: explanation of the local file references DE + EN -->
     <normalization>
       <!-- per-text notes in German: extent of the edition used, degree of
-           disambiguation, capitalization (present in all 667 headers on 2026-10-20) -->
+           disambiguation, capitalization (present in all 667 headers on 2026-10-20; the 21
+           Weingrüße headers of #147 carry none, 667 of 688 on 2026-11-30) -->
     </normalization>
   </editorialDecl>
   <classDecl>
