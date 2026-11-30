@@ -548,7 +548,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.column-break` | `inline-block; 0.875rem; font-weight: 600; bg-tertiary; cursor: help` | `<cb>` |
 | `.note-badge`, `.note-year`, `.note-date` | inline year/date marker rendered from `<note>@n` | `<note type="year\|date">` |
 | `.hi` | base class for any `<hi>` (no `@rend` or unmatched token) | `<hi>` |
-| `.hi-initial` | `font-weight: 700; font-size: 1.5em; color: accent` | `<hi rend="initial …">` |
+| `.hi-initial` | no rule since #101 (renders as plain text per the render policy) | `<hi rend="initial …">` |
 | `.hi-upper_case_first_letter` | `text-transform: capitalize` | `<hi rend="… upper_case_first_letter …">` |
 | `.hi-upper_case` | `text-transform: uppercase` | `<hi rend="… upper_case …">` |
 | `.hi-bold` | `font-weight: 700` | `<hi rend="… bold …">` |
@@ -560,7 +560,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `mark.highlight` | `bg: #fbbf24; color: #78350f; font-weight: 600; scroll-margin-top: 120px` | `<w>` match (single) |
 | `mark.highlight.multi-lemma` | Inline styles from JS (see palette above) | `<w>` match (multi) |
 
-**`<hi>` token-based stacking:** `@rend` is space-separated. The renderer emits `class="hi hi-{token1} hi-{token2} …"` per `<hi>`, so compound values like `rend="initial upper_case_first_letter"` accumulate both rules from CSS. Five token classes cover 20 of the 24 attested `@rend` shapes (5 single + 15 compounds). Four further single-token shapes (`textStyle`, `inkRed`, `initial_historisiert`, `marginalia`; 344 elements total) receive only the base `.hi` class. (The ~43k previously-unstyled elements are the #17 migration figure.)
+**`<hi>` token-based stacking:** `@rend` is space-separated. The renderer emits `class="hi hi-{token1} hi-{token2} …"` per `<hi>`, so compound values like `rend="initial upper_case_first_letter"` accumulate both rules from CSS. Of the five token classes, four carry a rule; `.hi-initial` has none since #101 (plain text per the render policy, `korpus.css`). On 2026-11-30 the corpus has 26 attested `@rend` shapes: 20 contain one of the five tokens, and six contain none (`inkRed`, `textStyle`, `line-through`, `underline`, `initial_historisiert`, `marginalia`; 770 elements, `line-through` and `underline` only in nine Weingrüße files, #147) and receive only the base `.hi` class, so struck-through text in the Weingrüße shows unstyled. (The ~43k previously-unstyled elements are the #17 migration figure.)
 
 ## Known Inconsistencies
 
