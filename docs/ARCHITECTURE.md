@@ -565,7 +565,7 @@ npm run test:headed   # Visible browser
 ### Shared Library Modules (`assets/js/lib/`)
 
 **Problem:** Main site, playground and lemma pages need the same logic, and copies drift (see the previous pattern)
-**Solution:** One module per concern in `assets/js/lib/`, imported wherever it is needed. Four came after the check of 2026-10-05: `attributions.js` (every `<author>` of a work with status and role, #452; reading view, SearchEngine and the playground), `authority-id-input.js` (authority IDs as input in the playground registers and the concept distribution, #545) `collapsible-text.js` (long lexicon comments collapsed on the lemma page and in the lemma explorer, #554) and `verse-jump.js` (the verse jump of the reading view, #655)
+**Solution:** One module per concern in `assets/js/lib/`, imported wherever it is needed. Four came after the check of 2026-10-05: `attributions.js` (every `<author>` of a work with status and role, #452; reading view, SearchEngine and the playground), `authority-id-input.js` (authority IDs as input in the playground registers and the concept distribution, #545), `collapsible-text.js` (long lexicon comments collapsed on the lemma page and in the lemma explorer, #554) and `verse-jump.js` (the verse jump of the reading view, #655)
 **Result:** The complete list with usage examples is `assets/js/lib/README.md`; `check-doc-inventories.py` keeps it in step with the folder
 
 ### Build-Injected Site Chrome
