@@ -177,7 +177,7 @@ TEI Ch. 9 (Dictionaries). Contains all lemmata of the MHDBDB lexicon.
 | `<etym type="borrowing">` | optional | `@type="borrowing"` | `<lang>`+ , `<note type="attribution">`? |
 | `<sense>` | yes (1+) | `@xml:id`, `@ana`? | `<def>`? , `<note type="comment">`? , `<ptr target="concepts.xml#..."/>`* |
 
-**`@ana` on `<sense>`:** space-separated `#type_N` values (references into variants.xml). 30% of the senses have no `@ana`, which is acceptable (not every sense has attestations with word forms).
+**`@ana` on `<sense>`:** space-separated `#type_N` values (references into variants.xml). About 28 % of the senses have no `@ana` (17,569 of 62,205 on 2026-11-30, `//tei:sense[not(@ana)]` in `lexicon.xml`; 30 % before #753), which is acceptable (not every sense has attestations with word forms).
 
 **Referential integrity:** all concept references valid (19 orphaned references cleaned up 2026-04-10).
 
@@ -543,7 +543,7 @@ works.xml ──author @ref──> persons.xml
 | orphaned concept references | lexicon.xml → concepts.xml | cleaned up (19 removed, 2026-04-10) |
 | orphaned person reference | works.xml → persons.xml | solved: `person_anonym` created (collective author for anonymous works, Wikidata Q4233718) |
 | work without bibliography | works.xml (work_6) | solved: Frauendienst/Frauenbuch split (work_6/work_7) |
-| 30% of the senses without @ana | lexicon.xml | acceptable (no attestations with word forms) |
+| about 28 % of the senses without @ana (2026-11-30) | lexicon.xml | acceptable (no attestations with word forms) |
 
 ---
 
