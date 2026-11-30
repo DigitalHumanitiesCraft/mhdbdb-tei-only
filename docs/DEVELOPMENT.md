@@ -596,7 +596,8 @@ npm test
 git add path/to/file1 path/to/file2
 git commit -m "Add feature: description
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+## Changes
+- What changed
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
 
