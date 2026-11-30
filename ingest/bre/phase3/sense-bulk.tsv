@@ -1,8 +1,8 @@
 schluessel	anzahl	resolved	decision_type	confidence	reviewer	begruendung
 lemma_7473	406	lemma_7473_sense_12160	bulk-llm	medium	llm:claude-sonnet-5-5	Wille, nicht Hilfsverb
 lemma_3028	404	lemma_3028_sense_4834	bulk-llm	medium	llm:claude-sonnet-5-5	räumlich
+lemma_3917	399	lemma_3917_sense_6181	bulk-llm	high	llm:claude-sonnet-5-5	bewirken, herstellen
 lemma_2598	395		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
-lemma_3917	359	lemma_3917_sense_6181	bulk-llm	high	llm:claude-sonnet-5-5	bewirken, herstellen
 lemma_199	259		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_3765	242	lemma_3765_sense_5955	bulk-llm	medium	llm:claude-sonnet-5-5	lieb als Anrede und Zuneigung
 lemma_3538	211	lemma_3538_sense_5606	bulk-llm	medium	llm:claude-sonnet-5-5	Modalverb, Fähigkeit als Hilfsverb
@@ -40,7 +40,6 @@ lemma_3439	49	lemma_3439_sense_5419	bulk-llm	high	llm:claude-sonnet-5-5	krank
 lemma_2837	48	lemma_2837_sense_4558	bulk-llm	high	llm:claude-sonnet-5-5	Richtung hin
 lemma_3437	48	lemma_3437_sense_16661	bulk-llm	low	llm:claude-sonnet-5-5	Kraft als Fähigkeit
 lemma_7081	47	lemma_7081_sense_11468	bulk-llm	medium	llm:claude-sonnet-5-5	finden, auffinden
-lemma_8550	45	lemma_8550_sense_20683	bulk-llm	low	llm:claude-sonnet-5-5	bewirken, Lemma passt schlecht
 lemma_2912	44	lemma_2912_sense_4674	bulk-llm	high	llm:claude-sonnet-5-5	Kopf des Menschen
 lemma_3157	44	lemma_3157_sense_4990	bulk-llm	medium	llm:claude-sonnet-5-5	jung als Mensch
 lemma_3797	44	lemma_3797_sense_5997	bulk-llm	high	llm:claude-sonnet-5-5	Glieder des Körpers
@@ -284,6 +283,7 @@ lemma_7615	5	lemma_7615_sense_12475	bulk-llm	medium	llm:claude-sonnet-5-5	wildes
 lemma_7635	5	lemma_7635_sense_12518	bulk-llm	low	llm:claude-sonnet-5-5	Winkel, Ecke im Raum
 lemma_7736	5	lemma_7736_sense_12685	bulk-llm	high	llm:claude-sonnet-5-5	Gewürz
 lemma_855	5	lemma_855_sense_1406	bulk-llm	medium	llm:claude-sonnet-5-5	Brett als Gegenstand, einmal Spielbrett
+lemma_8550	5	lemma_8550_sense_20683	bulk-llm	low	llm:claude-sonnet-5-5	bewirken, Lemma passt schlecht
 lemma_1164	4		abstain		llm:claude-sonnet-5-5	Bedeutung von ding unklar
 lemma_2065	4		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_2129	4	lemma_2129_sense_3307	bulk-llm	medium	llm:claude-sonnet-5-5	Kraft des Weins genießen, trinkend verzehren
