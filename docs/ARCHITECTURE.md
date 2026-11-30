@@ -101,6 +101,7 @@ Allows users to include/exclude specific texts from search:
 - Rich metadata panel (work/author info, Wikidata images)
 - Context navigation (prev/next occurrence)
 - URL parameter support (`?textId=ABG&lemmaIds=879,7532&position=310`)
+- Verse jump (#655): the field "Zu Vers" in the reading header, built per text by `setupVerseJump()` / `resetVerseJump()` on top of `lib/verse-jump.js` (`buildVerseJumpIndex`, `parseVerseInput`); it counts on the rendered text whether a verse number alone is unique or needs the number of its section, and offers no field when neither is
 - `closeReadingView()` (#434): resets the reader and discards a load still in flight (the load generation `_loadSeq` is bumped, so a late `await` renders nothing); `app.js` calls it from its `popstate` handler
 
 **Layout Architecture:**
