@@ -138,7 +138,7 @@ All icons inherit color via `currentColor`.
 | Small action | `rounded-lg bg-brand-600 px-3 py-1 text-xs font-semibold text-white hover:bg-brand-700` |
 | Icon-only | `icon-btn`: `p-1 px-2 rounded-sm bg-secondary border-primary min-w-[2rem]` |
 | Text-only | `text-xs font-medium text-brand-600 hover:text-brand-700 transition` |
-| Floating (reading view) | `.back-to-top` in `korpus.css`: round 2.75rem button, `position: fixed; right: var(--space-8); bottom: 5.5rem`, `#334155` on white, same shadow as `.reading-nav`. `z-index: 21` deliberately sits one step above the highlight navigation (`z-20`) so the two do not overlap while highlighting is active. Visible only once a text is loaded and the panel header has scrolled out of the viewport (#138) |
+| Floating (reading view) | `.back-to-top` in `korpus.css`: round 2.75rem button, `position: fixed; right: var(--space-8); bottom: 5.5rem`, white on `#334155`, same shadow as `.reading-nav`. `z-index: 21` deliberately sits one step above the highlight navigation (`z-20`) so the two do not overlap while highlighting is active. Visible only once a text is loaded and the panel header has scrolled out of the viewport (#138) |
 
 ### Badges / Pills
 
