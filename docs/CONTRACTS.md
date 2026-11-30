@@ -431,7 +431,7 @@ hand-written character map. On the first measurement (2026-08-07, 43,879 entries
 477/993) a shorter map yielded 475/988, and that is how the wrong pair got into the
 first draft of this section. The step from 477/993 to 476/991 is #228: it deleted
 `lemma_64413`, and the group `erklaeren` is left with `lemma_14608` alone. The step from
-476/991 back to 477/993 is #216 (2026-11-08, 43,713 entries): the proper-name lemma
+476/991 back to 477/993 is #216 (2026-11-08, 43,712 entries, not today's count): the proper-name lemma
 `lemma_79830` (*Minne*) joins `lemma_4130` in the group `minne`; the raw count stays 102/216,
 because the two differ in case.
 
