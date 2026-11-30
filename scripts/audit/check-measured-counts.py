@@ -183,8 +183,10 @@ CLAIMS = [
     (TR, 'Zählungs-Anker: größte Fälle',
      'Größter Fall ist PZ mit +{x_PZ}, dann WH +{x_WH}, FR3 +{x_FR3}, '
      'CHH +{x_CHH}, TKR +{x_TKR}, HUG +{x_HUG}'),
-    # Teil D: die Codezeile selbst als Anker (keine Zahl); aendert sich die
-    # Bedingung, wird das Gate rot, bis Teil D nachgezogen ist
+    # Teil D: die Codezeile selbst als Anker (keine Zahl); aendert sich diese
+    # Zeile, wird das Gate rot, bis Teil D nachgezogen ist. Eine zweite
+    # Skip-Bedingung in anderer Schreibweise faengt weder Anker noch
+    # check_skipped_types (gemessen in der Review, 30.11.)
     (TR, 'case note: uebersprungene Typen (Teil D)',
      "if (noteType === 'transcription' || noteType === 'editorial') return '';"),
 
