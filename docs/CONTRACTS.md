@@ -135,7 +135,7 @@ Three queries do change which concept `resolveQuery` returns, out of 5,361 deriv
 ### Rules
 
 1. **Only count `<w>` elements with a non-empty `@lemmaRef` attribute**
-2. `<w>` elements without `@lemmaRef` are **skipped** (not counted, not stored). So is `lemmaRef=""`: the XPath `[@lemmaRef]` matches it, but all three counting paths test the attribute *value*, not its presence (`build-corpus-index.py` `if not lemma_ref`, `tei-text-reader.js` `hasLemmaRef`, `ui-helpers.js` `!w.getAttribute('lemmaRef')`, #184). Corpus today: **0** such elements
+2. `<w>` elements without `@lemmaRef` are **skipped** (not counted, not stored). So is `lemmaRef=""`: the XPath `[@lemmaRef]` matches it, but every counting path tests the attribute *value*, not its presence (`build-corpus-index.py` `if not lemma_ref`, `tei-text-reader.js` `hasLemmaRef`, `ui-helpers.js` `!w.getAttribute('lemmaRef')`, #184; `collectPositionTokens` in `kwic-service.js`, which KWIC and the export use, `if (lemmaRef)`). Corpus today: **0** such elements
 3. All other elements (`<pb>`, `<lb>`, `<seg>`, `<hi>`, text nodes, etc.) are **ignored** for counting
 4. Counting starts at **0** for each document
 5. Order = **document order** (depth-first traversal of `<body>`)
