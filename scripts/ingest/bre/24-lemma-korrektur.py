@@ -2,7 +2,7 @@
 """24-lemma-korrektur.py: bestaetigte Lemma-Korrekturen in die Zeugen uebernehmen (BRE, #147).
 
 Liest ingest/bre/pruefung/lemma-korrekturen.tsv (je xml_id eine Zeile: alt, neu) und ersetzt in
-ingest/bre/BRE_*.tei.xml das @lemmaRef von alt auf neu. Anders als 13-lemma-apply.py ueberschreibt
+tei/BRE_*.tei.xml das @lemmaRef von alt auf neu (alt leer: das Token hat noch keins und bekommt es). Anders als 13-lemma-apply.py ueberschreibt
 dieses Skript bewusst ein vorhandenes @lemmaRef, aber nur, wenn es genau dem Altwert der Zeile
 entspricht (sonst harter Fehler) und das neue Lemma in lexicon.xml steht.
 
@@ -74,8 +74,9 @@ def main():
             z = ziel.get(w.get(ba.XML_ID))
             if z is None:
                 continue
-            if w.get("lemmaRef") != f"lexicon.xml#{z['alt']}":
-                raise bc.HarterFehler(f"{z['xml_id']}: @lemmaRef ist {w.get('lemmaRef')}, erwartet lexicon.xml#{z['alt']}")
+            erwartet = f"lexicon.xml#{z['alt']}" if z["alt"] else None  # alt leer: das Token hat noch kein Lemma
+            if w.get("lemmaRef") != erwartet:
+                raise bc.HarterFehler(f"{z['xml_id']}: @lemmaRef ist {w.get('lemmaRef')}, erwartet {erwartet}")
             w.set("lemmaRef", f"lexicon.xml#{z['neu']}")
             for att in ABHAENGIG:
                 if att in w.attrib:

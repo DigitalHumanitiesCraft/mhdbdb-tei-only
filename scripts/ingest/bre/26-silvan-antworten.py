@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""26-silvan-antworten.py: Silvan Wagners Antworten zum Fragebogen (25-silvan-blatt.py) in die Korrekturtabelle
+uebernehmen (BRE, #147).
+
+Liest ingest/bre/pruefung/silvan-antworten.json (Export des Fragebogens vom 2026-11-28, Schema
+mhdbdb-bre-147-silvan-v1) und haengt an ingest/bre/pruefung/lemma-korrekturen.tsv je Token eine Zeile an, dessen
+@lemmaRef sich von der Antwort unterscheidet (Quelle "Silvan Wagner, Fragebogen 2026-11-28"). Mit --tabelle-aus
+schreibt das Skript zusaetzlich eine Tabelle nur mit den neuen Zeilen, die 24-lemma-korrektur.py --tabelle
+einmalig auf die schon korrigierten Zeugen anwendet.
+
+Zwei Antworten sind keine Lemma-Kennung und werden von Hand umgesetzt (UEBERSTEUERUNG):
+  stel:  Silvan schreibt "nachstellen" (frei) und fuehrt aus, dass das Verb im Lexer nicht belegt ist und das
+         einzelne Wort am besten zu stellen passt: lemma_5748.
+  moss:  Silvan nennt "masse, stf." (frei); dafuer gibt es im Lexikon kein Lemma. Das Token bleibt, wie es ist,
+         bis ein Lemma masse angelegt ist (Entscheidung beim Team).
+Alle anderen Karten tragen eine Lemma-Kennung als Antwort. Eine Karte ohne Antwort (status ungleich decided)
+ist ein harter Fehler.
+
+Aufruf: python -P -E scripts/ingest/bre/26-silvan-antworten.py [--trocken] [--tabelle-aus <tsv>]
+"""
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+from lxml import etree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bre_common as bc  # noqa: E402
+
+PAKET = bc.INGEST_DIR / "pruefung"
+ANTWORTEN = PAKET / "silvan-antworten.json"
+TABELLE = PAKET / "lemma-korrekturen.tsv"
+QUELLE = "Silvan Wagner, Fragebogen 2026-11-28"
+T = "{http://www.tei-c.org/ns/1.0}"
+XID = "{http://www.w3.org/XML/1998/namespace}id"
+UEBERSTEUERUNG = {"stel": "lemma_5748", "moss": None}
+NS = {"t": T[1:-1]}
+
+
+def main():
+    bc.ausgabe_utf8()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--trocken", action="store_true")
+    ap.add_argument("--tabelle-aus", type=Path)
+    a = ap.parse_args()
+    d = json.loads(ANTWORTEN.read_text(encoding="utf-8"))
+    if d.get("schema") != "mhdbdb-bre-147-silvan-v1" or d.get("issue") != 147:
+        raise bc.HarterFehler("silvan-antworten.json: falsches Schema")
+    lex = {e.get(XID): e.findtext("t:form/t:orth", namespaces=NS)
+           for e in etree.parse(str(bc.REPO / "authority-files" / "lexicon.xml")).iterfind(".//t:entry", NS)}
+    zeuge = {sig: z for z, (_, sig) in bc.ZEUGEN.items()}
+    tokens = {}
+    for pfad in sorted(bc.TEI_DIR.glob("BRE_*.tei.xml")):
+        for w in etree.parse(str(pfad)).getroot().iter(T + "w"):
+            tokens[w.get(XID)] = (w, pfad.name.removesuffix(".tei.xml"))
+    with open(TABELLE, encoding="utf-8", newline="") as f:
+        r = csv.DictReader(f, delimiter="\t")
+        felder = r.fieldnames
+        zeilen = list(r)
+    schon = {z["xml_id"] for z in zeilen}
+    neu_zeilen, gleich, offen = [], 0, []
+    for k in d["decisions"]:
+        if k["status"] != "decided":
+            raise bc.HarterFehler(f"Karte {k['id']}: Antwort nicht festgehalten ({k['status']})")
+        ziel = UEBERSTEUERUNG[k["id"]] if k["id"] in UEBERSTEUERUNG else k["wahl"]
+        if ziel is None:
+            offen.append(k["id"])
+            continue
+        if not ziel.startswith("lemma_") or ziel not in lex:
+            raise bc.HarterFehler(f"Karte {k['id']}: {ziel!r} ist keine Lemma-Kennung des Lexikons")
+        for x in k["xml_id"].split():
+            if x not in tokens:
+                raise bc.HarterFehler(f"Karte {k['id']}: {x} steht in keiner Datei unter tei/")
+            w, sigle = tokens[x]
+            ist = (w.get("lemmaRef") or "").split("#")[-1]
+            if ist == ziel:
+                gleich += 1
+                continue
+            if x in schon:
+                raise bc.HarterFehler(f"{x} steht schon in lemma-korrekturen.tsv")
+            notiz = f"Antwort zur Karte {k['id']}"
+            if k["anmerkung"].strip():
+                notiz += ": " + " ".join(k["anmerkung"].split())
+            neu_zeilen.append({"xml_id": x, "wort": "".join(w.itertext()).strip(), "zeuge": zeuge.get(sigle, ""),
+                               "nr": "", "alt": ist, "neu": ziel, "neu_form": lex[ziel], "quelle": QUELLE,
+                               "notiz": notiz})
+    print(f"Karten {len(d['decisions'])}, Tokens mit neuem Lemma {len(neu_zeilen)}, schon so {gleich}, "
+          f"offen (kein Lemma im Lexikon): {offen}")
+    if a.trocken:
+        return 0
+    with open(TABELLE, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=felder, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(zeilen + neu_zeilen)
+    if a.tabelle_aus:
+        with open(a.tabelle_aus, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=felder, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(neu_zeilen)
+    print(f"angehaengt: {len(neu_zeilen)} Zeilen, jetzt {len(zeilen) + len(neu_zeilen)}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except bc.HarterFehler as e:
+        print(f"FEHLER: {e}", file=sys.stderr)
+        sys.exit(1)

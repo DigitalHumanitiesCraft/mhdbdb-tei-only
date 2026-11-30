@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
@@ -70,21 +70,17 @@ test('andere Angabe verlangt Text, Aenderung faellt auf Entwurf, Export und Impo
   expect(d.antwort).toBe('dannoch');
   expect(d.anmerkung).toBe('Begründung');
   // Import in eine leere Seite
-  const datei = resolve(import.meta.dirname, '../../temp/silvan-test.json');
-  await writeFile(datei, JSON.stringify(out));
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await expect(page.locator('[data-case][data-status=decided]')).toHaveCount(0);
-  await page.locator('#importFile').setInputFiles(datei);
+  await page.locator('#importFile').setInputFiles({ name: 'antworten.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(out)) });
   await expect(page.locator('[data-case][data-status=decided]')).toHaveCount(1);
   await expect(page.locator('#reviewer')).toHaveValue('Test Person');
 });
 
 test('eine fremde Datei wird abgelehnt', async ({ page }) => {
-  const datei = resolve(import.meta.dirname, '../../temp/silvan-fremd.json');
-  await writeFile(datei, JSON.stringify({ schema: 'anders', issue: 147 }));
   let meldung = '';
   page.on('dialog', async dlg => { meldung = dlg.message(); await dlg.accept(); });
-  await page.locator('#importFile').setInputFiles(datei);
+  await page.locator('#importFile').setInputFiles({ name: 'fremd.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ schema: 'anders', issue: 147 })) });
   await expect.poll(() => meldung).toContain('gehört nicht zu dieser Seite');
 });
