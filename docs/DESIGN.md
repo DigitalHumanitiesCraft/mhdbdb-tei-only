@@ -511,7 +511,7 @@ Three-layer stack (load order):
 |-------|------|----------|
 | 1 | `tailwind-output.css` | Utility classes (layout, typography, color, spacing, responsive) |
 | 2 | `assets/css/shared.css` | Design tokens (CSS vars), spinner, buttons, loading screen, animations |
-| 3 | Page-specific CSS | `korpus.css` or `playground/css/style.css` or inline `<style>` (lemma) |
+| 3 | Page-specific CSS | `korpus.css`, `assets/css/hilfe.css` (the help pages), `playground/css/style.css` plus `playground/css/onama.css` (ONAMA explorer, `on-` prefix), `textreihen/textreihen.css` (`tr-` prefix), or inline `<style>` (lemma) |
 
 **Rule**: Semantic tokens in CSS vars. Layout and one-off styling in Tailwind utilities. Page-specific components in dedicated CSS. JS-generated HTML uses Tailwind classes in template literals.
 
