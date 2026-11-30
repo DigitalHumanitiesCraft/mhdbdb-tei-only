@@ -183,7 +183,7 @@ TEI Ch. 9 (Dictionaries). Contains all lemmata of the MHDBDB lexicon.
 
 #### Curated statements (since 2026-07-30)
 
-The RDF migration brought classification only (POS, concept pointers, compound components), no prose. For knowledge curated by hand there are three optional productions. All of them are additive: the 43,879 migrated entries stay valid unchanged.
+The RDF migration brought classification only (POS, concept pointers, compound components), no prose. For knowledge curated by hand there are three optional productions. All of them are additive: every existing entry stays valid unchanged.
 
 ```xml
 <entry xml:id="lemma_37818">
