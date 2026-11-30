@@ -14,7 +14,7 @@ Counterpart to `docs/TEI-MODEL.md` (corpus files).
 
 ## 1. Overview
 
-| File | Content | Entries | Size (2026-10-20, `ls -l`, decimal units) |
+| File | Content | Entries | Size (2026-11-30, `ls -l`, decimal units) |
 |-------|--------|-----------|---------|
 | `lexicon.xml` | Lemmata with senses, POS, etymology | 43,713 lemmata | 34 MB |
 | `variants.xml` | Orthographic variants per lemma | 42,459 variant entries, 256,970 forms | 18 MB |
@@ -52,7 +52,7 @@ Important for day-to-day operation (see [INDEX.md → Current Phase](INDEX.md#cu
 | `names.xml` | RDF→CSV→TEI snapshot | maintained by hand in-repo, decoupled from the corpus | low (0 corpus coupling) |
 | `contributors.xml` | born-digital (2026-04) | **maintained by hand** (no generator) | none |
 
-**Overall pattern:** all files are RDF-derived migration snapshots (2025-07-22), maintained **in-repo** since the migration: there is no external master left and no re-export source. Only `variants.xml` is corpus-derived and regenerable. `lexicon.xml` is repo master AND index of the corpus annotation: if a corpus `<w>` carries a `@lemmaRef`/`@ana` that is missing from lexicon.xml, the corpus leads and lexicon.xml has to be brought in line (see [CONTRACTS.md → Authority Source Rules](CONTRACTS.md#f-authority-source-rules)). New **sense meanings** are curatorial (the team assigns the concept), not automatically reconstructible from the corpus. `lexicon.xml` and `variants.xml` were stale until 2026-05; `variants.xml` has been regenerated (most recently 256,970 forms, 2026-11-08 with #216), `lexicon.xml` still has 396 ingest-caused dangling refs after the category A stub backfill (2026-07-02) (109 IDs, curatorial remainder B/C open, #115; cause in §6.1). The `_archived` generators write pre-#32 attributes (`@wordRef`/`@meaningRef`) on the corpus side and must never be run against the current corpus unchecked.
+**Overall pattern:** all files are RDF-derived migration snapshots (2025-07-22), maintained **in-repo** since the migration: there is no external master left and no re-export source. Only `variants.xml` is corpus-derived and regenerable. `lexicon.xml` is repo master AND index of the corpus annotation: if a corpus `<w>` carries a `@lemmaRef`/`@ana` that is missing from lexicon.xml, the corpus leads and lexicon.xml has to be brought in line (see [CONTRACTS.md → Authority Source Rules](CONTRACTS.md#f-authority-source-rules)). New **sense meanings** are curatorial (the team assigns the concept), not automatically reconstructible from the corpus. `lexicon.xml` and `variants.xml` were stale until 2026-05; `variants.xml` has been regenerated (most recently 2026-11-27 with #147, 256,970 forms), `lexicon.xml` still has 396 ingest-caused dangling refs after the category A stub backfill (2026-07-02) (109 IDs, curatorial remainder B/C open, #115; cause in §6.1). The `_archived` generators write pre-#32 attributes (`@wordRef`/`@meaningRef`) on the corpus side and must never be run against the current corpus unchecked.
 
 ---
 
@@ -177,13 +177,13 @@ TEI Ch. 9 (Dictionaries). Contains all lemmata of the MHDBDB lexicon.
 | `<etym type="borrowing">` | optional | `@type="borrowing"` | `<lang>`+ , `<note type="attribution">`? |
 | `<sense>` | yes (1+) | `@xml:id`, `@ana`? | `<def>`? , `<note type="comment">`? , `<ptr target="concepts.xml#..."/>`* |
 
-**`@ana` on `<sense>`:** space-separated `#type_N` values (references into variants.xml). 30% of the senses have no `@ana`, which is acceptable (not every sense has attestations with word forms).
+**`@ana` on `<sense>`:** space-separated `#type_N` values (references into variants.xml). About 28 % of the senses have no `@ana` (17,569 of 62,205 on 2026-11-30, `//tei:sense[not(@ana)]` in `lexicon.xml`; 30 % before #753), which is acceptable (not every sense has attestations with word forms).
 
 **Referential integrity:** all concept references valid (19 orphaned references cleaned up 2026-04-10).
 
 #### Curated statements (since 2026-07-30)
 
-The RDF migration brought classification only (POS, concept pointers, compound components), no prose. For knowledge curated by hand there are three optional productions. All of them are additive: the 43,879 migrated entries stay valid unchanged.
+The RDF migration brought classification only (POS, concept pointers, compound components), no prose. For knowledge curated by hand there are three optional productions. All of them are additive: every existing entry stays valid unchanged.
 
 ```xml
 <entry xml:id="lemma_37818">
@@ -238,7 +238,7 @@ TEI Ch. 9 (Dictionaries). Each entry corresponds to one lemma and lists all atte
 
 `@n` is required (authority schema 1.2.0, #378): the number of corpus tokens of this type under the lemma, written by `extract-variants.py`. It ranks the candidates of an ambiguous written form (ADR-021).
 
-**Design decision:** variants in a separate file instead of in lexicon.xml (256k forms would inflate the 33 MB lexicon past 60 MB). Linked via `@corresp`.
+**Design decision:** variants in a separate file instead of in lexicon.xml (256k forms would inflate the 34 MB lexicon past 60 MB). Linked via `@corresp`.
 
 **Referential integrity:** all lemma references valid (154 orphaned entries cleaned up 2026-04-10).
 
@@ -393,7 +393,7 @@ TEI Ch. 2.3.7 (The Classification Declaration / Taxonomy). Data in `<encodingDes
 </body>
 ```
 
-**`<term type="alternative">`**: optional synonyms alongside the primary term. Several `type="alternative"` entries per language are allowed; 263 of 568 concepts currently have at least one German synonym, 266 an English one. The build script (`scripts/build-authority-index.py:parse_concepts()`) separates primary (`termDE`/`termEN`) from alternative (`altDE[]`/`altEN[]`), see DATA-MODEL.md §Concepts. **Quirk:** some entries use slash-separated strings inside a single `<term type="alternative">` (for example `Abendessen/Nachtmahl/Festmahl`); the editorial follow-up that splits them into separate `<term>` elements is still open.
+**`<term type="alternative">`**: optional synonyms alongside the primary term. Several `type="alternative"` entries per language are allowed; 263 of 568 concepts currently have at least one German synonym, 266 an English one. The build script (`scripts/build-authority-index.py:parse_concepts()`) separates primary (`termDE`/`termEN`) from alternative (`altDE[]`/`altEN[]`), see [DATA-MODEL.md → Authority Index](DATA-MODEL.md#authority-index). **Quirk:** some entries use slash-separated strings inside a single `<term type="alternative">` (for example `Abendessen/Nachtmahl/Festmahl`); the editorial follow-up that splits them into separate `<term>` elements is still open.
 
 ### 3.6 genres.xml: genre taxonomy
 
@@ -528,7 +528,7 @@ works.xml ──author @ref──> persons.xml
 | lexicon → concepts | `<ptr target="concepts.xml#..."/>` | a sense has 0-N concept pointers |
 | lexicon → lexicon | `<seg corresp="lexicon.xml#...">` | etymology components |
 | variants → lexicon | `@corresp="lexicon.xml#..."` | 0..1 entries per lemma (only lemmata with corpus forms) |
-| works → persons | `<author ref="persons.xml#...">` | 1:N, with attribution status and role on the relation itself (see "Attribution status" in §3.4); 4 works carry two `<author>` elements since #452 (`work_5`, `work_325`, `work_408`, `work_462`) |
+| works → persons | `<author ref="persons.xml#...">` | 1:N, with attribution status and role on the relation itself (see "Attribution status" in §3.4); 9 works carry two `<author>` elements (2026-11-30, `listBibl/bibl` with more than one `author` in `works.xml`): the four of #452 (`work_5`, `work_325`, `work_408`, `work_462`) and, since #147, five Weingrüße witnesses (`work_BRE_D3`, `work_BRE_D5`, `work_BRE_D6`, `work_BRE_MERKEL966`, `work_BRE_OCT145`) |
 | works → genres | `<ptr target="genres.xml#..."/>` | 1:N (one work, several genres) |
 | names → concepts | `<ptr type="exactMatch\|closeMatch" target="concepts.xml#..."/>` | 0-N |
 | taxonomy-internal | `<ptr type="broader" target="#..."/>` | 0-N (polyhierarchy) |
@@ -543,7 +543,7 @@ works.xml ──author @ref──> persons.xml
 | orphaned concept references | lexicon.xml → concepts.xml | cleaned up (19 removed, 2026-04-10) |
 | orphaned person reference | works.xml → persons.xml | solved: `person_anonym` created (collective author for anonymous works, Wikidata Q4233718) |
 | work without bibliography | works.xml (work_6) | solved: Frauendienst/Frauenbuch split (work_6/work_7) |
-| 30% of the senses without @ana | lexicon.xml | acceptable (no attestations with word forms) |
+| about 28 % of the senses without @ana (2026-11-30) | lexicon.xml | acceptable (no attestations with word forms) |
 
 ---
 

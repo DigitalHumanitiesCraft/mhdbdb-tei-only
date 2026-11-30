@@ -138,7 +138,7 @@ All icons inherit color via `currentColor`.
 | Small action | `rounded-lg bg-brand-600 px-3 py-1 text-xs font-semibold text-white hover:bg-brand-700` |
 | Icon-only | `icon-btn`: `p-1 px-2 rounded-sm bg-secondary border-primary min-w-[2rem]` |
 | Text-only | `text-xs font-medium text-brand-600 hover:text-brand-700 transition` |
-| Floating (reading view) | `.back-to-top` in `korpus.css`: round 2.75rem button, `position: fixed; right: var(--space-8); bottom: 5.5rem`, `#334155` on white, same shadow as `.reading-nav`. `z-index: 21` deliberately sits one step above the highlight navigation (`z-20`) so the two do not overlap while highlighting is active. Visible only once a text is loaded and the panel header has scrolled out of the viewport (#138) |
+| Floating (reading view) | `.back-to-top` in `korpus.css`: round 2.75rem button, `position: fixed; right: var(--space-8); bottom: 5.5rem`, white on `#334155`, same shadow as `.reading-nav`. `z-index: 21` deliberately sits one step above the highlight navigation (`z-20`) so the two do not overlap while highlighting is active. Visible only once a text is loaded and the panel header has scrolled out of the viewport (#138) |
 
 ### Badges / Pills
 
@@ -450,7 +450,9 @@ The pattern is implemented in `concept-distribution.js` (#113, the original), `l
 | Layout | Classes | Used in |
 |--------|---------|---------|
 | 2-column | `grid xl:grid-cols-[1fr_2fr]` | Korpus default |
-| 3-column | `grid xl:grid-cols-[1fr_1fr_2fr]` | Playground, korpus post-search |
+| 3-column | `grid xl:grid-cols-[1fr_1fr_2fr]` | Playground |
+| 3-column (korpus after a search) | `#mainGrid.three-column` in `korpus.css` (`1fr 1fr 2fr`, from `xl`), set by `app.js` | Korpus, list view |
+| 1-column (korpus table view, #114) | `#mainGrid.table-layout` in `korpus.css` (`1fr`; the search card spans the width above the table) | Korpus, table view |
 
 Columns collapse at `max-width: 1279px` to single column.
 
@@ -474,7 +476,7 @@ Columns collapse at `max-width: 1279px` to single column.
 
 ### Error Toast
 
-`.error-display` in `korpus.css`: fixed bottom-right, max-width 400px, `bg-red-50 border-red-500`, auto-dismiss after 5s with `slideUp` animation.
+`.error-display` in `korpus.css`: fixed bottom-right, max-width 400px, background `#fee2e2` with a `#ef4444` border, auto-dismiss after 5s with `slideUp` animation.
 
 ### Empty/No-Results
 
@@ -511,7 +513,7 @@ Three-layer stack (load order):
 |-------|------|----------|
 | 1 | `tailwind-output.css` | Utility classes (layout, typography, color, spacing, responsive) |
 | 2 | `assets/css/shared.css` | Design tokens (CSS vars), spinner, buttons, loading screen, animations |
-| 3 | Page-specific CSS | `korpus.css` or `playground/css/style.css` or inline `<style>` (lemma) |
+| 3 | Page-specific CSS | `korpus.css`, `assets/css/hilfe.css` (the help pages), `playground/css/style.css` plus `playground/css/onama.css` (ONAMA explorer, `on-` prefix), `textreihen/textreihen.css` (`tr-` prefix), or inline `<style>` (lemma) |
 
 **Rule**: Semantic tokens in CSS vars. Layout and one-off styling in Tailwind utilities. Page-specific components in dedicated CSS. JS-generated HTML uses Tailwind classes in template literals.
 
@@ -536,7 +538,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.reading-body` | `Georgia, serif; 1.125rem; line-height: 1.8` | Container |
 | `.section-head` | `sans-serif; 1.25rem; font-weight: 600; color: accent` | `<head>` |
 | `.section-head.book-heading` | larger than `.section-head`, 2px rule (values in `korpus.css`) | `<milestone unit="book" n="…"/>`, rendered as „Buch N" (#358) |
-| `.tei-div`, `.tei-div-{type}` | `margin: space-4 0`; per-type variants for song / chapter / recipe / number / section / colophon / parallel | `<div>` |
+| `.tei-div`, `.tei-div-{type}` | `margin: space-4 0`; the renderer emits `.tei-div-{type}` for every type, but `korpus.css` has rules only for `section` and `colophon`; `.tei-div-header-above-head` puts the synthetic label above an own `<head>` (#250) | `<div>` |
 | `.tei-div-header`, `.tei-div-header.tei-div-{type}` | German label + counter (e.g. „Lied 3", „Kapitel 12", „Strophe 58" for `subtype="dreissiger"`) | first child of `<div>`, below a book heading that opens the same `<div>` |
 | `.verse-group` | `margin: space-4 0` | `<lg>` |
 | `.stanza-label` | inline „Strophe N" prefix | first child of `<lg>` |
@@ -548,7 +550,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.column-break` | `inline-block; 0.875rem; font-weight: 600; bg-tertiary; cursor: help` | `<cb>` |
 | `.note-badge`, `.note-year`, `.note-date` | inline year/date marker rendered from `<note>@n` | `<note type="year\|date">` |
 | `.hi` | base class for any `<hi>` (no `@rend` or unmatched token) | `<hi>` |
-| `.hi-initial` | `font-weight: 700; font-size: 1.5em; color: accent` | `<hi rend="initial …">` |
+| `.hi-initial` | no rule since #101 (renders as plain text per the render policy) | `<hi rend="initial …">` |
 | `.hi-upper_case_first_letter` | `text-transform: capitalize` | `<hi rend="… upper_case_first_letter …">` |
 | `.hi-upper_case` | `text-transform: uppercase` | `<hi rend="… upper_case …">` |
 | `.hi-bold` | `font-weight: 700` | `<hi rend="… bold …">` |
@@ -560,7 +562,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `mark.highlight` | `bg: #fbbf24; color: #78350f; font-weight: 600; scroll-margin-top: 120px` | `<w>` match (single) |
 | `mark.highlight.multi-lemma` | Inline styles from JS (see palette above) | `<w>` match (multi) |
 
-**`<hi>` token-based stacking:** `@rend` is space-separated. The renderer emits `class="hi hi-{token1} hi-{token2} …"` per `<hi>`, so compound values like `rend="initial upper_case_first_letter"` accumulate both rules from CSS. Five token classes cover 20 of the 24 attested `@rend` shapes (5 single + 15 compounds). Four further single-token shapes (`textStyle`, `inkRed`, `initial_historisiert`, `marginalia`; 344 elements total) receive only the base `.hi` class. (The ~43k previously-unstyled elements are the #17 migration figure.)
+**`<hi>` token-based stacking:** `@rend` is space-separated. The renderer emits `class="hi hi-{token1} hi-{token2} …"` per `<hi>`, so compound values like `rend="initial upper_case_first_letter"` accumulate both rules from CSS. Of the five token classes, four carry a rule; `.hi-initial` has none since #101 (plain text per the render policy, `korpus.css`). On 2026-11-30 the corpus has 26 attested `@rend` shapes: 20 contain one of the five tokens, and six contain none (`inkRed`, `textStyle`, `line-through`, `underline`, `initial_historisiert`, `marginalia`; 770 elements, `line-through` and `underline` only in nine Weingrüße files, #147) and receive only the base `.hi` class, so struck-through text in the Weingrüße shows unstyled. (The ~43k previously-unstyled elements are the #17 migration figure.)
 
 ## Known Inconsistencies
 
