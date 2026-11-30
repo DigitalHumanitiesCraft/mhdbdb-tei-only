@@ -265,7 +265,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 - Lemma ids without an authority entry are shown with a badge (curation finds, 99 of them as of 2026-07)
 - Tab „Beitrag pro Text": rarities per text, absolute and per 1,000 tokens, sortable
 - CSV export of the filtered list (UTF-8 BOM, semicolon); pagination at 100 entries
-- A deliberate limit: no freely chosen subcorpus (hapax relative to a text selection), a follow-up candidate, see issue #196
+- A deliberate limit: no freely chosen subcorpus (hapax relative to a text selection), a follow-up candidate noted in #196, which is closed (2026-07-29); no open ticket carries it
 
 **Text statistics (#89, selection UI #136):**
 - Per text: token count, lemma diversity (unique / total), hapax rate, average lemma frequency
