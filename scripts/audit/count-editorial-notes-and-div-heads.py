@@ -44,6 +44,27 @@ Das CSS zieht die Überschrift per Nachbarselektor an ihr Label
 als erstes Kind gerendert wird und das h3 damit direkt auf das Label folgt.
 Teil C misst, für wie viele der Teil-B-Fälle das gilt.
 
+TEIL D, <w> in einer Note, die der Reader samt Kindern ueberspringt
+-------------------------------------------------------------------
+Seit #760 gibt der Reader fuer <note type="transcription"> und
+<note type="editorial"> '' zurueck. Python (extract_word_data) und KWIC zaehlen
+dagegen jedes <w> mit @lemmaRef und Text im <body> als Position, und KWIC
+zeigt auch ein <w> ohne @lemmaRef im Kontext: stuende ein annotiertes <w> in so
+einer Note, verschoeben sich alle Reader-Positionen dahinter still, ein
+unannotiertes stuende im KWIC-Kontext und fehlte in der Leseansicht. Teil D
+misst Notes, Dateien und jedes <w> darin (auch tief verschachtelt, mit oder
+ohne @lemmaRef). Die <w>-Zahl muss 0 sein, check-measured-counts.py wird sonst
+rot.
+
+Parität zu assets/js/rendering/tei-text-reader.js:
+
+  SKIPPED_NOTE_TYPES      -> extractAndFormatBody, case 'note'
+                             (noteType === 'transcription' || 'editorial')
+  Python-Seite            -> extract_word_data in scripts/build-corpus-index.py
+                             (jedes <w> mit @lemmaRef und Text im <body>)
+  KWIC-Seite              -> collectPositionTokens in kwic-service.js
+                             (Position wie Python, Kontext auch ohne @lemmaRef)
+
 Usage:
     python scripts/audit/count-editorial-notes-and-div-heads.py
     python scripts/audit/count-editorial-notes-and-div-heads.py --text FR3
@@ -60,6 +81,11 @@ from lxml import etree
 
 TEI = 'http://www.tei-c.org/ns/1.0'
 XML_LANG = '{http://www.w3.org/XML/1998/namespace}lang'
+XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
+
+# Parität: extractAndFormatBody in tei-text-reader.js, case 'note'
+# (noteType === 'transcription' || noteType === 'editorial' -> '')
+SKIPPED_NOTE_TYPES = ('transcription', 'editorial')
 
 # Parität: EDITORIAL_DECL_BOILERPLATE_PREFIXES in tei-text-reader.js
 BOILERPLATE_PREFIXES = ('Lokale Dateireferenzen', 'Local file references')
@@ -163,6 +189,36 @@ def measure_div_heads(files):
     }
 
 
+def measure_skipped_notes(files):
+    """Teil D: Notes, die der Reader ueberspringt, und <w> darin.
+
+    <w> werden je Datei als Menge gezaehlt, damit ein <w> in zwei
+    verschachtelten Notes nur einmal zaehlt. 'w_where' nennt Datei und xml:id.
+    """
+    notes = 0
+    note_files = set()
+    w_where = []
+    for f in files:
+        tree = etree.parse(f)
+        sig = Path(f).name.split('.')[0]
+        ws = {}
+        for body in tree.iter(f'{{{TEI}}}body'):
+            for note in body.iter(f'{{{TEI}}}note'):
+                if note.get('type') not in SKIPPED_NOTE_TYPES:
+                    continue
+                notes += 1
+                note_files.add(sig)
+                for w in note.iter(f'{{{TEI}}}w'):
+                    ws[w] = w.get(XML_ID) or '(ohne xml:id)'
+        w_where.extend((sig, xid) for xid in ws.values())
+    return {
+        'skipped_notes': notes,
+        'skipped_note_files': len(note_files),
+        'skipped_note_w': len(w_where),
+        'skipped_note_w_where': w_where,
+    }
+
+
 def corpus_file_list(corpus='tei'):
     files = sorted(glob.glob(str(Path(corpus) / '*.tei.xml')))
     if not files:
@@ -254,6 +310,14 @@ def main():
           f'{m["first_child_true"]} von {with_head} '
           f'(Nachbarselektor im CSS greift), sonst {m["first_child_false"]}')
     print('  Top-Texte: ' + ', '.join(f'{s} {c}' for s, c in m['top_texts']))
+
+    # --- Teil D ---
+    d = measure_skipped_notes(files)
+    print(f'\nTEIL D: uebersprungene Notes ({", ".join(SKIPPED_NOTE_TYPES)}): '
+          f'{d["skipped_notes"]} in {d["skipped_note_files"]} Dateien, '
+          f'{d["skipped_note_w"]} <w> darin')
+    for sig, xid in d['skipped_note_w_where']:
+        print(f'  {sig}: <w xml:id="{xid}"> in uebersprungener Note')
 
 
 if __name__ == '__main__':

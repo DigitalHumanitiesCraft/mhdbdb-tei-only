@@ -930,6 +930,8 @@ ADR-013 ("data before schema") and ADR-015 are complementary: ADR-013 protects e
 
 ## Pending Decisions
 
+None open as of 2026-11-30. The section stays as the place for a decision that is raised but not yet taken. PD-001 below is resolved and kept for its reasoning.
+
 ### PD-001: keep or transform away the ARITHMETIC domain classification?
 
 **Date raised:** 2026-05-07

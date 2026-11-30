@@ -22,6 +22,11 @@ gehoert hier eingetragen, sonst ist sie ungegatet (#414). Die Lemma-Gesamtzahlen
 in JS-Kommentaren gehoeren nicht hierher, sie sind durch Groessenordnungen
 ersetzt (#451).
 
+Dazu eine harte Pruefung ohne Fundstellensatz (Teil D in
+count-editorial-notes-and-div-heads.py): steht im Korpus ein <w> in einer Note,
+die der Reader ueberspringt (transcription, editorial), wird das Gate rot, mit
+Datei und xml:id. Notes- und Dateizahl werden nur ausgegeben.
+
 Usage:
     python scripts/audit/check-measured-counts.py            # messen und pruefen
     python scripts/audit/check-measured-counts.py --measured  # nur die Messwerte
@@ -57,7 +62,9 @@ def measure():
     verse_mod = load_module('count-verse-numbering-resets.py')
     heads_mod = load_module('count-editorial-notes-and-div-heads.py')
     v = verse_mod.measure()
-    h = heads_mod.measure_div_heads(heads_mod.corpus_file_list())
+    files = heads_mod.corpus_file_list()
+    h = heads_mod.measure_div_heads(files)
+    d = heads_mod.measure_skipped_notes(files)
 
     m = {
         'divs_total': v['divs_total'],
@@ -77,6 +84,11 @@ def measure():
         'carries': h['carries'],
         'first_child_true': h['first_child_true'],
         'first_child_false': h['first_child_false'],
+        # Teil D: nur ausgegeben, hart geprueft wird allein skipped_note_w == 0
+        'skipped_notes': d['skipped_notes'],
+        'skipped_note_files': d['skipped_note_files'],
+        'skipped_note_w': d['skipped_note_w'],
+        'skipped_note_w_where': d['skipped_note_w_where'],
     }
     # Typaufschluesselung der qualifizierenden divs der Verszaehlung
     for key, label in (('v_chapter', 'chapter'), ('v_song', 'song'),
@@ -252,6 +264,20 @@ def check(m):
         problems.append((TM, 'div/@type: Summe',
                          f'die Tabelle sagt "no further types", gemessen sind '
                          f'{m["t_other"]} typisierte divs anderer Typen'))
+    # Teil D (#760): ein <w> in einer Note, die der Reader ueberspringt, verschiebt
+    # mit @lemmaRef alle Reader-Positionen dahinter und steht ohne @lemmaRef nur im
+    # KWIC-Kontext. Hart: jede Stelle wird einzeln gemeldet, mit oder ohne @lemmaRef.
+    # .get, weil --use-measured auch eine aeltere Messdatei lesen kann.
+    for sig, xid in m.get('skipped_note_w_where', []):
+        problems.append((TR, 'Teil D: <w> in uebersprungener Note',
+                         f'{sig}.tei.xml, <w xml:id="{xid}"> steht in einer Note, die '
+                         f'der Reader ueberspringt (case \'note\': transcription, '
+                         f'editorial); mit @lemmaRef zaehlen Python und KWIC es '
+                         f'als Position und die Reader-Positionen dahinter '
+                         f'verschieben sich, ohne steht es nur im KWIC-Kontext'))
+    if m.get('skipped_note_w', 0) and not m.get('skipped_note_w_where'):
+        problems.append((TR, 'Teil D: <w> in uebersprungener Note',
+                         f'{m["skipped_note_w"]} <w> in uebersprungenen Notes'))
     texts = {}
     for path, name, template in CLAIMS:
         if path not in texts:
@@ -302,6 +328,10 @@ def main():
     files = sorted({p for p, _, _ in CLAIMS})
     print(f'{len(CLAIMS)} Fundstellen in {len(files)} Dateien gegen den Korpus gehalten '
           f'({", ".join(files)})')
+    print(f'Teil D (nur Ausgabe, hart ist allein die <w>-Zahl): '
+          f'{m.get("skipped_notes", "?")} uebersprungene Notes in '
+          f'{m.get("skipped_note_files", "?")} Dateien, '
+          f'{m.get("skipped_note_w", "?")} <w> darin')
     if not problems:
         print('Keine Drift.')
         return
