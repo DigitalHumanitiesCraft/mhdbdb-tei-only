@@ -4,16 +4,16 @@ Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05; t
 
 See [Issue #44](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/44) for the full triage matrix with per-issue status.
 
-## Now: decisions still dominate, but a session has work again
+## Now: decisions dominate
 
-**Measured 2026-10-05 over all open issues: 90 open, the evergreen #44 and 89
-others. Of those 89: 51 `auto:blocked`, 11 `auto:pair`, 3 `auto:frozen`, 23
-`auto:checkin` and 1 `auto:full`.** Sixty-five of the eighty-nine wait for a
-person or a date, so the backlog is still mainly a decision backlog. But it is
-no longer only that: on 2026-09-07 there were 6 `auto:checkin` tickets out of 62
-open, today a session can move 24. The numbers change with every ticket, so
-re-measure them (`gh issue list --state open --limit 300 --json labels`) rather
-than quoting this paragraph.
+**Measured 2026-11-30 over all open issues: 70 open, the evergreen #44 and 69
+others. Of those 69: 53 `auto:blocked`, 7 `auto:frozen`, 5 `auto:pair` and 4
+`auto:full`.** Sixty of the sixty-nine wait for a person or a date, so the
+backlog is mainly a decision backlog. (On 2026-10-05 a session could move 24 of
+89, most of them `auto:checkin`, a label merged into `auto:pair` on 2026-11-04.)
+The numbers change with every ticket, so re-measure them (`gh issue list --state
+open --limit 300 --json labels`, or the daily matrix in #44) rather than quoting
+this paragraph.
 
 **The annotation series have reached their target values, and what is left of
 them are decisions plus a few named repairs.**
