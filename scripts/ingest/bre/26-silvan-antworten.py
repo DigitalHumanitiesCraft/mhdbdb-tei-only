@@ -13,7 +13,7 @@ Zwei Antworten sind keine Lemma-Kennung und werden von Hand umgesetzt (UEBERSTEU
          einzelne Wort am besten zu stellen passt: lemma_5748.
   moss:  Silvan nennt "masse, stf." (frei); dafuer gibt es im Lexikon kein Lemma. Das Token bleibt, wie es ist,
          bis ein Lemma masse angelegt ist (Entscheidung beim Team).
-PARALLELEN: Tokens mit derselben Formel oder Form in anderen Zeugen (Frisch 6, ir seyt 4, machstu 41; die Karte betrifft BRE_MGQ495_10r_9_1), die Silvan an
+PARALLELEN: Tokens mit derselben Formel oder Form in anderen Zeugen (Frisch 6, ir seyt 4, machstu 45; die Karte betrifft BRE_MGQ495_10r_9_1), die Silvan an
 einer Stelle bestaetigt hat und die die Session nachzieht (Quelle "Session, Parallelstelle zu Silvans Antwort").
 Alle anderen Karten tragen eine Lemma-Kennung als Antwort. Eine Karte ohne Antwort (status ungleich decided)
 ist ein harter Fehler.
@@ -47,9 +47,9 @@ PARALLELEN = {
     # "ir drey bey einander seyt": sin, nicht sit
     "lemma_5432": "BRE_D2_0_156_6 BRE_D5_11_31_5 BRE_MGQ495_8r_3_5 BRE_MSCRM50_146r_16_4",
     # "So machstu das ich"
-    # machstu = machen + du (Krasis, Silvans Antwort zu BRE_MGQ495_10r_9_1): alle 41 Belege der Form (vorher unter magstu)
+    # machstu = machen + du (Krasis, Silvans Antwort zu BRE_MGQ495_10r_9_1): alle 48 Belege der Form, der Schreibungen magstu, machstü und machestu in denselben Versen (vorher unter magstu)
     "lemma_3917": (
-        "BRE_CGM713_191v_9_1 BRE_CGM713_191v_11_1 BRE_COD13711_24v_2_1 BRE_D1_3r_16_1 BRE_D1_3r_18_1 BRE_D1_3v_26_1 "
+        "BRE_COD13711_24r_18_1 BRE_MSGER74_2v_7_1 BRE_MSGER74_2v_9_1 BRE_GEORG1508_154r_15_1 BRE_GEORG1508_154v_3_1 BRE_MGQ2370_30r_20_1 BRE_MGQ2370_30r_22_1 BRE_CGM713_191v_9_1 BRE_CGM713_191v_11_1 BRE_COD13711_24v_2_1 BRE_D1_3r_16_1 BRE_D1_3r_18_1 BRE_D1_3v_26_1 "
         "BRE_D1_3v_30_1 BRE_D1_5r_7_1 BRE_D1_5v_13_1 BRE_D1_5v_16_1 BRE_D1_5v_18_1 BRE_D2_0_84_1 "
         "BRE_D2_0_86_1 BRE_D2_0_126_1 BRE_D2_0_204_1 BRE_D2_0_243_1 BRE_D2_0_246_1 BRE_D2_0_248_1 "
         "BRE_D3_8_24_1 BRE_D3_8_26_1 BRE_GEORG1508_154v_1_1 BRE_GUELF296_13r_15_1 BRE_GUELF296_13r_17_1 "
