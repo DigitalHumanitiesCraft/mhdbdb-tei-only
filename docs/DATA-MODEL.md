@@ -490,7 +490,7 @@ Two plain JSON files under `playground/data/onama/`, both generated from the pub
 **Location:** `scripts/` directory
 **Language:** Python 3.13+ with lxml
 
-Three core build scripts:
+Two core index builds and their validator; the whole chain (six builds, among them `extract-variants.py` and `build-lemma-pos.py`, which the authority build needs first) is `npm run build:data`, and what each one reads stands under "What the six builds read" below:
 
 1. **`build-authority-index.py`** - Extract authority data from 7 content-bearing XML files (the 8th, `contributors.xml`, is deliberately not indexed, but since #270 it is read to resolve the author of a curated statement (comment, definition, origin explanation) to a name, see below)
    - Parse XML with lxml
@@ -506,10 +506,10 @@ Three core build scripts:
    - Build words array with sequential positions
    - Output: `data/corpus-index.json.gz`
 
-3. **`validate-indices.py`** - Integrity checks
-   - Validate unique IDs
-   - Check cross-references
-   - Verify data quality
+3. **`validate-indices.py`** - Structure checks on both indexes (a step of `data-integrity.yml`)
+   - File readable, JSON valid, required fields and data types present
+   - Version equal to the constant in `corpus-loader.js`
+   - Statistics plausible; cross-references are checked elsewhere, see Cross-Reference Integrity
 
 **Variants regeneration:** `authority-files/variants.xml` is consumed by `build-authority-index.py` but is itself **derived from the corpus** (one `<form xml:id="type_N" n="...">` per orthographic variant, grouped under the lemma it attests; `n` is its token count). Regenerate it with `python scripts/sync/extract-variants.py --apply` (reads current `@lemmaRef` + `@corresp`; xml:id uniqueness by majority vote) whenever the corpus gains new orthographic forms, then rebuild the authority index and bump its version if the rebuild shows a diff (routing table under Data-Change-Lifecycle). *Historical note:* the original extractor lived only on the archived `initial-data-wrangling` branch and read the pre-#32 `@wordRef`, so the file silently drifted by 64,287 forms until the maintained generator was added and `variants.xml` regenerated on 2026-05-29 (192,472 → 256,759 forms; #44/#115).
 
