@@ -21,7 +21,7 @@ key) gets aria-current="page" + text-slate-900 font-semibold.
 
 Two page sets:
   PAGES         -> carry the full shared chrome (nav + footer + Matomo).
-  MATOMO_PAGES  -> standalone pages (own layout) that only get the Matomo region,
+  MATOMO_PAGES  -> standalone pages (own layout, today only 404.html) that only get the Matomo region,
                    so analytics covers them without rewriting their header/footer.
 
 First run is self-migrating: a page that has no NAV markers yet but does have a
@@ -50,8 +50,8 @@ INCLUDES = REPO_ROOT / "includes"
 
 # page path (relative to repo root) -> (active nav key or None, {{ROOT}} prefix).
 # Every page that carries the shared nav/footer chrome must be listed here, or it
-# silently escapes the --check drift gate. 404.html and api/index.html are absent
-# here on purpose (no standard chrome); they get analytics-only via MATOMO_PAGES.
+# silently escapes the --check drift gate. 404.html is absent here on purpose
+# (no standard chrome); it gets analytics-only via MATOMO_PAGES.
 PAGES = {
     "index.html": ("start", ""),
     "korpus.html": ("korpus", ""),
@@ -70,6 +70,8 @@ PAGES = {
     "hilfe-demnaechst.html": ("hilfe", ""),
     "lemma/index.html": (None, "../"),
     "playground/index.html": ("playground", "../"),
+    # JSON-API-Doku: ueber hilfe-daten.html verlinkt, deshalb unter "Hilfe"; eigener Inhalts-CSS-Block, Chrome wie die uebrigen Seiten
+    "api/index.html": ("hilfe", "../"),
     # Unterseite Textreihentypologie (#93): hat keinen eigenen Menuepunkt, der Zugang laeuft ueber Footer und Hilfe-Kachel
     "textreihen/index.html": (None, "../"),
     "textreihen/about.html": (None, "../"),
@@ -85,18 +87,16 @@ PAGES = {
 }
 
 # Pages that carry ONLY the Matomo region, not the shared nav/footer chrome.
-# api/index.html is self-contained (its own minimal header/footer + custom CSS, not
-# the Tailwind chrome); 404.html is a redirect shim. Both still want the analytics
-# snippet, but their layout must not be rewritten — so they live here, not in PAGES.
+# 404.html is a redirect shim: it still wants the analytics snippet, but its
+# layout must not be rewritten, so it lives here, not in PAGES.
 MATOMO_PAGES = [
-    "api/index.html",
     "404.html",
 ]
 
-# Pages that get the SEO region: every PAGES entry plus api/index.html. 404.html
-# does not (it answers with status 404 and is never indexed).
+# Pages that get the SEO region: every PAGES entry. 404.html does not (it answers
+# with status 404 and is never indexed).
 SITE_URL = "https://dhcraft.org/mhdbdb-tei-only/"
-SEO_PAGES = list(PAGES) + ["api/index.html"]
+SEO_PAGES = list(PAGES)
 # Content chosen by URL parameters: korpus.html?textId=, woerterbuch.html?q=,
 # lemma/?id=. A canonical to the bare page would tell search engines that every
 # text and every lemma is a duplicate of it.
