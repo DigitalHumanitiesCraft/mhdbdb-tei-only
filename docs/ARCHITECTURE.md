@@ -130,7 +130,11 @@ The reading view converts TEI XML elements to HTML. Source: `extractAndFormatBod
 | `<pb>` | `@n` | `<span>[{n}]</span>` | `.page-break` |
 | `<cb>` | `@n` | `<span title="Spalte {n}">[Sp. {n}]</span>` | `.column-break` |
 | `<caesura>` | | `<span>\|\|</span>` | `.caesura` |
+| `<gap>` | `@reason`, `@extent` | `<span title="Überlieferungslücke, {reason}, {extent}">[…]</span>` (#252) | `.gap` |
+| `<milestone>` | `@unit="verse"`, `@n` | `<span title="Vers {n}">{n}</span>` | `.verse-marker` |
+| `<milestone>` | `@unit="book"`, `@n` | `<h2 data-book>Buch {n}</h2>` via `bookHeadingHtml()`, lifted to the top of its `div` when it is the first child (#358); other units render nothing | `.section-head`, `.book-heading` |
 | `<note>` | `@type="year\|date"`, `@n` | `<span title="Datum\|Jahr">{n}</span>` (badge) | `.note-badge`, `.note-{type}` |
+| `<note>` | `@type="transcription\|editorial"` | nothing: the note stays in the TEI but not in the reading text (Weingrüße `BRE_*`, decision KZW 2026-11-27, #147/#760); any other `@type` renders its children | – |
 | `<hi>` | `@rend` (token-based) | `<span class="hi hi-{token1} hi-{token2} ...">` – splits `@rend` on whitespace, prefixes each token with `hi-` | `.hi`, `.hi-initial`, `.hi-upper_case_first_letter`, `.hi-upper_case`, `.hi-bold`, `.hi-italic` (compounds stack) |
 | `<supplied>` | | `<span title="Editorische Ergänzung">[...]</span>` | `.supplied` |
 | `<num>` | | `<span>` | `.number` |
