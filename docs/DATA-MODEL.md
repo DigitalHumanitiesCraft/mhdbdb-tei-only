@@ -329,14 +329,14 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
 {
   version: "4.x.x",
   totalTexts: 688,
-  totalLemmata: 42630,
+  totalLemmata: 42462,
 
   texts: [{
     id: "ABG",                       // sigle (primary identifier, used in URLs)
     filename: "ABG.tei.xml",
     title: "Von der Abgeschiedenheit",
     author: "Meister Eckhart",
-    authorRef: "#person_445",        // verbatim from the TEI @ref: 667 of 667 in this shape
+    authorRef: "#person_445",        // verbatim from the TEI @ref: every text in this shape
                                      // author/authorRef: the first titleStmt author that is
                                      // neither adapter nor rejected (4.2.31, #452)
                                      // since #308 (WZB used to write "persons.xml#person_anonym")
