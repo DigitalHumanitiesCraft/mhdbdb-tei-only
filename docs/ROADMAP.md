@@ -34,15 +34,18 @@ them are decisions plus a few named repairs.**
 - Series 3 (`sere`, `not`, `nam`, `leit` and the rest of the list from PR #210)
   does not start while two series wait on editorial feedback.
 
-**#28 (foreign language) has its pre-check done and owes one step of its
-own.** On 2026-09-23 the 26 lemmata with more than 500 attestations were checked
+**#28 (foreign language) has its pre-check done and both announced steps
+of its own.** On 2026-09-23 the 26 lemmata with more than 500 attestations were checked
 against corpus context, existing annotation and a dictionary each: 16 borrowed,
 1 Latin quotation word, 7 not foreign at all, 2 uncertain. One question went to
 KZW: does "UR no" from 2026-07-29 also hold for the origin layer in the lexicon?
 Two steps were announced in the same comment as not waiting for that answer.
 One is done: the unattested sense copies at `engebrechen` and `gebrechenhaft`
 (KZW's decision of 2026-09-10) were removed on 2026-10-09, authority index
-1.9.21. The other is still ours: the list of Latin attestations for layer A.
+1.9.21. The other followed on 2026-11-08 with #687: the list of Latin attestations
+for layer A (`ingest/foreign-lang/28-schicht-a-belegliste.csv`). Ready-made Latin
+gloss lists do not exist, so the glosses would be hand work (Julia, 2026-11-12); the
+question on layer B is still with KZW.
 
 **Some tickets carry no work of ours any more, only an acceptance or one
 answer:** #251 and #58 had their remaining work merged on 2026-10-18 (#619
