@@ -199,7 +199,7 @@ Three further latent drifts of the same class ("0 corpus cases today, armed by t
 
 All three (plus the consumer rule above) are pinned by `testing/tests/position-parity.spec.js` with the fixture `position-parity-170.tei.xml`.
 
-**The same class, open again since #760 (2026-11-27):** the reader returns `''` for `<note type="transcription">` and `<note type="editorial">` (`extractAndFormatBody`, `case 'note'`), so it neither renders nor counts a `<w>` inside such a note, while Python `extract_word_data` and `collectPositionTokens` in `kwic-service.js` count every `<w>` in `<body>`. Harmless today: 62 such notes in 14 Weingrüße files, 0 `<w>` inside them (2026-11-30, lxml over `tei/`). The fixture covers only `note type="date"`; a lemmatized `<w>` in a transcription note would shift every reader position behind it, exactly like point 1 above.
+**The same class, open again since #760 (2026-11-27):** the reader returns `''` for `<note type="transcription">` and `<note type="editorial">` (`extractAndFormatBody`, `case 'note'`), so it neither renders nor counts a `<w>` inside such a note, while Python `extract_word_data` and `collectPositionTokens` in `kwic-service.js` count every `<w>` in `<body>`. Harmless today: 62 such notes in 14 Weingrüße files, 0 `<w>` inside them (2026-11-30, lxml over `tei/`). The fixture covers only `note type="date"`; a lemmatized `<w>` in a transcription note would shift every reader position behind it, exactly like point 1 above. Since 2026-11-30, `check-measured-counts.py` (part D of `count-editorial-notes-and-div-heads.py`) turns red as soon as a `<w>` stands in such a note, naming the file and `xml:id`.
 
 ### Parity note – multi-word lemma units (#425)
 
