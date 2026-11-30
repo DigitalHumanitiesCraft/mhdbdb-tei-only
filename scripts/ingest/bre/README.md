@@ -32,6 +32,8 @@ Ingest der Weingrüße aus der Hybridedition von Silvan Wagner (Issue [#147](htt
 | `22-pruefseite.py` | HTML-Prüfseite zum Prüfpaket (aus `lemma-verdacht.tsv` die vorgesichteten Zeilen laut `vorschlaege-verdacht.tsv`, aus den drei anderen TSV je eine geschichtete Stichprobe, Seed 147), aus `pruefseite-template.html`; Exportformat im Docstring | `ingest/bre/pruefung/pruefseite.html` |
 | `23-normdaten.py` | Setzt im Header der Zeugen in `tei/` an Ort und Stelle (alle 21 Dateien, auch die am 26.11.2026 geschriebenen B2, d4 und d6, sobald `23` läuft) Werk, Gattung und Autor (Entscheidung KZW, 24.11.2026), idempotent, `--trocken`. Rosenplüt steht, wo der `text_titel` der Segmentierung ihn nennt. Die Texte je Zeuge kommen aus den Kommentaren im Body. Schreibt außerdem die Werkeinträge als Fragment, validiert gegen das Authority-Schema | TEI (nur Header), `ingest/bre/works-eintraege.xml` |
 | `24-lemma-korrektur.py` | Ersetzt `@lemmaRef` je `xml_id` nach `ingest/bre/pruefung/lemma-korrekturen.tsv` (Spalten `alt`, `neu`); überschreibt bewusst, aber nur wenn der Ist-Wert dem `alt` entspricht und `neu` in `lexicon.xml` steht. Entfernt `@pos`, `@ana`, `@corresp` des Tokens und dessen Zeilen in `phase2/pos-patch.tsv` und `phase3/sense-patch.tsv` (beide nur nach `xml_id` geschlüsselt, `15` würde sie sonst auf das neue Lemma anwenden). Danach müssen diese Tokens durch `14`, `15 --phase pos`, `16`, `15 --phase sense` und `18` neu laufen, und `12-entscheidungen.py --phase <phase> --ergaenzen` (mit allen schon eingelesenen Antwortdateien als `--verwerfen`) entfernt die Bulk-Zeilen von Gruppen, die dabei leer oder zu Hapax-Gruppen wurden; sonst bricht `20-pruefpaket.py` ab oder schreibt eine Gruppe mit 0 Belegen. `--trocken`, `--patches-behalten`, `--tabelle` (andere Tabelle, einmalige Nachkorrektur) | TEI (nur `<w>`), `phase2/pos-patch.tsv`, `phase3/sense-patch.tsv` |
+| `25-silvan-blatt.py` | Baut den Fragebogen für Silvan Wagner (`silvan-template.html`): 29 Karten zu 87 Belegstellen: zuerst neun Wortzuordnungen, die die Session nicht mit ziemlicher Sicherheit benennen kann (`denest`, `reucht`, `bespreng`, `leitten`, `moß`, `pencken`, `stel`, `Frisch`, `sanden`), dann 20 Bestätigungsfragen zu Lesarten der Session und zu uneinheitlich annotierten Parallelstellen (KZW 27.11.2026: Silvan soll ein Mehrfaches prüfen); jede mit Stelle, Link zum Wiki, Frage, Möglichkeiten und Hinweis in eigenen Worten. Nichts vorausgewählt, Export und Import als JSON (`mhdbdb-bre-147-silvan-v1`). Die Aufnahmeregel steht im Docstring; was sich sicher klären lässt, korrigiert die Session selbst | `ingest/bre/pruefung/silvan-blatt.html` |
+| `26-silvan-antworten.py` | Übernimmt Silvan Wagners Antworten zum Fragebogen (`ingest/bre/pruefung/silvan-antworten.json`, Export vom 28.11.2026) als Zeilen in `lemma-korrekturen.tsv` (Quelle „Silvan Wagner, Fragebogen 2026-11-28“), `--tabelle-aus` für die einmalige Anwendung mit `24 --tabelle`. Zwei Antworten setzt es von Hand um (`stel`: stellen; `moß`: kein Lemma „masse“ im Lexikon, das Token bleibt) und zieht 81 Parallelstellen nach (`PARALLELEN`: Frisch 6, ir seyt 4, machstu in allen Schreibungen 71) | `ingest/bre/pruefung/lemma-korrekturen.tsv` |
 | `bre_annot.py` | Gemeinsame Helfer der Phasen: Wortform, Normalisierung, Lexikon, Varianten, TSV | |
 | `bre_common.py` | Zeugentabelle (Editionssigle, Wiki-Seite, MHDBDB-Sigle), Vorspann-Tabelle, Faltungstabelle, geprüfte Abweichungen zur Hauptseite, eingearbeitete Texte, Ansatz- und Schluss-Notizen, offene Segmentierung, ausgeschlossene Teile, API und Cache | |
 | `bre_hauptseite.py` | Liest Liste und Übersichtstabelle der Hauptseite und vergleicht sie mit der Segmentierung | |
@@ -122,32 +124,32 @@ Ein Weingruß ist ein `<div type="section">`. Die xml:id folgt dem WZB-Muster `{
 
 ### Abdeckung
 
-Gemessen am 27.11.2026 mit `python -P -E scripts/ingest/bre/21-abdeckung.py --markdown`, Nenner ist je Zeile die Zahl der lexikalischen `<w>` (ohne die in `<head>`):
+Gemessen am 30.11.2026 mit `python -P -E scripts/ingest/bre/21-abdeckung.py --markdown`, Nenner ist je Zeile die Zahl der lexikalischen `<w>` (ohne die in `<head>`):
 
 | Zeuge | Datei | lexikalische `<w>` | `@lemmaRef` | `@pos` | `@ana` | `@corresp` |
 |---|---|--:|--:|--:|--:|--:|
-| M1 | BRE_CGM216 | 93 | 84 (90.3 %) | 80 (86.0 %) | 81 (87.1 %) | 50 (53.8 %) |
-| B | BRE_CGM713 | 1028 | 972 (94.6 %) | 946 (92.0 %) | 967 (94.1 %) | 535 (52.0 %) |
-| S | BRE_COD13711 | 1504 | 1399 (93.0 %) | 1359 (90.4 %) | 1389 (92.4 %) | 751 (49.9 %) |
-| H1 | BRE_CPG98 | 268 | 254 (94.8 %) | 248 (92.5 %) | 254 (94.8 %) | 152 (56.7 %) |
-| d1 | BRE_D1 | 2742 | 2587 (94.3 %) | 2510 (91.5 %) | 2572 (93.8 %) | 1406 (51.3 %) |
-| d2 | BRE_D2 | 2674 | 2505 (93.7 %) | 2462 (92.1 %) | 2497 (93.4 %) | 1396 (52.2 %) |
-| d3 | BRE_D3 | 3115 | 2957 (94.9 %) | 2859 (91.8 %) | 2937 (94.3 %) | 1639 (52.6 %) |
+| M1 | BRE_CGM216 | 93 | 84 (90.3 %) | 80 (86.0 %) | 81 (87.1 %) | 55 (59.1 %) |
+| B | BRE_CGM713 | 1028 | 972 (94.6 %) | 948 (92.2 %) | 967 (94.1 %) | 532 (51.8 %) |
+| S | BRE_COD13711 | 1504 | 1399 (93.0 %) | 1360 (90.4 %) | 1388 (92.3 %) | 747 (49.7 %) |
+| H1 | BRE_CPG98 | 268 | 254 (94.8 %) | 248 (92.5 %) | 254 (94.8 %) | 151 (56.3 %) |
+| d1 | BRE_D1 | 2742 | 2587 (94.3 %) | 2520 (91.9 %) | 2572 (93.8 %) | 1399 (51.0 %) |
+| d2 | BRE_D2 | 2674 | 2505 (93.7 %) | 2470 (92.4 %) | 2497 (93.4 %) | 1395 (52.2 %) |
+| d3 | BRE_D3 | 3115 | 2957 (94.9 %) | 2861 (91.8 %) | 2936 (94.3 %) | 1632 (52.4 %) |
 | d4 | BRE_D4 | 672 | 641 (95.4 %) | 626 (93.2 %) | 639 (95.1 %) | 376 (56.0 %) |
-| d5 | BRE_D5 | 2931 | 2756 (94.0 %) | 2709 (92.4 %) | 2746 (93.7 %) | 1635 (55.8 %) |
+| d5 | BRE_D5 | 2931 | 2756 (94.0 %) | 2710 (92.5 %) | 2745 (93.7 %) | 1628 (55.5 %) |
 | d6 | BRE_D6 | 1746 | 1620 (92.8 %) | 1562 (89.5 %) | 1604 (91.9 %) | 956 (54.8 %) |
-| U | BRE_GEORG1508 | 1702 | 1563 (91.8 %) | 1526 (89.7 %) | 1556 (91.4 %) | 931 (54.7 %) |
-| R | BRE_GUELF296 | 475 | 447 (94.1 %) | 435 (91.6 %) | 445 (93.7 %) | 282 (59.4 %) |
-| F | BRE_HS5339A | 3045 | 2833 (93.0 %) | 2789 (91.6 %) | 2822 (92.7 %) | 1560 (51.2 %) |
-| N2 | BRE_MERKEL966 | 961 | 862 (89.7 %) | 798 (83.0 %) | 842 (87.6 %) | 508 (52.9 %) |
-| B1 | BRE_MGQ2370 | 2443 | 2269 (92.9 %) | 2189 (89.6 %) | 2256 (92.3 %) | 1264 (51.7 %) |
-| B2 | BRE_MGQ495 | 2498 | 2186 (87.5 %) | 2093 (83.8 %) | 2164 (86.6 %) | 1181 (47.3 %) |
-| L | BRE_MS1590 | 648 | 605 (93.4 %) | 578 (89.2 %) | 601 (92.7 %) | 345 (53.2 %) |
-| D | BRE_MSCRM50 | 1801 | 1691 (93.9 %) | 1651 (91.7 %) | 1677 (93.1 %) | 961 (53.4 %) |
+| U | BRE_GEORG1508 | 1702 | 1563 (91.8 %) | 1527 (89.7 %) | 1558 (91.5 %) | 922 (54.2 %) |
+| R | BRE_GUELF296 | 475 | 447 (94.1 %) | 437 (92.0 %) | 445 (93.7 %) | 281 (59.2 %) |
+| F | BRE_HS5339A | 3045 | 2833 (93.0 %) | 2797 (91.9 %) | 2820 (92.6 %) | 1553 (51.0 %) |
+| N2 | BRE_MERKEL966 | 961 | 862 (89.7 %) | 799 (83.1 %) | 842 (87.6 %) | 508 (52.9 %) |
+| B1 | BRE_MGQ2370 | 2443 | 2269 (92.9 %) | 2193 (89.8 %) | 2257 (92.4 %) | 1244 (50.9 %) |
+| B2 | BRE_MGQ495 | 2498 | 2188 (87.6 %) | 2103 (84.2 %) | 2175 (87.1 %) | 1179 (47.2 %) |
+| L | BRE_MS1590 | 648 | 605 (93.4 %) | 582 (89.8 %) | 601 (92.7 %) | 344 (53.1 %) |
+| D | BRE_MSCRM50 | 1801 | 1691 (93.9 %) | 1652 (91.7 %) | 1678 (93.2 %) | 959 (53.2 %) |
 | C | BRE_MSGER74 | 693 | 639 (92.2 %) | 607 (87.6 %) | 639 (92.2 %) | 367 (53.0 %) |
-| W1 | BRE_OCT145 | 3085 | 2897 (93.9 %) | 2791 (90.5 %) | 2864 (92.8 %) | 1562 (50.6 %) |
-| W | BRE_QUART564 | 1008 | 939 (93.2 %) | 919 (91.2 %) | 936 (92.9 %) | 536 (53.2 %) |
-| gesamt |  | 35132 | 32706 (93.1 %) | 31737 (90.3 %) | 32488 (92.5 %) | 18393 (52.4 %) |
+| W1 | BRE_OCT145 | 3085 | 2897 (93.9 %) | 2794 (90.6 %) | 2867 (92.9 %) | 1562 (50.6 %) |
+| W | BRE_QUART564 | 1008 | 939 (93.2 %) | 921 (91.4 %) | 936 (92.9 %) | 534 (53.0 %) |
+| gesamt |  | 35132 | 32708 (93.1 %) | 31797 (90.5 %) | 32501 (92.5 %) | 18324 (52.2 %) |
 
 ### Phase 1: Lemma
 
@@ -163,17 +165,17 @@ Die mehrdeutigen hat Claude Sonnet am Kontext entschieden (Abschnitt „LLM-Ents
 
 Die Kandidaten kommen aus dem Lemma, abgebildet auf das 19er-Set (`docs/POS-TAGSET.md`): `ART` wird `DET`, `GRA` fällt weg (§3: Graduierung ist kein eigenes Tag, `wzb-pos-assign.py` bildet es auf `ADV` ab, das widerspricht §3). Ein Lemma, das nur `GRA` trägt, bekommt `ADJ`. Steht `CNJ` unter den Kandidaten, sind auch `CCNJ` und `SCNJ` erlaubt.
 
-`14-pos-assign.py` gibt 13937 Wörter mit genau einer Wortart aus, `15-apply.py --phase pos` von 18768 mehrdeutigen 17800 entschieden (bulk-llm 14819, instance-llm 2981), 397 abstain, 571 Hapaxe (17800 + 397 + 571 = 18768). Zusammen 31737 `@pos` (Zählung von `21-abdeckung.py`). Stand mit B2, d4 und d6; ohne sie waren es 12081, 16163 mehrdeutig, 351 abstain und 27405.
+`14-pos-assign.py` gibt 13950 Wörter mit genau einer Wortart aus, `15-apply.py --phase pos` von 18757 mehrdeutigen 17847 entschieden (bulk-llm 14862, instance-llm 2985), 339 abstain, 571 Hapaxe (17847 + 339 + 571 = 18757). Zusammen 31797 `@pos` (Zählung von `21-abdeckung.py`). Stand mit B2, d4 und d6; ohne sie waren es 12081, 16163 mehrdeutig, 351 abstain und 27405.
 
-Ein gültiger Tag, der nicht unter den Kandidaten des Lemmas steht, wird nicht geschrieben, sondern abstain mit dem Präfix „[verworfen: X ist kein Kandidat]“ in der Begründung (`12-entscheidungen.py`). **Befund:** 150 der 399 abstain betreffen *zuo* (`lemma_7770`), das im Lexikon nur `CNJ` und `PRP` hat. Als Gradwort („zu vil“) oder Verbpartikel wäre es `ADV`. Das ist eine Lücke im Lemma, kein Fehler der Zuweisung (Zählung: `decision_type` abstain in `phase2/pos-pending.tsv`, nach `lemma_id`).
+Ein gültiger Tag, der nicht unter den Kandidaten des Lemmas steht, wird nicht geschrieben, sondern abstain mit dem Präfix „[verworfen: X ist kein Kandidat]“ in der Begründung (`12-entscheidungen.py`). **Befund:** 150 der 339 abstain betreffen *zuo* (`lemma_7770`), das im Lexikon nur `CNJ` und `PRP` hat. Als Gradwort („zu vil“) oder Verbpartikel wäre es `ADV`. Das ist eine Lücke im Lemma, kein Fehler der Zuweisung (Zählung: `decision_type` abstain in `phase2/pos-pending.tsv`, nach `lemma_id`).
 
 ### Phase 3: Bedeutung und Variantentyp
 
-`16-sense-assign.py` und `15-apply.py --phase sense` geben aus: 23433 Wörter mit genau einem Sense direkt, von 9273 mehrdeutigen 9055 entschieden (bulk-llm 7215, instance-llm 1840), 88 abstain, 130 Hapaxe (9055 + 88 + 130 = 9273). Zusammen 32488 `@ana`. Stand mit B2, d4 und d6; ohne sie waren es 20272, 7973 mehrdeutig, 76 abstain und 28049. Kein Lemma ohne Sense. `@ana` steht nie ohne `@lemmaRef`, und der Sense gehört immer zum Lemma (`21-abdeckung.py`).
+`16-sense-assign.py` und `15-apply.py --phase sense` geben aus: 23428 Wörter mit genau einem Sense direkt, von 9280 mehrdeutigen 9073 entschieden (bulk-llm 7243, instance-llm 1830), 79 abstain, 128 Hapaxe (9073 + 79 + 128 = 9280). Zusammen 32501 `@ana` (Zählung von `21-abdeckung.py`). Stand mit B2, d4 und d6; ohne sie waren es 20272, 7973 mehrdeutig, 76 abstain und 28049. Kein Lemma ohne Sense. `@ana` steht nie ohne `@lemmaRef`, und der Sense gehört immer zum Lemma (`21-abdeckung.py`).
 
 **Befund: Die Sense-abstains finden falsche Lemmata aus Phase 1.** Passt keine Bedeutung des Lemmas, ist meist das Lemma falsch. 190 der 233 abstain haben ihr Lemma aus dem Auto-Match: die Form steht in `variants.xml` nur unter einem Lemma und hat es ohne Kontextprüfung bekommen, ist hier aber ein anderes Wort, etwa „dorffen“ (Dörfer) unter *durfen* oder „imm“ (ihm) unter *ime*. Die übrigen 43 haben ihr Lemma aus der LLM-Entscheidung (39 bulk, 4 instance). Alle 233 stehen in `ingest/bre/pruefung/lemma-verdacht.tsv` (Ausgabe von `20-pruefpaket.py`). Die Wortart dieser Wörter ist mit dem Lemma vererbt und damit ebenso verdächtig. Am 26.11.2026 sind 160 davon korrigiert worden (`pruefung/lemma-korrekturen.tsv`, `24-lemma-korrektur.py`); Phase 2 und 3 sind für diese Tokens danach neu gelaufen, 12 Tokens der Verdachtsliste bleiben offen.
 
-**`@corresp` nur bei genau einem Treffer** (Algorithmus wie `wzb-sense-apply.py`): Typen aus `variants.xml`, deren Form normalisiert gleich der Wortform ist, die zum Lemma gehören und im `@ana` des Senses stehen. `18-corresp.py` gibt aus: 18393 von 32488 Wörtern mit `@ana` gesetzt, 4542 ohne Typ, 9534 mit mehreren Typen (`phase3/corresp-mehrdeutig.tsv`), 19 mit `<supplied>` ausgenommen (18393 + 4542 + 9534 + 19 = 32488).
+**`@corresp` nur bei genau einem Treffer** (Algorithmus wie `wzb-sense-apply.py`): Typen aus `variants.xml`, deren Form normalisiert gleich der Wortform ist, die zum Lemma gehören und im `@ana` des Senses stehen. `18-corresp.py` gibt aus: 18393 von 32488 Wörtern mit `@ana` gesetzt, 4542 ohne Typ, 9534 mit mehreren Typen (`phase3/corresp-mehrdeutig.tsv`), 19 mit `<supplied>` ausgenommen (18393 + 4542 + 9534 + 19 = 32488); Lauf vom 27.11.2026, vor den Lemma-Korrekturen vom 28.11.2026.
 
 - **Welche Form zählt bei `<expan>`: die aufgelöste.** Die Abkürzungsgraphie ist nicht überliefert: das Wiki schreibt nur die Auflösung in Klammern, und Stufe 0 macht daraus `<expan>` ohne `<abbr>`. Eine andere Form als die aufgelöste gibt es im TEI nicht, und Index und Suche lesen ebenfalls itertext. 1211 der gesetzten `@corresp` stehen auf einem Wort mit `<expan>`.
 - **Wörter mit `<supplied>` bekommen keinen Typ:** die ergänzten Buchstaben stehen nicht in der Handschrift, die Form wäre eine des Herausgebers.
@@ -204,7 +206,7 @@ Bis zur ersten Review-Runde las der Test nur die Steckbriefe und hielt sie für 
 
 ## Registrierung in `tei/` (27.11.2026, #147)
 
-Die 21 Zeugen sind mit `git mv` von `ingest/bre/` nach `tei/` gezogen worden, ihre Werkeinträge aus `ingest/bre/works-eintraege.xml` nach `authority-files/works.xml` (Block „Weingrüße“ vor „Weltchronik“, nach Titel sortiert), die Sprachstufe im Header steht wie im ganzen Korpus auf `gmh` (`23-normdaten.py`; die Unterscheidung nach Sprachstufen ist #118). Danach lief die Kette der Data-Change-Lifecycle: `extract-variants.py --apply` (keine neuen Formen, 14 geänderte Formtexte, 1922 geänderte Belegzahlen, 16 umgeklappte Zuordnungen, quittiert in `scripts/audit/variants-flips-ack.json`), `build-lemma-pos.py`, die beiden Indexe (Corpus 4.3.0, Authority 1.10.0), `build-api.py`, `build-begriffshilfe.py`. Das Skript `build-api.py` lässt jetzt Siglen mit Unterstrich zu (`BRE_CGM216`, `work_BRE_CGM216`). Die #370-Ratsche (lemmatisierte Tokens ohne `@corresp`) steht für die 21 Sigel auf ihrem heutigen Wert, zusammen 14.313 Tokens (32.706 lemmatisierte minus 18.393 mit `@corresp`): 9534 mit mehreren Typen, 4542 ohne Typ im Variantenverzeichnis, 19 mit `<supplied>`, 218 ohne `@ana`; die Ratsche zählt 14.976 in 23 Sigeln einschließlich EKL und WZB. Der Befund zu den 8166 auflösbaren Zirkumflex-Paaren steht oben bei Phase 3.
+Die 21 Zeugen sind mit `git mv` von `ingest/bre/` nach `tei/` gezogen worden, ihre Werkeinträge aus `ingest/bre/works-eintraege.xml` nach `authority-files/works.xml` (Block „Weingrüße“ vor „Weltchronik“, nach Titel sortiert), die Sprachstufe im Header steht wie im ganzen Korpus auf `gmh` (`23-normdaten.py`; die Unterscheidung nach Sprachstufen ist #118). Danach lief die Kette der Data-Change-Lifecycle: `extract-variants.py --apply` (keine neuen Formen, 14 geänderte Formtexte, 1922 geänderte Belegzahlen, 16 umgeklappte Zuordnungen, quittiert in `scripts/audit/variants-flips-ack.json`), `build-lemma-pos.py`, die beiden Indexe (Corpus 4.3.0, Authority 1.10.0), `build-api.py`, `build-begriffshilfe.py`. Das Skript `build-api.py` lässt jetzt Siglen mit Unterstrich zu (`BRE_CGM216`, `work_BRE_CGM216`). Die #370-Ratsche (lemmatisierte Tokens ohne `@corresp`) steht für die 21 Sigel auf ihrem heutigen Wert, am 27.11.2026 zusammen 14.313 Tokens (32.706 lemmatisierte minus 18.393 mit `@corresp`): 9534 mit mehreren Typen, 4542 ohne Typ im Variantenverzeichnis, 19 mit `<supplied>`, 218 ohne `@ana`. Nach den Lemma-Korrekturen vom 28.11.2026 (Silvans Antworten und die Parallelstellen dazu) sind es 14.384 (32.708 lemmatisierte minus 18.324 mit `@corresp`): netto 71 mehr: 74 Tokens haben `@corresp` mit ihrem alten Lemma verloren und 2 hatten vorher kein Lemma, dagegen sind 5 in BRE_CGM216 wieder gedeckt (siehe unten), und `18-corresp.py` lief danach nicht mehr durch (ein Token in BRE_CGM713 trägt einen Typ, den es bei neuer Berechnung nicht mehr bekäme, und das Skript bricht dann hart ab, nachdem es schon fünf Tokens in BRE_CGM216 ergänzt hat). Die Ratsche zählt 15.047 in 23 Sigeln einschließlich EKL und WZB. Der Befund zu den 8166 auflösbaren Zirkumflex-Paaren steht oben bei Phase 3.
 
 ## Für die Erratum-Liste an Silvan
 

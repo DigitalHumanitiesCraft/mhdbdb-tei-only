@@ -1008,8 +1008,8 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 |----------|---------|-------|
 | this document | 1.0.0 | 2026-04-10 |
 | POS tagset | 1.0 (19 tags) | 2026-03 |
-| Corpus Index | 4.3.0 | 2026-11-27 |
-| Authority Index | 1.10.0 | 2026-11-27 |
+| Corpus Index | 4.3.1 | 2026-11-30 |
+| Authority Index | 1.10.1 | 2026-11-30 |
 
 The two schemas (`schema/mhdbdb.rnc`, `schema/mhdbdb-authority.rnc`) carry no version number; their history is `git log schema/`. Until 2026-11-30 this table listed versions for them (1.0.0 and 1.2.0) that no file carried and nobody maintained, which is why "authority schema 1.2.0" still appears next to #378 elsewhere.
 

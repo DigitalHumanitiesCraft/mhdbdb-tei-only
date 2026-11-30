@@ -73,7 +73,7 @@ lemma_106 alles	42	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	Quantor alles, pron
 lemma_1097 daß	42	SCNJ	bulk-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter daß
 lemma_2598 hast	42	VEX	bulk-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip II
 lemma_3001 meinen	42	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv
-lemma_8550 machstu	42		abstain		llm:claude-sonnet-5-5	Form ist machen plus du, kein Kandidat passt
+lemma_3917 machstu	42	VRB	bulk-llm	high	llm:claude-sonnet-5-5	machen, 2. Person mit angehaengtem Pronomen (Silvan Wagner: Krasis machen + du)
 lemma_5052 saelig	41	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	prädikatives Adjektiv
 lemma_6207 trunck	41		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_6342 aus	41		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
@@ -116,7 +116,7 @@ lemma_3765 lieb	24	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv Liebe
 lemma_5234 schier	24	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Adverb bald
 lemma_6223 trost	24	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Verbform du tröstest
 lemma_1281 ee	23	ADV	bulk-llm	medium	llm:claude-sonnet-5-5	Temporaladverb eher, auch als ehe-Einleiter gebraucht
-lemma_4240 magst	23	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	mügen ohne Infinitiv, mit Objekt oder daz-Satz
+lemma_3917 magst	23	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Schreibung g fuer ch, machen + du (gleiche Verse wie machst in den anderen Zeugen)
 lemma_1331 eim	22	DET	bulk-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv
 lemma_3001 meinem	22	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv
 lemma_3797 glider	22	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv Glieder
@@ -194,6 +194,7 @@ lemma_1517 imm	12	PRO	bulk-llm	high	llm:claude-sonnet-5-5	Personalpronomen ihm
 lemma_1764 essen	12	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv Vollverb
 lemma_1844 get	12	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Vollverb gehen
 lemma_2893 holt	12	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Prädikativ, gewogen
+lemma_3400 kummen	12	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv kommen
 lemma_3674 leg	12	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Vollverb
 lemma_3767 lieplich	12	ADV	bulk-llm	high	llm:claude-sonnet-5-5	bestimmt Verb näher
 lemma_4240 mocht	12	VEM	bulk-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv
@@ -262,7 +263,6 @@ lemma_5558 schmeckst	10	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Vollverb
 lemma_5635 spat	10	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Zeitadverb bei kommen
 lemma_6620 unselig	10	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Prädikativ im Wunschsatz
 lemma_7163 vollen	10	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv
-lemma_7241 frisch	10	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	Imperativ-Aufforderung als Adjektiv, Refrain adverbial
 lemma_7406 warten	10	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	Infinitiv Vollverb
 lemma_7677 woll	10		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_8005 bistu	10	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Kopula mit enklitischem du
@@ -316,7 +316,6 @@ lemma_2573 guoten	8	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Attribut vor Substan
 lemma_2598 habenn	8		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_2893 hold	8	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Prädikativ zu sein
 lemma_3001 meyn	8	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv, nachgestellt oder vor Substantiv
-lemma_3266 karten	8	NOM	bulk-llm	medium	llm:claude-sonnet-5-5	Substantiv Spielkarten, Lemma falsch
 lemma_33035 allerliebster	8	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede
 lemma_3341 clagt	8	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Vollverb
 lemma_3567 laß	8	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Imperativ
@@ -416,10 +415,8 @@ lemma_4772 kat	6	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv Kot nach Pr�
 lemma_5090 samen	6	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Verbpartikel in zusammenkommen
 lemma_5196 scheiden	6	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv nach nit
 lemma_5269 beschirm	6	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Imperativ oder Optativ
-lemma_5434 seyt	6		abstain		llm:claude-sonnet-5-5	meist Kopula seid, kein Kandidat passt
 lemma_56070 treulich	6	ADV	bulk-llm	high	llm:claude-sonnet-5-5	bestimmt das Verb näher
 lemma_56117 euch	6	PRO	bulk-llm	high	llm:claude-sonnet-5-5	Pronomenform Dativ oder Akkusativ
-lemma_5696 gespreng	6	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv nach Artikel und Adjektiv
 lemma_5864 suesses	6	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv
 lemma_5864 sussen	6	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv
 lemma_5903 suochen	6	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv, Vollverb
@@ -460,12 +457,10 @@ lemma_1961 geyt	5	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Vollverb
 lemma_2040 geyl	5	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Prädikativ nach machen
 lemma_2075 glauben	5	NOM	bulk-llm	high	llm:claude-sonnet-5-5	substantiviert nach Adjektiv, Glaube
 lemma_2102 gemelich	5	ADV	bulk-llm	medium	llm:claude-sonnet-5-5	bestimmt das Verb riechen näher
-lemma_2161 gerenn	5		abstain		llm:claude-sonnet-5-5	Bedeutet gern, also Adverb; nur NOM und VRB als Kandidaten
 lemma_2282 getrauen	5	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv nach Possessiv
 lemma_24256 niderlag	5		abstain		llm:claude-sonnet-5-5	Substantiv Niederlage, kein Kandidat passt
 lemma_2598 het	5	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Besitz, kein Partizip
 lemma_2640 hant	5	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv
-lemma_2665 harr	5	NOM	bulk-llm	medium	llm:claude-sonnet-5-5	Substantiv Haar, Lemma wohl verschrieben
 lemma_2700 heiden	5	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv in Aufzählung
 lemma_3001 meim	5	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv
 lemma_3001 meyner	5	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv
@@ -492,7 +487,6 @@ lemma_4330 genomen	5	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Partizip II
 lemma_4366 niemand	5	PRO	bulk-llm	high	llm:claude-sonnet-5-5	Indefinitpronomen als Subjekt
 lemma_4432 nue	5	ADV	bulk-llm	medium	llm:claude-sonnet-5-5	Zeitadverb nun am Strophenanfang
 lemma_4885 reyten	5	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	Infinitiv von reiten
-lemma_5061 seit	5	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	Kopula seid, ein Beleg ist Konjunktion
 lemma_5276 schon	5		abstain		llm:claude-sonnet-5-5	Adverb schon, kein Kandidat passt
 lemma_5404 senfften	5	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	attributives Adjektiv vor Substantiv
 lemma_5404 senften	5	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	attributives Adjektiv vor Substantiv
@@ -543,8 +537,8 @@ lemma_1844 geh	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Imperativ Vollverb
 lemma_1844 gehe	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Imperativ oder Konjunktiv eines Vollverbs
 lemma_1844 gehn	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Vollverb gehen
 lemma_1844 gen	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Vollverb gehen
-lemma_1910 ganncz	4		abstain		llm:claude-sonnet-5-5	Adverb ganz, nicht unter Kandidaten
 lemma_1910 ganß	4	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv Gans
+lemma_1912 ganncz	4	ADV	bulk-llm	medium	llm:claude-sonnet-5-5	gänzlich, bestimmt Adjektiv oder Verb
 lemma_1912 gantzer	4	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv
 lemma_1913 garr	4	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Gradadverb
 lemma_1961 geb	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Vollverb geben
@@ -577,6 +571,7 @@ lemma_3567 gelassen	4	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	Partizip II
 lemma_3567 lassenn	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv eines Vollverbs
 lemma_3691 leider	4	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	prädikativ nach dester
 lemma_3767 lieblich	4	ADV	bulk-llm	high	llm:claude-sonnet-5-5	bestimmt das Verb näher
+lemma_3917 magstu	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Schreibung g fuer ch, machen + du (gleiche Verse wie machstu in den anderen Zeugen)
 lemma_40133 heilsams	4		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_414 bas	4	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Komparativadverb
 lemma_4176 mitter	4	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	Attribut vor nacht
@@ -586,6 +581,8 @@ lemma_4281 noch	4	PRP	bulk-llm	high	llm:claude-sonnet-5-5	Präposition nach mit 
 lemma_4369 nyndert	4	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Adverb nirgends
 lemma_5035 ruen	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv
 lemma_5432 gesein	4	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	Kopula im Infinitiv
+lemma_5432 seit	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Kopula ihr seid
+lemma_5432 seyt	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Kopula, ir seyt (Silvan Wagner: sin, nicht sit)
 lemma_5525 schlecht	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Vollverb
 lemma_5587 schnell	4	ADV	bulk-llm	medium	llm:claude-sonnet-5-5	bestimmt Verb näher
 lemma_5608 soelt	4	VEM	bulk-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv
@@ -618,7 +615,6 @@ lemma_7643 unser	4	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substan
 lemma_7753 zeher	4	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv Plural Tränen
 lemma_8495 kanstu	4	VEM	bulk-llm	high	llm:claude-sonnet-5-5	Modalverb mit abhängigem Infinitiv
 lemma_8516 kumpstu	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Verb mit enklitischem du
-lemma_8550 magstu	4	VEM	bulk-llm	medium	llm:claude-sonnet-5-5	können mit Infinitiv, enklitisches du
 lemma_868 bring	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Verb im Nebensatz
 lemma_10610 kuellen	3		abstain		llm:claude-sonnet-5-5	meist Verb küelen, Lemma passt nicht
 lemma_1077 dannoch	3	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Adverb der Zeit
@@ -732,10 +728,9 @@ lemma_5404 senffte	3	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	Attribut vor Subs
 lemma_5434 seind	3		abstain		llm:claude-sonnet-5-5	Formen von sein, Lemma passt nicht
 lemma_5608 sult	3	VEM	bulk-llm	medium	llm:claude-sonnet-5-5	Modalverb mit Infinitiv
 lemma_56294 dienstu	3	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Vollverb mit angehängtem du
-lemma_5699 gespring	3	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv nach Artikel
 lemma_5699 springen	3	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv in Aufzählung
 lemma_5729 starck	3	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	prädikatives Adjektiv bei machen
-lemma_5749 stel	3	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finite Verbform
+lemma_5748 stel	3	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	finites Verb nachstellen
 lemma_5783 stoest	3	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Vollverb
 lemma_5852 seuberlich	3	ADV	bulk-llm	high	llm:claude-sonnet-5-5	bestimmt das Verb näher
 lemma_5864 sueesser	3	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv
