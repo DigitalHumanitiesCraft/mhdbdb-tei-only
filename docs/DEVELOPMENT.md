@@ -598,7 +598,10 @@ git commit -m "Add feature: description
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
 
-# 6. Push (only after step 4)
+# 6. Push (only after step 4). Before it, run the CI gates the diff triggers:
+# ci-lokal.py checks HEAD in a worktree of its own, so commit first (#726, CLAUDE.md → Git Rules);
+# add --lang when the script warns, --ereignis push for a direct push to main
+python scripts/audit/ci-lokal.py
 git push -u origin feature/your-feature-name
 
 # 7. Merge via pull request. This is a convention, not a lock:
@@ -650,6 +653,7 @@ For autonomous issue work and PR merge sessions there are reusable procedures wi
 ### Pre-Deployment Checklist
 
 - [ ] All tests passing
+- [ ] `python scripts/audit/ci-lokal.py` green (`--lang` when the diff triggers a long step)
 - [ ] Manual testing complete
 - [ ] Pre-built indexes rebuilt (if XML sources changed)
 - [ ] Documentation updated
