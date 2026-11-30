@@ -61,7 +61,9 @@ Parität zu assets/js/rendering/tei-text-reader.js:
   SKIPPED_NOTE_TYPES      -> extractAndFormatBody, case 'note'
                              (noteType === 'transcription' || 'editorial')
   Python-Seite            -> extract_word_data in scripts/build-corpus-index.py
-                             (jedes <w> im <body>)
+                             (jedes <w> mit @lemmaRef und Text im <body>)
+  KWIC-Seite              -> collectPositionTokens in kwic-service.js
+                             (Position wie Python, Kontext auch ohne @lemmaRef)
 
 Usage:
     python scripts/audit/count-editorial-notes-and-div-heads.py
