@@ -13,6 +13,8 @@ Zwei Antworten sind keine Lemma-Kennung und werden von Hand umgesetzt (UEBERSTEU
          einzelne Wort am besten zu stellen passt: lemma_5748.
   moss:  Silvan nennt "masse, stf." (frei); dafuer gibt es im Lexikon kein Lemma. Das Token bleibt, wie es ist,
          bis ein Lemma masse angelegt ist (Entscheidung beim Team).
+PARALLELEN: elf Tokens mit derselben Formel in anderen Zeugen (Frisch, ir seyt, machstu), die Silvan an
+einer Stelle bestaetigt hat und die die Session nachzieht (Quelle "Session, Parallelstelle zu Silvans Antwort").
 Alle anderen Karten tragen eine Lemma-Kennung als Antwort. Eine Karte ohne Antwort (status ungleich decided)
 ist ein harter Fehler.
 
@@ -37,6 +39,16 @@ T = "{http://www.tei-c.org/ns/1.0}"
 XID = "{http://www.w3.org/XML/1998/namespace}id"
 UEBERSTEUERUNG = {"stel": "lemma_5748", "moss": None}
 NS = {"t": T[1:-1]}
+# Parallelstellen: dieselbe Formel in anderen Zeugen, von Silvan an einer Stelle bestaetigt. Quelle "Session".
+QUELLE_PARALLEL = "Session, Parallelstelle zu Silvans Antwort"
+PARALLELEN = {
+    # "Frisch mir mein lebern" (Weingruss), vrischen statt vrisch
+    "lemma_65991": "BRE_CGM713_188r_3_0 BRE_CPG98_199ra_2_0 BRE_D1_2r_2_0 BRE_HS5339A_102r_3_0 BRE_MGQ2370_26r_3_0 BRE_MSCRM50_142r_3_0",
+    # "ir drey bey einander seyt": sin, nicht sit
+    "lemma_5432": "BRE_D2_0_156_6 BRE_D5_11_31_5 BRE_MGQ495_8r_3_5 BRE_MSCRM50_146r_16_4",
+    # "So machstu das ich"
+    "lemma_3917": "BRE_CGM713_191v_9_1",
+}
 
 
 def main():
@@ -86,6 +98,22 @@ def main():
             neu_zeilen.append({"xml_id": x, "wort": "".join(w.itertext()).strip(), "zeuge": zeuge.get(sigle, ""),
                                "nr": "", "alt": ist, "neu": ziel, "neu_form": lex[ziel], "quelle": QUELLE,
                                "notiz": notiz})
+    for ziel, ids in PARALLELEN.items():
+        if ziel not in lex:
+            raise bc.HarterFehler(f"Parallelstelle: {ziel} nicht im Lexikon")
+        for x in ids.split():
+            if x not in tokens:
+                raise bc.HarterFehler(f"Parallelstelle {x} steht in keiner Datei unter tei/")
+            w, sigle = tokens[x]
+            ist = (w.get("lemmaRef") or "").split("#")[-1]
+            if ist == ziel:
+                gleich += 1
+                continue
+            if x in schon or any(n["xml_id"] == x for n in neu_zeilen):
+                raise bc.HarterFehler(f"{x} steht schon in lemma-korrekturen.tsv")
+            neu_zeilen.append({"xml_id": x, "wort": "".join(w.itertext()).strip(), "zeuge": zeuge.get(sigle, ""),
+                               "nr": "", "alt": ist, "neu": ziel, "neu_form": lex[ziel], "quelle": QUELLE_PARALLEL,
+                               "notiz": "gleiche Formel wie die von Silvan beantwortete Stelle"})
     print(f"Karten {len(d['decisions'])}, Tokens mit neuem Lemma {len(neu_zeilen)}, schon so {gleich}, "
           f"offen (kein Lemma im Lexikon): {offen}")
     if a.trocken:

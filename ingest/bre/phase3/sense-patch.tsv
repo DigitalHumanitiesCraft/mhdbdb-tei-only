@@ -3,7 +3,6 @@ BRE_CGM216_21r_11_1	las	lemma_3567_sense_5651	instance-llm	medium	llm:claude-son
 BRE_CGM216_21r_11_6	hast	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
 BRE_CGM216_21r_3_4	im	lemma_10734_sense_63599	instance-llm	high	llm:claude-sonnet-5-5	räumlich, im Bett	split
 BRE_CGM216_21r_6_6	lauf	lemma_3858_sense_6089	instance-llm	medium	llm:claude-sonnet-5-5	Überlauf, Bewegung	instance
-BRE_CGM713_188r_3_0	Frisch	lemma_7241_sense_11740	instance-llm	low	llm:claude-sonnet-5-5	Imperativ erfrische, belebe, Unbeschwertheit	split
 BRE_CGM713_188r_6_6	umb	lemma_6422_sense_10158	instance-llm	medium	llm:claude-sonnet-5-5	umhacken, räumlich	split
 BRE_CGM713_188v_1_1	hat	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
 BRE_CGM713_188v_2_6	hat	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
@@ -66,6 +65,7 @@ BRE_COD13711_22v_5_3	wider	lemma_7557_sense_12344	instance-llm	medium	llm:claude
 BRE_COD13711_22v_5_6	breng	lemma_868_sense_1423	instance-llm	high	llm:claude-sonnet-5-5	zurückbringen, Richtung	split
 BRE_COD13711_23r_12_0	Noch	lemma_4415_sense_6892	instance-llm	medium	llm:claude-sonnet-5-5	noch ee, Steigerung	split
 BRE_COD13711_23r_13_1	würd	lemma_7489_sense_12208	instance-llm	medium	llm:claude-sonnet-5-5	Hilfsverb, Konditional	split
+BRE_COD13711_23r_14_2	hellt		abstain		llm:claude-sonnet-5-5	Sinn von halten im Satz unklar	split
 BRE_COD13711_23r_17_6	pauen	lemma_917_sense_1515	instance-llm	high	llm:claude-sonnet-5-5	ein Haus bauen	split
 BRE_COD13711_23r_18_0	Noch	lemma_4415_sense_64155	instance-llm	high	llm:claude-sonnet-5-5	Konjunktion, verneinend	split
 BRE_COD13711_23r_1_3	laid	lemma_3691_sense_5847	instance-llm	medium	llm:claude-sonnet-5-5	Leid, Unglück	split
@@ -131,7 +131,6 @@ BRE_CPG98_199ra_19_4	reiffen	lemma_4879_sense_7568	instance-llm	high	llm:claude-
 BRE_CPG98_199ra_21_1	müssen	lemma_4238_sense_6631	instance-llm	medium	llm:claude-sonnet-5-5	Wunsch: alle sollen selig sein	split
 BRE_CPG98_199ra_23_1	müß	lemma_4238_sense_6631	instance-llm	high	llm:claude-sonnet-5-5	Wunsch, Gott möge Wein bescheren	split
 BRE_CPG98_199ra_26_6	recht	lemma_4840_sense_7495	instance-llm	medium	llm:claude-sonnet-5-5	richtig, gehörig	split
-BRE_CPG98_199ra_2_0	Frisch	lemma_7241_sense_11740	instance-llm	low	llm:claude-sonnet-5-5	Imperativ erfrische, belebe, Unbeschwertheit	split
 BRE_CPG98_199ra_5_6	umb	lemma_6422_sense_10158	instance-llm	medium	llm:claude-sonnet-5-5	umhacken, räumlich	split
 BRE_CPG98_199rb_11_0	An	lemma_199_sense_38122	instance-llm	medium	llm:claude-sonnet-5-5	ploß an: Mangel, Bezug	split
 BRE_CPG98_199rb_11_3	an	lemma_199_sense_38122	instance-llm	medium	llm:claude-sonnet-5-5	ploß an: Mangel, Bezug	split
@@ -146,7 +145,6 @@ BRE_D1_2r_23_1	muͤß	lemma_4238_sense_6631	instance-llm	high	llm:claude-sonnet-
 BRE_D1_2r_25_7	an	lemma_199_sense_248	instance-llm	low	llm:claude-sonnet-5-5	Verbpartikel anfechten	split
 BRE_D1_2r_26_4	noch	lemma_4415_sense_6892	instance-llm	low	llm:claude-sonnet-5-5	noch wohl, zusätzlich	split
 BRE_D1_2r_26_8	recht	lemma_4840_sense_7495	instance-llm	medium	llm:claude-sonnet-5-5	richtig, gehörig	split
-BRE_D1_2r_2_0	frisch	lemma_7241_sense_11740	instance-llm	low	llm:claude-sonnet-5-5	Imperativ erfrische, belebe, Unbeschwertheit	split
 BRE_D1_2r_34_1	umb	lemma_6422_sense_10157	instance-llm	high	llm:claude-sonnet-5-5	worum: aus welchem Grund	split
 BRE_D1_2v_11_1	hetten	lemma_2598_sense_4170	instance-llm	medium	llm:claude-sonnet-5-5	Gerichte vor sich haben	split
 BRE_D1_2v_12_0	noch	lemma_4415_sense_64155	instance-llm	low	llm:claude-sonnet-5-5	adversativ, dennoch	split
@@ -447,6 +445,7 @@ BRE_D3_11_18_4	rechten	lemma_4840_sense_16368	instance-llm	high	llm:claude-sonne
 BRE_D3_11_1_1	hast	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
 BRE_D3_11_24_4	han	lemma_2598_sense_77622	instance-llm	medium	llm:claude-sonnet-5-5	Hilfsverb zu angepissen	split
 BRE_D3_11_25_3	han	lemma_2598_sense_4170	instance-llm	medium	llm:claude-sonnet-5-5	im Trinkfass haben, Besitz	split
+BRE_D3_11_26_1	dienst		abstain		llm:claude-sonnet-5-5	Verb dienen, keine Substantivbedeutung passt	instance
 BRE_D3_11_29_1	an	lemma_199_sense_248	instance-llm	medium	llm:claude-sonnet-5-5	räumlich, woran gewachsen	split
 BRE_D3_11_33_5	wider	lemma_7557_sense_25819	instance-llm	medium	llm:claude-sonnet-5-5	wieder, erneut	split
 BRE_D3_11_7_6	brunnen	lemma_870_sense_1431	instance-llm	low	llm:claude-sonnet-5-5	sie brannten vor Durst, Verb, Sense unsicher	split
@@ -676,6 +675,7 @@ BRE_D5_10_30_1	hast	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5
 BRE_D5_11_14_4	rechten	lemma_4840_sense_16368	instance-llm	high	llm:claude-sonnet-5-5	zu passender Zeit	split
 BRE_D5_11_20_4	hab	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
 BRE_D5_11_21_3	hab	lemma_2598_sense_4170	instance-llm	high	llm:claude-sonnet-5-5	im Trinkfass haben, Besitz	split
+BRE_D5_11_22_1	dienst		abstain		llm:claude-sonnet-5-5	Verb dienen, keine Substantivbedeutung passt	instance
 BRE_D5_11_29_5	wider	lemma_7557_sense_25819	instance-llm	medium	llm:claude-sonnet-5-5	wieder, erneut	split
 BRE_D5_11_3_6	brunnen	lemma_870_sense_1431	instance-llm	low	llm:claude-sonnet-5-5	sie brannten vor Durst, Verb, Sense unsicher	split
 BRE_D5_11_5_2	můß	lemma_4238_sense_82702	instance-llm	medium	llm:claude-sonnet-5-5	Zwang, muss nackt gehen	split
@@ -1045,7 +1045,6 @@ BRE_GUELF296_58v_13_4	lassen	lemma_3567_sense_5651	instance-llm	medium	llm:claud
 BRE_HS5339A_102r_15_7	pracht	lemma_868_sense_1428	instance-llm	high	llm:claude-sonnet-5-5	herbeibringen, Bewegung	split
 BRE_HS5339A_102r_16_4	hat	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
 BRE_HS5339A_102r_22_1	müßen	lemma_4238_sense_6631	instance-llm	medium	llm:claude-sonnet-5-5	Wunsch: alle sollen selig sein	split
-BRE_HS5339A_102r_3_0	Frisch	lemma_7241_sense_11740	instance-llm	low	llm:claude-sonnet-5-5	Imperativ erfrische, belebe, Unbeschwertheit	split
 BRE_HS5339A_102v_15_2	wart	lemma_7489_sense_12207	instance-llm	medium	llm:claude-sonnet-5-5	es gab, Existenz	split
 BRE_HS5339A_102v_17_0	An	lemma_199_sense_38122	instance-llm	high	llm:claude-sonnet-5-5	ohne an etwas, Bezug	split
 BRE_HS5339A_102v_17_3	an	lemma_199_sense_38122	instance-llm	high	llm:claude-sonnet-5-5	ohne an etwas, Bezug	split
@@ -1078,6 +1077,7 @@ BRE_HS5339A_105r_2_6	nach	lemma_4281_sense_24806	instance-llm	medium	llm:claude-
 BRE_HS5339A_105r_3_3	wider	lemma_7557_sense_25819	instance-llm	medium	llm:claude-sonnet-5-5	wieder, erneut	split
 BRE_HS5339A_105r_6_5	reine	lemma_4848_sense_7510	instance-llm	medium	llm:claude-sonnet-5-5	reine Waschung, Sauberkeit	split
 BRE_HS5339A_105r_9_1	schmeckst	lemma_5558_sense_14982	instance-llm	high	llm:claude-sonnet-5-5	schmeckst besser als Brunnen, Geschmack	split
+BRE_HS5339A_105v_10_2	hellt		abstain		llm:claude-sonnet-5-5	Sinn von halten im Satz unklar	split
 BRE_HS5339A_105v_10_4	an	lemma_199_sense_38122	instance-llm	medium	llm:claude-sonnet-5-5	Liebe halten an dir, Bezug	split
 BRE_HS5339A_105v_13_6	pauen	lemma_917_sense_1515	instance-llm	high	llm:claude-sonnet-5-5	ein Steinhaus bauen	split
 BRE_HS5339A_105v_14_0	Noch	lemma_4415_sense_6892	instance-llm	medium	llm:claude-sonnet-5-5	dennoch, trotzdem	split
@@ -1254,7 +1254,6 @@ BRE_MGQ2370_26r_15_7	bracht	lemma_868_sense_1428	instance-llm	high	llm:claude-so
 BRE_MGQ2370_26r_16_6	hat	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
 BRE_MGQ2370_26r_24_1	muess	lemma_4238_sense_6631	instance-llm	high	llm:claude-sonnet-5-5	Wunsch, Gott möge Wein bescheren	split
 BRE_MGQ2370_26r_27_7	recht	lemma_4840_sense_7495	instance-llm	medium	llm:claude-sonnet-5-5	richtig, gehörig	split
-BRE_MGQ2370_26r_3_0	Frisch	lemma_7241_sense_11740	instance-llm	low	llm:claude-sonnet-5-5	Imperativ erfrische, belebe, Unbeschwertheit	split
 BRE_MGQ2370_26r_6_6	hat	lemma_2598_sense_77622	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb Perfekt	split
 BRE_MGQ2370_26v_10_2	wart	lemma_7489_sense_12207	instance-llm	medium	llm:claude-sonnet-5-5	es gab, Existenz	split
 BRE_MGQ2370_26v_12_0	An	lemma_199_sense_38122	instance-llm	high	llm:claude-sonnet-5-5	ohne an etwas, Bezug	split
@@ -1524,7 +1523,6 @@ BRE_MSCRM50_142r_20_4	reiffes	lemma_4879_sense_7568	instance-llm	high	llm:claude
 BRE_MSCRM50_142r_22_1	mussen	lemma_4238_sense_6631	instance-llm	medium	llm:claude-sonnet-5-5	Wunsch: alle sollen selig sein	split
 BRE_MSCRM50_142r_24_1	muß	lemma_4238_sense_6631	instance-llm	high	llm:claude-sonnet-5-5	Wunsch, Gott möge Wein bescheren	split
 BRE_MSCRM50_142r_27_7	recht	lemma_4840_sense_7495	instance-llm	medium	llm:claude-sonnet-5-5	richtig, gehörig	split
-BRE_MSCRM50_142r_3_0	frisch	lemma_7241_sense_11740	instance-llm	low	llm:claude-sonnet-5-5	Imperativ erfrische, belebe, Unbeschwertheit	split
 BRE_MSCRM50_142r_6_5	umb	lemma_6422_sense_10157	instance-llm	medium	llm:claude-sonnet-5-5	um deinetwillen	split
 BRE_MSCRM50_142v_10_5	im	lemma_10734_sense_63598	instance-llm	high	llm:claude-sonnet-5-5	im Alter, zeitlich	split
 BRE_MSCRM50_142v_10_8	recht	lemma_4840_sense_7495	instance-llm	medium	llm:claude-sonnet-5-5	ebenso richtig handeln	split
@@ -1868,7 +1866,3 @@ BRE_QUART564_140r_18_2	muß	lemma_4238_sense_82702	instance-llm	medium	llm:claud
 BRE_QUART564_140r_2_6	weck	lemma_7431_sense_47701	instance-llm	medium	llm:claude-sonnet-5-5	hin weg, räumlich fort	split
 BRE_QUART564_140r_4_6	plossen	lemma_763_sense_1243	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_QUART564_140r_8_5	muß	lemma_4238_sense_82702	instance-llm	medium	llm:claude-sonnet-5-5	Zwang, muss in Lumpen gehen	split
-BRE_D3_11_26_1	dienst		abstain		llm:claude-sonnet-5-5	Verb dienen, keine Substantivbedeutung passt	instance
-BRE_D5_11_22_1	dienst		abstain		llm:claude-sonnet-5-5	Verb dienen, keine Substantivbedeutung passt	instance
-BRE_COD13711_23r_14_2	hellt		abstain		llm:claude-sonnet-5-5	Sinn von halten im Satz unklar	split
-BRE_HS5339A_105v_10_2	hellt		abstain		llm:claude-sonnet-5-5	Sinn von halten im Satz unklar	split
