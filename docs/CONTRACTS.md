@@ -584,7 +584,7 @@ function findCoveringWindow(firstPos, otherPositionLists, maxDistance):
 
 **Why the search over window starts, not just a range check.** Until 2026-07-29 each further lemma was tested against `firstPos` alone (`positions.find(p => abs(p - firstPos) <= maxDistance)`), so B at anchor−5 and C at anchor+5 both passed at `maxDistance` 5 although they sit 10 apart; `actualDistance` then reported the 10 correctly in the very same result object. Adding a span check on top of the old selection would not fix it, because `find()` returns the FIRST position in anchor range, not the most useful one. With B = {90, 110}, C = {109}, `firstPos` = 100 and `maxDistance` = 10 that selection yields B = 90, span 19, and the hit would be dropped although B = 110 with C = 109 spans exactly 10. Iterating the possible window starts also keeps the reported distance minimal.
 
-**Step 2 – context dedup.** Overlapping context windows in the same file collapse to the one with the SHORTEST distance.
+**Step 2 – context dedup.** Overlapping context windows in the same file collapse to the one with the SHORTEST distance. The code does this inline at the end of `searchProximityUsingEnhancedIndex`; the function name below is the pseudocode's, not one in the code.
 
 ```
 function deduplicateProximityResults(rawMatches):
@@ -614,7 +614,7 @@ function deduplicateProximityResults(rawMatches):
 
 ### C.2.3 Playground: Document-Level Aggregation
 
-Source: `playground/js/data/tei-manager.js` (document search function)
+Source: `playground/js/data/tei-manager.js` (`searchDocumentUsingEnhancedIndex`; the pseudocode name `searchDocumentLevel` is not in the code)
 
 **Trigger:** Multi-lemma document search (find texts containing ALL searched lemmata).
 
