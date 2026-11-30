@@ -251,9 +251,8 @@ The License Elements of BY-SA are BY and SA; BY-NC-SA has BY, NC and SA, so they
 ### Current Limitations
 
 **Corpus scope:**
-- Limited to pre-encoded texts (no dynamic addition)
+- No live updates: new and corrected texts reach search and the playground only after an index rebuild and deploy (the corpus itself grows through ongoing ingest, see INDEX.md → Known Limitations)
 - Desktop-only interface (not mobile-optimized)
-- Static corpus (requires rebuild for updates)
 
 **Technical constraints:**
 - Client-only architecture (all processing in browser)
