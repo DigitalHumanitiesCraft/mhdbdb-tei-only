@@ -372,7 +372,7 @@ Middle High German inflection is suffixal, so a prefix test keeps both useful ca
 
 **On how the bug report came about, because it is easily told wrong:** the search for „böses" shown there carried a **decomposed** umlaut ö (`o` + U+0308 instead of U+00F6). That is why it missed stages 1 and 2 (the variants map holds the key `boeses`, not the decomposed form) and reached stage 3 in the first place, where the substring test turned it into `ês`, `ô`, `sê`, without `bœse`. With a composed ö, stage 2 resolves the same input correctly to `bœse`. So the report had two causes, and both are fixed: the NFC composition in contract A and the prefix rule here.
 
-Measured over 300 variant forms with a known target lemma, drawn with a fixed seed (`scripts/audit/measure-stage3-resolution.py`, stages 1 and 2 bypassed):
+Measured in July 2026 (#224) over 300 variant forms with a known target lemma, drawn with a fixed seed (`scripts/audit/measure-stage3-resolution.py`, stages 1 and 2 bypassed). The sample is drawn from the current variants map of the authority index, so a rerun gives other numbers: on 2026-11-30 recall 11.0 % → 9.7 %, top-1 1.0 / 8.0 / 8.3 %, median list size 8 → 0, largest list 54 → 24, 4 forms of recall lost. The table and the two paragraphs after it are the state of July:
 
 | Metric | old (substring) | old + new ranking | new (prefix) |
 |--------|----------------:|--------------------:|-------------:|
