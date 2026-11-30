@@ -25,9 +25,11 @@ ersetzt (#451).
 Dazu eine harte Pruefung ohne Fundstellensatz (Teil D in
 count-editorial-notes-and-div-heads.py): steht im Korpus ein <w> in einer Note,
 die der Reader ueberspringt (transcription, editorial), wird das Gate rot, mit
-Datei und xml:id. Notes- und Dateizahl werden nur ausgegeben. Die Bedingung
-selbst haelt ein Anker in CLAIMS (Codezeile im Reader) und check_skipped_types()
-(liest die Typen aus der Reader-Zeile und vergleicht sie mit SKIPPED_NOTE_TYPES).
+Datei und xml:id. Notes- und Dateizahl werden nur ausgegeben. Den Wortlaut der
+Reader-Bedingung haelt ein Anker in CLAIMS (Codezeile im Reader) und
+check_skipped_types() (liest die Typen aus der Reader-Zeile und vergleicht sie
+mit SKIPPED_NOTE_TYPES). Nicht gefangen: eine auskommentierte Zeile und eine
+zweite Skip-Bedingung in anderer Schreibweise (gemessen in der Review, 30.11.).
 
 Usage:
     python scripts/audit/check-measured-counts.py            # messen und pruefen
@@ -183,10 +185,12 @@ CLAIMS = [
     (TR, 'Zählungs-Anker: größte Fälle',
      'Größter Fall ist PZ mit +{x_PZ}, dann WH +{x_WH}, FR3 +{x_FR3}, '
      'CHH +{x_CHH}, TKR +{x_TKR}, HUG +{x_HUG}'),
-    # Teil D: die Codezeile selbst als Anker (keine Zahl); aendert sich diese
-    # Zeile, wird das Gate rot, bis Teil D nachgezogen ist. Eine zweite
-    # Skip-Bedingung in anderer Schreibweise faengt weder Anker noch
-    # check_skipped_types (gemessen in der Review, 30.11.)
+    # Teil D: die Codezeile selbst als Anker (keine Zahl); aendert sich der
+    # Wortlaut dieser Zeile, wird das Gate rot, bis Teil D nachgezogen ist.
+    # Nicht gefangen (weder Anker noch check_skipped_types): die Zeile
+    # auskommentiert, weil normalize() Kommentarzeichen am Zeilenanfang
+    # streift, und eine zweite Skip-Bedingung in anderer Schreibweise
+    # (gemessen in der Review, 30.11.)
     (TR, 'case note: uebersprungene Typen (Teil D)',
      "if (noteType === 'transcription' || noteType === 'editorial') return '';"),
 
