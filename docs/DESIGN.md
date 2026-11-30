@@ -474,7 +474,7 @@ Columns collapse at `max-width: 1279px` to single column.
 
 ### Error Toast
 
-`.error-display` in `korpus.css`: fixed bottom-right, max-width 400px, `bg-red-50 border-red-500`, auto-dismiss after 5s with `slideUp` animation.
+`.error-display` in `korpus.css`: fixed bottom-right, max-width 400px, background `#fee2e2` with a `#ef4444` border, auto-dismiss after 5s with `slideUp` animation.
 
 ### Empty/No-Results
 
