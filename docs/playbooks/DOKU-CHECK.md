@@ -72,7 +72,7 @@ Dazu, was frühere Checks tatsächlich gefunden haben:
    - Eine Feature-Doc zu einem geschlossenen Issue wird ausgewertet (Kernwissen in die stabilen Docs) und gelöscht.
    - Das JOURNAL verdichtet der Lauf nicht, das entscheidet chsteiner.
    - ROADMAP darf kein geschlossenes Issue als anstehend führen.
-   - Der Kopf der ROADMAP trägt nur zwei Daten: den letzten vollen Durchgang und die letzte Teilaktualisierung. Welche Zeilen ein Lauf geändert hat, steht im Commit, nicht im Kopf. Bis 2026-11-30 wuchs dort wieder die Chronik, die #316 abgeschafft hatte.
+   - Der Kopf der ROADMAP trägt nur zwei Daten: den letzten vollen Durchgang und die letzte Teilaktualisierung. Welche Zeilen ein Lauf geändert hat, steht im Commit, nicht im Kopf. Bis 2026-11-30 wuchs dort eine Chronik wie die Tabelle "Recently Completed", die #316 abgeschafft hatte.
 
 Aus der allgemeinen promptotyping-Prüfung, soweit die Liste oben sie nicht abdeckt:
 

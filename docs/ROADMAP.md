@@ -1,6 +1,6 @@
 # Roadmap
 
-Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05, latest partial update 2026-11-30 (doc check). Which line changed when is in `git log docs/ROADMAP.md`, not here: a list of partial updates in this header is the chronicle #316 removed.
+Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05, latest partial update 2026-11-30 (doc check). Which line changed when is in `git log docs/ROADMAP.md`, not here: a list of partial updates in this header would be a chronicle like the "Recently Completed" table #316 removed.
 
 See [Issue #44](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/44) for the full triage matrix with per-issue status.
 
