@@ -497,7 +497,7 @@ Corpus and authority data were never stored here. The playground reads them thro
 **Configuration:** `testing/playwright.config.js`
 
 **Features:**
-- Automated web server startup (npx http-server on port 8080)
+- Automated web server startup (npx http-server on port 8080, or on `MHDBDB_TEST_PORT` when set, #465)
 - Headless Chrome with `--disable-web-security`
 - 60-second timeout per test
 - HTML and JSON test reports
