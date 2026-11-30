@@ -450,7 +450,9 @@ The pattern is implemented in `concept-distribution.js` (#113, the original), `l
 | Layout | Classes | Used in |
 |--------|---------|---------|
 | 2-column | `grid xl:grid-cols-[1fr_2fr]` | Korpus default |
-| 3-column | `grid xl:grid-cols-[1fr_1fr_2fr]` | Playground, korpus post-search |
+| 3-column | `grid xl:grid-cols-[1fr_1fr_2fr]` | Playground |
+| 3-column (korpus after a search) | `#mainGrid.three-column` in `korpus.css` (`1fr 1fr 2fr`, from `xl`), set by `app.js` | Korpus, list view |
+| 1-column (korpus table view, #114) | `#mainGrid.table-layout` in `korpus.css` (`1fr`; the search card spans the width above the table) | Korpus, table view |
 
 Columns collapse at `max-width: 1279px` to single column.
 
