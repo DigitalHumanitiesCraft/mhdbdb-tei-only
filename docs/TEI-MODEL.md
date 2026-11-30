@@ -960,7 +960,7 @@ Earlier errors (all fixed by migration):
 
 `mhdbdb.rnc` is **not a strict subset** of `tei_all.rng`: it is stricter on some points (enumerated `@type` values, more restrictive child elements) and more permissive on others (the GAPs). The two stages check different properties and are complementary, not redundant.
 
-### Authority files status (8 files, entries counted 2026-10-20)
+### Authority files status (8 files, entries counted 2026-11-30)
 
 | File | Entries | Validation |
 |-------|----------|-------------|
