@@ -528,16 +528,16 @@ dedup(rawResults):
     // Each text appears ONCE with total matchCount and all lemmaIds
 ```
 
-**Worked example** – user searches "brot":
+**Worked example** – user searches "minne" (counts from Corpus Index 4.3.0, 2026-11-30):
 
-1. Resolution: Stage 1 finds `lemma_879` ("brôt") AND `lemma_12345` ("brot", different entry)
-2. `SearchEngine.searchLemma()` returns:
-   - `{textId: "ABG", lemmaId: "lemma_879", matchCount: 3}`
-   - `{textId: "ABG", lemmaId: "lemma_12345", matchCount: 1}`
-   - `{textId: "DES2", lemmaId: "lemma_879", matchCount: 5}`
+1. Resolution: Stage 1 finds `lemma_4130` (*minne*, NOM) AND `lemma_79830` (*Minne*, NAM, Frau Minne since #216); both normalize to `minne`
+2. `SearchEngine.searchLemma()` returns, among others:
+   - `{textId: "IW", lemmaId: "lemma_4130", matchCount: 36}`
+   - `{textId: "IW", lemmaId: "lemma_79830", matchCount: 7}`
+   - `{textId: "ABG", lemmaId: "lemma_4130", matchCount: 10}`
 3. After dedup:
-   - `{textId: "ABG", matchCount: 4, lemmaIds: ["lemma_879", "lemma_12345"]}`
-   - `{textId: "DES2", matchCount: 5, lemmaIds: ["lemma_879"]}`
+   - `{textId: "IW", matchCount: 43, lemmaIds: ["lemma_4130", "lemma_79830"]}`
+   - `{textId: "ABG", matchCount: 10, lemmaIds: ["lemma_4130"]}`
 4. Both lemmata get distinct highlight colors in reading view
 
 ### C.2.2 Playground: Proximity Window Selection and Context Dedup
