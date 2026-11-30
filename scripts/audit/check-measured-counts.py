@@ -25,7 +25,9 @@ ersetzt (#451).
 Dazu eine harte Pruefung ohne Fundstellensatz (Teil D in
 count-editorial-notes-and-div-heads.py): steht im Korpus ein <w> in einer Note,
 die der Reader ueberspringt (transcription, editorial), wird das Gate rot, mit
-Datei und xml:id. Notes- und Dateizahl werden nur ausgegeben.
+Datei und xml:id. Notes- und Dateizahl werden nur ausgegeben. Die Bedingung
+selbst haelt ein Anker in CLAIMS (Codezeile im Reader) und check_skipped_types()
+(liest die Typen aus der Reader-Zeile und vergleicht sie mit SKIPPED_NOTE_TYPES).
 
 Usage:
     python scripts/audit/check-measured-counts.py            # messen und pruefen
@@ -181,6 +183,10 @@ CLAIMS = [
     (TR, 'Zählungs-Anker: größte Fälle',
      'Größter Fall ist PZ mit +{x_PZ}, dann WH +{x_WH}, FR3 +{x_FR3}, '
      'CHH +{x_CHH}, TKR +{x_TKR}, HUG +{x_HUG}'),
+    # Teil D: die Codezeile selbst als Anker (keine Zahl); aendert sich die
+    # Bedingung, wird das Gate rot, bis Teil D nachgezogen ist
+    (TR, 'case note: uebersprungene Typen (Teil D)',
+     "if (noteType === 'transcription' || noteType === 'editorial') return '';"),
 
     # --- docs/FEATURES.md ---
     (FE, 'Verse numbering: Grundgesamtheit',
@@ -250,6 +256,34 @@ def loose_pattern(template):
     return re.compile(pat)
 
 
+# Die Bedingung des Readers, die eine Note ueberspringt (case 'note').
+READER_SKIP = re.compile(
+    r"if \((noteType === '\w+'(?: \|\| noteType === '\w+')*)\) return '';")
+
+
+def check_skipped_types():
+    """Teil D haelt SKIPPED_NOTE_TYPES als Abschrift der Reader-Bedingung.
+    Hier wird die Bedingung aus dem Reader gelesen und gegen die Konstante
+    verglichen; nicht lesbar oder abweichend ist ein Befund."""
+    name = 'Teil D: SKIPPED_NOTE_TYPES gegen Reader-Bedingung'
+    p = REPO / TR
+    if not p.exists():
+        return [(TR, name, 'Datei fehlt')]
+    hits = READER_SKIP.findall(p.read_text(encoding='utf-8'))
+    if len(hits) != 1:
+        return [(TR, name,
+                 f'erwartet genau eine Zeile "if (noteType === ... ) return \'\';", '
+                 f'gefunden {len(hits)}: die Reader-Bedingung wurde umgebaut, '
+                 f'Teil D und diese Pruefung muessen nachgezogen werden')]
+    reader = set(re.findall(r"noteType === '(\w+)'", hits[0]))
+    const = set(load_module('count-editorial-notes-and-div-heads.py').SKIPPED_NOTE_TYPES)
+    if reader != const:
+        return [(TR, name,
+                 f'der Reader ueberspringt {sorted(reader)}, SKIPPED_NOTE_TYPES in '
+                 f'count-editorial-notes-and-div-heads.py ist {sorted(const)}')]
+    return []
+
+
 def check(m):
     """Liste der Befunde (Datei, Name, Meldung); leer = gruen."""
     problems = []
@@ -278,6 +312,7 @@ def check(m):
     if m.get('skipped_note_w', 0) and not m.get('skipped_note_w_where'):
         problems.append((TR, 'Teil D: <w> in uebersprungener Note',
                          f'{m["skipped_note_w"]} <w> in uebersprungenen Notes'))
+    problems.extend(check_skipped_types())
     texts = {}
     for path, name, template in CLAIMS:
         if path not in texts:
