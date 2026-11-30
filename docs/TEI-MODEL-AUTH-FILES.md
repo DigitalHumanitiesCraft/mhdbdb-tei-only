@@ -14,7 +14,7 @@ Counterpart to `docs/TEI-MODEL.md` (corpus files).
 
 ## 1. Overview
 
-| File | Content | Entries | Size (2026-10-20, `ls -l`, decimal units) |
+| File | Content | Entries | Size (2026-11-30, `ls -l`, decimal units) |
 |-------|--------|-----------|---------|
 | `lexicon.xml` | Lemmata with senses, POS, etymology | 43,713 lemmata | 34 MB |
 | `variants.xml` | Orthographic variants per lemma | 42,459 variant entries, 256,970 forms | 18 MB |
