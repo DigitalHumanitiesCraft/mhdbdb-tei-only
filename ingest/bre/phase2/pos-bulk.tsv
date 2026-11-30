@@ -73,7 +73,7 @@ lemma_106 alles	42	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	Quantor alles, pron
 lemma_1097 daß	42	SCNJ	bulk-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter daß
 lemma_2598 hast	42	VEX	bulk-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip II
 lemma_3001 meinen	42	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv
-lemma_3917 machstu	42	VRB	bulk-llm	high	llm:claude-sonnet-5-5	machen, 2. Person mit angehaengtem Pronomen (Silvan Wagner: Krasis machen + du)
+lemma_8551 machstu	42	VRB	bulk-llm	high	llm:claude-sonnet-5-5	machen + du (Krasis), Verb; KZW 2026-11-30: unter machtestu
 lemma_5052 saelig	41	ADJ	bulk-llm	high	llm:claude-sonnet-5-5	prädikatives Adjektiv
 lemma_6207 trunck	41		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_6342 aus	41		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
@@ -571,7 +571,6 @@ lemma_3567 gelassen	4	VRB	bulk-llm	medium	llm:claude-sonnet-5-5	Partizip II
 lemma_3567 lassenn	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Infinitiv eines Vollverbs
 lemma_3691 leider	4	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	prädikativ nach dester
 lemma_3767 lieblich	4	ADV	bulk-llm	high	llm:claude-sonnet-5-5	bestimmt das Verb näher
-lemma_3917 magstu	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Schreibung g fuer ch, machen + du (gleiche Verse wie machstu in den anderen Zeugen)
 lemma_40133 heilsams	4		abstain		llm:claude-sonnet-5-5	SPLIT: je Token entschieden (patch, quelle split)
 lemma_414 bas	4	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Komparativadverb
 lemma_4176 mitter	4	ADJ	bulk-llm	medium	llm:claude-sonnet-5-5	Attribut vor nacht
@@ -615,6 +614,7 @@ lemma_7643 unser	4	POS	bulk-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substan
 lemma_7753 zeher	4	NOM	bulk-llm	high	llm:claude-sonnet-5-5	Substantiv Plural Tränen
 lemma_8495 kanstu	4	VEM	bulk-llm	high	llm:claude-sonnet-5-5	Modalverb mit abhängigem Infinitiv
 lemma_8516 kumpstu	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Verb mit enklitischem du
+lemma_8551 magstu	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	Schreibung g fuer ch, machen + du (Krasis), Verb
 lemma_868 bring	4	VRB	bulk-llm	high	llm:claude-sonnet-5-5	finites Verb im Nebensatz
 lemma_10610 kuellen	3		abstain		llm:claude-sonnet-5-5	meist Verb küelen, Lemma passt nicht
 lemma_1077 dannoch	3	ADV	bulk-llm	high	llm:claude-sonnet-5-5	Adverb der Zeit
