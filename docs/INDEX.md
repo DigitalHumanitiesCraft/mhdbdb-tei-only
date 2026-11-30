@@ -97,7 +97,7 @@ Located in `/publications/` (outside `docs/`):
 - `BLOG-POST-POS-WORKFLOW.md` – DHCraft blog draft on PoS disambiguation
 - `BLOG-POST-WZB-PIPELINE.md` – DHCraft blog draft on the WZB (Wenzelsbibel) ingest pipeline (unpublished, v3)
 - `JAHRESBERICHT-2025.md` – CLARIAH-AT annual report
-- `BERICHT-REKTORAT-MITTELVERWENDUNG-2026.md` – voluntary report and letter of thanks to the rectorate about the funds released in October 2025 (#145, draft, KZW review before sending)
+- `BERICHT-REKTORAT-MITTELVERWENDUNG-2026.md` – voluntary report and letter of thanks to the rectorate about the funds released in October 2025 (#145, sent)
 
 ### Example review pages
 
@@ -115,9 +115,7 @@ The newer pages, #364 and #390/#115, implement the review pattern from [#443](ht
 
 Answers are stored in the browser that was used, not written into the HTML file. To return them, use the page's own exports. Moving to a different file location or web address does not reliably carry the browser state over; on the newer pages, save the JSON first and import it afterwards.
 
-The #554 page is built by [`pruefseite-bauen.py`](../scripts/ingest/glossar-554/pruefseite-bauen.py) from its template next to it (call in the script's docstring) and tested by `npm test -- review-glossar-554.spec.js`. Generators for new working snapshots: [`build-review-364.py`](../scripts/audit/build-review-364.py) and [`build-review-klaus.py`](../scripts/audit/build-review-klaus.py), each with its HTML template in the same folder. Run from the repository: `python scripts/audit/build-review-364.py` or `python scripts/audit/build-review-klaus.py`. They read the local TEI and authority files and write working files into the repository root; the archived examples are not overwritten. The Klaus template uses the base styling of the 364 template. There is no generator for stat here; the external Kuratorik app documents its build in its own repository.
-
-Browser tests for the archived newer examples: `npm test -- review-364.spec.js review-klaus.spec.js` (Windows: `npm.cmd`). Do not add `--reporter`: it replaces the JSON reporter from the config, and the run then ends in `VERDICT: KEIN ERGEBNIS` even when every test passes. **The specs test the archived copies, not the templates.** After changing a template, regenerate the page and replace the archived example, or the green tests keep vouching for the old version. That only works while the generator still passes its scope asserts (35/66/29 for #364, 39/264/22 for #390/#115); once the issue has been worked off, it aborts and the archived copy is the last instance. A regenerated page embeds today's date and the current commit, so the "Data snapshot" column above changes with it, and the specs check counts from the data, not only the template. The examples contain no applied changes to the research data.
+The examples contain no applied changes to the research data. How the pages are generated and tested, and why a changed template needs a regenerated archive copy, is in [DEVELOPMENT.md → Review pages: generators and tests](DEVELOPMENT.md#review-pages-generators-and-tests).
 
 
 ## Project Status

@@ -66,7 +66,7 @@ The MHDBDB project follows a **client-only architecture** with no backend server
 **SearchEngine** (`assets/js/search/search-engine.js`)
 1. User enters search term
 2. Normalize MHG characters (â→a, ô→o, ü→ue)
-3. Resolve variants via dictionary (e.g., "brot" → lemma_879)
+3. Resolve the term to lemma ids in three stages: exact match, variants dictionary (e.g., "brot" → lemma_879), prefix fallback; `resolveLemmaIds`, algorithm in [CONTRACTS §C](CONTRACTS.md#c-3-stage-lemma-resolution-algorithm)
 4. Filter corpus by selected texts
 5. Search for lemma in filtered texts
 6. **Multi-lemma deduplication:** When search resolves to multiple lemmata, aggregate results by textId
@@ -81,7 +81,7 @@ The KWIC lines (±10 words) are not part of the SearchEngine: `assets/js/search/
 - Benefits: Cleaner UI, accurate counts, transparent disambiguation with lemma badges
 
 **Key features:**
-- Variant resolution via flat dictionary lookup (O(1))
+- Variant resolution (stage 2) via flat dictionary lookup (O(1)); stage 3 only runs when stages 1 and 2 find nothing
 - Text filtering respects user selection
 - Deduplication by textId for multi-lemma results
 
@@ -101,6 +101,7 @@ Allows users to include/exclude specific texts from search:
 - Rich metadata panel (work/author info, Wikidata images)
 - Context navigation (prev/next occurrence)
 - URL parameter support (`?textId=ABG&lemmaIds=879,7532&position=310`)
+- Verse jump (#655): the field "Zu Vers" in the reading header, built per text by `setupVerseJump()` / `resetVerseJump()` on top of `lib/verse-jump.js` (`buildVerseJumpIndex`, `parseVerseInput`); it counts on the rendered text whether a verse number alone is unique or needs the number of its section, and offers no field when neither is
 - `closeReadingView()` (#434): resets the reader and discards a load still in flight (the load generation `_loadSeq` is bumped, so a late `await` renders nothing); `app.js` calls it from its `popstate` handler
 
 **Layout Architecture:**
@@ -130,7 +131,11 @@ The reading view converts TEI XML elements to HTML. Source: `extractAndFormatBod
 | `<pb>` | `@n` | `<span>[{n}]</span>` | `.page-break` |
 | `<cb>` | `@n` | `<span title="Spalte {n}">[Sp. {n}]</span>` | `.column-break` |
 | `<caesura>` | | `<span>\|\|</span>` | `.caesura` |
+| `<gap>` | `@reason`, `@extent` | `<span title="Überlieferungslücke, {reason}, {extent}">[…]</span>` (#252) | `.gap` |
+| `<milestone>` | `@unit="verse"`, `@n` | `<span title="Vers {n}">{n}</span>` | `.verse-marker` |
+| `<milestone>` | `@unit="book"`, `@n` | `<h2 data-book>Buch {n}</h2>` via `bookHeadingHtml()`, lifted to the top of its `div` when it is the first child (#358); other units render nothing | `.section-head`, `.book-heading` |
 | `<note>` | `@type="year\|date"`, `@n` | `<span title="Datum\|Jahr">{n}</span>` (badge) | `.note-badge`, `.note-{type}` |
+| `<note>` | `@type="transcription\|editorial"` | nothing: the note stays in the TEI but not in the reading text (Weingrüße `BRE_*`, decision KZW 2026-11-27, #147/#760); any other `@type` renders its children | – |
 | `<hi>` | `@rend` (token-based) | `<span class="hi hi-{token1} hi-{token2} ...">` – splits `@rend` on whitespace, prefixes each token with `hi-` | `.hi`, `.hi-initial`, `.hi-upper_case_first_letter`, `.hi-upper_case`, `.hi-bold`, `.hi-italic` (compounds stack) |
 | `<supplied>` | | `<span title="Editorische Ergänzung">[...]</span>` | `.supplied` |
 | `<num>` | | `<span>` | `.number` |
@@ -429,7 +434,7 @@ Corpus and authority data were never stored here. The playground reads them thro
 
 **Served by:** GitHub Pages, like every other file in the repo – no backend, no runtime component, CORS open (Pages sends `Access-Control-Allow-Origin: *`). The main site and playground do **not** consume the API (they load the gzipped indexes); it exists purely for external programmatic access, so it adds zero runtime cost to the site.
 
-**Structure:** root manifest `api/index.json` (counts + source index versions), lemmata as a single bundle (`api/lemmata/index.json`, 43,713 records), individual `{id}.json` + summary `index.json` per collection (persons, works, concepts, genres, names, texts). Every file carries a `license` field. Human documentation: `api/index.html` (German, standalone page).
+**Structure:** root manifest `api/index.json` (counts + source index versions), lemmata as a single bundle (`api/lemmata/index.json`, 43,713 records), individual `{id}.json` + summary `index.json` per collection (persons, works, concepts, genres, names, texts). Every file carries a `license` field. Human documentation: `api/index.html` (German, with the shared nav and footer since 2026-11-30).
 
 **Freshness:** deterministic build + CI gate ("Freshness API" in `data-integrity.yml`) keep `api/` byte-identical to what the committed indexes produce. Contracts (URL schema stability, field schemas): [CONTRACTS.md §G](CONTRACTS.md#g-static-json-api-contract-45).
 
@@ -492,7 +497,7 @@ Corpus and authority data were never stored here. The playground reads them thro
 **Configuration:** `testing/playwright.config.js`
 
 **Features:**
-- Automated web server startup (npx http-server on port 8080)
+- Automated web server startup (npx http-server on port 8080, or on `MHDBDB_TEST_PORT` when set, #465)
 - Headless Chrome with `--disable-web-security`
 - 60-second timeout per test
 - HTML and JSON test reports
@@ -560,7 +565,7 @@ npm run test:headed   # Visible browser
 ### Shared Library Modules (`assets/js/lib/`)
 
 **Problem:** Main site, playground and lemma pages need the same logic, and copies drift (see the previous pattern)
-**Solution:** One module per concern in `assets/js/lib/`, imported wherever it is needed. Three came after the check of 2026-10-05: `attributions.js` (every `<author>` of a work with status and role, #452; reading view, SearchEngine and the playground), `authority-id-input.js` (authority IDs as input in the playground registers and the concept distribution, #545) and `collapsible-text.js` (long lexicon comments collapsed on the lemma page and in the lemma explorer, #554)
+**Solution:** One module per concern in `assets/js/lib/`, imported wherever it is needed. Four came after the check of 2026-10-05: `attributions.js` (every `<author>` of a work with status and role, #452; reading view, SearchEngine and the playground), `authority-id-input.js` (authority IDs as input in the playground registers and the concept distribution, #545), `collapsible-text.js` (long lexicon comments collapsed on the lemma page and in the lemma explorer, #554) and `verse-jump.js` (the verse jump of the reading view, #655)
 **Result:** The complete list with usage examples is `assets/js/lib/README.md`; `check-doc-inventories.py` keeps it in step with the folder
 
 ### Build-Injected Site Chrome

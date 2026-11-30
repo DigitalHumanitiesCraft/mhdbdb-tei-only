@@ -39,7 +39,7 @@ Every TEI file follows this structure:
 
 ## 2. Header Template (`<teiHeader>`)
 
-The header is already largely standardized across all 667 files. This section documents the canonical structure.
+The header is already largely standardized across the corpus. This section documents the canonical structure.
 
 ### 2.1 `<fileDesc>`
 
@@ -97,7 +97,7 @@ The header is already largely standardized across all 667 files. This section do
 - `<author ref>` points at the `<person>` entry in the same document (`profileDesc`), which in turn points at `persons.xml` via `@corresp`. One exception since #452: an author with `@ana="rejected"` is not a participant of the text and has no `<person>` entry there (CR: `#person_227` points nowhere inside the file, by design; `check-author-refs.py` skips it). An adapter (`@role`) keeps its entry
 - `titleStmt/author` may repeat, and it may carry `@ana` (`disputed`, `uncertain`, `rejected`; none = accepted) and `@role="adapter"` (#452). The index takes as `text.author` the first author that is neither an adapter nor rejected. The evidence for a status is not copied into the header: it lives in the `<note type="attribution">` of the work in `works.xml` ([TEI-MODEL-AUTH-FILES.md §3.4](TEI-MODEL-AUTH-FILES.md#34-worksxml-register-of-works)). Three headers carry the attributes (CR rejected, BAX adapter, RHB disputed); HOF and VDH carry Stricker first and Anonym second, both without attributes
 - `<msIdentifier corresp>` points at `works.xml` via fragment ID (`works.xml#work_{id}`)
-- the primary edition is always a `<biblStruct>` with a Zotero `corresp`
+- the primary edition is a `<biblStruct>` with a Zotero `corresp`; the exception are the 21 Weingrüße witnesses (`BRE_*`, #147), transcriptions from the Brevitas wiki, whose header carries only the `<bibl type="digitalIntermediary">` (667 of 688 headers with a `<biblStruct>` on 2026-11-30)
 - digital intermediaries as `<bibl type="digitalIntermediary">` (ADR-012)
 
 **Excerpt texts (#134):** if the corpus text is a defined excerpt from a larger work (for example AK = "Buch von Akkon" inside the Steirische Reimchronik), the primary edition additionally carries `<biblScope unit="verse">{from}–{to}</biblScope>` in the `<imprint>` plus, optionally, `<note type="context">{contextual relation}</note>` on the `<biblStruct>`. The `unit="verse"` is the machine-readable excerpt signal: the reader then shows a banner plus "Ausschnitt" metadata (excerpt title from `<analytic>/<title>`). An `<analytic>` title alone marks NO excerpt: 534 headers carry one for ordinary edition data.
@@ -113,7 +113,7 @@ Attribution of the people who worked on the MHDBDB runs centrally through `autho
 | Information | Place in the header | Pattern |
 |-------------|-----------------|--------|
 | collective team attribution | `<titleStmt>/<respStmt>` | `<orgName ref="contributors.xml#mhdbdb-team">` |
-| founders + coordinator (always the same, all 667 files since 2026-10-05) | `<publicationStmt>/<authority>` | `<persName role="founder\|coordinator" ref="contributors.xml#contrib_00X">` |
+| founders + coordinator (always the same, in every file since 2026-10-05; 688 of 688 on 2026-11-30) | `<publicationStmt>/<authority>` | `<persName role="founder\|coordinator" ref="contributors.xml#contrib_00X">` |
 | prominent lead editor (only for JT/PUC/TKA/TKR/VTC) | second `<titleStmt>/<respStmt>` | `<name role="lead-editor" ref="contributors.xml#contrib_00X">` |
 | a named contribution that is *not* a lead editorship (only WZB) | second `<titleStmt>/<respStmt>` | `<name ref="contributors.xml#contrib_00X">`, no `@role` |
 
@@ -172,7 +172,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
 
 ### 2.1a `<monogr>` element order
 
-The content model of `<monogr>` in tei_all places the title in two ways (a third branch, `authority, idno`, does not occur here). If `<author>` or `<editor>` comes before the title, `<idno>` and `<editor>` may follow the title in either order. If the title comes first, every `<idno>` has to precede the first `<author>` or `<editor>`: `title, idno, editor` is valid, `title, editor, idno` and `title, author, idno` are not (probe against `schema/tei_all.rng`, 2026-10-20). 436 headers carry `title, idno, editor, imprint`. Phase A2 corrected the files that broke this order (§10); on 2026-10-20 none of the 679 `<monogr>` in the corpus does.
+The content model of `<monogr>` in tei_all places the title in two ways (a third branch, `authority, idno`, does not occur here). If `<author>` or `<editor>` comes before the title, `<idno>` and `<editor>` may follow the title in either order. If the title comes first, every `<idno>` has to precede the first `<author>` or `<editor>`: `title, idno, editor` is valid, `title, editor, idno` and `title, author, idno` are not (probe against `schema/tei_all.rng`, 2026-10-20). Most headers carry `title, idno, editor, imprint`. Phase A2 corrected the files that broke this order (§10); on 2026-10-20 none of the 679 `<monogr>` in the corpus does.
 
 ### 2.2 `<encodingDesc>`
 
@@ -185,7 +185,8 @@ The content model of `<monogr>` in tei_all places the title in two ways (a third
     <!-- standard block: explanation of the local file references DE + EN -->
     <normalization>
       <!-- per-text notes in German: extent of the edition used, degree of
-           disambiguation, capitalization (present in all 667 headers on 2026-10-20) -->
+           disambiguation, capitalization (present in all 667 headers on 2026-10-20; the 21
+           Weingrüße headers of #147 carry none, 667 of 688 on 2026-11-30) -->
     </normalization>
   </editorialDecl>
   <classDecl>
@@ -405,7 +406,7 @@ Katharina: "volume and part had purely obsolete technical reasons. This can move
 | **`parallel`** | 51 | BRW, DES2, FR3 | ✓ accepted (parallel transmission) |
 | **`colophon`** | 15 | ALX, APO | ✓ accepted (TEI has `<colophon>`, but `div type` is compatible) |
 
-All numbers recounted on 2026-08-09 across all 667 corpus files (`div[@type]`, 5,379 in total, no further types). Against the count of 2026-07-30 only `chapter` moved, 1,640 → 2,107: #358 gave the Willehalm the 467 `<div type="chapter">` its thirty-line sections had never had. Until then all 14,002 of its `<l>` hung in a single `<p>` and the section number lived only in the word ids plus a `<pb n="77"/>`, which claimed a page beginning where 465 of the 467 units hold exactly 30 verses. The Parzival, same author and same convention, had encoded it as `<div>` from the start and carries no `<pb>` at all. Five of the seven values had been wrong before, and only three of the deviations go back to #236: `song` −13 and `parallel` +36 (FR3 rebuilds 23 equally ranked Töne into 10 Töne with 36 `div[@type="parallel"]`), `section` −36 from the same rehanging. `chapter` 604 → 1,640, `recipe` 452 → 606 and the rest of `section` had already drifted before that, presumably since the WZB ingest; they are corrected here as well, so that the table is not half right.
+All numbers recounted on 2026-11-30 across all 688 corpus files (`div[@type]`, 5,379 in total, no further types). The recount of 2026-08-09 across 667 files had given 5,143; against the count of 2026-07-30 only `chapter` had moved then, 1,640 → 2,107: #358 gave the Willehalm the 467 `<div type="chapter">` its thirty-line sections had never had. Until then all 14,002 of its `<l>` hung in a single `<p>` and the section number lived only in the word ids plus a `<pb n="77"/>`, which claimed a page beginning where 465 of the 467 units hold exactly 30 verses. The Parzival, same author and same convention, had encoded it as `<div>` from the start and carries no `<pb>` at all. Five of the seven values had been wrong before, and only three of the deviations go back to #236: `song` −13 and `parallel` +36 (FR3 rebuilds 23 equally ranked Töne into 10 Töne with 36 `div[@type="parallel"]`), `section` −36 from the same rehanging. `chapter` 604 → 1,640, `recipe` 452 → 606 and the rest of `section` had already drifted before that, presumably since the WZB ingest; they are corrected here as well, so that the table is not half right. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) brought 236 `div[@type="section"]`, so `section` rose from 460 to 696 and the total from 5,143 to 5,379; the other six values are unchanged.
 
 **Stanza check (verified):** `div type="stanza"` historically existed only in LZT (1,122) and has been migrated to `lg type="stanza"` since #23/v4.1.1; currently **0** `div type="stanza"` in the corpus (LZT now uses `lg type="stanza"`).
 
@@ -433,7 +434,7 @@ No effect on the indexes: the corpus index reads `<w>` and `<l>` in document ord
 
 The `<w>` element is the central unit of annotation. In the target model all its attributes come from TEI P5 `att.linguistic` and `att.global.analytic` (since TEI 3.3.0, Jan 2018).
 
-> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, **667/667** files use `@ana`, and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
+> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, **688/688** files use `@ana` (2026-11-30), and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
 
 **Before** (existing data up to phase B1/B2):
 ```xml
@@ -465,7 +466,7 @@ The `<w>` element is the central unit of annotation. In the target model all its
 
 Corpus at the time of the audit (#32, 2026-04, before WZB): 9,282,982 `<w>` elements in 666 files; 20.4% without `@lemmaRef` (unannotated words, skipped by the corpus index, see CONTRACTS.md sec. B). Current state: 667 files, 9,431,311 `<w>`, of which 7,545,736 with `@lemmaRef` and 1,885,575 without (19.99%), measured 2026-10-05 with `scripts/audit/quantify-unannotated-tokens.py` (on 2026-07-31: 9,431,294, 7,532,982 and 1,898,312). The figure 9,432,130 from 2026-06-10 (Code4Lib article, #142) predates the token removals from #138 and #236.
 
-> **Important:** `@lemmaRef` has been a standard attribute of the class `att.linguistic` since TEI P5 3.3.0 and did **not** have to be migrated. `@meaningRef` and `@wordRef` **were** the validation blockers (not TEI standard attributes); they were migrated corpus-wide to `@ana` and `@corresp` respectively (phase B1/B2, completed, 0 remaining occurrences, 667/667 files with `@ana`).
+> **Important:** `@lemmaRef` has been a standard attribute of the class `att.linguistic` since TEI P5 3.3.0 and did **not** have to be migrated. `@meaningRef` and `@wordRef` **were** the validation blockers (not TEI standard attributes); they were migrated corpus-wide to `@ana` and `@corresp` respectively (phase B1/B2, completed, 0 remaining occurrences, every file with `@ana`).
 
 ### 4.1a Multi-word lemma units (#425)
 
@@ -529,9 +530,9 @@ The format varies for historical reasons. New texts should use a consistent sche
 **`@lemma` deliberately not implemented:** TEI P5 allows `@lemma` (att.linguistic) as a human-readable base form directly on the word. We do not set it. Reasons:
 
 - **Denormalization.** The source of truth for the base form is `lexicon.xml` → `<form type="lemma"><orth>`. `@lemma` would be a redundant copy next to `@lemmaRef`. That contradicts the principle from [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md) sec. 2.2 ("bidirectional links: one direction is master, the other one is derived"), which holds for the authority files and is carried through here.
-- **Data volume.** ~9.3M `<w>` elements × ~10 bytes → around 90 MB of additional raw XML across 667 files with no functional gain.
+- **Data volume.** ~9.3M `<w>` elements × ~10 bytes → around 90 MB of additional raw XML across the corpus with no functional gain.
 - **No consumer.** Neither `build-corpus-index.py` (which reads only `@lemmaRef` and extracts the ID) nor the JS renderer (`tei-text-reader.js`) reads `@lemma`. Displaying the base form happens in the browser through the authority index.
-- **Sync risk.** Every orthographic correction in the lexicon would have to propagate into all 667 corpus files, otherwise they drift apart.
+- **Sync risk.** Every orthographic correction in the lexicon would have to propagate into every corpus file, otherwise they drift apart.
 
 The human-readable base form stays accessible through the lookup `@lemmaRef` → `lexicon.xml`: for debug inspection via `xmllint`/`grep`, for tooling via the authority index.
 
@@ -780,10 +781,10 @@ All references to controlled vocabularies use relative paths:
 | Reference | TEI status | Target | Example |
 |----------|------------|------|----------|
 | `@lemmaRef` | standard | lexicon.xml | `lexicon.xml#lemma_879` |
-| `@ana` (target) | standard | lexicon.xml (sense) | `lexicon.xml#lemma_879_sense_1449` |
-| ~~`@meaningRef`~~ (current) | not standard | lexicon.xml (sense) | → becomes `@ana` |
-| `@corresp` (target) | standard | variants.xml (type) | `variants.xml#type_8717` |
-| ~~`@wordRef`~~ (current) | not standard | lexicon.xml (synthetic) | → becomes `@corresp` |
+| `@ana` | standard | lexicon.xml (sense) | `lexicon.xml#lemma_879_sense_1449` |
+| ~~`@meaningRef`~~ (migrated, phase B1, 0 left) | not standard | lexicon.xml (sense) | → became `@ana` |
+| `@corresp` | standard | variants.xml (type) | `variants.xml#type_8717` |
+| ~~`@wordRef`~~ (migrated, phase B2, 0 left) | not standard | lexicon.xml (synthetic) | → became `@corresp` |
 | `@ref` (author) | standard | document-internal `<person>` in profileDesc (-> persons.xml via `@corresp`) | `#person_445` |
 | `@corresp` (msIdentifier) | standard | works.xml | `works.xml#work_89` |
 | `@corresp` (genre) | standard | genres.xml | `genres.xml#genre_0480b285` |
@@ -908,6 +909,8 @@ npm test
 | `@corresp` attributes | ~7.5M (migrated from `@wordRef`) |
 | unannotated `<w>` (no `@lemmaRef`) | ~1.9M (20.4%) |
 
+A snapshot of 2026-05-11, kept as it stood. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) have joined: 688 files on 2026-11-30 (`ls tei/*.tei.xml`).
+
 Migration scripts: run once in phases A-E, since the close of #32 they live in `scripts/_archived/` or in the git history.
 Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG validation (stage 1 `tei_all.rng`, stage 2 `mhdbdb.rng`/`mhdbdb-authority.rng`). The earlier structural Python check (5 checks) was retired on 2026-04-15 and is covered by `schema/mhdbdb.rnc`.
 
@@ -957,7 +960,7 @@ Earlier errors (all fixed by migration):
 
 `mhdbdb.rnc` is **not a strict subset** of `tei_all.rng`: it is stricter on some points (enumerated `@type` values, more restrictive child elements) and more permissive on others (the GAPs). The two stages check different properties and are complementary, not redundant.
 
-### Authority files status (8 files, entries counted 2026-10-20)
+### Authority files status (8 files, entries counted 2026-11-30)
 
 | File | Entries | Validation |
 |-------|----------|-------------|
@@ -991,7 +994,7 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 | ARI/PD-001 domain elements | 6 ARITHMETIC manuscripts (not yet in the corpus) | 12 non-schema element classes + 24 `div/@type` + 7 `hi/@rend` values from Carina's arithmetic books; without PD-001 they would fail stage-2 validation | decided 2026-05-08: domain tags go into the schema (DECISIONS.md § PD-001); the schema extension is on `main` since `b59350bb5` and the six converted files lie in `ingest/ari/`; only the ingest is pending, waiting on Carina's metadata → #92 |
 | lexicon.xml backfill | remaining 396 dangling refs / 109 IDs (category B: sense curation, category C: typos/homographs) | the WZB forward ingest stamped lemma IDs into the corpus only; category A (125 entries) was stubbed on 2026-07-02 via `backfill-lexicon.py` | open → #115 (B/C curatorial, KZW/Julia) |
 | WVV stanza anchors | WVV, 23 stanzas | unusual Linecode template, anchors missing (#23 follow-up) | **solved** 2026-07-08 (#110): the 4 open places contained 11 header-separated verse blocks, each is now an `<lg type="stanza">` of its own; WVV has 489 stanzas, token stream byte-identical |
-| editorial `<div>` shell | HUG, KLA, PL1-PL3, MBS series | follow-up from the manual TEI review (#30) | open → #138 |
+| editorial `<div>` shell | HUG, KLA, PL1-PL3, MBS series | follow-up from the manual TEI review (#30) | **closed** 2026-11-13 (#138): VUS and RUR stay without a shell (KZW, 2026-11-11); the rest continues in #139 (MBS) and #470 (stanza numbers in the verse text) |
 | prose policy `<l>` vs. `<lb/>` | 3 texts (APO, HMT, HH) | phase C2 converted 18 texts, for the remaining candidates the policy was unclear | **solved** 2026-07-03 (#143): the 3 are converted, the other candidates are verified verse composition and keep `<l>` (§8.1) |
 | WZB `@meaningRef` (historical) | WZB | legacy annotation of the first delivery | **solved**: migrated to `@ana` |
 
@@ -1004,11 +1007,11 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 | Artefact | Version | Date |
 |----------|---------|-------|
 | this document | 1.0.0 | 2026-04-10 |
-| RELAX NG schema (`schema/mhdbdb.rnc`) | 1.0.0 | 2026-04-09 |
 | POS tagset | 1.0 (19 tags) | 2026-03 |
 | Corpus Index | 4.3.0 | 2026-11-27 |
 | Authority Index | 1.10.0 | 2026-11-27 |
-| authority schema (`schema/mhdbdb-authority.rnc`) | 1.2.0 | 2026-10-02 |
+
+The two schemas (`schema/mhdbdb.rnc`, `schema/mhdbdb-authority.rnc`) carry no version number; their history is `git log schema/`. Until 2026-11-30 this table listed versions for them (1.0.0 and 1.2.0) that no file carried and nobody maintained, which is why "authority schema 1.2.0" still appears next to #378 elsewhere.
 
 ---
 
@@ -1025,7 +1028,7 @@ When new texts are ingested, the following defaults hold for editor attribution 
 2. **Collective team attribution** in `<titleStmt>/<respStmt>`:
    - `<orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>`
 
-These building blocks were set by the migration script `scripts/_archived/migrate-header-credits.py` on 2026-04-15, in every corpus file of that day; WZB was not yet among them. It received only the team attribution at the branch merge on 2026-05-06 (`48204f386`) and got the authority block on 2026-10-05, copied unchanged from the other files. Since then both building blocks are identical in all 667 files. For new ingests simply copy them from an existing file or from `schema/examples/corpus.example.tei.xml`.
+These building blocks were set by the migration script `scripts/_archived/migrate-header-credits.py` on 2026-04-15, in every corpus file of that day; WZB was not yet among them. It received only the team attribution at the branch merge on 2026-05-06 (`48204f386`) and got the authority block on 2026-10-05, copied unchanged from the other files. Since then both building blocks are identical in every file (688 on 2026-11-30, the 21 Weingrüße of #147 included). For new ingests simply copy them from an existing file or from `schema/examples/corpus.example.tei.xml`.
 
 **Do not write the full contributor list into the header.** The 50+ editors who historically worked on the existing texts live in `contributors.xml` and are covered by the collective `mhdbdb-team` reference. The header stays lean.
 
