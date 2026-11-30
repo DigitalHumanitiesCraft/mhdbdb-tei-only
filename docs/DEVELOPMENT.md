@@ -36,6 +36,8 @@ mhdbdb-tei-only/
 │   ├── js/                # Main site JavaScript
 │   │   ├── app.js         # Application entry point
 │   │   ├── site-chrome.js # Shared nav/footer behavior (mobile menu, current-year, clear-site-data), loaded on every page
+│   │   ├── woerterbuch.js # A–Z lemma register (woerterbuch.html, #117)
+│   │   ├── publikationen-filter.js # Year and team filter of hilfe-publikationen.html (#417)
 │   │   ├── search/        # Search engine
 │   │   ├── rendering/     # TEI text reader, text renderer
 │   │   ├── storage/       # TEI cache manager
