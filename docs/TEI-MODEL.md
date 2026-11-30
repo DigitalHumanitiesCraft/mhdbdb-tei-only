@@ -909,6 +909,8 @@ npm test
 | `@corresp` attributes | ~7.5M (migrated from `@wordRef`) |
 | unannotated `<w>` (no `@lemmaRef`) | ~1.9M (20.4%) |
 
+A snapshot of 2026-05-11, kept as it stood. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) have joined: 688 files on 2026-11-30 (`ls tei/*.tei.xml`).
+
 Migration scripts: run once in phases A-E, since the close of #32 they live in `scripts/_archived/` or in the git history.
 Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG validation (stage 1 `tei_all.rng`, stage 2 `mhdbdb.rng`/`mhdbdb-authority.rng`). The earlier structural Python check (5 checks) was retired on 2026-04-15 and is covered by `schema/mhdbdb.rnc`.
 
