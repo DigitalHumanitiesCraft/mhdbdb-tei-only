@@ -15,7 +15,7 @@ Drei Antworten werden von Hand umgesetzt (UEBERSTEUERUNG):
          uebrigen Korpus unter lemma_8551 machtestu steht.
   moss:  Silvan nennt "masse, stf." (frei); dafuer gibt es im Lexikon kein Lemma. Das Token bleibt, wie es ist,
          bis ein Lemma masse angelegt ist (Entscheidung beim Team).
-PARALLELEN: Tokens mit derselben Formel oder Form in anderen Zeugen (Frisch 6, ir seyt 4, machstu in allen Schreibungen 71, davon 48 unter lemma_8551 machtestu; die Karte betrifft BRE_MGQ495_10r_9_1), die Silvan an
+PARALLELEN: Tokens mit derselben Formel oder Form in anderen Zeugen (Frisch 6, ir seyt 4, machstu in allen Schreibungen 68, davon 45 unter lemma_8551 machtestu; die Karte betrifft BRE_MGQ495_10r_9_1), die Silvan an
 einer Stelle bestaetigt hat und die die Session nachzieht (Quelle "Session, Parallelstelle zu Silvans Antwort").
 Alle anderen Karten tragen eine Lemma-Kennung als Antwort. Eine Karte ohne Antwort (status ungleich decided)
 ist ein harter Fehler.
@@ -49,7 +49,7 @@ PARALLELEN = {
     # "ir drey bey einander seyt": sin, nicht sit
     "lemma_5432": "BRE_D2_0_156_6 BRE_D5_11_31_5 BRE_MGQ495_8r_3_5 BRE_MSCRM50_146r_16_4",
     # "So machstu das ich"
-    # machstu = machen + du (Krasis, Silvans Antwort zu BRE_MGQ495_10r_9_1): alle 71 Belege der Form und der Schreibungen magstu, magst, machstü und machestu in denselben Versen (45 vorher unter magstu, 23 unter mügen, 3 unter machtestu)
+    # machstu = machen + du (Krasis, Silvans Antwort zu BRE_MGQ495_10r_9_1): alle 68 Belege der Form und der Schreibungen magstu und magst in denselben Versen (45 vorher unter magstu, 23 unter mügen)
     # magst (ohne -u) in denselben Versen: machen + du, wie machst sonst im Korpus
     "lemma_3917": (
         "BRE_D1_4v_22_1 BRE_D1_7r_6_1 BRE_GEORG1508_150v_6_1 BRE_GEORG1508_150v_10_1 BRE_GEORG1508_150v_12_1 "
@@ -70,7 +70,7 @@ PARALLELEN = {
         "BRE_MGQ2370_27v_12_1 BRE_MGQ2370_30r_3_1 BRE_MS1590_121v_12_1 BRE_MS1590_121v_14_1 "
         "BRE_MS1590_124r_7_1 BRE_MS1590_124r_9_1 BRE_OCT145_202v_6_1 BRE_OCT145_203r_14_1 BRE_OCT145_206r_7_1 "
         "BRE_QUART564_137v_12_1 BRE_QUART564_137v_14_1 BRE_GEORG1508_154r_15_1 BRE_GEORG1508_154v_3_1 "
-        "BRE_MGQ2370_30r_20_1 BRE_MGQ2370_30r_22_1 BRE_COD13711_24r_18_1 BRE_MSGER74_2v_7_1 "
+        "BRE_MGQ2370_30r_20_1 BRE_MGQ2370_30r_22_1 "
         "BRE_MSGER74_2v_9_1"
     ),
 }
