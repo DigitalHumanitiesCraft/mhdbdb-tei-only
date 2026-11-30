@@ -23,7 +23,7 @@ them are decisions plus a few named repairs.**
   annotated. Measured on 2026-10-05, 19 tokens of the forms `stat`, `stât`,
   `stät`, `stát` still carry no `@lemmaRef`, in 13 files. They are the 17 cases
   KZW left open and the 2 that would need a new lemma, and both groups sit with
-  her. #371 stays open for her acceptance.
+  her. #371 waits on her decision on them (question of 2026-09-21).
 - `minne` (#216) applied 5,435 tokens and held back 1,547. The NAM lemma
   "Minne" (`lemma_79830`, 321 tokens in 55 texts, the seven WVV address cases
   among them), the repair case `MR2_27022210102100_5` and the rule in
