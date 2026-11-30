@@ -48,10 +48,13 @@ TEIL D, <w> in einer Note, die der Reader samt Kindern ueberspringt
 -------------------------------------------------------------------
 Seit #760 gibt der Reader fuer <note type="transcription"> und
 <note type="editorial"> '' zurueck. Python (extract_word_data) und KWIC zaehlen
-dagegen jedes <w> im <body>: stuende eines in so einer Note, verschoeben sich
-alle Reader-Positionen dahinter still. Teil D misst Notes, Dateien und <w>
-darin (auch tief verschachtelt). Die <w>-Zahl muss 0 sein;
-check-measured-counts.py wird sonst rot.
+dagegen jedes <w> mit @lemmaRef und Text im <body> als Position, und KWIC
+zeigt auch ein <w> ohne @lemmaRef im Kontext: stuende ein annotiertes <w> in so
+einer Note, verschoeben sich alle Reader-Positionen dahinter still, ein
+unannotiertes stuende im KWIC-Kontext und fehlte in der Leseansicht. Teil D
+misst Notes, Dateien und jedes <w> darin (auch tief verschachtelt, mit oder
+ohne @lemmaRef). Die <w>-Zahl muss 0 sein, check-measured-counts.py wird sonst
+rot.
 
 Parität zu assets/js/rendering/tei-text-reader.js:
 

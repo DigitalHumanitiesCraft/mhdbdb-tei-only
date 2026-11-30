@@ -265,14 +265,16 @@ def check(m):
                          f'die Tabelle sagt "no further types", gemessen sind '
                          f'{m["t_other"]} typisierte divs anderer Typen'))
     # Teil D (#760): ein <w> in einer Note, die der Reader ueberspringt, verschiebt
-    # alle Reader-Positionen dahinter. Hart: jede Stelle wird einzeln gemeldet.
+    # mit @lemmaRef alle Reader-Positionen dahinter und steht ohne @lemmaRef nur im
+    # KWIC-Kontext. Hart: jede Stelle wird einzeln gemeldet, mit oder ohne @lemmaRef.
     # .get, weil --use-measured auch eine aeltere Messdatei lesen kann.
     for sig, xid in m.get('skipped_note_w_where', []):
         problems.append((TR, 'Teil D: <w> in uebersprungener Note',
                          f'{sig}.tei.xml, <w xml:id="{xid}"> steht in einer Note, die '
                          f'der Reader ueberspringt (case \'note\': transcription, '
-                         f'editorial); Python und KWIC zaehlen es mit, die '
-                         f'Reader-Positionen dahinter verschieben sich'))
+                         f'editorial); mit @lemmaRef zaehlen Python und KWIC es '
+                         f'als Position und die Reader-Positionen dahinter '
+                         f'verschieben sich, ohne steht es nur im KWIC-Kontext'))
     if m.get('skipped_note_w', 0) and not m.get('skipped_note_w_where'):
         problems.append((TR, 'Teil D: <w> in uebersprungener Note',
                          f'{m["skipped_note_w"]} <w> in uebersprungenen Notes'))
