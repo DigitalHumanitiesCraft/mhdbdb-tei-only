@@ -1105,7 +1105,7 @@ Both verse tools read `text.lineEnds[]` from the corpus index. Its definition is
 
 ### H.3 Rhyme dictionary (#106)
 
-Source: `playground/js/ui/tei/rhyme-dictionary.js`. Scope: full corpus, optionally narrowed by a free-text filter. All three fields are lowercased before comparison: sigle must match exactly, title and author match as substrings.
+Source: `playground/js/ui/tei/rhyme-dictionary.js`. Scope: full corpus, optionally narrowed by a free-text filter. All three fields are lowercased before comparison. An exact sigle match wins and excludes everything else (#204); otherwise title and author match as substrings, the author over every attribution of the work (`authorLineOfText`, #452). Function: `filterTexts`.
 
 ```
 for each text with non-empty lineEnds[] and words[] and containing targetId:
