@@ -8,11 +8,11 @@ Gelaufen als wöchentliche Cloud-Routine. Geschrieben wurde nichts außer dieser
 
 | Ticket | Person | Klasse | ein Satz |
 |---|---|---|---|
-| #147 | Katharina | A | Ihre Antwort (#742 gemergt) ist erledigt und weit überholt; offen auf unserer Seite ist der ins Leere zeigende `digitalIntermediary`-Verweis vom 30.11., dessen Ziel schon in `works.xml` steht. |
+| #147 | Katharina | D | Ihre Antwort (#742 gemergt) ist erledigt und weit überholt; Katharina schuldet nichts, die Labels `auto:blocked` und `wait:kzw` stimmen nicht mehr. Ein Arbeitspaket für unseren eigenen Befund vom 30.11. steht im Anhang. |
 | #498 | Julia | B | Julia meldet, dass ein Klick auf den Begriffslink in Gemini eine Google-Suche ohne Treffer liefert; den Multi-Lemma-Link, nach dem wir zweimal gefragt haben, nennt sie nicht. |
 | #417 | Julia | D | Julia nimmt die Filter ab; `wait:julia` fällt weg, das Ticket wartet nur noch auf Katharinas Antwort vom 13.11. (Open Access, Themen). |
 
-Zusammen: A 1, B 1, C 0, D 1, Summe 3.
+Zusammen: A 0, B 1, C 0, D 2, Summe 3.
 
 ## Zum Posten (B)
 
@@ -66,9 +66,9 @@ Belege: Thread vollständig gelesen, Body plus 16 Kommentare (`gh api --paginate
 
 Belege: Thread vollständig gelesen, Body plus 13 Kommentare (`gh api --paginate .../issues/417/comments`).
 
-## Auftrag für eine autonome Session (A)
+### #147 (Katharina)
 
-### #147 (Katharina): was der Eintrag auf der Liste bedeutet
+**Vorschlag:** `auto:blocked` durch `auto:pair` ersetzen und `wait:kzw` entfernen. `ingest`, `area:data` und `effort:large` bleiben. Nicht schließen. `auto:pair` und nicht `auto:full`, weil das Arbeitspaket im Anhang vorab eine Wahl von Christian braucht und Druckfahnen-Gate und Chrome-Prüfung seinen Rechner brauchen (`CLAUDE.md`, „Issue Labels“). Ohne das Umlabeln bleibt #147 auf „Ball bei uns“, weil `scripts/audit/build-issue-matrix.py` die Einträge nach den vorhandenen `wait:*`-Labels zuordnet, und ab dem 04.12. (7 Tage nach der Antwort vom 27.11.) wird der Tageslauf rot.
 
 Katharinas Antwort vom [27.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7213785520) beantwortet unsere Frage vom [27.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7212486624) (Merge von #742): gemergt als `2c59a1b1e`. Seither ist auf `main` zu #147 gelandet (`git log HEAD --since=2026-11-27 -E --grep="#147([^0-9]|$)"`):
 
@@ -80,18 +80,22 @@ Katharinas Antwort vom [27.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb
 | `7d667c407` | #765 | Fragebogen für Silvan Wagner, seine 75 Antworten und Parallelstellen, Indexe 4.3.1 und 1.10.1 |
 | `c43ebef75` | #766 | `machstu` unter `machtestu` (Entscheidung KZW 30.11.), Indexe 4.3.2 und 1.10.2 |
 
-Auf der Liste steht #147 nur, weil keiner unserer Kommentare danach eine Fragezeile an Katharina trägt. Unser letzter Kommentar ([30.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7271028382), Befund aus dem Doku-Check) sagt ausdrücklich: „Für KZW entsteht keine neue Frage, das Paket liegt bei uns.“ Eine neue Frage an Katharina ist nach den Quellen nicht nötig (siehe unten), also A und nicht B. Nach dem Arbeitspaket bleibt das Ticket offen (Abnahme und die unten genannten Reste) und rutscht im Matrixlauf von „Ball bei uns“ nur dann heraus, wenn eine neue Frage an Katharina oder Julia gestellt wird oder das Label wechselt; das entscheidet Christian mit dem Abschluss.
+Auf der Liste steht #147 nur, weil keiner unserer Kommentare danach eine Fragezeile an Katharina trägt. Unser letzter Kommentar ([30.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7271028382), Befund aus dem Doku-Check) sagt ausdrücklich: „Für KZW entsteht keine neue Frage, das Paket liegt bei uns.“ Ihre Antwort entscheidet also nichts mehr, was offen wäre (deshalb nicht A), und sie wirft keine Folgefrage auf (deshalb nicht B). Was bleibt, ist der falsche Zustand der Labels: D.
 
-### Arbeitspaket 1: den Editionsverweis der 21 Weingruß-Header auflösen
+## Auftrag für eine autonome Session (A)
+
+Keiner aus diesem Lauf. Der folgende Anhang ist kein A-Eintrag, sondern ein Entwurf für unseren eigenen Befund in #147 vom 30.11. Abschicken lässt er sich erst, wenn #147 nicht mehr `auto:blocked` ist (Vorschlag oben unter D) und Christian den Weg gewählt hat.
+
+### Anhang zu #147: den Editionsverweis der 21 Weingruß-Header auflösen
 
 **Befund vom 30.11., nachgemessen:** In allen 21 `tei/BRE_*.tei.xml` trägt `bibl[@type="digitalIntermediary"]` `corresp="#BRE_X_BRE_X"`, und kein `<biblStruct>` steht im Header (`grep -L '<biblStruct' tei/*.tei.xml` listet genau die 21 BRE-Dateien, sonst keine).
 
-**Neu gegenüber dem Kommentar vom 30.11.:** Das Ziel gibt es schon, nur nicht im Header. `authority-files/works.xml` trägt je Zeuge unter `relatedItem` ein `<biblStruct type="web" xml:id="BRE_X_BRE_X" key="BRE_X">` für die Seite im Brevitas-Wiki (etwa Zeile 23738 für `BRE_CGM216`, mit Wiki-URL samt `oldid`, Datum der Revision und Lizenzhinweis). Bei den übrigen Texten steht dasselbe `biblStruct` zusätzlich im Header unter `msDesc/additional/listBibl`, und dorthin zeigt der Verweis: `tei/ABG.tei.xml` Zeile 58 `<biblStruct type="bookSection" xml:id="ABG_ABG" …>`, gleich lautend in `works.xml` Zeile 23064. `scripts/ingest/bre/23-normdaten.py` setzt den Wert bewusst so (`soll_b = f"#{sigle}_{sigle}"  # wie WZB_WZB: xml:id des biblStruct im Werkeintrag`), hat aber das `biblStruct` nicht in den Header kopiert.
+**Neu gegenüber dem Kommentar vom 30.11.:** Das Ziel gibt es schon, nur nicht im Header. `authority-files/works.xml` trägt je Zeuge unter `relatedItem` ein `<biblStruct type="web" xml:id="BRE_X_BRE_X" key="BRE_X">` für die Seite im Brevitas-Wiki (etwa Zeile 23738 für `BRE_CGM216`, mit Wiki-URL samt `oldid`, Datum der Revision und Lizenzhinweis). Bei 666 der 667 übrigen Texte steht dasselbe `biblStruct` zusätzlich im Header unter `msDesc/additional/listBibl`, und dorthin zeigt der Verweis: `tei/ABG.tei.xml` Zeile 58 `<biblStruct type="bookSection" xml:id="ABG_ABG" …>`, gleich lautend in `works.xml` Zeile 23064. **Die Ausnahme ist WZB, ausgerechnet das Vorbild des Skriptkommentars unten:** Im Header von `tei/WZB.tei.xml` steht das `biblStruct` `WB-DEA` der Digitalen Edition, das web-`biblStruct` `WZB_WZB` steht nur in `works.xml` (Zeile 24424; `grep -c WZB_WZB tei/WZB.tei.xml` gibt 0 aus). Gemessen vom Reviewer dieses Laufs per lxml, die WZB-Zeile von der Session nachgemessen. `scripts/ingest/bre/23-normdaten.py` setzt den Wert bewusst so (`soll_b = f"#{sigle}_{sigle}"  # wie WZB_WZB: xml:id des biblStruct im Werkeintrag`), hat aber das `biblStruct` nicht in den Header kopiert.
 
-**Warum dazu keine Frage an Katharina:** Gemeint ist das `biblStruct` der Wiki-Seite, das schon in `works.xml` steht, nicht eines der Hirzel-Druckausgabe. Die Druckausgabe in den Header zu nehmen, hätte Katharinas Entscheidung vom [24.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7128831889) widersprochen („Überlieferung, Ausgaben, Übersetzungen und Forschung nehmen wir nicht in den TEI-Header auf … stattdessen wird je Zeuge auf die Seite im Brevitas-Wiki verwiesen“). Der Kommentar vom 30.11. sprach vom „`<biblStruct>` für die Edition“ und von der abgehakten Checkliste im Body („`<biblStruct>` für Hirzel-Edition“); beides ist mit dem 24.11. überholt. Das Paket darf das Hirzel-`biblStruct` deshalb **nicht** anlegen.
+**Was schon entschieden ist:** Gemeint ist das `biblStruct` der Wiki-Seite, das schon in `works.xml` steht, nicht eines der Hirzel-Druckausgabe. Die Druckausgabe in den Header zu nehmen, hätte Katharinas Entscheidung vom [24.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7128831889) widersprochen („Überlieferung, Ausgaben, Übersetzungen und Forschung nehmen wir nicht in den TEI-Header auf … stattdessen wird je Zeuge auf die Seite im Brevitas-Wiki verwiesen“). Der Kommentar vom 30.11. sprach vom „`<biblStruct>` für die Edition“ und von der abgehakten Checkliste im Body („`<biblStruct>` für Hirzel-Edition“); beides ist mit dem 24.11. überholt. Das Paket darf das Hirzel-`biblStruct` deshalb **nicht** anlegen.
 
-**Vorab zu treffende Entscheidung (für den Kickoff, Abschnitt 6 der Vorlage):** zwei vertretbare Wege.
-1. **Empfohlen: das `biblStruct` aus `works.xml` in den Header kopieren**, wie bei den anderen 667 Texten. Dann löst der Verweis auf, und die Header folgen dem Muster des Korpus. `docs/TEI-MODEL.md` Zeile 100 nennt die 21 BRE-Zeugen heute als Ausnahme („whose header carries only the `<bibl type="digitalIntermediary">`“, 667 von 688); die Ausnahme und die Zahl fallen dann weg.
+**Vorab zu treffende Entscheidung (für den Kickoff, Abschnitt 6 der Vorlage):** zwei vertretbare Wege, ohne Empfehlung dieses Laufs.
+1. **Das `biblStruct` aus `works.xml` in den Header kopieren**, wie bei 666 der 667 übrigen Texte. Dann löst der Verweis auf. Dagegen: WZB, das Vorbild, hält das web-`biblStruct` gerade nicht im Header, und der Header wiederholte Autor, URL mit `oldid` und Revisionsdatum, die der `digitalIntermediary`-`bibl` schon trägt (`tei/BRE_CGM216.tei.xml` Zeilen 51 bis 59 gegen `works.xml` Zeilen 23738 bis 23749). Ob das unter Katharinas „nicht aufblähen“ vom 24.11. fällt, entscheidet sie, nicht dieser Lauf; im Zweifel ist das eine Frage an sie, bevor das Paket losgeht. `docs/TEI-MODEL.md` Zeile 100 nennt die 21 BRE-Zeugen heute als Ausnahme („whose header carries only the `<bibl type="digitalIntermediary">`“, 667 von 688); die Ausnahme und die Zahl fallen dann weg.
 2. Den Verweis `@corresp` entfernen. Das Schema lässt ihn weg (`schema/mhdbdb.rnc`, `bibl`: `attribute corresp { text }?`), die Ausnahme in TEI-MODEL.md bliebe und bekäme einen Satz zum fehlenden Verweis.
 
 Hat ein `biblStruct` im Header eine Wirkung im Frontend oder im Index, ist das bei Weg 1 eine sichtbare Änderung; das prüft die Session zuerst (Leseansicht, Metadatenpanel, `scripts/build-corpus-index.py`, `scripts/build-api.py`) und schreibt das Ergebnis in den PR.
@@ -106,13 +110,11 @@ Hat ein `biblStruct` im Header eine Wirkung im Frontend oder im Index, ist das b
 
 Diese Punkte stehen hier, damit Christian sie beim Kickoff ausschließen oder selbst erledigen kann. Keiner ist eine neue Frage an Katharina.
 
-- **Druckfahnen-Gate für #751, #758, #765 und #766 nicht gelaufen.** Die Commit-Texte von #758, #765 und #766 sagen es selbst („Quellen auf diesem Rechner nicht vorhanden“). Zuletzt gelaufen ist es am 27.11. auf Christians Rechner für die Stände bis #747 und #742 ([Kommentar](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7212486624)). Das kann nur jemand mit `sources/weingruesse/` nachholen (`sources/INVENTAR-ARCHIV.md`, Zeile zu `weingruesse/`); eine Cloud-Session hat die Quellen nicht.
+- **Druckfahnen-Gate für #751, #758, #765 und #766 nicht gelaufen.** Die Commit-Texte sagen es selbst: `4b5425c0e` (#751) und `08754ed7c` (#758) „Quellen auf diesem Rechner nicht vorhanden“, `7d667c407` (#765) und `c43ebef75` (#766) „Druckfahnen-Gate nicht gelaufen (Quellen fehlen auf dem Rechner)“. Zuletzt gelaufen ist es am 27.11. auf Christians Rechner für die Stände bis #747 und #742 ([Kommentar](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7212486624)). Das kann nur jemand mit `sources/weingruesse/` nachholen (`sources/INVENTAR-ARCHIV.md`, Zeile zu `weingruesse/`); eine Cloud-Session hat die Quellen nicht.
 - **Chrome-Prüfung nicht möglich** steht in den Commits `08754ed7c` (#758), `eba550c1f` (#760), `7d667c407` (#765) und `c43ebef75` (#766). Nachholen kann es eine Session mit Claude in Chrome (`CLAUDE.md`, "Frontend work is verified in Chrome").
 - **Offene Lemma-Hinweise** aus `ingest/bre/pruefung/README.md` Zeile 71: `machstus` (`BRE_HS5339A_106r_5_1`, `BRE_MGQ2370_29r_17_1`, ohne Lemma) und `dienst` in `BRE_D3_11_26_1` und `BRE_D5_11_22_1` (steht als Substantiv dienest, vermutlich Verb dienen). Dazu `BRE_MSCRM50_144v_13_1` („Gelobt seyt“, Zeile 65) unentschieden und die kuratorische Konzeptzuordnung von `lemma_79831` gesprinc (Zeile 83). Das sind Fälle für die abschließende Prüfseite für Silvan aus dem Plan vom [26.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7199893693), nicht für eine Frage jetzt.
 - **`18-corresp.py` läuft auf `main` nicht durch** (Commit-Text von `7d667c407`). Ohne Fehlermeldung im Commit; ein eigener Blick lohnt vor der nächsten Annotation.
 - **Sprachstufe** hängt weiter an #118 (Header: „Sprachstufe offen, #118“).
-
-**Labels:** `auto:blocked` und `wait:kzw` beschreiben das Ticket nicht mehr: Katharina schuldet in #147 keine Antwort, die Arbeit liegt bei uns. Nach dem Schema in `CLAUDE.md` wäre `auto:full` für Arbeitspaket 1 richtig (oder `auto:pair`, solange Druckfahnen-Gate und Chrome-Prüfung Christians Rechner brauchen); `wait:kzw` entfällt dann. `ingest`, `area:data` und `effort:large` bleiben.
 
 Belege: Thread vollständig gelesen, Body plus 24 Kommentare (`gh api --paginate .../issues/147/comments`); Header von `tei/BRE_CGM216.tei.xml` und `works.xml` ab Zeile 23732 auf `c43ebef75` gelesen.
 
@@ -125,7 +127,7 @@ Nach `docs/playbooks/KICKOFF-VORLAGE.md`. Der Betriebsvertrag wird beim Abschick
 
 2. Betriebsvertrag: [hier BETRIEBSVERTRAG.md vollständig einfügen]
 
-3. Umfang: #147, Arbeitspaket 1 aus docs/playbooks/routinen/2026-12-01-ball-rueckgabe.md: den Verweis bibl[@type="digitalIntermediary"]/@corresp="#BRE_X_BRE_X" in den 21 Headern tei/BRE_*.tei.xml auflösen. Plan, Dateien und Belege stehen dort.
+3. Umfang (Vorbedingung: #147 ist nicht mehr auto:blocked, siehe D-Vorschlag in derselben Datei): #147, der Anhang aus docs/playbooks/routinen/2026-12-01-ball-rueckgabe.md: den Verweis bibl[@type="digitalIntermediary"]/@corresp="#BRE_X_BRE_X" in den 21 Headern tei/BRE_*.tei.xml auflösen. Plan, Dateien und Belege stehen dort.
 
 4. Weichen: npm test frei. Data-Change-Lifecycle aus docs/DATA-MODEL.md vollständig, python scripts/audit/ci-lokal.py --lang im Hintergrund.
 
