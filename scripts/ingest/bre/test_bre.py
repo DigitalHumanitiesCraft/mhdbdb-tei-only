@@ -568,7 +568,19 @@ pruefe("Normdaten: msName behält seinen Wert, nur der title bekommt den Werktit
        xn("//t:msName/text()") == ["Test, Cgm 713, 188r-188v"] and xn("//t:titleStmt/t:title/text()") == [WT])
 pruefe("Normdaten: msIdentifier und digitalIntermediary",
        xn("//t:msIdentifier/@corresp") == ["works.xml#work_BRE_TEST"]
-       and xn("//t:bibl[@type='digitalIntermediary']/@corresp") == ["#BRE_TEST_BRE_TEST"])
+       and xn("//t:bibl[@type='digitalIntermediary']/@corresp") == [])
+# Frueherer Sollwert "#<sigle>_<sigle>" (bis 01.12.2026) wird entfernt, ein fremder Wert ist ein harter Fehler
+_, _, tei_alt, _, _ = baue(SEITE, ROWS, "B")
+tei_alt.xpath("//t:bibl[@type='digitalIntermediary']", namespaces=ns)[0].set("corresp", "#BRE_TEST_BRE_TEST")
+g_alt = norm.setze_header(tei_alt, "BRE_TEST", WT, ["person_907", "person_anonym"], PERS, GEN, "2026-11-25")
+pruefe("Normdaten: früherer Wert #<sigle>_<sigle> im digitalIntermediary wird entfernt",
+       "digitalIntermediary" in g_alt
+       and tei_alt.xpath("//t:bibl[@type='digitalIntermediary']/@corresp", namespaces=ns) == [], str(g_alt))
+_, _, tei_fremd, _, _ = baue(SEITE, ROWS, "B")
+tei_fremd.xpath("//t:bibl[@type='digitalIntermediary']", namespaces=ns)[0].set("corresp", "#ANDERS")
+pruefe("Normdaten: fremder Wert im digitalIntermediary/@corresp ist ein harter Fehler",
+       wirft(lambda: norm.setze_header(tei_fremd, "BRE_TEST", WT, ["person_907", "person_anonym"],
+                                       PERS, GEN, "2026-11-25")))
 pruefe("Normdaten: Gattung mit Glossen aus genres.xml",
        xn("//t:taxonomy[@xml:id='genres']/t:category/@xml:id") == ["genre_315cf46f"]
        and xn("//t:taxonomy/t:category/@corresp") == ["genres.xml#genre_315cf46f"]

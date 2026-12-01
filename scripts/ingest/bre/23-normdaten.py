@@ -9,8 +9,8 @@ Entscheidung KZW vom 24.11.2026 (#147):
 
 Was das Skript tut, an Ort und Stelle in tei/BRE_*.tei.xml, NUR im Header (02 darf
 nicht neu laufen, das verlaere die Annotation der Phasen 1 bis 3):
-  msIdentifier/@corresp, titleStmt/title (= Werktitel; msName bleibt), das @corresp des
-  digitalIntermediary, die category der Gattung, die Autoren in titleStmt und particDesc,
+  msIdentifier/@corresp, titleStmt/title (= Werktitel; msName bleibt), entfernt das @corresp des
+  digitalIntermediary (#147, 01.12.2026), die category der Gattung, die Autoren in titleStmt und particDesc,
   eine <change>-Zeile. Die Sprachstufe (language ident="TBD") wird auf gmh gesetzt wie im ganzen Korpus (#118 differenziert sie spaeter).
 
 Woher die Autorschaft kommt: aus den Texten, die in der jeweiligen TEI-Datei stehen. Jeder
@@ -305,11 +305,15 @@ def setze_header(root, sigle, werktitel, pids, personen, genre, heute):
     bibl = genau_eins(".//t:bibl[@type='digitalIntermediary']", "digitalIntermediary")
     if bibl.get(XML_ID) != f"{sigle}_brevitas_wiki":
         raise bc.HarterFehler(f"{sigle}: xml:id des digitalIntermediary {bibl.get(XML_ID)!r} unerwartet")
-    soll_b = f"#{sigle}_{sigle}"  # wie WZB_WZB: xml:id des biblStruct im Werkeintrag
-    if bibl.get("corresp") != soll_b:
-        if bibl.get("corresp") != f"#{sigle}_TBD":
-            raise bc.HarterFehler(f"{sigle}: digitalIntermediary/@corresp {bibl.get('corresp')!r} unerwartet")
-        bibl.set("corresp", soll_b)
+    # Sollzustand: kein @corresp (Entscheidung chsteiner 01.12.2026 in #147). Der Verweis auf
+    # die Wiki-Seite steht im bibl selbst (ref, oldid, Revisionsdatum); ein biblStruct im Header
+    # gibt es nach KZW 24.11.2026 nicht, "#<sigle>_<sigle>" zeigte also ins Leere. Akzeptiert
+    # werden der Platzhalter aus 02 und der fruehere Wert bis 01.12.2026, beide werden entfernt.
+    ist_b = bibl.get("corresp")
+    if ist_b is not None:
+        if ist_b not in (f"#{sigle}_TBD", f"#{sigle}_{sigle}"):
+            raise bc.HarterFehler(f"{sigle}: digitalIntermediary/@corresp {ist_b!r} unerwartet")
+        del bibl.attrib["corresp"]
         geaendert.append("digitalIntermediary")
 
     # Gattung

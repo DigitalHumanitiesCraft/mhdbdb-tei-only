@@ -7,7 +7,9 @@ Fuer jedes <w> mit @lemmaRef und @ana:
             @lemmaRef gehoeren, geschnitten mit der Typliste im @ana des Senses (lexicon.xml)
     genau 1 Treffer -> @corresp = variants.xml#type_K
     0 Treffer       -> Form fehlt in variants.xml fuer diesen Sense (gezaehlt)
-    >1 Treffer      -> nicht gesetzt (gezaehlt, phase3/corresp-mehrdeutig.tsv)
+    >1 Treffer      -> nicht gesetzt (gezaehlt, phase3/corresp-mehrdeutig.tsv); steht schon ein
+                       Wert und ist er einer der Treffer, bleibt er (gezaehlt, nicht in der TSV,
+                       #147 01.12.2026)
 
 Welche Form zaehlt (Hinweis vom 2026-11-08 in #147): die aufgeloeste Form, ''.join(w.itertext()),
 also mit dem Text von <expan>, <add> und <hi>. Die Graphie der Abkuerzung selbst ist nicht
@@ -48,7 +50,8 @@ def main():
                 continue
             stat["mit_ana"] += 1
             # Einteilung unabhaengig vom vorhandenen @corresp, damit ein zweiter Lauf dieselben
-            # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler
+            # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler,
+            # ausser er ist einer von mehreren Treffern (dann bleibt er, siehe unten)
             if w.find(f".//{ba.T}supplied") is not None:
                 if w.get("corresp"):
                     raise bc.HarterFehler(f"{t['id']}: @corresp auf einem Wort mit <supplied>")
@@ -59,8 +62,15 @@ def main():
             treffer = sorted({tid for tid, tl, _ in typen.get(ba.norm(t["form"]), [])
                               if tl == lid and tid in sense_typen.get(sid, set())})
             ziel = f"variants.xml#{treffer[0]}" if len(treffer) == 1 else None
-            if w.get("corresp") and w.get("corresp") != ziel:
-                raise bc.HarterFehler(f"{t['id']}: @corresp {w.get('corresp')} != {ziel}")
+            ist = w.get("corresp")
+            if ist and ist != ziel:
+                # Ein vorhandener Wert, der unter mehreren Treffern ist, bleibt stehen (#147,
+                # 01.12.2026): die Typliste eines Senses kann nach dem Setzen wachsen (hat und hat
+                # mit Zirkumflex unter lemma_2598_sense_77622 seit #758), normalisiert fallen sie zusammen.
+                if len(treffer) > 1 and ist.split("#")[-1] in treffer:
+                    stat["mehrdeutig_behalten"] += 1
+                    continue
+                raise bc.HarterFehler(f"{t['id']}: @corresp {ist} != {ziel}")
             if ziel:
                 if w.get("corresp"):
                     stat["schon"] += 1
@@ -84,6 +94,7 @@ def main():
           f"{stat['schon']}, mit <expan> im Wort {stat['gesetzt_expan']}")
     print(f"  kein Typ (Form fuer diesen Sense nicht in variants.xml): {stat['kein']}")
     print(f"  mehrere Typen (nicht gesetzt, phase3/corresp-mehrdeutig.tsv): {stat['mehrdeutig']}")
+    print(f"  mehrere Typen, vorhandener Wert ist einer davon und bleibt: {stat['mehrdeutig_behalten']}")
     print(f"  ausgenommen, <supplied> im Wort: {stat['supplied']}")
     print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
 
