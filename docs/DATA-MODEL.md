@@ -60,7 +60,7 @@ Eight authority files – seven content-bearing controlled vocabularies (in the 
 
 All files use namespace `xmlns="http://www.tei-c.org/ns/1.0"`.
 
-#### lexicon.xml (~34 MB, 43,712 entries)
+#### lexicon.xml (~34 MB, 43,713 entries)
 
 ```xml
 <TEI><text><body><div type="lexicon">
@@ -214,7 +214,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
     sigle: "ABG",
     sigles: ["ABG"],
     author: "Meister Eckhart",
-    authorRef: "persons.xml#person_445",  // with file prefix throughout, all 585 works.
+    authorRef: "persons.xml#person_445",  // with file prefix throughout, all 606 works.
                                           // The corpus index writes the same reference
                                           // as "#person_445", see the texts record below.
                                           // = the first author that counts (not an adapter,
@@ -291,7 +291,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
   variants: {
     "brot": "lemma_879",   // normalized form → lemma ID
     "brott": "lemma_879",
-    // ... 234,264 mappings (2026-10-02). Where several lemmata claim a form
+    // ... 234,265 mappings (2026-10-02). Where several lemmata claim a form
     // the value is the first candidate by Vorschrift B (v1.9.18, ADR-021, #378)
   },
 
@@ -315,7 +315,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
 - Normalized searchable text for all entities (MHG character conversion: â→a, ô→o, ü→ue)
 - Performance maps pre-computed (conceptToLemmas, genreToWorks)
 - Variants dictionary enables O(1) orthographic variant lookup; `variantCandidates` carries all candidates where a form is ambiguous
-- **The authority build reads one file outside `authority-files/`**: `data/corpus-index.json.gz`, only for `lemma.noCorpus`. It aborts if the file is missing, has no `lemmaIndex`, or carries a version other than the literal in `build-corpus-index.py` (a stale corpus index must not produce a silently wrong flag). Hence the order corpus index before authority index, which the CI freshness step already follows
+- **The authority build reads two files outside `authority-files/`**: `data/corpus-index.json.gz`, only for `lemma.noCorpus`, and `data/lemma-pos.json.gz` for `lemma.pos` and `lemma.posAll` (#462, aborts without it as well, so `build-lemma-pos.py` runs before it too). For the corpus index, it aborts if the file is missing, has no `lemmaIndex`, or carries a version other than the literal in `build-corpus-index.py` (a stale corpus index must not produce a silently wrong flag). Hence the order corpus index before authority index, which the CI freshness step already follows
 - Separate GND/Wikidata identifiers for works vs authors (added during the authority migration; current authority-index version per TEI-MODEL.md §11)
 
 ### Corpus Index
@@ -328,15 +328,15 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
 ```javascript
 {
   version: "4.x.x",
-  totalTexts: 667,
-  totalLemmata: 42630,
+  totalTexts: 688,
+  totalLemmata: 42462,
 
   texts: [{
     id: "ABG",                       // sigle (primary identifier, used in URLs)
     filename: "ABG.tei.xml",
     title: "Von der Abgeschiedenheit",
     author: "Meister Eckhart",
-    authorRef: "#person_445",        // verbatim from the TEI @ref: 667 of 667 in this shape
+    authorRef: "#person_445",        // verbatim from the TEI @ref: every text in this shape
                                      // author/authorRef: the first titleStmt author that is
                                      // neither adapter nor rejected (4.2.31, #452)
                                      // since #308 (WZB used to write "persons.xml#person_anonym")
@@ -391,7 +391,7 @@ An external curated dataset (not corpus-derived): proper names, antonomasias and
 
 **Work-specific alias additions:** `scripts/ingest/naming/alias-overrides.json` (#59). A lemma counts as a proper name when it hits the character's name or one of its aliases; the aliases come from Linda's `lemma_normalization.json`, which normalizes across all works. An alias that holds in one work only would be wrong there, so it lives here instead and Linda's repository stays faithful to its source. Every entry names its reason, its date, where it was approved, and its `category`, which is mandatory and takes one of two values: `deck` for a cover name (its own fourth category, between proper name and antonomasia) or `eig` for a proper name that is merely missing from `lemma_normalization.json`. The difference is a philological statement, not a default a new entry may inherit in silence. The build merges the entry into that character's alias set in that work alone and fails hard on an unknown work name, character name or category, since a typo would otherwise sit in the file with no effect at all. The weekly rebuild carries the file along. Currently one entry: „Alexander" as the cover name of Paris in the Trojanerkrieg (approved by Linda, #59 comments of 2026-07-28 and 2026-08-10; affects exactly one record, V. 20665, and leaves the separate character Alexander of V. 13808 untouched).
 
-**Deterministic build:** `generatedAt` is the committer date of the source commit (not the build time), gzip without mtime, so the same source state produces byte-identical output. The **auto-update workflow** `.github/workflows/naming-index-update.yml` builds on that: a weekly cron (Mondays 05:17 UTC), a rebuild, and on a `git diff` a PR with the build log and a source compare link. Merge only after visual inspection (a gate against format drift in the externally curated source JSONs). In CI the build runs with `--require-commit` (#152): if the source commit cannot be resolved, the build fails hard instead of silently letting `generatedAt` fall back to build time (non-deterministic plus loss of provenance).
+**Deterministic build:** `generatedAt` is the committer date of the source commit (not the build time), gzip without mtime, so the same source state produces byte-identical output. The **auto-update workflow** `.github/workflows/naming-index-update.yml` builds on that: a weekly cron (Mondays 05:17 UTC), a rebuild, and on a `git diff` a PR with the build log and a source compare link. A rebuild that changes only `generatedAt`, `source.commit` and `source.ref` opens no PR unless an update PR is already open and has to be brought up to date (`check-naming-index.py --nur-metadaten`, after #728), so the pin stays on the older source commit until the data itself changes. Merge only after visual inspection (a gate against format drift in the externally curated source JSONs). In CI the build runs with `--require-commit` (#152): if the source commit cannot be resolved, the build fails hard instead of silently letting `generatedAt` fall back to build time (non-deterministic plus loss of provenance).
 
 **CI gates (#152, in `data-integrity.yml`):** (1) a consistency check on every data PR: `source.commit` present and every `works[].sigle` exists as `tei/<SIG>.tei.xml` (a sigle rename would otherwise silently break the reader link in the playground). (2) rebuild-and-compare against the `source.commit` pinned in the index, only if naming paths changed (no external network dependency on every data PR).
 
@@ -490,7 +490,7 @@ Two plain JSON files under `playground/data/onama/`, both generated from the pub
 **Location:** `scripts/` directory
 **Language:** Python 3.13+ with lxml
 
-Three core build scripts:
+Two core index builds and their validator; the whole chain (six builds, among them `extract-variants.py` and `build-lemma-pos.py`, which the authority build needs first) is `npm run build:data`, and what each one reads stands under "What the six builds read" below:
 
 1. **`build-authority-index.py`** - Extract authority data from 7 content-bearing XML files (the 8th, `contributors.xml`, is deliberately not indexed, but since #270 it is read to resolve the author of a curated statement (comment, definition, origin explanation) to a name, see below)
    - Parse XML with lxml
@@ -506,10 +506,10 @@ Three core build scripts:
    - Build words array with sequential positions
    - Output: `data/corpus-index.json.gz`
 
-3. **`validate-indices.py`** - Integrity checks
-   - Validate unique IDs
-   - Check cross-references
-   - Verify data quality
+3. **`validate-indices.py`** - Structure checks on both indexes (a step of `data-integrity.yml`)
+   - File readable, JSON valid, required fields and data types present
+   - Version against the constant in `corpus-loader.js` and plausible statistics, both as a warning only (exit 0); the version gate is `check-index-versions.py`
+   - Cross-references are checked elsewhere, see Cross-Reference Integrity
 
 **Variants regeneration:** `authority-files/variants.xml` is consumed by `build-authority-index.py` but is itself **derived from the corpus** (one `<form xml:id="type_N" n="...">` per orthographic variant, grouped under the lemma it attests; `n` is its token count). Regenerate it with `python scripts/sync/extract-variants.py --apply` (reads current `@lemmaRef` + `@corresp`; xml:id uniqueness by majority vote) whenever the corpus gains new orthographic forms, then rebuild the authority index and bump its version if the rebuild shows a diff (routing table under Data-Change-Lifecycle). *Historical note:* the original extractor lived only on the archived `initial-data-wrangling` branch and read the pre-#32 `@wordRef`, so the file silently drifted by 64,287 forms until the maintained generator was added and `variants.xml` regenerated on 2026-05-29 (192,472 → 256,759 forms; #44/#115).
 
@@ -520,7 +520,7 @@ Three core build scripts:
 Third derived layer beside the two indexes. Reads **only** the two pre-built indexes (`data/authority-index.json.gz` + `data/corpus-index.json.gz`), never the XML sources, and emits a static JSON API into `api/` (one file per record except the lemmata; record counts in `api/index.json`), served as plain files by GitHub Pages:
 
 - `api/index.json` – root manifest (collection counts, source index versions)
-- `api/lemmata/index.json` – full lemma records as one bundle (43,712 records, no individual files)
+- `api/lemmata/index.json` – full lemma records as one bundle (43,713 records, no individual files)
 - `api/<coll>/{id}.json` + `api/<coll>/index.json` (summary list) for persons, works, concepts, genres, names, texts (texts stripped of the heavy `words`/`lemmata`/`lineStarts`/`lineEnds` arrays)
 - every emitted file carries `"license": "CC BY-NC-SA 4.0"`; `persons.works` is normalized from comma-string to array
 
@@ -553,7 +553,7 @@ Build properties: deterministic on the #125 principle (no timestamps, compact JS
 | | | `.//tei:idno[@type="handschriftencensus"]` | Handschriftencensus URL |
 | | | `./tei:ptr[contains(@target,"genres.xml#")]` | Genre pointers (label from genres.xml lookup) |
 | | | `./tei:author` (direct child only, see the note below the table) | `work.attributions`: every author with `@ref`, name, `@ana` → `status`, `@role` → `role`, and the text of the `./tei:note[@type="attribution"]` whose `@target` is the author's `@xml:id` → `note`. `work.author`/`authorRef` are the first author without `@role` and without `@ana="rejected"` (#452) |
-| | | `.//tei:biblStruct` | `work.biblStructs`: `key` (`@key`), `corresp` (`@corresp`), `textContent` (flattened `itertext()`). All 681 elements carry an `@type` and an `@xml:id`; **neither is read** |
+| | | `.//tei:biblStruct` | `work.biblStructs`: `key` (`@key`), `corresp` (`@corresp`), `textContent` (flattened `itertext()`). Every element carries an `@type` and an `@xml:id`; **neither is read** |
 | | concepts.xml | `//tei:category` (filter ID starts with `concept_`) | Concept entries |
 | | genres.xml | `//tei:category` (filter ID starts with `genre_`) | Genre entries |
 | | names.xml | `//tei:category` (filter ID starts with `name_`) | Name entries |
@@ -661,11 +661,9 @@ Stage 2 is also asked when no stage-1 hit has a corpus attestation (#463, CONTRA
 
 ### Cross-Reference Integrity
 
-All cross-references validated during build:
-- Work `authorRef` points to existing person
-- Lemma `conceptIds` point to existing concepts
-- Word `lemmaRef` points to existing lemma
-- Work `genres` point to existing genre IDs
+The index builds do not check cross-references; two audits do:
+- **Corpus to authority files** (`@lemmaRef`, `@ana`, `@corresp`, `@ref`, `@target` in `tei/`): `scripts/audit/check-authority-cross-refs.py --check`, a step of `data-integrity.yml`. Every reference into variants, persons, works, concepts, genres and names has to resolve; dangling references into `lexicon.xml` pass only within the committed baseline `scripts/audit/lexicon-baseline.json` (#152 ratchet; the remainder is the open gap of #44/#115, see "Open gap" below).
+- **Authority file to authority file** (every `@ref`, `@target`, `@corresp` and `@resp` between them): `scripts/audit/audit-authority-files.py`, run by hand, not in CI.
 
 ### Performance Maps
 
@@ -715,7 +713,6 @@ expanded, the 615 categories occupy 1,167 tree positions.
 
 Build scripts perform integrity checks:
 - Unique IDs across all entities
-- Valid cross-references (no dangling references)
 - No empty required fields
 - Normalized text matches expected format
 
@@ -803,6 +800,10 @@ Every annotation phase follows the same three steps (**assign → resolve → ap
 
 The TSVs are versioned along (audit trail) and split into chunks of about 50 rows for LLM batches (`wzb-split-tsv.py`). LLM decisions carry a `decision_type` taxonomy (`auto-single` / `bulk-llm` / `bulk-human` / `instance-llm` / `instance-human` / `abstain`); `abstain` is not written into the TEI. A human reviews every `confidence=low` row plus a sample of about 20 % of the `medium` ones.
 
+**A modern translation is a source, and it is read before a question goes to a human** (#743, proposed by @wachauer in #147 on 2026-11-26). Where the rights note of a source names a New High German translation (see "To be settled per source in advance" under Stage 0), the resolve step reads it as context before a row goes on a list for a human. It settles many doubts on its own (so far shown for lemma suspicions, #742). Its limits: it follows the lead text of the edition, not every witness, and it is no word-by-word alignment, so a verse that cannot be matched with confidence gets no help from it. A verdict reached with it is still a proposal, and the TSV records what it rests on (in #742 a column saying whether the verse could be matched in the print edition or only the context was used). The rule asks nobody to search for a translation that the rights note does not name.
+
+**A translation whose rights are not cleared stays out of everything that is published.** It is read where it lies and nowhere else. No wording from it goes into the repository, a commit message, a PR body or an issue comment, only our own verdicts in our own words. For the Weingrüße @wachauer ruled this out for the public repository and the website on 2026-11-11 (#147) and extended it to commits, PR texts and comments with her proposal of 2026-11-26. A reason column says at most "according to the translation of the print edition", without a quote (the wording of the kickoff `docs/playbooks/kickoffs/2026-11-17-nacht-147-weingruesse.md`). For the Weingrüße this is checked mechanically by `scripts/ingest/bre/druckfahnen-gate.py`: every six-word sequence of the protected text that is not also in the licensed wiki text or in the witnesses is looked for in the files under `ingest/bre/` and `scripts/ingest/bre/`, in every commit message and every added line of the commits since the merge base with `origin/main`, wherever the file lies, and in the texts named in `BRE_DRUCK_PRUEFE` (a PR body before it is sent). Shorter sequences, paraphrase and digits pass unseen. The gate runs only where the protected text lies (`BRE_DRUCK_QUELLEN` names the folder), so it runs on that machine before the push. A further protected source gets a loader of its own, the source-independent core is `scripts/audit/wortlaut_gate.py`.
+
 ### Stage 0: schema conversion (mechanical)
 
 Foreign format to MHDBDB schema, fully scriptable (reference: `scripts/ingest/ari/01-convert-original-to-mhdbdb.py`):
@@ -812,7 +813,7 @@ Foreign format to MHDBDB schema, fully scriptable (reference: `scripts/ingest/ar
 - A full header from the template (license, author, genre, particDesc; missing fields as TBD placeholders), `<TEI xml:id="{SIGLE}">`, xml-model PIs pointing at `mhdbdb.rng` and `tei_all.rng`
 - **Do not silently transform away elements the schema does not know**, but leave them standing and escalate them as a pending decision (the PD-001 pattern, ADR-013 „Daten vor Schema"). During the ARI ingest this led to all 12 standard TEI P5 element classes being taken into the schema as optional elements.
 
-To be settled per source in advance (example answers for ARI in `scripts/ingest/ari/README.md`): the sigle (`{PROJECT}_{SHORTNAME}`), **license compatibility** (ARI: the source's BY-SA is incompatible with BY-NC-SA, so BY-SA was adopted for data and annotations), author attribution (otherwise `person_anonym`), genre from `genres.xml`, and the edition record as a `<biblStruct>`.
+To be settled per source in advance (example answers for ARI in `scripts/ingest/ari/README.md`): the sigle (`{PROJECT}_{SHORTNAME}`), **license compatibility** (ARI: the source's BY-SA is incompatible with BY-NC-SA, so BY-SA was adopted for data and annotations), author attribution (otherwise `person_anonym`), genre from `genres.xml`, and the edition record as a `<biblStruct>`. Also whether a modern translation exists and whether it is free. If it is not, it lies outside the repository (gitignored) with a line in `sources/INVENTAR-ARCHIV.md`, and the rule on translations in the resolve step above applies.
 
 ### Structural cleanup and paratext policy (#66)
 
@@ -920,8 +921,8 @@ The two checklists below describe the **maximum case**. Not every change needs e
 **What the six builds read:**
 
 - `build-corpus-index.py` reads from `tei/` the file name and four header statements (the sigle from `idno[@type="sigle"]`, title, author including `@ref`, `msIdentifier/@corresp`), plus every `<w @lemmaRef>` with non-empty text inside `<body>` including document order, plus the `<l>` boundaries. Everything else in the TEI is invisible to it, in particular `@pos` and `@ana` as well as `<div>`, `<lg>` and `<pb>`. XPaths: [Build Script XPath Reference](#build-script-xpath-reference).
-- `extract-variants.py` reads from `tei/` only those `<w>` carrying **both** a `@lemmaRef` and a `@corresp="variants.xml#type_N"`, and from those the lemma id, the type id, the wording and (since #378) the number of such tokens per type, which it writes as `form/@n`. Plus the number of corpus files, which stands in the header of `variants.xml`. It also reads `sense/@ana` in `lexicon.xml`, and with `--apply` writes it too (step 5): of the six builds, it is the only one that can alter `lexicon.xml` after a `tei/` change.
-- `build-authority-index.py` reads `authority-files/` (the seven indexed files including `variants.xml`; since #270 also `contributors.xml`, but only to resolve the authors of curated statements to names, which it writes as `sense.commentRespName`, `sense.definitionRespName` and `origin.respName`) and, since #378, one file outside it: `data/corpus-index.json.gz`, for `lemma.noCorpus` only. It does not read `tei/`; the part-of-speech counts behind `lemma.pos` and `lemma.posAll` come from `data/lemma-pos.json.gz` (#462, next entry), which it requires and aborts without. A missing, versionless or stale corpus index aborts it; the order corpus index, then authority index, is therefore binding. Unlike the corpus index, here the file decides rather than the element: any change of substance in one of the seven files requires the rebuild. Which markup ends up in the index is in the [Build Script XPath Reference](#build-script-xpath-reference).
+- `extract-variants.py` reads from `tei/` only those `<w>` carrying **both** a `@lemmaRef` and a `@corresp="variants.xml#type_N"`, and from those the lemma id, the type id, the wording and (since #378) the number of such tokens per type, which it writes as `form/@n`. Plus the number of corpus files, which stands in the header of `variants.xml`. It also reads `sense/@ana` in `lexicon.xml`, and with `--apply` writes it too (step 5): it removes orphaned types and (since #753) adds every type that a `<w>` with `@ana` on the sense carries in `@corresp`, taken from the same corpus pass and without needing a `@lemmaRef`; it never removes a type that `variants.xml` still carries, even if no token attests it. `--check` measures that gap without writing anything. Of the six builds, it is the only one that can alter `lexicon.xml` after a `tei/` change.
+- `build-authority-index.py` reads `authority-files/` (the seven indexed files including `variants.xml`; since #270 also `contributors.xml`, but only to resolve the authors of curated statements to names, which it writes as `sense.commentRespName`, `sense.definitionRespName` and `origin.respName`) and two files outside it: since #378 `data/corpus-index.json.gz`, for `lemma.noCorpus` only, and since #462 `data/lemma-pos.json.gz`. It does not read `tei/`; the part-of-speech counts behind `lemma.pos` and `lemma.posAll` come from `data/lemma-pos.json.gz` (#462, next entry), which it requires and aborts without. A missing, versionless or stale corpus index aborts it; the order corpus index, then authority index, is therefore binding. Unlike the corpus index, here the file decides rather than the element: any change of substance in one of the seven files requires the rebuild. Which markup ends up in the index is in the [Build Script XPath Reference](#build-script-xpath-reference).
 - `build-lemma-pos.py` (#462) reads from `tei/` only `@lemmaRef` and `@pos` of every `<w>` inside `<body>` (regular expression, no parsing; about 12 s on 4 processes, measured on 2026-10-12) and writes `data/lemma-pos.json.gz`: per lemma, how many tokens carry each part of its `@pos` (compound tags such as `NOM ADJ` are split, every distinct part counts once per token, a token with several lemmata counts for each, a token without `@pos` counts nowhere). It is deterministic, so `--check` can rebuild in memory and compare with the committed file, which is what the CI step does. It exists so that the authority build stays decoupled from `tei/` (G3 of the run plan of 2026-10-10).
 - `build-api.py` reads the two built `data/*.json.gz` exclusively, neither `tei/` nor `authority-files/`.
 - `build-begriffshilfe.py` (#498) reads `authority-files/concepts.xml` and `authority-files/lexicon.xml` (senses with their concept pointers) and from `tei/` only `w/@ana`, by regular expression, to count the attestations per sense. It does not read the two built indexes. Its output `assets/downloads/mhdbdb-begriffshilfe.md` is deterministic (no date, no commit, LF), so the CI gate can compare it byte for byte. Because it reads `w/@ana`, a pure `@ana` change is the one corpus change below that needs a rebuild but no index rebuild and no version bump.
@@ -969,7 +970,7 @@ Whether step 5 is needed can be measured instead of guessed: run `extract-varian
 | 2 | Schema: `python scripts/audit/validate-corpus.py --sample <SIG>` | invalid TEI; `data-integrity.yml` catches it on PR/push | CI |
 | 3 | Bump the version (the `'version'` dict literal in `build-*-index.py` plus `corpus-loader.js`), then `python scripts/audit/check-index-versions.py` | returning users keep the 30-day IndexedDB cache with the old index (#47.3/#94) | CI (consistency plus the #154 bump gate, see the routing section) |
 | 4 | Corpus index: `python scripts/build-corpus-index.py` (the pre-flight aborts on a dirty tree, otherwise `--allow-dirty`) | search, hit counts, proximity, verse position and the playground analyses go stale; a new text is missing entirely | CI (freshness gate in data-integrity.yml) |
-| 5 | **For new or vanished forms, and for every added, removed or re-annotated `<w>` carrying `@corresp` (it changes `form/@n`, #378):** `python scripts/sync/extract-variants.py --apply` (`variants.xml` is corpus-derived). The same run removes every `#type_N` from `sense/@ana` in `lexicon.xml` whose type the new `variants.xml` no longer carries, so a type that drops out takes its lexicon pointers with it | new word forms do not resolve to their lemma (stage 2 resolution); the lemma page chips are incomplete; `sense/@ana` points at types that do not exist (no build reads it, so nothing else notices) | CI (freshness gate on `variants.xml` and `lexicon.xml`; the cross-ref audit requires 0 orphaned tokens) |
+| 5 | **For new or vanished forms, and for every added, removed or re-annotated `<w>` carrying `@corresp` (it changes `form/@n`, #378):** `python scripts/sync/extract-variants.py --apply` (`variants.xml` is corpus-derived). The same run removes every `#type_N` from `sense/@ana` in `lexicon.xml` whose type the new `variants.xml` no longer carries, so a type that drops out takes its lexicon pointers with it. Since #753 it also adds to `sense/@ana` every type that a token pointing at the sense carries (K without L), sorted like the existing lists; whoever moves attestations between senses or adds a sense therefore needs this step too, because Phase 3 of the ingest scripts resolves `@corresp` through that list. `--check` writes nothing and exits 1 while K without L is not empty | new word forms do not resolve to their lemma (stage 2 resolution); the lemma page chips are incomplete; `sense/@ana` points at types that do not exist or lacks attested ones (no build reads it, so nothing else notices; Phase 3 of the ingest sets no `@corresp` for the missing ones) | CI (freshness gate on `variants.xml` and `lexicon.xml`, red on both directions; the cross-ref audit requires 0 orphaned tokens) |
 | 5b | `python scripts/build-lemma-pos.py` (about 12 s; **for every added, removed or re-annotated `<w>` carrying a `@lemmaRef` and for every `@pos` change on such a `<w>`**, #462; it reads `@lemmaRef` and `@pos`, not the indexes, so its place among steps 4 to 5 is free but it has to precede step 6) | `lemma.pos` and `posAll` in the authority index count an outdated corpus; step 6 aborts on a missing file but cannot see a stale one | CI (freshness step in data-integrity.yml, `build-lemma-pos.py --check`) |
 | 6 | After steps 5 and 5b: `python scripts/build-authority-index.py` (its pre-flight aborts on uncommitted changes under `authority-files/`, which step 5 usually leaves, so locally `--allow-dirty`) | the variant map in the index stays stale | CI (freshness gate) |
 | 7 | Regenerate the API: `python scripts/build-api.py` (it reads both `data/*.json.gz`, hence after steps 4 and 6; the freshly built, still uncommitted indexes require `--allow-dirty` locally) | the static JSON API under `api/` serves stale or orphaned records | CI (freshness gate in data-integrity.yml) |

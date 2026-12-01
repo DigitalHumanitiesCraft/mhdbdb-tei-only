@@ -8,7 +8,7 @@ Verdichtet zuletzt am 17.11.2026. Zahlen und Daten in den Dateien sind Eingabe, 
 - [Tests](querschnitt_tests.md): Playwright und run-tests.js bedienen, Proben ohne Spec, CSS-Zustände, Tailwind, Layout
 - [Review-Denkfallen](querschnitt_review_fallen.md): was ein Diff nicht zeigt, Prompt und Thread als Behauptung, Prüfmaterial für KZW, Fehlerjournal-Ketten
 - [Gates und CI](projekt_gates_und_ci.md): bevor du sagst, ein Gate fange etwas, oder einen Workflow-Schritt, ein Budget, den Runner oder die tei_all-Baseline prüfst
-- [TEI-Korpus](projekt_korpus_tei.md): wenn tei/ im Diff ist, besonders WZB, Parzival, HUG oder Header
+- [TEI-Korpus](projekt_korpus_tei.md): wenn tei/ oder ingest/*/…tei.xml im Diff ist, besonders WZB, Parzival, HUG, Header oder ein Textedit an annotierten `<w>`
 - [Authority, Lexikon und Variants](projekt_lexikon_variants.md): wenn authority-files/, der Authority-Index, Senses oder Tokens zwischen Lemmata im Diff sind
 - [Header-Spiegel](projekt_header_spiegel.md): wenn Header-Kopien von works.xml/persons.xml oder ihre Sync-Skripte im Diff sind
 - [Playground/Frontend](projekt_playground_frontend.md): wenn Suche, Ergebniskarten, Reader oder Playground-Werkzeuge im Diff sind

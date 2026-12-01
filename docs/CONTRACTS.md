@@ -98,9 +98,9 @@ Breves on the remaining base characters stay untouched: 23 further WZB tokens (y
 
 All three were unfindable through normalized search. All 43,879 lemma normalizations and all 234,244 variant mappings remain unchanged. Hence Authority Index v1.6.2. **234,244 is the state of v1.6.2, not today's** (today's value is in §C): with the HUG stanza numerals, #138 also removed the type `type_195524` „cxlvix", attested only there, measured against the blob before `87b6dc941`. The difference of one is therefore a real data step and not a typo in either line (#277).
 
-**Not affected:** the corpus index stores lemma ids and positions, not normalized text forms; `build-corpus-index.py` does import `normalize_mhg` but never calls it. For the corpus text itself the checkable statement is sharper than the sample originally noted here: **there is not a single combining diaeresis and no combining tilde inside `<w>` anywhere in the corpus.** The 1,339 diaereses in 566 of the 667 files all sit outside the annotated tokens, mostly in the `<note>` bibliography prose of the teiHeader (places of publication such as Tübingen, Zürich). Inside `<w>` there are 774 combining marks in total, of which 752 are WZB breves and 22 are exotics: 11 dot below, 8 macron, 3 U+035B (the abbreviation zigzag in `cetera͛`, `her͛re`).
+**Not affected:** the corpus index stores lemma ids and positions, not normalized text forms; `build-corpus-index.py` does import `normalize_mhg` but never calls it. For the corpus text itself the checkable statement is sharper than the sample originally noted here: **there is not a single combining diaeresis and no combining tilde inside `<w>` anywhere in the corpus.** The 1,335 diaereses in 565 of the 688 files (2026-11-30) all sit outside the annotated tokens, mostly in the `<note>` bibliography prose of the teiHeader (places of publication such as Tübingen, Zürich). Inside `<w>` there are 1,376 combining marks in total (2026-11-30, `unicodedata.combining` over the text of every `<w>`): 752 WZB breves, 602 superscript letters of the Weingrüße prints (#147: 515 U+0364 combining e over a vowel, the umlaut sign, and 87 U+0366 combining o over `u`, the diphthong *uo*), and 22 exotics: 11 dot below, 8 macron, 3 U+035B (the abbreviation zigzag in `cetera͛`, `her͛re`). `normalizeMHG` folds neither U+0364 nor U+0366 (`gruͤß` stays `gruͤß`); the BRE ingest folds both before matching (`scripts/ingest/bre/bre_annot.py`), the search does not.
 
-**How these numbers are measured** (#318, without it they cannot be rechecked). All figures about **combining** marks (1,339 diaereses, 774 marks inside `<w>`, 752 breves, 22 exotics) are counted on the raw text, without prior Unicode normalization. Exactly **one** number in §A follows a different rule: the **469 lemmatized breve tokens** in the paragraph "Breve instead of diaeresis" above are counted **after NFD**, so precomposed `ŏ`/`ŭ` are included, because that is the set steps 0 and 3 handle together. The same holds for the derived split of 405 across o/u, which lives in [DECISIONS.md, ADR-016](DECISIONS.md) and not here. Measure without NFD and you get 467 and 403 and take the figure for stale; that is exactly what happened in the health check of 2026-07-31. The numbers **136** (breve on other base characters) and **64** (of those, lemmatized, when this was written) are independent of normalization, identical with and without NFD. On 2026-10-07 the same count gives 136 and 65 before and 136 and 94 after #526 point 4, which annotated 29 of the 48 WZB tokens with a breve on `w` or `n` at the verse (Corpus Index 4.2.27, `scripts/ingest/wzb/wzb-breve-wn-526.py`). Recheck them with the same counting code once per variant.
+**How these numbers are measured** (#318, without it they cannot be rechecked). All figures about **combining** marks (1,335 diaereses, 1,376 marks inside `<w>`, 752 breves, 602 Weingrüße superscripts, 22 exotics) are counted on the raw text, without prior Unicode normalization. Exactly **one** number in §A follows a different rule: the **469 lemmatized breve tokens** in the paragraph "Breve instead of diaeresis" above are counted **after NFD**, so precomposed `ŏ`/`ŭ` are included, because that is the set steps 0 and 3 handle together. The same holds for the derived split of 405 across o/u, which lives in [DECISIONS.md, ADR-016](DECISIONS.md) and not here. Measure without NFD and you get 467 and 403 and take the figure for stale; that is exactly what happened in the health check of 2026-07-31. The numbers **136** (breve on other base characters) and **64** (of those, lemmatized, when this was written) are independent of normalization, identical with and without NFD. On 2026-10-07 the same count gives 136 and 65 before and 136 and 94 after #526 point 4, which annotated 29 of the 48 WZB tokens with a breve on `w` or `n` at the verse (Corpus Index 4.2.27, `scripts/ingest/wzb/wzb-breve-wn-526.py`). Recheck them with the same counting code once per variant.
 
 **No gain, but the same bucket:** inside `<w>` there are eight combining macrons (u 3, p 2, d 1, i 1, n 1). Step 0 composes four of them, the three `u` to `ū` and the `i` to `ī`; step 2 resolves both. For `d`, `n` and `p` there is no precomposed form. **They did not become findable through that either: when this was written, none of the eight tokens carried a `@lemmaRef`** (`flūte`, `Dorūmbe`, `cap̄`, `vn̄`), so they belonged in the same backfill bucket as the 289 candidates below, not in a gain column. Since 2026-10-07 six of them carry one, decided at the verse (#526, Corpus Index 4.2.26, `scripts/ingest/wzb/wzb-makron-526.py`); the two `cap̄` stay unannotated because they belong to the Latin chapter rubric.
 
@@ -114,7 +114,7 @@ The comparison helpers exist only on the JS side (`TextNormalizer.matchesNormali
 
 `normalizeMHG` **expands** a diacritic into a digraph (`ä` → `ae`), so that a user who types `baeume` reaches `Bäume`. `foldDiacritics` **collapses** it onto the base letter (`ä` → `a`), so that a user who types `baum` reaches `Bäume`. It ends with a generic decomposition pass, so accents outside the German set fall away too (`malmariee` reaches the genre `Malmariée-Lied`); the explicit rules before it stay, because a digraph or a chosen base letter is not something decomposition can decide. German umlaut alternation puts the umlaut in the inflected form (Baum/Bäume, Wald/Wälder, groß/größer) while the search box gets the stem, and under the expansion the stem is not even a prefix of the target. Both directions are needed and neither replaces the other.
 
-**Where the fold may be used:** the modern German and English descriptors of the authority files. `grep -rn "matchesFolded\|foldDiacritics" playground/js assets/js` is the way to check the list is still complete: `SearchPatterns.multiFieldNormalized` (the concept, genre, name and work explorers), `resolveQuery` in `concept-distribution.js`, `findAlternativeMatch` in `concept-explorer.js`, and `personNameMatches` in `person-explorer.js` (which the person explorer's own `findAlternativeMatch` uses as well). The last two are the ones that are easy to forget, and both were forgotten once. `concept-explorer.js` decides the "auch: ..." hint rather than the hit list, so a folded hit was listed with no explanation of why it matched. `person-explorer.js` does not go through `multiFieldNormalized` at all, while the work explorer does and compares `work.author`: the same 27 author names with an umlaut stand character-for-character in both sets, so `kurenberg` found the works and not the person next to them. **Where it may not:** anything that compares Middle High German attestations. `normalizeMHG` is the contract there, it is parity-tested against Python, and a fold applied to corpus forms would silently widen matches that §C's three-stage lemma resolution deliberately keeps narrow. **The one exception** is the lemma filter of the naming explorer (`naming-explorer.js`, #525): it folds as a second net next to `normalizeMHG`, because the curated external index writes `ë` and `í` (`nëve`, `bíderbe`), which `normalizeMHG` does not know. It is a display filter over that index, not §C lemma resolution over the corpus, so the widening stays local to one table. (A second filter above the lemma dropdown, #643, existed from 2026-11-03 to 2026-11-04 and was removed at the requester's word: typing into the open dropdown already finds the lemma.)
+**Where the fold may be used:** the modern German and English descriptors of the authority files. `grep -rn "matchesFolded\|foldDiacritics" playground/js assets/js` is the way to check the list is still complete: `SearchPatterns.multiFieldNormalized` (the concept, genre, name and work explorers), `resolveQuery` in `concept-distribution.js`, `findAlternativeMatch` in `concept-explorer.js`, and `personNameMatches` in `person-explorer.js` (which the person explorer's own `findAlternativeMatch` uses as well); since 2026-09-23 also the genre suggestions of the corpus search (`buildGenreIndex` and `findGenreSuggestions` in `assets/js/app.js`, #433) and the text filter of the text comparison (`filterTextOptions` in `text-comparison.js`, #435). The two before them, `concept-explorer.js` and `person-explorer.js`, are the ones that are easy to forget, and both were forgotten once. `concept-explorer.js` decides the "auch: ..." hint rather than the hit list, so a folded hit was listed with no explanation of why it matched. `person-explorer.js` does not go through `multiFieldNormalized` at all, while the work explorer does and compares `work.author`: the same 27 author names with an umlaut stand character-for-character in both sets, so `kurenberg` found the works and not the person next to them. **Where it may not:** anything that compares Middle High German attestations. `normalizeMHG` is the contract there, it is parity-tested against Python, and a fold applied to corpus forms would silently widen matches that §C's three-stage lemma resolution deliberately keeps narrow. **The one exception** is the lemma filter of the naming explorer (`naming-explorer.js`, #525): it folds as a second net next to `normalizeMHG`, because the curated external index writes `ë` and `í` (`nëve`, `bíderbe`), which `normalizeMHG` does not know. It is a display filter over that index, not §C lemma resolution over the corpus, so the widening stays local to one table. (A second filter above the lemma dropdown, #643, existed from 2026-11-03 to 2026-11-04 and was removed at the requester's word: typing into the open dropdown already finds the lemma.)
 
 Measured on 2026-09-11 over all five authority sets these call sites touch (567 concepts, 615 genres, 90 names, 584 works, 211 persons). **477 entries carry ä/ö/ü**, counted over exactly the fields the call sites compare and no others: concepts `termDE`/`termEN`/`altDE`/`altEN` (175), genres `termDE`/`termEN` (98), names `termDE`/`termEN` (23), works `title`/`author`/`sigle` (150), persons `preferredName`/`altNames` (31). Capitals count, because the fold lowercases first (Ämter, Ölproduktion and 10 more). Two traps this number has already fallen into, both worth repeating before anyone recounts it: over `termDE`/`termEN`/`title` alone it is 391, and a probe that reads the field names off `items[0]` never sees the alternative terms at all, because the first concept has none. Genres carry 250 `altDE` that no caller reads, so they are correctly outside the count.
 
@@ -135,7 +135,7 @@ Three queries do change which concept `resolveQuery` returns, out of 5,361 deriv
 ### Rules
 
 1. **Only count `<w>` elements with a non-empty `@lemmaRef` attribute**
-2. `<w>` elements without `@lemmaRef` are **skipped** (not counted, not stored). So is `lemmaRef=""`: the XPath `[@lemmaRef]` matches it, but all three counting paths test the attribute *value*, not its presence (`build-corpus-index.py` `if not lemma_ref`, `tei-text-reader.js` `hasLemmaRef`, `ui-helpers.js` `!w.getAttribute('lemmaRef')`, #184). Corpus today: **0** such elements
+2. `<w>` elements without `@lemmaRef` are **skipped** (not counted, not stored). So is `lemmaRef=""`: the XPath `[@lemmaRef]` matches it, but every counting path tests the attribute *value*, not its presence (`build-corpus-index.py` `if not lemma_ref`, `tei-text-reader.js` `hasLemmaRef`, `ui-helpers.js` `!w.getAttribute('lemmaRef')`, #184; `collectPositionTokens` in `kwic-service.js`, which KWIC and the export use, `if (lemmaRef)`). Corpus today: **0** such elements
 3. All other elements (`<pb>`, `<lb>`, `<seg>`, `<hi>`, text nodes, etc.) are **ignored** for counting
 4. Counting starts at **0** for each document
 5. Order = **document order** (depth-first traversal of `<body>`)
@@ -198,6 +198,8 @@ Three further latent drifts of the same class ("0 corpus cases today, armed by t
 3. **Proximity-context enrichment (`playground/js/ui/core/ui-helpers.js`, `enrichFileResults`):** the fourth counting path mapped index positions back onto DOM words without the empty-`<w>` guard from #131 – one empty `<w lemmaRef/>` would shift every context window behind it. Now guarded identically.
 
 All three (plus the consumer rule above) are pinned by `testing/tests/position-parity.spec.js` with the fixture `position-parity-170.tei.xml`.
+
+**The same class, open again since #760 (2026-11-27):** the reader returns `''` for `<note type="transcription">` and `<note type="editorial">` (`extractAndFormatBody`, `case 'note'`), so it neither renders nor counts a `<w>` inside such a note, while Python `extract_word_data` and `collectPositionTokens` in `kwic-service.js` count every `<w>` in `<body>` that has `@lemmaRef` and text as a position, and KWIC also puts a `<w>` without `@lemmaRef` into its context window. Harmless today: 62 such notes in 14 Weingrüße files, 0 `<w>` inside them (2026-11-30, lxml over `tei/`). The fixture covers only `note type="date"`; a lemmatized `<w>` in a transcription note would shift every reader position behind it, exactly like point 1 above. Since 2026-11-30, `check-measured-counts.py` (part D of `count-editorial-notes-and-div-heads.py`) turns red as soon as a `<w>` stands in such a note, naming the file and `xml:id`.
 
 ### Parity note – multi-word lemma units (#425)
 
@@ -370,7 +372,7 @@ Middle High German inflection is suffixal, so a prefix test keeps both useful ca
 
 **On how the bug report came about, because it is easily told wrong:** the search for „böses" shown there carried a **decomposed** umlaut ö (`o` + U+0308 instead of U+00F6). That is why it missed stages 1 and 2 (the variants map holds the key `boeses`, not the decomposed form) and reached stage 3 in the first place, where the substring test turned it into `ês`, `ô`, `sê`, without `bœse`. With a composed ö, stage 2 resolves the same input correctly to `bœse`. So the report had two causes, and both are fixed: the NFC composition in contract A and the prefix rule here.
 
-Measured over 300 variant forms with a known target lemma, drawn with a fixed seed (`scripts/audit/measure-stage3-resolution.py`, stages 1 and 2 bypassed):
+Measured in July 2026 (#224) over 300 variant forms with a known target lemma, drawn with a fixed seed (`scripts/audit/measure-stage3-resolution.py`, stages 1 and 2 bypassed). The sample is drawn from the current variants map of the authority index, and since #673 (2026-11-04) the column "new" also applies the minimum coverage of 0.5, so a rerun gives other numbers: on 2026-11-30 recall 11.0 % → 9.7 %, top-1 1.0 / 8.0 / 8.3 %, median list size 8 → 0, largest list 54 → 24, 4 forms of recall lost. The table and the two paragraphs after it are the state of July:
 
 | Metric | old (substring) | old + new ranking | new (prefix) |
 |--------|----------------:|--------------------:|-------------:|
@@ -405,8 +407,8 @@ User types: **brott**
 ### Variant Dictionary Structure
 
 - Flat map: `{ normalized_variant_form: lemma_id }`, and since Authority Index 1.9.18 a second flat map `variantCandidates: { normalized_variant_form: [lemma_id, ...] }` that exists only for ambiguous forms
-- 234,264 normalized entries (as of 2026-10-10, #460; 256,970 raw forms in variants.xml since 2026-11-08 (#216), deduplicated by normalized form), extracted from `authority-files/variants.xml`; 4,977 of them have more than one candidate and an entry in `variantCandidates` (4,995 forms are claimed by more than one lemma; 18 of those are left with one candidate once the lemmata without a `lexicon.xml` entry are dropped, see below)
-- **Two numbers that have to stay different:** 256,970 is the count of raw forms in `variants.xml`, 234,264 the count of mappings in the runtime dictionary after deduplication. Whoever writes "variants dictionary" means the smaller one. Whoever reads 234,244 is reading the state before #138 (§A, step 0)
+- 234,265 normalized entries (as of 2026-11-27, Authority Index 1.10.0, #147; 256,970 raw forms in variants.xml since 2026-11-08 (#216), deduplicated by normalized form), extracted from `authority-files/variants.xml`; 4,976 of them have more than one candidate and an entry in `variantCandidates` (4,994 forms are claimed by more than one lemma; 18 of those are left with one candidate once the lemmata without a `lexicon.xml` entry are dropped, see below)
+- **Two numbers that have to stay different:** 256,970 is the count of raw forms in `variants.xml`, 234,265 the count of mappings in the runtime dictionary after deduplication. Whoever writes "variants dictionary" means the smaller one. Whoever reads 234,244 is reading the state before #138 (§A, step 0)
 - **Every claiming lemma is kept, ranked by Vorschrift B** (ADR-021, KZW 2026-09-14, built in Authority Index 1.9.18, #378). Until 1.9.17 the first one in document order won, which meant the smaller migration number, and the rest were dropped. Source: `parse_variants()` in `build-authority-index.py`; look the function up by name, line anchors drift
 - **Vorschrift B, counted as follows.** The rank key of a candidate is the number of corpus tokens of **this normalized form** under that lemma: the normalized text of the `<w>`, not the type id, and not the lemma's overall frequency (that is Vorschrift A). `extract-variants.py` writes it as `form/@n` (tokens of the type under the lemma) and the build sums it over all types of the lemma that normalize to the form. Ties go to the smaller lemma number. **Candidates without an entry in `lexicon.xml` are dropped** while the form has a lemma that is in it (dangling references, #115, 24 candidate lists on 2026-10-02): such a candidate can be neither shown nor linked, and with many tokens it would otherwise outrank the real lemma (`halap`, `chana`). A form claimed only by lemmata without an entry keeps the ranking among them. Checked on 2026-10-02 against a direct count over all `<w @lemmaRef>` of the corpus by normalized token text, before that filter: 0 of 4,979 lists differ in order, and the count over tokens with `@corresp` only gives the same figures. The figures of #378 recomputed on that date: 4,979 ambiguous forms (4,972 on 2026-08-31); the first-wins winner is not the most frequent candidate for 2,065 of them under B (2,064), of which 1,330 are reachable because stage 1 does not catch them first (1,328); under A 1,894 and 1,273 (1,893, 1,272). The deviation of 1 to 3 that #378 mentions is this choice of counting unit plus growth since August. Applied to `variants`, the rule re-points 2,063 forms against Authority Index 1.9.17: the 2,065 minus `halap` and `chana`
 - **`variants[form]` is the first candidate**, not a separate rule: a consumer that can hold one id per form keeps working and gets the best-ranked lemma. `variantCandidates[form][0] === variants[form]` for every key; `scripts/audit/check-variants-flips.py` checks it
@@ -431,7 +433,7 @@ hand-written character map. On the first measurement (2026-08-07, 43,879 entries
 477/993) a shorter map yielded 475/988, and that is how the wrong pair got into the
 first draft of this section. The step from 477/993 to 476/991 is #228: it deleted
 `lemma_64413`, and the group `erklaeren` is left with `lemma_14608` alone. The step from
-476/991 back to 477/993 is #216 (2026-11-08, 43,712 entries): the proper-name lemma
+476/991 back to 477/993 is #216 (2026-11-08, 43,712 entries, not today's count): the proper-name lemma
 `lemma_79830` (*Minne*) joins `lemma_4130` in the group `minne`; the raw count stays 102/216,
 because the two differ in case.
 
@@ -528,16 +530,16 @@ dedup(rawResults):
     // Each text appears ONCE with total matchCount and all lemmaIds
 ```
 
-**Worked example** – user searches "brot":
+**Worked example** – user searches "minne" (counts from Corpus Index 4.3.0, 2026-11-30):
 
-1. Resolution: Stage 1 finds `lemma_879` ("brôt") AND `lemma_12345` ("brot", different entry)
-2. `SearchEngine.searchLemma()` returns:
-   - `{textId: "ABG", lemmaId: "lemma_879", matchCount: 3}`
-   - `{textId: "ABG", lemmaId: "lemma_12345", matchCount: 1}`
-   - `{textId: "DES2", lemmaId: "lemma_879", matchCount: 5}`
+1. Resolution: Stage 1 finds `lemma_4130` (*minne*, NOM) AND `lemma_79830` (*Minne*, NAM, Frau Minne since #216); both normalize to `minne`
+2. `SearchEngine.searchLemma()` returns, among others:
+   - `{textId: "IW", lemmaId: "lemma_4130", matchCount: 36}`
+   - `{textId: "IW", lemmaId: "lemma_79830", matchCount: 7}`
+   - `{textId: "ABG", lemmaId: "lemma_4130", matchCount: 10}`
 3. After dedup:
-   - `{textId: "ABG", matchCount: 4, lemmaIds: ["lemma_879", "lemma_12345"]}`
-   - `{textId: "DES2", matchCount: 5, lemmaIds: ["lemma_879"]}`
+   - `{textId: "IW", matchCount: 43, lemmaIds: ["lemma_4130", "lemma_79830"]}`
+   - `{textId: "ABG", matchCount: 10, lemmaIds: ["lemma_4130"]}`
 4. Both lemmata get distinct highlight colors in reading view
 
 ### C.2.2 Playground: Proximity Window Selection and Context Dedup
@@ -584,7 +586,7 @@ function findCoveringWindow(firstPos, otherPositionLists, maxDistance):
 
 **Why the search over window starts, not just a range check.** Until 2026-07-29 each further lemma was tested against `firstPos` alone (`positions.find(p => abs(p - firstPos) <= maxDistance)`), so B at anchor−5 and C at anchor+5 both passed at `maxDistance` 5 although they sit 10 apart; `actualDistance` then reported the 10 correctly in the very same result object. Adding a span check on top of the old selection would not fix it, because `find()` returns the FIRST position in anchor range, not the most useful one. With B = {90, 110}, C = {109}, `firstPos` = 100 and `maxDistance` = 10 that selection yields B = 90, span 19, and the hit would be dropped although B = 110 with C = 109 spans exactly 10. Iterating the possible window starts also keeps the reported distance minimal.
 
-**Step 2 – context dedup.** Overlapping context windows in the same file collapse to the one with the SHORTEST distance.
+**Step 2 – context dedup.** Overlapping context windows in the same file collapse to the one with the SHORTEST distance. The code does this inline at the end of `searchProximityUsingEnhancedIndex`; the function name below is the pseudocode's, not one in the code.
 
 ```
 function deduplicateProximityResults(rawMatches):
@@ -614,7 +616,7 @@ function deduplicateProximityResults(rawMatches):
 
 ### C.2.3 Playground: Document-Level Aggregation
 
-Source: `playground/js/data/tei-manager.js` (document search function)
+Source: `playground/js/data/tei-manager.js` (`searchDocumentUsingEnhancedIndex`; the pseudocode name `searchDocumentLevel` is not in the code)
 
 **Trigger:** Multi-lemma document search (find texts containing ALL searched lemmata).
 
@@ -626,8 +628,8 @@ function searchDocumentLevel(lemmaIds, corpusData):
     includedTexts = corpusData.includedTexts or empty set
 
     for each text in corpusData.texts:
-        // Honours the playground's text selection, unlike the analysis tools
-        // in section H (see the scope note there)
+        // Honours the playground's text selection, like H.4 and H.5 and
+        // unlike H.1 to H.3 (see the scope note in section H)
         if text.id not in includedTexts: continue
 
         // Require ALL lemmata present (intersection, not union). Each id is
@@ -893,6 +895,7 @@ When a `<w>` carries a `@lemmaRef` / `@ana` / `@corresp` that does not exist in 
 - **Default:** the corpus annotation wins. The authority must gain the missing entry (lemma stub from form + `@pos`; variant via `extract-variants.py`).
 - **Exception:** an obvious corpus typo (reference to a never-existing ID, single occurrence, a neighboring ID exists with the right form) is fixed in the corpus instead.
 - `lexicon.xml` is never the master for the question "does this lemma exist?" – the corpus is.
+- **`sense/@ana` follows the corpus the same way (#753):** every type that a `<w>` pointing at the sense via `@ana` carries in `@corresp` is in that sense's list, and `extract-variants.py --apply` keeps it so. The reverse does not hold: a type in the list that no token attests stays, because it may be wanted for later ingests.
 
 ### F.2 Sense Meanings Are Curatorial
 
@@ -933,7 +936,7 @@ The older route through `etree.parse(remove_blank_text=True)` plus `tree.write(p
 
 **Two rules in the comparison, and both are exceptions to byte equality:**
 
-- `@xml:id` is never compared and never written. `works.xml` assigns it uniquely across the whole file and appends a suffix on collision (`HZ_HZ_HZ`); a header assigns it per file. In HZ and LUU the suffixes of the two blocks are swapped relative to `works.xml`, with no difference in content.
+- `@xml:id` is never compared and never written. `works.xml` assigns it uniquely across the whole file and appends a suffix on collision (`HZ_HZ_HZ`); a header assigns it per file. Where a sigle has two blocks, their suffixes can be swapped relative to `works.xml`, with no difference in content, when the order of the blocks changes. Since the sync of 2026-11-27 (#649) `enhance_works_with_zotero.py` sorts the items by Zotero item key before it builds them (API and `--offline` alike), so the order of the blocks per work and their suffixes are stable across runs. The key is unique and never changes; `dateModified` or `title` would flip on every edit in Zotero. The Zotero web API has no sort by key (its `sort` values per https://www.zotero.org/support/dev/web_api/v3/basics are dateAdded, dateModified, title, creator and further fields, default dateModified, read 2026-11-27).
 - A local pointer `#x` in `works.xml` corresponds to `works.xml#x` in the header, because from inside `tei/` a bare `#x` would dangle. This rule hangs on a single case today: the `<ref>` in the FR3 `biblStruct` (the supplement pointing at FR1), the only `<ref>` in `works.xml`.
 
 A `biblStruct` without `@corresp` has no Zotero item and is outside the chain. That is WZB: `works.xml` and the header each carry a hand-written `biblStruct`, and they differ in content. Neither side is checked or written. A header block **with** a Zotero `@corresp` that `works.xml` does not carry for the work is red: that is an edition removed from `works.xml`.
@@ -945,7 +948,7 @@ A `biblStruct` without `@corresp` has no Zotero item and is outside the chain. T
 - **FLG** is assigned by Zotero key, not by call number (KZW, 2026-10-12, #486). Zotero carries `FLG` as call number on `MLJUUSLC` (Harsch, the digital source), but the edition in `works.xml` is Neumann/Vollmann-Profe, which Zotero holds as `ATWPNQPS` (call number `FLG1`, also in use for FLG1). The script reads `ATWPNQPS` for FLG, never `MLJUUSLC` as an edition, and aborts if the item is missing. FLG and FLG1 differ in the extent of the text (Books 1 to 2 against Books 3 to 7, KZW, 2026-10-20, #486), which Zotero does not know: its title "Text: Buch 1-7" describes the whole text volume, not the part in the corpus. Since 2026-10-18 the Zotero item `ATWPNQPS` itself carries the text volume of 1990 with Gisela Vollmann-Profe (Artemis, München). `BESTAND_BEHALTEN` therefore keeps the `analytic` (title with the extent) of both entries from `works.xml`: this is information that does not come from Zotero. Both also keep their `note`, for different reasons: FLG because Zotero does not carry Bd. II, FLG1 because the Zotero child note carries the same statement only with deviating typography ("Bd. I:Text", no final full stop) and `works.xml` holds KZW's wording of 2026-10-20. Once the child note is corrected in Zotero, FLG1 can give up its `note` entry.
 - **FR3** keeps `analytic` and `note` permanently. Since 2026-10-18 the Zotero item `MVWV5QYG` carries the data of the supplement volume of 2000 (#236; KZW 2026-10-16), but Zotero has no place for the reference to FR1 (`analytic/ref type="supplement"`), for the collaborators (Riebe, Fasbender) or for the sentence on part 2 in the `note`. The series number is coded `series_number`, not `volume`: that is the normal coding of the sync.
 
-**What F.4 says about the five files** (AK, FR3, HZ, LUU, WZB) is explained here: AK is the text-specific addition, FR3 the pointer rule, HZ and LUU the `@xml:id` suffixes, WZB the entry without a Zotero item. None of them is drift.
+**What F.4 says about the five files** (AK, FR3, HZ, LUU, WZB, measured 2026-09-07) is explained here: AK is the text-specific addition, FR3 the pointer rule, HZ and LUU the `@xml:id` suffixes (measured 2026-09-07; since the key sort of 2026-11-27 the order of the blocks is stable), WZB the entry without a Zotero item. None of them is drift.
 
 ### F.5 Name Forms: the Historical Form Leads, the Modernized One Stays as an Alternative
 
@@ -1029,7 +1032,7 @@ Same committed index state → byte-identical `api/` output (no timestamps, no r
 
 **Why this section exists:** §A to §C cover the search chain, which is where wrong behavior is *visible*. Analysis output is different: a keyness value computed against the wrong reference corpus looks exactly like one computed against the right one. The rebuild test ("could I delete every `.js`/`.py` and reconstruct it from the docs?") failed for these four, while it passed for search, build pipeline and reader.
 
-**Scope note that applies to all four:** none of them reads the corpus-search text selection. The main-site checkbox selection (`corpusData.includedTexts`) filters *search results*; every tool here works on the full corpus index and defines its own scope. This is intentional and is the single most misreadable property of the whole section.
+**Scope note, the single most misreadable property of the whole section:** the main-site checkbox selection filters *search results* and nothing here. Keyness (H.1) always counts against every text in the corpus index, the hapax list (H.2) is corpus-wide by definition, and the rhyme dictionary (H.3) is corpus-wide with a text filter of its own. Since #204 (2026-09-15) the verse-ending profile (H.4) and the tools of H.5 work on the **playground's** text selection instead (`selectedTextsThunk` in `playground/js/playground-main.js`, as against `corpusTextsThunk` for text comparison, hapax and rhyme).
 
 ### H.1 Keyness (signed log-likelihood, #114)
 
@@ -1102,7 +1105,7 @@ Both verse tools read `text.lineEnds[]` from the corpus index. Its definition is
 
 ### H.3 Rhyme dictionary (#106)
 
-Source: `playground/js/ui/tei/rhyme-dictionary.js`. Scope: full corpus, optionally narrowed by a free-text filter. All three fields are lowercased before comparison: sigle must match exactly, title and author match as substrings.
+Source: `playground/js/ui/tei/rhyme-dictionary.js`. Scope: full corpus, optionally narrowed by a free-text filter. All three fields are lowercased before comparison. An exact sigle match wins and excludes everything else (#204); otherwise title and author match as substrings, the author over every attribution of the work (`authorLineOfText`, #452). Function: `filterTexts`.
 
 ```
 for each text with non-empty lineEnds[] and words[] and containing targetId:
@@ -1128,7 +1131,7 @@ rhymesWith(a, b):
 
 ### H.4 Verse-ending profile and "Reim-Druck" (#106 points 2 and 3)
 
-Source: `playground/js/ui/tei/verse-ending-profile.js`. Scope: verse texts only (`lineEnds[]` non-empty), then all of them, or one author, or one text.
+Source: `playground/js/ui/tei/verse-ending-profile.js`. Scope: the verse texts (`lineEnds[]` non-empty) of the playground's text selection (#204), then all of them, or one author, or one text.
 
 ```
 verseCount  = sum(len(text.lineEnds) for text in scope)

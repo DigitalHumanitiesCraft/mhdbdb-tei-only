@@ -26,8 +26,10 @@ Aufruf:
   python -P -E scripts/ingest/bre/02-convert-wiki-to-mhdbdb.py --zeuge alle --datum 2026-11-17
 
 Ohne --trocken schreibt "alle" nur die Zeugen, deren Segmentierung nicht offen ist
-(bre_common.SEGMENTIERUNG_OFFEN: B2, d4, d6). Von D entfaellt Teil B (17. Jh.,
-bre_common.TEIL_AUSGESCHLOSSEN).
+(bre_common.SEGMENTIERUNG_OFFEN, seit 2026-11-26 leer). Von D entfaellt Teil B (17. Jh.,
+bre_common.TEIL_AUSGESCHLOSSEN). In d6 sind drei Klammertexte in den Weinsegen Edles Abkuelen
+eingearbeitet (bre_common.EINGEARBEITET), B2 traegt am Fehlansatz eine Notiz
+(bre_common.ANSATZ_NOTIZ).
 """
 import argparse
 import collections
@@ -395,6 +397,23 @@ def segmentiere(items, lex, rows, sigle):
         texte.append({"row": r, "start": s, "heads": heads, "grenze": b})
     if not texte:
         raise bc.HarterFehler("kein Text in segmentierung.tsv fuer diesen Zeugen")
+    # Eingearbeitete Texte (bre_common.EINGEARBEITET): kein eigener Abschnitt, sie gehoeren zum
+    # unmittelbar vorangehenden eigenen Text, und der muss der genannte Zieltext sein
+    letzter_eigener = None
+    for t in texte:
+        titel = bh.norm_titel(t["row"]["text_titel"])
+        ziel = bh.eingearbeitet_in(sigle, titel)
+        t["eingearbeitet"] = ziel
+        if ziel is None:
+            letzter_eigener = titel
+        elif letzter_eigener != ziel:
+            raise bc.HarterFehler(f"{sigle}: {titel!r} soll in {ziel!r} eingearbeitet sein, der "
+                                  f"vorangehende eigene Text ist aber {letzter_eigener!r}")
+    nicht_gefunden = set(bc.EINGEARBEITET.get(sigle, {})) - {bh.norm_titel(t["row"]["text_titel"])
+                                                             for t in texte}
+    if nicht_gefunden:
+        raise bc.HarterFehler(f"{sigle}: bre_common.EINGEARBEITET nennt Texte, die es in der "
+                              f"Segmentierung nicht gibt: {sorted(nicht_gefunden)}")
     # Vorspann: Zeilen vor dem ersten Textanfang muessen der ausdruecklichen Tabelle entsprechen
     vor = [i for i in verse if i < texte[0]["grenze"]]
     ist = [cmp_[i] for i in vor]
@@ -778,9 +797,12 @@ def baue_tei(sigle, signatur, seite, items, lex, texte, stat, vorspann=None, dat
         stat["ohne_folio"] = True
     grenzen = [t["grenze"] for t in texte] + [len(items)]
     erwartet_zeilen = []  # (Quellzeile, erwartete Zeichen)
+    schluss = bc.SCHLUSS.get(sigle)  # (Vergleichstext der ersten Schlusszeile, Notiz) oder None
+    schluss_gesetzt = []
 
-    def emit(div, indices, heads):
-        vnr = 0
+    def emit(div, indices, heads, vnr=0):
+        """Schreibt die Zeilen in div; vnr = letzte vergebene <l>/@n (bei eingearbeiteten Texten
+        laeuft die Zaehlung im Zieltext weiter). -> letzte vergebene <l>/@n."""
         for i in indices:
             it = items[i]
             if it["kind"] == "part":
@@ -793,6 +815,11 @@ def baue_tei(sigle, signatur, seite, items, lex, texte, stat, vorspann=None, dat
                 stat["pb"] += 1
                 continue
             toks, meta = lex[i]
+            if schluss and not schluss_gesetzt and re.sub(
+                    r"\s+", " ", RE_REFPLATZ.sub("", bw.vergleichstext(it["raw"]))).strip() == schluss[0]:
+                # Text am Ende des Zeugen (bre_common.SCHLUSS): die Notiz grenzt ihn ab
+                E(div, "note", type="editorial").text = schluss[1]
+                schluss_gesetzt.append(i)
             if i in heads:
                 el = E(div, "head")
                 stat["head"] += 1
@@ -803,6 +830,7 @@ def baue_tei(sigle, signatur, seite, items, lex, texte, stat, vorspann=None, dat
             containers.add(id(el))
             ws = baue_zeile(el, toks, meta, zust, stat, containers, f"Zeile {it['lines'][0]}")
             erwartet_zeilen.append((it["lines"][0], "".join(ws), it["raw"]))
+        return vnr
 
     n_abschnitt = 0
     vor_indices = range(0, grenzen[0])
@@ -830,6 +858,7 @@ def baue_tei(sigle, signatur, seite, items, lex, texte, stat, vorspann=None, dat
     if any(items[i]["kind"] == "part" for i in vor_indices):
         raise QuellFehler("Teil-Marker (===...===) im Vorspann: nicht vorgesehen")
     elter = aussen  # aeusseres <div> der Reihe, oder das <div n="A"> des laufenden Teils
+    div, vnr = None, 0
     for k, t in enumerate(texte):
         r = t["row"]
         region = range(grenzen[k], grenzen[k + 1])
@@ -841,6 +870,16 @@ def baue_tei(sigle, signatur, seite, items, lex, texte, stat, vorspann=None, dat
                 break
         if any(items[i]["kind"] == "part" and i not in fuehrend for i in region):
             raise QuellFehler("Teil-Marker (===...===) mitten in einem Text")
+        if t["eingearbeitet"]:
+            # kein eigener Abschnitt: die Zeilen stehen im <div> des Zieltexts (segmentiere hat
+            # geprueft, dass das der vorangehende eigene Text ist), der Anfang ist markiert
+            if fuehrend:
+                raise QuellFehler("Teil-Marker (===...===) vor einem eingearbeiteten Text")
+            n = E(div, "note", type="editorial")
+            n.text = bc.EINGEARBEITET_NOTIZ.format(text=bh.norm_titel(r["text_titel"]),
+                                                    ziel=t["eingearbeitet"])
+            vnr = emit(div, region, set(t["heads"]), vnr)
+            continue
         if fuehrend:
             label = re.sub(r"^Teil\s+", "", items[fuehrend[-1]]["label"]).rstrip(":").strip()
             if not re.fullmatch(r"\w+", label):
@@ -852,7 +891,13 @@ def baue_tei(sigle, signatur, seite, items, lex, texte, stat, vorspann=None, dat
             f" Text {n_abschnitt}: {r['text_titel']} ({r['signatur_label']}, {r['blatt']}) "))
         div = E(elter, "div", type="section", n=str(n_abschnitt))
         containers.add(id(div))
-        emit(div, range(grenzen[k], grenzen[k + 1]), set(t["heads"]))
+        ansatz = bc.ANSATZ_NOTIZ.get((r["editionssigle"], r["signatur_label"]))
+        if ansatz:
+            n = E(div, "note", type="editorial")
+            n.text = ansatz.format(text=bh.norm_titel(r["text_titel"]))
+        vnr = emit(div, region, set(t["heads"]))
+    if schluss and len(schluss_gesetzt) != 1:
+        raise QuellFehler(f"bre_common.SCHLUSS: Zeile {schluss[0]!r} nicht gefunden (Notiz nicht gesetzt)")
     if ausschluss:
         aussen.append(etree.Comment(f" {ausschluss} "))
     return tei, containers, erwartet_zeilen
@@ -944,7 +989,27 @@ def runde(text_zeichen):
     return re.sub(r"[\s\\/|()<>]", "", text_zeichen)
 
 
-def konvertiere(sigle, trocken, ausgabe_dir, datum):
+def ziel_pfad(sigle, ausgabe_dir):
+    return ausgabe_dir / f"{bc.ZEUGEN[sigle][1]}.tei.xml"
+
+
+def sperre_ueberschreiben(sigle, ausgabe_dir, trocken, ueberschreiben):
+    """Harter Fehler, wenn die Zieldatei schon existiert (Entscheidung 25.11.2026): sie traegt die
+    Annotation der Phasen 1 bis 3 und die Normdaten aus 23, die der Rohlauf von 02 verwirft."""
+    pfad = ziel_pfad(sigle, ausgabe_dir)
+    if trocken or ueberschreiben or not pfad.exists():
+        return
+    raise bc.HarterFehler(
+        f"{pfad} existiert schon und wuerde durch die rohe Konversion ersetzt. Verloren gingen die "
+        f"Annotation der Phasen 1 bis 3 (@lemmaRef, @pos, @ana, @corresp aus den Skripten 10 bis 18) "
+        f"und die Normdaten im Header aus 23-normdaten.py. Mit --ueberschreiben ist das gewollt; "
+        f"zurueck zuerst mit git restore \"{pfad}\" (die Zeugen in ingest/bre/ sind committet), sonst ueber die "
+        f"Entscheidungen in ingest/bre/phaseN/*.tsv: 10, 13, 14, 15 --phase pos, 16, "
+        f"15 --phase sense, 18 und 23 neu fahren (Reihenfolge wie in der README). "
+        f"Ohne Schreiben pruefen: --trocken")
+
+
+def konvertiere(sigle, trocken, ausgabe_dir, datum, ueberschreiben=False):
     name, mhdbdb = bc.ZEUGEN[sigle]
     titel = bc.transkriptions_titel(sigle)
     seite = bc.lade_seite(titel)
@@ -963,7 +1028,7 @@ def konvertiere(sigle, trocken, ausgabe_dir, datum):
     # Abgleich mit der Hauptseite (Werkzuordnung massgeblich, #147): jede nicht geprueft
     # erklaerte Abweichung ist ein harter Fehler (bre_common.ABWEICHUNG_ERKLAERT)
     haupt_seite, haupt = bh.lade_hauptseite()
-    unsere = [t["row"]["text_titel"] for t in texte]
+    unsere = [t["row"]["text_titel"] for t in texte if not t["eingearbeitet"]]
     if vorspann and vorspann.get("werk"):
         unsere = [vorspann["werk"]] + unsere
     abw = bh.abgleich(sigle, haupt[sigle], unsere, None)
@@ -978,7 +1043,8 @@ def konvertiere(sigle, trocken, ausgabe_dir, datum):
     # Ausgeschlossener Teil (Epoche, bre_common.TEIL_AUSGESCHLOSSEN): erst nach Segmentierung und
     # Abgleich, die beide den ganzen Zeugen sehen
     items, texte, raus, ausschluss = schneide_teil_ab(sigle, items, texte, info)
-    n_rows = len(rows) - len(raus)
+    n_eing = sum(1 for t in texte if t["eingearbeitet"])
+    n_rows = len(rows) - len(raus) - n_eing
 
     stat = {"w": 0, "l": 0, "head": 0, "pb": 0, "pb_im_wort": 0, "note": 0,
             "el": collections.Counter(), "span_dupliziert": collections.Counter()}
@@ -996,7 +1062,8 @@ def konvertiere(sigle, trocken, ausgabe_dir, datum):
                         f"!= {info['stuecke']} Quellzeilen")
     if n_div != n_rows + n_vor_text:
         probleme.append(f"Texte: {n_div} <div> != {len(rows)} Zeilen in segmentierung.tsv "
-                        f"- {len(raus)} ausgeschlossen + {n_vor_text} Vorspann-Text")
+                        f"- {len(raus)} ausgeschlossen - {n_eing} eingearbeitet "
+                        f"+ {n_vor_text} Vorspann-Text")
     if n_w != stat["w"]:
         probleme.append(f"Woerter: {n_w} <w> im Baum != {stat['w']} gebaut")
     ids = tei.xpath("//t:w/@xml:id", namespaces={"t": TEI_NS})
@@ -1030,6 +1097,7 @@ def konvertiere(sigle, trocken, ausgabe_dir, datum):
     if not trocken and sigle in bc.SEGMENTIERUNG_OFFEN:
         raise bc.HarterFehler(f"Segmentierung offen ({bc.SEGMENTIERUNG_OFFEN[sigle]}): wird nicht "
                               f"geschrieben, nur --trocken (bre_common.SEGMENTIERUNG_OFFEN)")
+    sperre_ueberschreiben(sigle, ausgabe_dir, trocken, ueberschreiben)
     if not trocken and not probleme:
         pi1 = etree.ProcessingInstruction(
             "xml-model", 'href="../schema/mhdbdb.rng" type="application/xml" '
@@ -1044,7 +1112,8 @@ def konvertiere(sigle, trocken, ausgabe_dir, datum):
     print(f"== {sigle} ({name}) -> {mhdbdb}  [Seite {titel!r}, rev {seite['revid']}]")
     print(f"Datum im Header: {datum}")
     print(f"Texte: {len(texte)} (von {len(rows)} in segmentierung.tsv"
-          + (f", {len(raus)} im ausgeschlossenen Teil" if raus else "") + ")"
+          + (f", {len(raus)} im ausgeschlossenen Teil" if raus else "")
+          + (f", {n_eing} eingearbeitet" if n_eing else "") + ")"
           + (f" + {n_vor_text} Vorspann-Text" if n_vor_text else ""))
     if ausschluss:
         print(f"Ausgeschlossen: {ausschluss} ({len(raus)} Texte: "
@@ -1098,7 +1167,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--zeuge", required=True, help="Editionssigle (z.B. B, d3) oder 'alle'")
     ap.add_argument("--trocken", action="store_true", help="nichts schreiben")
-    ap.add_argument("--ausgabe-dir", type=Path, default=bc.INGEST_DIR)
+    ap.add_argument("--ueberschreiben", action="store_true",
+                    help="eine vorhandene Zieldatei ersetzen (verwirft Annotation und Normdaten)")
+    ap.add_argument("--ausgabe-dir", type=Path, default=bc.TEI_DIR)
     ap.add_argument("--datum", default=datetime.date.today().isoformat(),
                     help="Datum fuer revisionDesc, JJJJ-MM-TT (Vorgabe: heute)")
     a = ap.parse_args()
@@ -1107,13 +1178,36 @@ def main():
     except ValueError:
         ap.error(f"--datum {a.datum!r} ist kein JJJJ-MM-TT")
     zeugen = list(bc.ZEUGEN) if a.zeuge == "alle" else [a.zeuge]
+    if a.zeuge != "alle" and a.zeuge not in bc.ZEUGEN:
+        ap.error(f"--zeuge {a.zeuge!r} ist keine Editionssigle")
+    # Sperre vor dem ersten Schreiben ueber alle Ziele, damit nicht die Haelfte geschrieben ist
+    gesperrt = []
+    geprueft = 0
+    uebersprungen = []
+    for z in zeugen:
+        if a.zeuge == "alle" and not a.trocken and z in bc.SEGMENTIERUNG_OFFEN:
+            uebersprungen.append(z)
+            continue
+        geprueft += 1
+        try:
+            sperre_ueberschreiben(z, a.ausgabe_dir, a.trocken, a.ueberschreiben)
+        except bc.HarterFehler as e:
+            gesperrt.append((z, e))
+    if gesperrt:
+        for z, e in gesperrt:
+            print(f"FEHLER ({z}): {e}", file=sys.stderr)
+        print(f"== {len(gesperrt)} von {geprueft} geprueften Zielen existieren schon "
+              f"({', '.join(z for z, _ in gesperrt)}): nichts geschrieben", file=sys.stderr)
+        if uebersprungen:
+            print(f"== nicht geprueft, Segmentierung offen: {', '.join(uebersprungen)}", file=sys.stderr)
+        return 1
     rc = 0
     for z in zeugen:
         if a.zeuge == "alle" and not a.trocken and z in bc.SEGMENTIERUNG_OFFEN:
             print(f"== {z}: uebersprungen, Segmentierung offen ({bc.SEGMENTIERUNG_OFFEN[z]})")
             continue
         try:
-            konvertiere(z, a.trocken, a.ausgabe_dir, a.datum)
+            konvertiere(z, a.trocken, a.ausgabe_dir, a.datum, a.ueberschreiben)
         except bc.HarterFehler as e:
             print(f"FEHLER ({z}): {e}", file=sys.stderr)
             print(f"== {z}: HARTER FEHLER, siehe oben/stderr")

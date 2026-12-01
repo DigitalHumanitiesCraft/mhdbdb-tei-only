@@ -53,7 +53,6 @@ BRE_CGM713_191v_10_2	ein		abstain		llm:claude-sonnet-5-5	Satzbau unklar, Funktio
 BRE_CGM713_191v_11_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
 BRE_CGM713_191v_1_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zu Substantiv	split
 BRE_CGM713_191v_2_4	gute	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
-BRE_CGM713_191v_6_8	parr	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Bahre	instance
 BRE_CGM713_191v_9_7	vechten	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach wil	instance
 BRE_CGM713_192r_1_7	zu		abstain		llm:claude-sonnet-5-5	Verbpartikel in hinzukommen, kein Kandidat passt	split
 BRE_CGM713_192r_2_4	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ, lieber = lieber trinken	split
@@ -137,6 +136,7 @@ BRE_COD13711_22v_9_2	zü		abstain		llm:claude-sonnet-5-5	Gradadverb zu viel, kei
 BRE_COD13711_22v_9_3	vil	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Mengenangabe nach zu, adverbial gebraucht	split
 BRE_COD13711_23r_12_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivpronomen als Objekt von entbehren	split
 BRE_COD13711_23r_13_1	würd	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Futur mit Infinitiv, kein Partizip II	instance
+BRE_COD13711_23r_14_2	hellt	VRB	instance-llm	medium	llm:claude-sonnet-5-5	finites Verb halten	instance
 BRE_COD13711_23r_14_5	stett	ADV	instance-llm	medium	llm:claude-sonnet-5-5	bestimmt das Verb halten näher (beständig)	instance
 BRE_COD13711_23r_1_1	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
 BRE_COD13711_23r_3_7	süchen	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach will	instance
@@ -306,6 +306,7 @@ BRE_D1_2v_31_6	kulen		abstain		llm:claude-sonnet-5-5	Verb kühlen, kein Kandidat
 BRE_D1_2v_6_5	zu		abstain		llm:claude-sonnet-5-5	Verbpartikel in dazureien, kein Kandidat passt	split
 BRE_D1_2v_9_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
 BRE_D1_3r_10_4	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	verstärkt den Komparativ weher	split
+BRE_D1_3r_12_5	frolicher	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Bestimmt das Verb gepar näher	instance
 BRE_D1_3r_17_2	ein		abstain		llm:claude-sonnet-5-5	Satzbau unklar, Funktion von ein nicht bestimmbar	split
 BRE_D1_3r_18_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
 BRE_D1_3r_19_1	niemant	PRO	instance-llm	high	llm:claude-sonnet-5-5	Indefinitpronomen als Subjekt	instance
@@ -327,7 +328,7 @@ BRE_D1_3r_29_1	weln	VEM	instance-llm	medium	llm:claude-sonnet-5-5	Modalverb woll
 BRE_D1_3r_2_4	nach	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit frauen	split
 BRE_D1_3r_30_5	aller	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Steigerungspartikel vor Superlativ	split
 BRE_D1_3r_30_7	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in Anrede mit Adjektiv	split
-BRE_D1_3r_3_3	untter		abstain		llm:claude-sonnet-5-5	Präposition unter, nicht unter Kandidaten	instance
+BRE_D1_3r_3_3	untter	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition vor Nominalgruppe	instance
 BRE_D1_3r_7_6	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
 BRE_D1_3v_10_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Zeitangabe	split
 BRE_D1_3v_11_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
@@ -359,7 +360,6 @@ BRE_D1_4r_15_6	leben	VRB	instance-llm	high	llm:claude-sonnet-5-5	Verb im Relativ
 BRE_D1_4r_18_4	pand	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv im Aufzählungsglied Pfand und Mist	split
 BRE_D1_4r_19_6	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
 BRE_D1_4r_21_4	muͤgst	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv geraten	instance
-BRE_D1_4r_22_2	weck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Wecken als Gebäck	split
 BRE_D1_4r_23_4	ein		abstain		llm:claude-sonnet-5-5	Teil von einander, kein Kandidat passt	split
 BRE_D1_4r_24_4	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	verstärkt den Komparativ	split
 BRE_D1_4r_26_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition in zu gast laden	split
@@ -367,7 +367,6 @@ BRE_D1_4r_26_5	hab	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Par
 BRE_D1_4r_27_5	wirstu	VEX	instance-llm	high	llm:claude-sonnet-5-5	Passiv-Hilfsverb mit Partizip	instance
 BRE_D1_4r_27_6	ein		abstain		llm:claude-sonnet-5-5	[verworfen: ADV ist kein Kandidat] Verbpartikel in eingelassen	split
 BRE_D1_4r_29_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zu Substantiv	split
-BRE_D1_4r_30_6	stel	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb stellen	instance
 BRE_D1_4r_32_0	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_D1_4r_7_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
 BRE_D1_4r_9_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zu Substantiv	split
@@ -394,7 +393,7 @@ BRE_D1_5r_23_2	aller	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Allquantor vor 
 BRE_D1_5r_24_0	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
 BRE_D1_5r_24_2	weln	VEM	instance-llm	medium	llm:claude-sonnet-5-5	Modalverb wollen mit Infinitiv	instance
 BRE_D1_5r_26_4	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	verstärkt den Komparativ	split
-BRE_D1_5r_31_5	fulst		abstain		llm:claude-sonnet-5-5	finite Verbform füllen, Kandidaten passen nicht	instance
+BRE_D1_5r_31_5	fulst	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb füllen	instance
 BRE_D1_5r_32_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv kraft	split
 BRE_D1_5r_32_4	auß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in auß kosen	split
 BRE_D1_5r_3_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
@@ -446,7 +445,7 @@ BRE_D1_6v_10_6	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Arti
 BRE_D1_6v_12_3	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Teil von damit, Pronominaladverb	split
 BRE_D1_6v_13_6	gersten	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Bestimmungswort im Kompositum	instance
 BRE_D1_6v_15_5	lig	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb liegen	instance
-BRE_D1_6v_16_3	untter		abstain		llm:claude-sonnet-5-5	attributives unter, nicht unter Kandidaten	instance
+BRE_D1_6v_16_3	untter	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	attributiv das untere Loch	instance
 BRE_D1_6v_16_6	zu		abstain		llm:claude-sonnet-5-5	Verbpartikel bei bleiben (verschlossen), kein Kandidat passt	split
 BRE_D1_6v_18_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
 BRE_D1_6v_20_0	untz	CNJ	instance-llm	high	llm:claude-sonnet-5-5	Konjunktion bis	instance
@@ -476,6 +475,7 @@ BRE_D1_7r_23_5	dein	PRO	instance-llm	medium	llm:claude-sonnet-5-5	Genitivpronome
 BRE_D1_7r_23_6	minder	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv nach Possessiv, dein Rest	instance
 BRE_D1_7r_24_3	ein		abstain		llm:claude-sonnet-5-5	vermutlich Verbpartikel, Kontext unklar	split
 BRE_D1_7r_24_5	sech	VRB	instance-llm	medium	llm:claude-sonnet-5-5	finites Verb sehen	instance
+BRE_D1_7r_25_2	meß	NOM	instance-llm	high	llm:claude-sonnet-5-5	Maß als Substantiv	instance
 BRE_D1_7r_25_6	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz ohne Partizip	split
 BRE_D1_7r_26_3	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel her ein, kein Kandidat	split
 BRE_D1_7r_27_5	aller	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Steigerungspartikel vor Superlativ	split
@@ -647,6 +647,7 @@ BRE_D2_0_344_3	gleich	ADV	instance-llm	medium	llm:claude-sonnet-5-5	bestimmt Sat
 BRE_D2_0_346_5	dein	PRO	instance-llm	medium	llm:claude-sonnet-5-5	Genitiv des Pronomens bei minder	split
 BRE_D2_0_346_6	minder	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv nach Possessiv, dein Rest	instance
 BRE_D2_0_347_3	ain	NUM	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
+BRE_D2_0_348_2	meß	NOM	instance-llm	high	llm:claude-sonnet-5-5	Maß als Substantiv	instance
 BRE_D2_0_348_6	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz ohne Partizip	split
 BRE_D2_0_351_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivobjekt zu sich abtun	split
 BRE_D2_0_352_1	trunck	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Verbform trinken, Aufforderung oder Konjunktiv	split
@@ -713,7 +714,6 @@ BRE_D3_10_20_4	zuͦ	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit
 BRE_D3_10_21_1	hand	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_D3_10_21_2	din	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_D3_10_22_0	Würfft	VRB	instance-llm	high	llm:claude-sonnet-5-5	finite Verbform von werfen	instance
-BRE_D3_10_23_1	gen		abstain		llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_D3_10_24_4	zuͦder	PRP	instance-llm	medium	llm:claude-sonnet-5-5	zu der, Präposition mit Pronomen verschmolzen	instance
 BRE_D3_10_28_4	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel mit da an hangst	split
 BRE_D3_10_33_4	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut nach Possessiv	split
@@ -731,11 +731,9 @@ BRE_D3_11_26_4	zuͦ	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit
 BRE_D3_11_27_5	laͤben	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb leben	instance
 BRE_D3_11_29_5	bist	VEX	instance-llm	medium	llm:claude-sonnet-5-5	Perfekt mit Partizip gewachsen	split
 BRE_D3_11_33_4	moͤgst	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv geraten	instance
-BRE_D3_11_34_2	weck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Wecken als Gebäck	split
 BRE_D3_11_5_4	uff	PRP	instance-llm	high	llm:claude-sonnet-5-5	mit Nominalgruppe	split
 BRE_D3_11_9_5	nacket	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Prädikativ neben bloß	instance
 BRE_D3_12_11_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
-BRE_D3_12_11_1	namm	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Name nach Possessiv	instance
 BRE_D3_12_12_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Prädikatsnomen	split
 BRE_D3_12_12_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Adjektiv und Substantiv	split
 BRE_D3_12_13_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Adjektiv und Substantiv	split
@@ -764,7 +762,6 @@ BRE_D3_12_6_0	Untz	CNJ	instance-llm	high	llm:claude-sonnet-5-5	Konjunktion bis	i
 BRE_D3_12_6_2	offnen		abstain		llm:claude-sonnet-5-5	Form ist Verb öffnen, Lemma passt nicht	instance
 BRE_D3_12_8_3	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in Anrede	split
 BRE_D3_12_9_4	nach	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mit dir	split
-BRE_D3_12_9_6	stel	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb stellen	instance
 BRE_D3_13_11_6	din	POS	instance-llm	medium	llm:claude-sonnet-5-5	Possessiv, deine Schuld	split
 BRE_D3_13_15_1	umb	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb darumb	split
 BRE_D3_13_16_6	zuͦ	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
@@ -837,7 +834,6 @@ BRE_D3_14_51_1	hat	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz, Objekt Bo
 BRE_D3_14_51_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
 BRE_D3_14_51_6	nach	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel nach Dativpronomen	split
 BRE_D3_14_53_2	kund	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
-BRE_D3_14_53_4	gen		abstain		llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_D3_14_56_4	sach	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb sehen	instance
 BRE_D3_14_57_1	hat	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz, Objekt drei Söhne	split
 BRE_D3_14_57_5	ein	NUM	instance-llm	medium	llm:claude-sonnet-5-5	einer von drei Söhnen, Zählung	split
@@ -888,6 +884,7 @@ BRE_D3_3_19_6	din	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Subs
 BRE_D3_3_21_3	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_D3_3_22_3	jung	NOM	instance-llm	high	llm:claude-sonnet-5-5	substantiviert in jung und alt	split
 BRE_D3_3_23_4	vil	ADV	instance-llm	medium	llm:claude-sonnet-5-5	verstärkt manchem, nicht Objekt	split
+BRE_D3_3_26_1	steigt	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Vollverb	instance
 BRE_D3_3_27_0	Hat	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Besitz, Objekt Wein mit Kraft	split
 BRE_D3_3_28_2	zuͦ	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mit substantiviertem Infinitiv	split
 BRE_D3_3_29_0	Hat	VRB	instance-llm	low	llm:claude-sonnet-5-5	Objekt kerusz, Partizip nicht sichtbar	split
@@ -906,9 +903,7 @@ BRE_D3_3_34_2	zuͦ	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mi
 BRE_D3_3_34_3	stürmen	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach zu	instance
 BRE_D3_3_34_5	zuͦ	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mit substantiviertem Infinitiv	split
 BRE_D3_3_3_3	uff	ADV	instance-llm	high	llm:claude-sonnet-5-5	dar uff ohne Nominalgruppe	split
-BRE_D3_3_6_3	quelen	NOM	instance-llm	low	llm:claude-sonnet-5-5	Quellen als Substantiv vor Brunnen	instance
 BRE_D3_3_7_5	zuͦ		abstain		llm:claude-sonnet-5-5	Pronominaladverb dar zuo, kein Kandidat ADV	split
-BRE_D3_4_11_0	Seit		abstain		llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_D3_4_11_2	hast	VRB	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_D3_4_12_4	jung	NOM	instance-llm	high	llm:claude-sonnet-5-5	substantiviert in jung und alt	split
 BRE_D3_4_14_6	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
@@ -916,9 +911,11 @@ BRE_D3_4_16_2	ein	DET	instance-llm	medium	llm:claude-sonnet-5-5	unbestimmter Art
 BRE_D3_4_16_3	wenig	ADV	instance-llm	medium	llm:claude-sonnet-5-5	ein wenig, Gradangabe beim Verb	instance
 BRE_D3_4_16_5	dichten	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach mocht	instance
 BRE_D3_4_17_4	auß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in auß gerichten	split
+BRE_D3_4_19_5	ewig	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_D3_4_1_1	kuͤn	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	prädikativ bei Gar	instance
 BRE_D3_4_1_4	zuͦ		abstain		llm:claude-sonnet-5-5	Pronominaladverb dar zuo, kein Kandidat ADV	split
 BRE_D3_4_20_1	ward	VEX	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
+BRE_D3_4_23_4	let	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb lassen	instance
 BRE_D3_4_25_6	fron	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	prädikatives Adjektiv in Reihung	instance
 BRE_D3_4_26_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
 BRE_D3_4_28_3	auß	PRP	instance-llm	medium	llm:claude-sonnet-5-5	mit Genitivgruppe des feures pein	split
@@ -934,6 +931,7 @@ BRE_D3_4_4_1	hauwet	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb
 BRE_D3_4_4_4	scharten	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv im Plural, Objekt	instance
 BRE_D3_4_5_1	herten	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zu harnasch	instance
 BRE_D3_4_6_5	zuͦ		abstain		llm:claude-sonnet-5-5	Pronominaladverb dar zuo, kein Kandidat ADV	split
+BRE_D3_4_6_6	raten	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach darff	instance
 BRE_D3_4_7_5	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Akkusativ	split
 BRE_D3_4_7_6	starck	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Prädikativ nach machen	instance
 BRE_D3_4_9_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel im Vergleich	split
@@ -958,6 +956,7 @@ BRE_D3_5_33_3	muͦt	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach 
 BRE_D3_5_33_5	han	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv Vollverb nach mag	split
 BRE_D3_5_6_5	uff	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel uff gehopffen	split
 BRE_D3_5_7_1	dine	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv tropffen	instance
+BRE_D3_5_7_2	suͤsz	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_D3_5_7_4	edel	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor tropffen	split
 BRE_D3_5_8_0	Schmacken	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb schmecken	instance
 BRE_D3_5_8_3	uff	PRP	instance-llm	high	llm:claude-sonnet-5-5	mit Nominalgruppe	split
@@ -985,6 +984,7 @@ BRE_D3_6_5_5	uff	PRP	instance-llm	high	llm:claude-sonnet-5-5	mit Nominalgruppe	s
 BRE_D3_7_10_3	aller	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Allquantor vor Substantiv	split
 BRE_D3_7_11_3	wan	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_D3_7_14_3	ein		abstain		llm:claude-sonnet-5-5	Teil von an ein ander, weder Artikel noch Zahl	split
+BRE_D3_7_1_5	hausz	NOM	instance-llm	high	llm:claude-sonnet-5-5	Objekt von bauen, Substantiv	instance
 BRE_D3_7_20_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Maßangabe	split
 BRE_D3_7_22_4	zuͦ	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Zeitangabe	split
 BRE_D3_7_31_0	Zuͦ	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen dir	split
@@ -998,6 +998,7 @@ BRE_D3_7_9_0	Hand	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Vollverb halten 
 BRE_D3_7_9_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Adjektiv und Substantiv	split
 BRE_D3_8_10_4	ruͦwen	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv	instance
 BRE_D3_8_11_6	uff	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel uff schliessen	split
+BRE_D3_8_12_5	essig	NOM	instance-llm	high	llm:claude-sonnet-5-5	Erstglied der Zusammensetzung Essigfass	instance
 BRE_D3_8_14_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in Anrede	split
 BRE_D3_8_17_6	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Adjektiv	split
 BRE_D3_8_19_6	taͤglich	ADV	instance-llm	high	llm:claude-sonnet-5-5	bestimmt scheinen zeitlich	instance
@@ -1047,9 +1048,65 @@ BRE_D3_9_32_4	auß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in a
 BRE_D3_9_34_2	din	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_D3_9_7_4	moͤgen	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv finden	instance
 BRE_D3_9_9_4	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
+BRE_D4_5_10_2	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ Plural	split
+BRE_D4_5_13_2	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula	split
+BRE_D4_5_13_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D4_5_13_6	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	split
+BRE_D4_5_14_1	hat	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_D4_5_15_4	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D4_5_16_6	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D4_5_18_2	dein	PRO	instance-llm	medium	llm:claude-sonnet-5-5	Genitiv des Personalpronomens, Objekt	split
+BRE_D4_5_18_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D4_5_18_8	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_D4_5_1_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_D4_6_11_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D4_6_12_6	auß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel ohne Nominalgruppe	split
+BRE_D4_6_13_6	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_D4_6_14_6	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_D4_6_15_3	ein	DET	instance-llm	medium	llm:claude-sonnet-5-5	unbestimmter Artikel, Satzbau etwas unklar	split
+BRE_D4_6_23_2	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Artikel	split
+BRE_D4_6_23_3	thůt	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Vollverb tun	instance
+BRE_D4_6_23_5	recht	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv, Recht tun	split
+BRE_D4_7_10_2	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_D4_7_15_2	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_D4_7_16_4	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_D4_7_18_3	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen nach Präposition	split
+BRE_D4_7_19_5	nicht	NOM	instance-llm	low	llm:claude-sonnet-5-5	nichts als Substantiv gebraucht	split
+BRE_D4_7_20_2	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_D4_7_21_4	hilff	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Possessiv	split
+BRE_D4_7_3_2	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula	split
+BRE_D4_7_3_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D4_7_3_5	gůt	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut nach ein	instance
+BRE_D4_7_7_3	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_D4_8_11_3	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_D4_8_12_3	da	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	temporale Nebensatzeinleitung	split
+BRE_D4_8_12_5	jung	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Prädikativ nach Kopula	split
+BRE_D4_8_13_10	recht	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv, jemandem Recht tun	split
+BRE_D4_8_13_7	meynem	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	instance
+BRE_D4_8_16_1	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Zeitangabe mit Präposition	split
+BRE_D4_8_16_3	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D4_8_17_6	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Zeitangabe mit Präposition	split
+BRE_D4_8_20_0	Vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	steigert das Verb, Mengenadverb	split
+BRE_D4_8_5_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_D4_8_5_6	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in der Anrede	split
+BRE_D4_8_6_4	da	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	temporale Nebensatzeinleitung	split
+BRE_D4_8_7_4	meynem	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	instance
+BRE_D4_8_7_9	weychen	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach Modalverb	instance
+BRE_D4_8_8_6	nach	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in nachschleichen	split
+BRE_D4_8_9_3	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Ortsangabe	split
+BRE_D4_9_10_5	leyd	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Präposition	instance
+BRE_D4_9_12_2	ewig	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_D4_9_12_3	leben	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Artikel und Adjektiv	split
+BRE_D4_9_15_1	da	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	temporale Nebensatzeinleitung	split
+BRE_D4_9_17_0	Gedruckt	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Partizip im Druckvermerk, kein Hilfsverb	instance
+BRE_D4_9_17_1	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Ortsname	split
+BRE_D4_9_4_5	morgen	ADV	instance-llm	high	llm:claude-sonnet-5-5	Zeitadverb beim Verb	instance
+BRE_D4_9_5_3	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D4_9_6_6	glaub	VRB	instance-llm	high	llm:claude-sonnet-5-5	Imperativ von glauben	instance
 BRE_D5_10_13_3	hand	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_D5_10_15_1	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Zeitangabe	split
 BRE_D5_10_15_3	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen dir	split
+BRE_D5_10_15_5	geht	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb gehen	instance
 BRE_D5_10_16_4	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Zeitangabe	split
 BRE_D5_10_17_1	hand	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_D5_10_17_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
@@ -1059,6 +1116,7 @@ BRE_D5_10_24_4	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel 
 BRE_D5_10_29_4	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut nach Possessiv	split
 BRE_D5_10_3_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut nach Possessiv	split
 BRE_D5_10_3_6	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in Anrede mit Adjektiv	split
+BRE_D5_10_5_6	weychen	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach Modalverb	instance
 BRE_D5_10_7_3	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Existenzaussage ohne Partizip	split
 BRE_D5_10_7_4	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Ortsadverb im Korrelat zu wo	split
 BRE_D5_10_9_4	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	mit Dativgruppe dem glaß	split
@@ -1104,7 +1162,6 @@ BRE_D5_12_4_2	offnen		abstain		llm:claude-sonnet-5-5	Form ist Verb öffnen, Lemm
 BRE_D5_12_6_3	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in Anrede	split
 BRE_D5_12_7_4	nach	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mit dir	split
 BRE_D5_12_9_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
-BRE_D5_12_9_1	namm	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Name nach Possessiv	instance
 BRE_D5_13_10_5	eytel	ADV	instance-llm	medium	llm:claude-sonnet-5-5	nicht allein, adverbial	instance
 BRE_D5_13_10_6	dein	POS	instance-llm	medium	llm:claude-sonnet-5-5	nachgestelltes Possessiv als Prädikat	split
 BRE_D5_13_14_1	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
@@ -1206,6 +1263,7 @@ BRE_D5_1_7_5	seyn	VEX	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zur Bul
 BRE_D5_2_12_6	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Adjektiv und Substantiv	split
 BRE_D5_2_13_5	auß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in ruͤffet auß	split
 BRE_D5_2_17_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D5_2_22_1	sollen	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
 BRE_D5_2_23_2	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel nach die	split
 BRE_D5_2_29_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Prädikatsnomen	split
 BRE_D5_2_29_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Adjektiv und Substantiv	split
@@ -1274,6 +1332,7 @@ BRE_D5_5_32_4	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	zu einem, Resultat
 BRE_D5_5_4_4	umb	PRP	instance-llm	medium	llm:claude-sonnet-5-5	umb das mein bringen, mit Nominalgruppe	split
 BRE_D5_5_5_1	thůst	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb nach du	instance
 BRE_D5_5_6_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitiv-Pronomen als Objekt von entberen	split
+BRE_D5_5_7_1	heilge	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_D5_5_8_3	umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit das gelt	split
 BRE_D5_6_10_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
 BRE_D5_6_18_2	dz	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
@@ -1301,11 +1360,13 @@ BRE_D5_6_7_4	alt	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zur Bulk-E
 BRE_D5_6_9_3	feind	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Feind als Substantiv in Kopulasatz	instance
 BRE_D5_7_11_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Maßangabe	split
 BRE_D5_7_13_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe zu allen Zeiten	split
+BRE_D5_7_19_5	gsunde	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	instance
 BRE_D5_7_1_3	aller	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Allquantor vor Substantiv	split
 BRE_D5_7_20_3	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Ortsadverb im Korrelat zu wo	split
 BRE_D5_7_22_0	Zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition vor Pronomen	split
 BRE_D5_7_24_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_D5_7_24_1	werde	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_D5_7_24_3	thůt	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Vollverb tun	instance
 BRE_D5_7_2_1	alls	ADV	instance-llm	medium	llm:claude-sonnet-5-5	gänzlich, bestimmt Verb	split
 BRE_D5_7_30_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_D5_7_32_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
@@ -1355,6 +1416,151 @@ BRE_D5_9_7_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substan
 BRE_D5_9_7_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	split
 BRE_D5_9_8_1	hat	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz, kein Partizip	split
 BRE_D5_9_9_6	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition vor Pronomen	split
+BRE_D6_10_11_3	vil	ADJ	instance-llm	low	llm:claude-sonnet-5-5	Mengenwort mit Genitiv	split
+BRE_D6_10_12_0	Ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_10_13_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_10_14_1	hat	VEX	instance-llm	medium	llm:claude-sonnet-5-5	Hilfsverb mit Partizip trunken	split
+BRE_D6_10_14_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_10_25_2	vil	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Mengenwort vor Substantiv	split
+BRE_D6_10_2_6	nach	PRP	instance-llm	medium	llm:claude-sonnet-5-5	nachgestellte Präposition mit Pronomen	split
+BRE_D6_10_8_1	hat	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_D6_10_8_5	ein	NUM	instance-llm	medium	llm:claude-sonnet-5-5	einer von drei Söhnen, Zahlwort	split
+BRE_D6_1_14_0	Hab	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_D6_1_14_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_D6_1_15_0	Gedruckt	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Partizip im Druckvermerk, kein Hilfsverb	instance
+BRE_D6_1_7_2	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel nach die	split
+BRE_D6_1_8_0	Last	VRB	instance-llm	high	llm:claude-sonnet-5-5	Imperativ von lassen	instance
+BRE_D6_2_12_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_2_12_7	hausz	NOM	instance-llm	high	llm:claude-sonnet-5-5	Zweitglied einer Zusammensetzung, Substantiv	instance
+BRE_D6_2_17_2	welcher		abstain		llm:claude-sonnet-5-5	Relativpronomen, weder ADJ noch IPA passt	instance
+BRE_D6_2_18_0	Wieder	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Akkusativobjekt	instance
+BRE_D6_2_19_0	Glaub	VRB	instance-llm	high	llm:claude-sonnet-5-5	Imperativ von glauben	instance
+BRE_D6_2_23_2	schoͤn	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Bestimmt das Verb wachsen näher	instance
+BRE_D6_2_26_1	sollen	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
+BRE_D6_2_27_2	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel nach die	split
+BRE_D6_2_6_5	umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_2_8_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_3_10_1	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_3_12_2	wardt	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula, kein Partizip	instance
+BRE_D6_3_20_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_D6_3_22_3	inen	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen nach Präposition	instance
+BRE_D6_3_23_4	zu		abstain		llm:claude-sonnet-5-5	zumal als Adverb, kein Kandidat passt	split
+BRE_D6_3_23_7	nicht	NOM	instance-llm	low	llm:claude-sonnet-5-5	Nichts nach Präposition	split
+BRE_D6_3_24_2	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_D6_3_6_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula	split
+BRE_D6_3_6_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_4_10_0	Hat	VEX	instance-llm	medium	llm:claude-sonnet-5-5	Hilfsverb mit Partizip genossen	split
+BRE_D6_4_12_0	Hat	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_D6_4_13_5	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_D6_4_14_0	Zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_D6_4_15_2	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_D6_4_17_2	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_D6_4_17_5	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_D6_4_19_0	Hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_D6_4_23_5	raten	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach darff	instance
+BRE_D6_4_24_5	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Akkusativ	split
+BRE_D6_4_26_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_4_2_6	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_4_4_3	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_4_5_3	jung	NOM	instance-llm	high	llm:claude-sonnet-5-5	als Substantiv gebraucht, jung und alt	split
+BRE_D6_4_9_1	steigt	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Vollverb	instance
+BRE_D6_5_11_2	nach	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in nachtanzen	split
+BRE_D6_5_17_4	laidt	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Possessiv	instance
+BRE_D6_5_22_4	umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition, bringen um etwas	split
+BRE_D6_5_24_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivobjekt zu entbern	split
+BRE_D6_5_25_1	heilge	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_D6_5_26_3	umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_D6_5_2_4	jung	NOM	instance-llm	high	llm:claude-sonnet-5-5	als Substantiv gebraucht, jung und alt	split
+BRE_D6_5_35_4	nach	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_D6_5_39_1	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_5_39_5	han	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb mit Objekt, Besitz	split
+BRE_D6_5_42_3	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_D6_5_4_6	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_5_50_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_D6_5_51_4	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel oder Präposition, unklar	split
+BRE_D6_5_52_3	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ, bestimmt das Verb	split
+BRE_D6_5_53_1	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_5_53_3	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativadverb, zu da an	split
+BRE_D6_5_53_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_5_6_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_5_7_4	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_D6_6_16_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivobjekt zu entbern	split
+BRE_D6_6_1_4	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ, bestimmt das Verb	split
+BRE_D6_6_1_5	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_6_24_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_6_2_1	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_D6_6_2_2	einer	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_6_3_4	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_6_4_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_6_7_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_7_12_2	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula	split
+BRE_D6_7_12_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_7_12_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	split
+BRE_D6_7_13_1	hat	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_D6_7_14_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_7_15_6	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_7_17_2	dein	POS	instance-llm	medium	llm:claude-sonnet-5-5	Possessiv vor Mengenangabe	split
+BRE_D6_7_17_7	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_D6_7_18_2	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_D6_7_19_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_D6_7_20_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula	split
+BRE_D6_7_20_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_7_20_5	suͤsz	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut nach ein	instance
+BRE_D6_7_21_2	aber	CCNJ	instance-llm	medium	llm:claude-sonnet-5-5	nebenordnend, adversativ	split
+BRE_D6_7_22_2	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, kein Kandidat passt	split
+BRE_D6_7_23_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_7_24_1	dein	PRO	instance-llm	medium	llm:claude-sonnet-5-5	Genitiv des Pronomens, Objekt	split
+BRE_D6_7_25_1	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_D6_7_26_2	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_D6_7_4_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_7_4_4	gsunde	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut nach ein	instance
+BRE_D6_7_6_4	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ Plural	split
+BRE_D6_7_7_0	Sind	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula	split
+BRE_D6_7_9_2	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ Plural	split
+BRE_D6_8_11_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_D6_8_11_6	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in der Anrede	split
+BRE_D6_8_12_4	da	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	temporale Nebensatzeinleitung	split
+BRE_D6_8_12_7	jung	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Prädikativ nach Kopula	split
+BRE_D6_8_15_3	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Ortsangabe	split
+BRE_D6_8_17_4	aus	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_D6_8_18_5	jung	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Prädikativ nach Kopula	split
+BRE_D6_8_19_6	recht	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv, Recht sein	split
+BRE_D6_8_1_1	dein	PRO	instance-llm	medium	llm:claude-sonnet-5-5	Genitiv des Pronomens, Objekt	split
+BRE_D6_8_20_3	habn	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip II	instance
+BRE_D6_8_22_1	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Zeitangabe mit Präposition	split
+BRE_D6_8_22_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_8_22_5	geht	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb gehen	instance
+BRE_D6_8_23_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Zeitangabe mit Präposition	split
+BRE_D6_8_24_1	habn	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip II	instance
+BRE_D6_8_24_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_8_27_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_D6_8_28_1	werstu	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Kopula	split
+BRE_D6_8_28_3	recht	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	split
+BRE_D6_8_2_1	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_D6_8_4_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_8_7_1	inen	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen im Dativ	instance
+BRE_D6_8_7_3	laidt	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv Leid als Objekt	instance
+BRE_D6_9_13_0	Da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Ortsadverb am Satzanfang	split
+BRE_D6_9_16_3	froͤlich	ADV	instance-llm	high	llm:claude-sonnet-5-5	bestimmt das Verb näher	split
+BRE_D6_9_19_1	hatt	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_D6_9_19_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_9_19_3	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Artikel	split
+BRE_D6_9_20_1	kam	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb	split
+BRE_D6_9_20_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_9_21_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_9_22_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_9_24_0	Da	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	temporale Nebensatzeinleitung	split
+BRE_D6_9_24_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_9_25_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_D6_9_25_3	in	PRO	instance-llm	low	llm:claude-sonnet-5-5	wohl Pronomen, Satz verderbt	split
+BRE_D6_9_25_4	da	ADV	instance-llm	low	llm:claude-sonnet-5-5	Verbpartikel, Satz verderbt	split
+BRE_D6_9_26_0	Under	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_D6_9_26_1	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_D6_9_26_5	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Ortsadverb	split
+BRE_D6_9_28_3	wardt	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Kopula oder werden ohne klares Partizip	instance
+BRE_D6_9_3_4	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativadverb, zu da an	split
+BRE_D6_9_6_1	mus	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
+BRE_D6_9_7_4	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
 BRE_GEORG1508_150v_11_3	trunck	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv nach Artikel, Objekt von machen	split
 BRE_GEORG1508_150v_11_4	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, weder CNJ noch PRP	split
 BRE_GEORG1508_150v_11_6	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
@@ -1391,7 +1597,6 @@ BRE_GEORG1508_151v_8_1	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessi
 BRE_GEORG1508_151v_9_3	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_GEORG1508_152r_10_4	bist	VEX	instance-llm	high	llm:claude-sonnet-5-5	Perfekt mit Partizip II gewachsen	split
 BRE_GEORG1508_152r_12_4	eynen	DET	instance-llm	medium	llm:claude-sonnet-5-5	Unbestimmter Artikel vor man	instance
-BRE_GEORG1508_152r_15_2	weck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Wecken als Gebäck	split
 BRE_GEORG1508_152r_17_1	lebt	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb leben	instance
 BRE_GEORG1508_152r_17_3	frolich	ADV	instance-llm	high	llm:claude-sonnet-5-5	"bestimmt ""lebt"" näher"	split
 BRE_GEORG1508_152r_17_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe, temporal	split
@@ -1405,7 +1610,6 @@ BRE_GEORG1508_152r_7_5	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	verstärk
 BRE_GEORG1508_152r_8_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_GEORG1508_152r_8_5	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel nach die	split
 BRE_GEORG1508_152r_8_6	leben	VRB	instance-llm	high	llm:claude-sonnet-5-5	Verb im Relativsatz	split
-BRE_GEORG1508_152v_11_5	reucht	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb riechen	instance
 BRE_GEORG1508_152v_12_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitiv-Pronomen als Objekt von entbern	split
 BRE_GEORG1508_152v_13_2	schreyn	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach wurd	instance
 BRE_GEORG1508_152v_14_7	stett	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv Stätte nach Präposition mit Artikel	instance
@@ -1422,8 +1626,7 @@ BRE_GEORG1508_153r_9_3	aller	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Allquan
 BRE_GEORG1508_153v_10_0	Zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen im Dativ	split
 BRE_GEORG1508_153v_12_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_GEORG1508_153v_12_3	thut	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb, Subjekt Kraft	instance
-BRE_GEORG1508_153v_15_3	zcen	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Zähne	instance
-BRE_GEORG1508_153v_17_5	fulst		abstain		llm:claude-sonnet-5-5	finite Verbform füllen, Kandidaten passen nicht	instance
+BRE_GEORG1508_153v_17_5	fulst	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb füllen	instance
 BRE_GEORG1508_153v_18_1	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
 BRE_GEORG1508_153v_18_4	aus	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in ausgegossen	split
 BRE_GEORG1508_153v_1_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe, temporal	split
@@ -1471,8 +1674,8 @@ BRE_GEORG1508_155v_6_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präpositi
 BRE_GEORG1508_155v_7_2	kam	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Vergangenheit	split
 BRE_GEORG1508_155v_7_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nomen, temporal	split
 BRE_GEORG1508_155v_8_2	dein	POS	instance-llm	medium	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_GEORG1508_156r_11_2	mus	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
 BRE_GEORG1508_156r_12_1	yn	PRO	instance-llm	medium	llm:claude-sonnet-5-5	Personalpronomen, Pluralform	instance
-BRE_GEORG1508_156r_12_3	zcen	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Zähne	instance
 BRE_GEORG1508_156r_12_4	mehr	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Adverb im Sinn von weiterhin	instance
 BRE_GEORG1508_156r_12_6	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel vor Verb/Nomen, nächstliegend PRP	split
 BRE_GEORG1508_156r_16_4	fur	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition vor Gott	instance
@@ -1570,6 +1773,7 @@ BRE_HS5339A_102v_9_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor
 BRE_HS5339A_103r_10_1	müßen	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
 BRE_HS5339A_103r_13_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in Anrede	split
 BRE_HS5339A_103r_16_4	umb	PRP	instance-llm	medium	llm:claude-sonnet-5-5	umb das mein bringen, mit Nominalgruppe	split
+BRE_HS5339A_103r_1_2	schön	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_HS5339A_103r_4_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nomen	split
 BRE_HS5339A_103r_6_3	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ Plural	split
 BRE_HS5339A_103r_9_4	hilff	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Hilfe mit Possessiv	split
@@ -1598,7 +1802,6 @@ BRE_HS5339A_104r_20_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vo
 BRE_HS5339A_104r_2_6	gute	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_HS5339A_104r_3_5	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	verstärkt den Komparativ weher	split
 BRE_HS5339A_104r_8_1	da	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	temporale Konjunktion, als	split
-BRE_HS5339A_104v_14_2	weck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Wecken als Gebäck	split
 BRE_HS5339A_104v_14_4	veisten	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv praten	instance
 BRE_HS5339A_104v_16_4	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	verstärkt den Komparativ	split
 BRE_HS5339A_104v_1_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zur Anrede	split
@@ -1610,7 +1813,6 @@ BRE_HS5339A_104v_6_5	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	verstärkt 
 BRE_HS5339A_104v_7_6	leben	VRB	instance-llm	high	llm:claude-sonnet-5-5	Verb im Relativsatz	split
 BRE_HS5339A_104v_9_4	pist	VEX	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_HS5339A_105r_10_1	aus	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
-BRE_HS5339A_105r_12_5	sannt	NOM	instance-llm	low	llm:claude-sonnet-5-5	Heiligentitel vor Name, Lemma wohl falsch	instance
 BRE_HS5339A_105r_16_1	frolich	ADV	instance-llm	high	llm:claude-sonnet-5-5	"bestimmt ""gee"" näher"	split
 BRE_HS5339A_105r_16_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
 BRE_HS5339A_105r_1_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zur Anrede	split
@@ -1622,6 +1824,7 @@ BRE_HS5339A_105r_6_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor
 BRE_HS5339A_105r_7_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Zufließen	split
 BRE_HS5339A_105r_8_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Begießen	split
 BRE_HS5339A_105r_8_5	heilsams	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut nach Artikel ein	split
+BRE_HS5339A_105v_10_2	hellt	VRB	instance-llm	medium	llm:claude-sonnet-5-5	finites Verb halten	instance
 BRE_HS5339A_105v_13_1	sollt	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
 BRE_HS5339A_105v_16_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Adjektiv und Substantiv	split
 BRE_HS5339A_105v_16_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen im Dativ	split
@@ -1786,6 +1989,7 @@ BRE_MERKEL966_105r_101_2	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Demonstr
 BRE_MERKEL966_105r_102_1	helff	VRB	instance-llm	high	llm:claude-sonnet-5-5	Wunschform des Verbs, Gott als Subjekt	instance
 BRE_MERKEL966_105r_103_6	gutt	NOM	instance-llm	medium	llm:claude-sonnet-5-5	substantiviert, Gut als Besitz	instance
 BRE_MERKEL966_105r_108_0	Umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Frau und Kind	split
+BRE_MERKEL966_105r_109_1	welcher		abstain		llm:claude-sonnet-5-5	Unbestimmtes Relativpronomen, kein Kandidat passt	instance
 BRE_MERKEL966_105r_109_2	frölich	ADV	instance-llm	medium	llm:claude-sonnet-5-5	"bestimmt ""trinckt"" näher"	split
 BRE_MERKEL966_105r_110_2	vil	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor sorgen	split
 BRE_MERKEL966_105r_111_5	unß	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	instance
@@ -1817,6 +2021,7 @@ BRE_MERKEL966_105r_34_1	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitiv
 BRE_MERKEL966_105r_34_2	zu		abstain		llm:claude-sonnet-5-5	Gradadverb vor vil, kein Kandidat passt	split
 BRE_MERKEL966_105r_34_3	vil	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Mengenangabe nach zu, adverbial gebraucht	split
 BRE_MERKEL966_105r_37_0	Ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MERKEL966_105r_40_5	klain	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut oder Prädikativ zu Kind	instance
 BRE_MERKEL966_105r_44_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition in feste Wendung zu tod	split
 BRE_MERKEL966_105r_45_4	auß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in auß tragen	split
 BRE_MERKEL966_105r_46_3	vil	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Mengenwort attributiv beim Substantiv	split
@@ -1848,12 +2053,14 @@ BRE_MERKEL966_105r_80_2	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposit
 BRE_MERKEL966_105r_85_1	hand	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Besitz, ohne Partizip	split
 BRE_MERKEL966_105r_85_6	sind	VRB	instance-llm	low	llm:claude-sonnet-5-5	Kopula, Satz unklar	split
 BRE_MERKEL966_105r_89_4	irn	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	instance
+BRE_MERKEL966_105r_8_5	gayl	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Prädikativ beim Objekt	instance
 BRE_MERKEL966_105r_90_1	weiß	NOM	instance-llm	medium	llm:claude-sonnet-5-5	substantiviert, Münzmetall weiß und gelb	instance
 BRE_MERKEL966_105r_90_4	darauß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb vor Verb	instance
 BRE_MERKEL966_105r_91_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machst	split
 BRE_MERKEL966_105r_92_0	In	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
 BRE_MERKEL966_105r_93_1	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor har	split
 BRE_MERKEL966_105r_94_2	ainer	NUM	instance-llm	low	llm:claude-sonnet-5-5	einer als Zahlpronomen, einer dem andern	split
+BRE_MERKEL966_105r_95_4	grobenn	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_MERKEL966_105r_96_1	hatt	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz	split
 BRE_MERKEL966_105r_97_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
 BRE_MERKEL966_105r_98_3	württ	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Kopula mit Adjektiv naß	instance
@@ -1910,12 +2117,15 @@ BRE_MGQ2370_26v_21_3	alls	ADV	instance-llm	medium	llm:claude-sonnet-5-5	gänzlic
 BRE_MGQ2370_26v_21_4	zu		abstain		llm:claude-sonnet-5-5	Teil von alles zumal, Adverb	split
 BRE_MGQ2370_26v_23_4	hilf	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Possessiv, Objekt von begern	split
 BRE_MGQ2370_26v_4_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Adjektiv und Substantiv	split
+BRE_MGQ2370_27r_10_1	heylige	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_MGQ2370_27r_11_5	layder	ADV	instance-llm	high	llm:claude-sonnet-5-5	Steigerungsadverb zu nichts dester	instance
 BRE_MGQ2370_27r_14_3	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel (herein), kein Kandidat passt	split
 BRE_MGQ2370_27r_16_5	kulen		abstain		llm:claude-sonnet-5-5	Verb kühlen, kein Kandidat passt	split
 BRE_MGQ2370_27r_20_4	nach	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit frauen	split
 BRE_MGQ2370_27r_21_1	merr	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ in vil mehr dann	instance
 BRE_MGQ2370_27r_23_1	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Negation beim Verb	split
 BRE_MGQ2370_27r_24_0	Ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Adjektiv und Substantiv	split
+BRE_MGQ2370_27r_24_4	hann	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz-haben nach mag, ohne Partizip	instance
 BRE_MGQ2370_27r_25_4	verkunden	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach wollen	instance
 BRE_MGQ2370_27r_2_4	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zur Anrede	split
 BRE_MGQ2370_27r_3_6	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel (herein), kein Kandidat passt	split
@@ -1937,14 +2147,13 @@ BRE_MGQ2370_27v_20_1	liebst		abstain		llm:claude-sonnet-5-5	Ausnahme zur Bulk-En
 BRE_MGQ2370_27v_21_4	fein	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Prädikativ, dir fein sey	split
 BRE_MGQ2370_27v_22_6	verkunden	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach wellen	instance
 BRE_MGQ2370_27v_2_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zur Anrede	split
+BRE_MGQ2370_27v_3_3	gebenn	VRB	instance-llm	high	llm:claude-sonnet-5-5	Partizip II, Hilfsverb VEX nicht Kandidat	instance
 BRE_MGQ2370_27v_4_6	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	steigert Adjektiv	split
 BRE_MGQ2370_27v_5_6	trunck	VRB	instance-llm	high	llm:claude-sonnet-5-5	finite Verbform im Nebensatz	split
 BRE_MGQ2370_27v_6_5	frolich	ADV	instance-llm	medium	llm:claude-sonnet-5-5	"bestimmt ""geparr"" näher"	split
 BRE_MGQ2370_27v_7_1	da	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	temporale Konjunktion, als	split
-BRE_MGQ2370_27v_7_8	parr	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Bahre	instance
 BRE_MGQ2370_28r_10_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv stock	split
 BRE_MGQ2370_28r_12_2	woll	ADV	instance-llm	high	llm:claude-sonnet-5-5	Adverb zu schneiden	split
-BRE_MGQ2370_28r_14_2	weck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Wecken als Gebäck	split
 BRE_MGQ2370_28r_15_4	ein		abstain		llm:claude-sonnet-5-5	Teil von beieinander, kein Kandidat passt sicher	split
 BRE_MGQ2370_28r_16_4	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	steigert Adverb pas	split
 BRE_MGQ2370_28r_18_8	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel (einlassen), kein Kandidat passt	split
@@ -1971,11 +2180,11 @@ BRE_MGQ2370_28v_1_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit 
 BRE_MGQ2370_28v_1_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Adjektiv und Substantiv	split
 BRE_MGQ2370_28v_1_6	zu		abstain		llm:claude-sonnet-5-5	substantivierter Infinitiv zufliessen, kein Kandidat passt	split
 BRE_MGQ2370_28v_22_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivobjekt bei entbehren	split
+BRE_MGQ2370_28v_2_3	gelidern	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Possessiv	instance
 BRE_MGQ2370_28v_2_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Adjektiv und Substantiv	split
 BRE_MGQ2370_28v_4_1	aus	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
 BRE_MGQ2370_28v_5_6	sag	VRB	instance-llm	high	llm:claude-sonnet-5-5	Verb sagen	instance
 BRE_MGQ2370_28v_6_4	vorr	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition vor Heiligenname	instance
-BRE_MGQ2370_28v_6_5	sannt	NOM	instance-llm	low	llm:claude-sonnet-5-5	Heiligentitel vor Name, Lemma wohl falsch	instance
 BRE_MGQ2370_29r_13_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Adjektiv und Substantiv	split
 BRE_MGQ2370_29r_14_3	aller	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Allquantor vor Substantiv	split
 BRE_MGQ2370_29r_19_4	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv mit attributivem Adjektiv	split
@@ -2013,6 +2222,7 @@ BRE_MGQ2370_30r_19_6	hatt	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb 
 BRE_MGQ2370_30r_1_2	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Akkusativ	split
 BRE_MGQ2370_30r_21_3	zu		abstain		llm:claude-sonnet-5-5	Gradadverb vor offt, kein Kandidat passt	split
 BRE_MGQ2370_30r_21_8	suecht	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb im Nebensatz	instance
+BRE_MGQ2370_30r_24_2	gett	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Verb gehen	instance
 BRE_MGQ2370_30r_25_6	dein	POS	instance-llm	medium	llm:claude-sonnet-5-5	prädikativ, deine Schuld	split
 BRE_MGQ2370_30r_4_2	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
 BRE_MGQ2370_30r_7_1	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
@@ -2072,6 +2282,7 @@ BRE_MGQ2370_32r_19_6	weck	ADV	instance-llm	high	llm:claude-sonnet-5-5	hin weck, 
 BRE_MGQ2370_32r_1_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Zeitangabe	split
 BRE_MGQ2370_32r_20_4	frolich	ADJ	instance-llm	high	llm:claude-sonnet-5-5	"Prädikativ nach ""machen"""	split
 BRE_MGQ2370_32r_25_5	muess	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv gann	instance
+BRE_MGQ2370_32r_25_6	gann	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach Modalverb	instance
 BRE_MGQ2370_32r_26_1	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
 BRE_MGQ2370_32r_26_4	merr	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Adverb, steht bei kosten	instance
 BRE_MGQ2370_32r_26_6	zu	PRP	instance-llm	medium	llm:claude-sonnet-5-5	zu mit substantiviertem Infinitiv	split
@@ -2083,6 +2294,7 @@ BRE_MGQ2370_32r_7_7	pitten	VRB	instance-llm	high	llm:claude-sonnet-5-5	finite Ve
 BRE_MGQ2370_32r_9_5	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel mit Ortsbezug	split
 BRE_MGQ2370_32v_12_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	feste Wendung zu schanden mit Substantiv	split
 BRE_MGQ2370_32v_14_1	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv nam	split
+BRE_MGQ2370_32v_16_3	hendenn	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Präposition	instance
 BRE_MGQ2370_32v_17_3	under	PRP	instance-llm	high	llm:claude-sonnet-5-5	mit Nominalgruppe	split
 BRE_MGQ2370_32v_19_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv nam	split
 BRE_MGQ2370_32v_21_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv nam	split
@@ -2095,6 +2307,220 @@ BRE_MGQ2370_33r_12_4	under	ADV	instance-llm	low	llm:claude-sonnet-5-5	Partikel v
 BRE_MGQ2370_33r_1_5	liebste	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Superlativ Attribut	instance
 BRE_MGQ2370_33r_4_6	zue		abstain		llm:claude-sonnet-5-5	abgetrennte Verbpartikel (zubleiben), ADV nicht Kandidat	split
 BRE_MGQ2370_33r_9_3	seuberlich	ADV	instance-llm	high	llm:claude-sonnet-5-5	bestimmt das Verb gehen näher	instance
+BRE_MGQ495_10r_13_1	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_10r_14_2	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
+BRE_MGQ495_10r_14_5	han	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_10r_16_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_10r_17_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_10r_18_1	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_10r_19_4	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adverb, kein Kandidat passt	split
+BRE_MGQ495_10r_20_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_10r_6_5	zu	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mit Substantiv, übertragen gemeint	split
+BRE_MGQ495_10r_7_4	hatt	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_10r_8_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_10v_10_6	dein	POS	instance-llm	medium	llm:claude-sonnet-5-5	Possessiv ohne Substantiv, prädikativ	split
+BRE_MGQ495_10v_11_5	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adverb, kein Kandidat passt	split
+BRE_MGQ495_10v_13_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_10v_13_4	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adverb, kein Kandidat passt	split
+BRE_MGQ495_10v_15_6	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_MGQ495_10v_16_4	frolich	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Prädikativ beim Objekt	split
+BRE_MGQ495_10v_18_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_10v_19_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_10v_19_1	war	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
+BRE_MGQ495_10v_19_3	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_10v_19_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_10v_19_6	lieber	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Komparativ, bestimmt das Verb	split
+BRE_MGQ495_10v_19_7	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_10v_1_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_10v_20_1	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_10v_20_4	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_10v_2_3	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adverb, kein Kandidat passt	split
+BRE_MGQ495_10v_3_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_10v_3_5	reden	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantivierter Infinitiv nach mit	instance
+BRE_MGQ495_10v_4_3	trinck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Artikel	split
+BRE_MGQ495_10v_4_4	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, kein Kandidat passt	split
+BRE_MGQ495_10v_4_6	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_10v_5_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_10v_6_3	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adverb, kein Kandidat passt	split
+BRE_MGQ495_11r_13_5	dein	POS	instance-llm	medium	llm:claude-sonnet-5-5	nachgestelltes Possessiv beim Substantiv	split
+BRE_MGQ495_11r_15_0	Da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb in davon	split
+BRE_MGQ495_11r_15_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_11r_16_2	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_11r_17_2	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_11r_18_3	armenn	NOM	instance-llm	high	llm:claude-sonnet-5-5	substantivierte Armen	instance
+BRE_MGQ495_11r_19_3	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_11r_20_5	zu		abstain		llm:claude-sonnet-5-5	Verbpartikel in zulaufen, kein Kandidat passt	split
+BRE_MGQ495_11r_21_1	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Demonstrativ als Objekt	split
+BRE_MGQ495_11r_23_3	auss	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_11r_4_3	pad	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in der Anrede	split
+BRE_MGQ495_11v_11_5	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ Plural	split
+BRE_MGQ495_11v_11_6	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
+BRE_MGQ495_11v_11_8	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, kein Kandidat passt	split
+BRE_MGQ495_11v_16_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_11v_16_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	split
+BRE_MGQ495_11v_18_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_11v_22_0	Um	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Akkusativobjekt	instance
+BRE_MGQ495_11v_22_2	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_MGQ495_11v_2_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_11v_4_6	gayl	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Prädikativ beim Objekt	instance
+BRE_MGQ495_11v_7_3	armenn	NOM	instance-llm	high	llm:claude-sonnet-5-5	substantivierte Armen	instance
+BRE_MGQ495_12r_10_1	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_12r_12_4	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_12r_15_4	leyd	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv als Subjekt oder Objekt	instance
+BRE_MGQ495_12r_1_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_12r_20_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_12r_2_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_12r_3_2	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, kein Kandidat passt	split
+BRE_MGQ495_12r_4_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_12r_5_2	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Mengenwort, kein Kandidat passt	split
+BRE_MGQ495_12r_5_3	vil	ADV	instance-llm	low	llm:claude-sonnet-5-5	zuvil als Mengenangabe beim Verb	split
+BRE_MGQ495_12r_6_1	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_12r_9_1	dein	PRO	instance-llm	medium	llm:claude-sonnet-5-5	Genitiv des Pronomens, Objekt	split
+BRE_MGQ495_12v_11_3	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_12v_13_8	recht	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantiv, Recht tun	split
+BRE_MGQ495_12v_14_3	habenn	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_12v_16_1	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Zeitangabe mit Präposition	split
+BRE_MGQ495_12v_16_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_12v_16_5	gett	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Verb gehen	instance
+BRE_MGQ495_12v_17_2	zu		abstain		llm:claude-sonnet-5-5	Satzbau gestört, Funktion nicht erkennbar	split
+BRE_MGQ495_12v_17_6	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Zeitangabe mit Präposition	split
+BRE_MGQ495_12v_18_1	habenn	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_12v_18_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_12v_19_6	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Ortsadverb	split
+BRE_MGQ495_12v_20_3	morgenß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Adverbialer Genitiv der Zeit	instance
+BRE_MGQ495_12v_2_6	weck	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Verbpartikel in wegjagen	split
+BRE_MGQ495_12v_5_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_12v_5_6	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in der Anrede	split
+BRE_MGQ495_12v_8_6	nach	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel in nachschleichen	split
+BRE_MGQ495_13r_12_6	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_13r_15_6	weck	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Verbpartikel in wegjagen	split
+BRE_MGQ495_13r_16_4	frolich	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Prädikativ beim Objekt	split
+BRE_MGQ495_13r_1_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_13r_20_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_13r_21_4	gann	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach Modalverb	instance
+BRE_MGQ495_13r_5_4	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativadverb, zu da an	split
+BRE_MGQ495_13r_9_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_13v_15_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_MGQ495_13v_17_1	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_13v_1_6	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_MGQ495_13v_4_5	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
+BRE_MGQ495_13v_7_1	peut	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Vollverb bieten	instance
+BRE_MGQ495_14r_10_4	zuo	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_14r_15_6	zue		abstain		llm:claude-sonnet-5-5	Verbpartikel in zubleiben, kein Kandidat passt	split
+BRE_MGQ495_14r_17_1	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter, Vergleich mit als	split
+BRE_MGQ495_14r_17_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_14r_19_4	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel nach Präposition	split
+BRE_MGQ495_14r_1_3	hendenn	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Präposition	instance
+BRE_MGQ495_14r_2_1	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel in darein, kein Kandidat passt	split
+BRE_MGQ495_14r_4_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_14r_6_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_14r_7_2	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
+BRE_MGQ495_14r_8_4	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb in damit	split
+BRE_MGQ495_14r_9_5	zu		abstain		llm:claude-sonnet-5-5	getrenntes dazu, kein Kandidat passt	split
+BRE_MGQ495_14v_2_4	auß	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Richtungsadverb ohne Nominalgruppe	split
+BRE_MGQ495_14v_2_5	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, kein Kandidat passt	split
+BRE_MGQ495_5v_10_4	zu		abstain		llm:claude-sonnet-5-5	Verbpartikel in zusammen, kein Kandidat passt	split
+BRE_MGQ495_5v_11_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_5v_12_5	auß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel ohne Nominalgruppe	split
+BRE_MGQ495_5v_17_6	klain	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Objektprädikativ zu machen	instance
+BRE_MGQ495_5v_1_6	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in der Anrede	split
+BRE_MGQ495_5v_20_2	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel nach die	split
+BRE_MGQ495_5v_22_2	dz	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	Nebensatzeinleiter, Folge	split
+BRE_MGQ495_6r_13_1	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Verneinung beim Verb	split
+BRE_MGQ495_6r_15_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_6r_20_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_MGQ495_6r_2_6	recht	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv, Recht tun	split
+BRE_MGQ495_6r_6_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_6r_8_3	kam	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Titel Khan als Substantiv	split
+BRE_MGQ495_6v_11_5	umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition, bringen um etwas	split
+BRE_MGQ495_6v_11_6	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
+BRE_MGQ495_6v_15_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivobjekt zu entperen	split
+BRE_MGQ495_6v_16_1	heylige	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_MGQ495_6v_17_3	nichcz	ADV	instance-llm	low	llm:claude-sonnet-5-5	nichts desto, bestimmt den Komparativ	split
+BRE_MGQ495_6v_17_5	layder	ADV	instance-llm	high	llm:claude-sonnet-5-5	Steigerungsadverb zu nichts desto	instance
+BRE_MGQ495_6v_20_3	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel in herein, kein Kandidat passt	split
+BRE_MGQ495_6v_2_4	zu		abstain		llm:claude-sonnet-5-5	zumal als Adverb, kein Kandidat passt	split
+BRE_MGQ495_6v_8_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_6v_9_6	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel in herein, kein Kandidat passt	split
+BRE_MGQ495_7r_10_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_7r_11_3	gebenn	VRB	instance-llm	high	llm:claude-sonnet-5-5	Partizip II, Hilfsverb VEX nicht Kandidat	instance
+BRE_MGQ495_7r_12_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_7r_14_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_7r_14_5	frolicher	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Prädikativ nach sein	instance
+BRE_MGQ495_7r_15_1	da	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	temporale Nebensatzeinleitung	split
+BRE_MGQ495_7r_16_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_7r_17_5	umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_7r_17_6	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel nach Präposition	split
+BRE_MGQ495_7r_18_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_7r_19_0	Daz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter	split
+BRE_MGQ495_7r_20_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_7r_21_4	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel oder Präposition, unklar	split
+BRE_MGQ495_7r_21_5	redt	NOM	instance-llm	medium	llm:claude-sonnet-5-5	zu Rede kommen, Substantiv	split
+BRE_MGQ495_7r_22_3	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ, bestimmt das Verb	split
+BRE_MGQ495_7r_23_1	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_7r_23_4	um	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb ohne Nominalgruppe	instance
+BRE_MGQ495_7r_23_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_7r_3_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_7r_7_0	Ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_7r_7_1	gutenn	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_MGQ495_7r_7_4	hann	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz-haben nach mag, ohne Partizip	instance
+BRE_MGQ495_7v_10_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_7v_12_3	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ beim Verb wollen	split
+BRE_MGQ495_7v_13_4	han	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_7v_14_3	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_MGQ495_7v_14_6	trinck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Bestimmungswort in Trinkfass	split
+BRE_MGQ495_7v_15_4	ze	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition vor Nominalgruppe	split
+BRE_MGQ495_7v_15_6	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	steigert das Adverb paß	split
+BRE_MGQ495_7v_16_4	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel nach die	split
+BRE_MGQ495_7v_16_5	lebenn	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb im Relativsatz	split
+BRE_MGQ495_7v_1_1	pad	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb	split
+BRE_MGQ495_7v_1_5	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ, bestimmt das Verb	split
+BRE_MGQ495_7v_1_6	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_7v_2_1	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_7v_2_2	einer	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_7v_2_3	gutenn	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_MGQ495_7v_3_5	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ, bestimmt das Verb	split
+BRE_MGQ495_7v_4_3	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_7v_7_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_8r_10_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_8r_11_4	nach	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_8r_13_0	Dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_8r_14_4	ein	DET	instance-llm	medium	llm:claude-sonnet-5-5	Artikel vor substantiviertem Adjektiv	split
+BRE_MGQ495_8r_14_6	zu	PRP	instance-llm	low	llm:claude-sonnet-5-5	Infinitivpartikel, Präposition als Notlösung	split
+BRE_MGQ495_8r_15_2	gelidern	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv nach Possessiv	instance
+BRE_MGQ495_8r_15_3	ein	DET	instance-llm	medium	llm:claude-sonnet-5-5	Artikel vor Adjektiv und Verbalsubstantiv	split
+BRE_MGQ495_8r_17_1	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
+BRE_MGQ495_8r_18_4	lieber	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Komparativ, bestimmt das Verb	split
+BRE_MGQ495_8r_4_4	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	steigert das Adverb paß	split
+BRE_MGQ495_8r_6_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_MGQ495_8r_7_7	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel in einlassen, kein Kandidat passt	split
+BRE_MGQ495_8v_13_2	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machen	split
+BRE_MGQ495_8v_14_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivobjekt zu enperen	split
+BRE_MGQ495_8v_18_1	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_MGQ495_8v_18_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_8v_18_6	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_8v_18_7	ganz	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	attributiv vor Substantiv	split
+BRE_MGQ495_8v_1_5	pleyb	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Verb im Konjunktiv	instance
+BRE_MGQ495_8v_22_0	Dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter	split
+BRE_MGQ495_8v_22_3	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_8v_22_6	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, Besitz	split
+BRE_MGQ495_8v_4_1	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter	split
+BRE_MGQ495_8v_6_3	pleyb	VRB	instance-llm	high	llm:claude-sonnet-5-5	Imperativ oder Konjunktiv von bleiben	instance
+BRE_MGQ495_9r_10_4	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv im Genitiv Plural	split
+BRE_MGQ495_9r_11_3	grobenn	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
+BRE_MGQ495_9r_14_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_9r_18_5	habenn	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
+BRE_MGQ495_9r_4_1	habenn	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb mit Objekt	split
+BRE_MGQ495_9r_4_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_9v_13_1	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv	split
+BRE_MGQ495_9v_15_2	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
+BRE_MGQ495_9v_16_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_MGQ495_9v_19_5	essig	NOM	instance-llm	high	llm:claude-sonnet-5-5	Erstglied der Zusammensetzung Essigfass	instance
+BRE_MGQ495_9v_19_7	giessenn	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach will	instance
+BRE_MGQ495_9v_21_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut in der Anrede	split
+BRE_MGQ495_9v_3_3	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Ortsadverb im Hauptsatz	split
+BRE_MGQ495_9v_5_0	Zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
+BRE_MGQ495_9v_9_0	Da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb in damit	split
 BRE_MS1590_121v_10_7	klagt	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb	instance
 BRE_MS1590_121v_11_5	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, kein Kandidat passt	split
 BRE_MS1590_121v_11_7	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
@@ -2156,6 +2582,7 @@ BRE_MS1590_123v_5_3	dz	DET	instance-llm	low	llm:claude-sonnet-5-5	Form unklar, A
 BRE_MS1590_123v_6_6	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
 BRE_MS1590_123v_7_1	werstu	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Prädikatsnomen	split
 BRE_MS1590_124r_13_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel nach Präposition vor Substantiv	split
+BRE_MS1590_124r_15_2	peut	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Vollverb bieten	instance
 BRE_MS1590_124r_15_5	pebstlichen	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_MS1590_124r_1_5	aller	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Steigerungspartikel vor Superlativ	split
 BRE_MS1590_124r_8_7	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
@@ -2232,6 +2659,7 @@ BRE_MSCRM50_144r_7_2	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adverb,
 BRE_MSCRM50_144v_11_0	Bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula in Bedingungssatz	split
 BRE_MSCRM50_144v_11_2	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Negation beim Verb	split
 BRE_MSCRM50_144v_11_5	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Prädikativ	split
+BRE_MSCRM50_144v_13_1	seyt		abstain		llm:claude-sonnet-5-5	Gelobt seyt: sin oder sit, Lemma unklar	instance
 BRE_MSCRM50_144v_13_7	treyt	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Verb im Relativsatz	instance
 BRE_MSCRM50_144v_14_3	kulen	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor prunnen	split
 BRE_MSCRM50_144v_16_0	Kumest	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb	instance
@@ -2278,7 +2706,6 @@ BRE_MSCRM50_145v_7_5	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor
 BRE_MSCRM50_145v_9_1	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_MSCRM50_146r_10_4	bist	VEX	instance-llm	high	llm:claude-sonnet-5-5	Perfekt mit Partizip II gewachsen	split
 BRE_MSCRM50_146r_12_6	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor Substantiv	split
-BRE_MSCRM50_146r_15_2	weck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Wecken als Gebäck	split
 BRE_MSCRM50_146r_15_4	veisten	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv praten	instance
 BRE_MSCRM50_146r_17_3	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	steigert mer	split
 BRE_MSCRM50_146r_21_3	nicht	NEG	instance-llm	high	llm:claude-sonnet-5-5	Negation beim Verb	split
@@ -2316,7 +2743,6 @@ BRE_MSCRM50_147r_21_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmt
 BRE_MSCRM50_147r_22_3	aller	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Allquantor vor Substantiv	split
 BRE_MSCRM50_147r_2_5	sueßer	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor himmeltau	instance
 BRE_MSCRM50_147r_4_1	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv rysel	split
-BRE_MSCRM50_147r_7_6	reucht	VRB	instance-llm	high	llm:claude-sonnet-5-5	finites Vollverb riechen	instance
 BRE_MSCRM50_147r_8_3	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitivobjekt bei empern	split
 BRE_MSCRM50_147v_10_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Maßangabe	split
 BRE_MSCRM50_147v_12_1	wolle	VEM	instance-llm	low	llm:claude-sonnet-5-5	Modalverb wollen, Infinitiv fehlt im Ausschnitt	instance
@@ -2351,10 +2777,12 @@ BRE_MSGER74_2r_12_3	zuͦ	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präpositio
 BRE_MSGER74_2r_13_2	zuͦ	PRP	instance-llm	high	llm:claude-sonnet-5-5	zu Mitternacht, Zeitangabe	split
 BRE_MSGER74_2r_14_3	gelauben	VRB	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_MSGER74_2r_15_4	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel nach Präposition	split
+BRE_MSGER74_2r_16_4	morgenß	ADV	instance-llm	high	llm:claude-sonnet-5-5	Adverbialer Genitiv der Zeit	instance
 BRE_MSGER74_2r_17_6	zuͦ	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition vor Pronomen	split
 BRE_MSGER74_2r_1_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zur Anrede	split
 BRE_MSGER74_2r_1_6	trunck	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv in Anrede mit Adjektiv	split
 BRE_MSGER74_2r_23_5	dz	DET	instance-llm	medium	llm:claude-sonnet-5-5	Demonstrativ als Objekt zu versagen	split
+BRE_MSGER74_2r_24_3	giessenn	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv nach Modalverb	instance
 BRE_MSGER74_2r_2_4	da	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	temporale Konjunktion	split
 BRE_MSGER74_2r_4_6	nach	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel zu nachschleichen	split
 BRE_MSGER74_2r_5_3	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Existenzaussage ohne Partizip	split
@@ -2368,8 +2796,8 @@ BRE_MSGER74_2v_20_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut 
 BRE_MSGER74_2v_21_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Prädikativ	split
 BRE_MSGER74_2v_3_7	weck	ADV	instance-llm	high	llm:claude-sonnet-5-5	hin weck, Adverb	split
 BRE_MSGER74_2v_6_4	uff	PRP	instance-llm	high	llm:claude-sonnet-5-5	mit Nominalgruppe	split
-BRE_MSGER74_2v_7_1	machestu	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb machen mit du	instance
-BRE_MSGER74_2v_9_1	machestu	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb machen mit du	instance
+BRE_MSGER74_2v_7_1	machestu	VRB	instance-llm	high	llm:claude-sonnet-5-5	machen + du (Krasis), Verb	instance
+BRE_MSGER74_2v_9_1	machestu	VRB	instance-llm	high	llm:claude-sonnet-5-5	machen + du (Krasis), Verb	instance
 BRE_OCT145_100v_11_1	umb	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb darumb	split
 BRE_OCT145_100v_12_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Prädikatsnomen	split
 BRE_OCT145_100v_12_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	split
@@ -2395,6 +2823,7 @@ BRE_OCT145_101r_5_2	han	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz, Voll
 BRE_OCT145_101r_6_5	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
 BRE_OCT145_101r_7_1	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Kopula mit Prädikatsnomen	split
 BRE_OCT145_101r_8_2	zu		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, kein Kandidat passt	split
+BRE_OCT145_101r_8_7	haren	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv harren	instance
 BRE_OCT145_101v_10_0	kanstu	VEM	instance-llm	high	llm:claude-sonnet-5-5	Modalverb mit Infinitiv	instance
 BRE_OCT145_101v_11_6	hatt	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_OCT145_101v_4_6	pald	ADV	instance-llm	high	llm:claude-sonnet-5-5	Bestimmt Verb suchen	instance
@@ -2412,11 +2841,13 @@ BRE_OCT145_102r_5_6	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mi
 BRE_OCT145_102r_6_5	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_OCT145_102r_8_1	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Nebensatzeinleiter	split
 BRE_OCT145_102v_10_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv adel	split
+BRE_OCT145_102v_14_1	reden	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substantivierter Infinitiv nach Präposition	instance
 BRE_OCT145_102v_16_3	küllen	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_OCT145_102v_9_2	aller	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Allquantor vor Possessiv und Substantiv	split
 BRE_OCT145_103r_13_2	dein	PRO	instance-llm	high	llm:claude-sonnet-5-5	Genitiv, abhängig von notturft	split
 BRE_OCT145_103r_13_5	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz, Objekt Notdurft	split
 BRE_OCT145_103r_4_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_OCT145_103r_7_0	denest	ADV	instance-llm	medium	llm:claude-sonnet-5-5	dennoch	instance
 BRE_OCT145_103r_7_6	nichcz	NOM	instance-llm	medium	llm:claude-sonnet-5-5	als Substantiv gebraucht, nichts	instance
 BRE_OCT145_103r_8_3	gegen	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Teil von gegenwärtig	instance
 BRE_OCT145_103r_9_4	hilff	NOM	instance-llm	high	llm:claude-sonnet-5-5	Substantiv Hilfe mit Possessiv	split
@@ -2426,6 +2857,7 @@ BRE_OCT145_103v_11_2	kam	VRB	instance-llm	high	llm:claude-sonnet-5-5	Vollverb, V
 BRE_OCT145_103v_12_0	daz	DET	instance-llm	medium	llm:claude-sonnet-5-5	Demonstrativ, steht für Satzinhalt	split
 BRE_OCT145_103v_12_3	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv züg	split
 BRE_OCT145_103v_13_5	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel nach Präposition	split
+BRE_OCT145_103v_14_0	morgen	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Zeitadverb, Text verderbt	instance
 BRE_OCT145_103v_2_6	nach	ADV	instance-llm	high	llm:claude-sonnet-5-5	Verbpartikel zu nachschleichen	split
 BRE_OCT145_103v_3_3	bist	VRB	instance-llm	high	llm:claude-sonnet-5-5	Existenzaussage ohne Partizip	split
 BRE_OCT145_103v_4_2	woll	ADV	instance-llm	high	llm:claude-sonnet-5-5	Adverb zu kraußlen	split
@@ -2451,6 +2883,7 @@ BRE_OCT145_104v_1_4	drinck	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Substan
 BRE_OCT145_105r_10_2	dein	POS	instance-llm	high	llm:claude-sonnet-5-5	Possessiv vor Substantiv strassen	split
 BRE_OCT145_105r_11_3	vil	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Mengenwort beim Substantiv wein	split
 BRE_OCT145_105r_12_1	kaines	ADJ	instance-llm	medium	llm:claude-sonnet-5-5	Attribut zu pfennig	instance
+BRE_OCT145_105r_15_4	haren	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv harren	instance
 BRE_OCT145_105r_15_5	frů	ADV	instance-llm	high	llm:claude-sonnet-5-5	Zeitadverb früh	instance
 BRE_OCT145_105r_16_3	nichcz	NOM	instance-llm	medium	llm:claude-sonnet-5-5	als Substantiv gebraucht, nichts	instance
 BRE_OCT145_105r_1_1	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Pronomen	split
@@ -2459,6 +2892,7 @@ BRE_OCT145_105r_2_3	auß	PRP	instance-llm	high	llm:claude-sonnet-5-5	mit Dativgr
 BRE_OCT145_105r_4_2	hatt	VRB	instance-llm	low	llm:claude-sonnet-5-5	haben mit Infinitiv, kein Partizip	split
 BRE_OCT145_105r_5_5	gefallen	VRB	instance-llm	high	llm:claude-sonnet-5-5	Infinitiv gefallen	instance
 BRE_OCT145_105r_7_4	zu	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Substantiv	split
+BRE_OCT145_105r_8_0	denest	ADV	instance-llm	medium	llm:claude-sonnet-5-5	dennoch	instance
 BRE_OCT145_199v_10_0	da	ADV	instance-llm	high	llm:claude-sonnet-5-5	Pronominaladverb da von	split
 BRE_OCT145_199v_10_5	pist	VEX	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zur Bulk-Entscheidung	bulk-ausnahme
 BRE_OCT145_199v_17_4	vil	ADV	instance-llm	high	llm:claude-sonnet-5-5	steigert bas	split
@@ -2523,7 +2957,6 @@ BRE_OCT145_202v_7_3	vil	ADV	instance-llm	medium	llm:claude-sonnet-5-5	zu viel, G
 BRE_OCT145_202v_7_5	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
 BRE_OCT145_202v_8_2	zů	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Dativgruppe	split
 BRE_OCT145_203r_10_2	dz	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machst	split
-BRE_OCT145_203r_10_5	hapt		abstain		llm:claude-sonnet-5-5	Haupt gemeint, Lemma falsch	instance
 BRE_OCT145_203r_11_3	trinck	NOM	instance-llm	low	llm:claude-sonnet-5-5	Objekt der Nebensatzes, Trunk	split
 BRE_OCT145_203r_11_4	ze		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, keiner der Kandidaten	instance
 BRE_OCT145_203r_11_6	hat	VEX	instance-llm	high	llm:claude-sonnet-5-5	Hilfsverb mit Partizip	split
@@ -2541,6 +2974,7 @@ BRE_OCT145_203r_6_2	dz	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	Nebensatze
 BRE_OCT145_203r_7_2	zů		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adverb, ADV nicht Kandidat	split
 BRE_OCT145_203r_8_2	dz	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	Nebensatzeinleiter nach machst	split
 BRE_OCT145_203r_9_3	zů		abstain		llm:claude-sonnet-5-5	Gradpartikel vor Adjektiv, ADV nicht Kandidat	split
+BRE_OCT145_203r_9_8	last	VRB	instance-llm	high	llm:claude-sonnet-5-5	Finites Verb lassen	instance
 BRE_OCT145_203v_10_4	aus	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit Nominalgruppe	split
 BRE_OCT145_203v_1_0	da	ADV	instance-llm	medium	llm:claude-sonnet-5-5	Relativpartikel mit Ortsbezug	split
 BRE_OCT145_203v_2_4	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel vor spilpret	split
@@ -2580,6 +3014,7 @@ BRE_OCT145_204v_4_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut 
 BRE_OCT145_204v_5_6	ein		abstain		llm:claude-sonnet-5-5	Verbpartikel in hereingehen, kein Kandidat passt	split
 BRE_OCT145_204v_7_5	umb	PRP	instance-llm	medium	llm:claude-sonnet-5-5	Präposition mit folgender Nominalgruppe	split
 BRE_OCT145_204v_7_6	dz	DET	instance-llm	high	llm:claude-sonnet-5-5	Artikel nach umb	split
+BRE_OCT145_204v_8_4	gůt	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv	instance
 BRE_OCT145_205r_10_6	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
 BRE_OCT145_205r_11_2	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Akkusativ	split
 BRE_OCT145_205r_14_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut zur Anrede	split
@@ -2611,7 +3046,6 @@ BRE_OCT145_205v_7_5	zü	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition
 BRE_OCT145_205v_8_0	dz	SCNJ	instance-llm	medium	llm:claude-sonnet-5-5	Nebensatzeinleiter	split
 BRE_OCT145_205v_8_5	zü		abstain		llm:claude-sonnet-5-5	Verbpartikel (hinzukommen), ADV nicht Kandidat	split
 BRE_OCT145_205v_9_4	lieber	ADV	instance-llm	high	llm:claude-sonnet-5-5	Komparativ bestimmt Verb näher	split
-BRE_OCT145_205v_9_7	hapt		abstain		llm:claude-sonnet-5-5	Haupt gemeint, Lemma falsch	instance
 BRE_OCT145_206r_10_0	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Folgesatz mit dz er	split
 BRE_OCT145_206r_11_0	dz	SCNJ	instance-llm	high	llm:claude-sonnet-5-5	Folgesatz	split
 BRE_OCT145_206r_11_1	in	PRO	instance-llm	high	llm:claude-sonnet-5-5	Personalpronomen Dativ	split
@@ -2712,6 +3146,7 @@ BRE_QUART564_138v_21_6	einer	DET	instance-llm	high	llm:claude-sonnet-5-5	unbesti
 BRE_QUART564_138v_21_8	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz ohne Partizip	split
 BRE_QUART564_138v_24_0	Umb	PRP	instance-llm	high	llm:claude-sonnet-5-5	Präposition mit dich	split
 BRE_QUART564_138v_24_3	hab	VRB	instance-llm	high	llm:claude-sonnet-5-5	Besitz, Objekt Arbeit	split
+BRE_QUART564_138v_25_3	wieder	ADV	instance-llm	high	llm:claude-sonnet-5-5	Adverb beim Verb, ohne Nominalgruppe	instance
 BRE_QUART564_138v_26_4	ein	DET	instance-llm	high	llm:claude-sonnet-5-5	unbestimmter Artikel vor Substantiv	split
 BRE_QUART564_138v_2_5	lieber	ADJ	instance-llm	high	llm:claude-sonnet-5-5	Attribut vor Substantiv in der Anrede	split
 BRE_QUART564_138v_6_6	wircken	NOM	instance-llm	medium	llm:claude-sonnet-5-5	Bestimmungswort im Kompositum Wirkkittel	instance

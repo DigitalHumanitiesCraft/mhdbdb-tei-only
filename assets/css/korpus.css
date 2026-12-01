@@ -343,7 +343,7 @@
 }
 
 .sigle-separator {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-weight: 300;
   padding: 0 0.25rem;
 }
@@ -512,7 +512,7 @@
    Abstand nach oben zu behalten (sonst klafft die Einheit auseinander).
 
    Der Nachbarselektor greift nur, wenn der <head> als erstes Kind gerendert
-   wird. Das trifft auf 1.061 der 1.097 Fälle zu; bei den übrigen 36 steht ein
+   wird. Das trifft auf 1.190 der 1.268 Fälle zu; bei den übrigen 78 steht ein
    anderes Element davor (etwa ein <pb/>), dort bleibt der reguläre Abstand.
    Gemessen mit scripts/audit/count-editorial-notes-and-div-heads.py, Teil C. */
 .reading-body .tei-div-header-above-head + .section-head {
@@ -554,7 +554,7 @@
   text-align: right;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -571,7 +571,7 @@
   text-align: right;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   user-select: none;
 }
 
@@ -654,7 +654,7 @@
 
 .reading-body .caesura {
   display: inline;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-weight: 300;
   margin: 0 var(--space-1);
 }
@@ -663,7 +663,7 @@
    Hilfe-Cursor, weil der Grund im title steht. */
 .reading-body .gap {
   display: inline;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-weight: 300;
   cursor: help;
 }

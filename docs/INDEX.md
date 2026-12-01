@@ -15,11 +15,11 @@ The MHDBDB TEI Repository provides a comprehensive digital corpus of Middle High
 ## Data Basis
 
 ### Curated Corpus
-- **667 TEI files** - Complete Middle High German texts with word-level annotations
+- **688 TEI files** - Complete Middle High German texts with word-level annotations
 - **8 authority files** - 7 searchable controlled vocabularies (persons, works, lexicon, concepts, genres, names, variants) plus `contributors.xml` as project-internal MHDBDB team register (since 2026-04). All are RDF-derived migration snapshots now maintained in-repo (this repo is the sole master, no Salzburg re-export); `variants.xml` is corpus-derived and regenerated after corpus changes. See [TEI-MODEL-AUTH-FILES.md → Provenance](TEI-MODEL-AUTH-FILES.md#provenance-and-currency)
 - **Pre-built indexes** - Compressed JSON (3 MB authority + 40 MB corpus) replacing runtime XML parsing
 - **Static JSON API** - plain JSON files under `/api/`, one per person, work, concept, genre, name and text, the lemmata as one bundle (generated from the indexes; record counts in `api/index.json`) for programmatic access with stable, citable URLs; docs at [`api/index.html`](https://dhcraft.org/mhdbdb-tei-only/api/index.html) (#45)
-- **Legacy Linecode sources** - 306 pre-TEI ingest files under [`sources/linecode/`](../sources/README.md) covering 199 of the 667 sigles, plus a catalog of the 9.1 GB local archive they came from. **Not normative, never indexed, never edited**: they exist to diagnose what the original Linecode-to-TEI conversion flattened (#248). The archive itself stays on KZW's OneDrive; `sources/INVENTAR-ARCHIV.md` is the access path
+- **Legacy Linecode sources** - 306 pre-TEI ingest files under [`sources/linecode/`](../sources/README.md) covering 199 of the 667 sigles the corpus had before the Weingrüße (#147, 2026-11-27), plus a catalog of the 9.1 GB local archive they came from. **Not normative, never indexed, never edited**: they exist to diagnose what the original Linecode-to-TEI conversion flattened (#248). The archive itself stays on KZW's OneDrive; `sources/INVENTAR-ARCHIV.md` is the access path
 
 ### Key Architecture Decision
 The project migrated from runtime XML parsing to pre-built JSON indexes because large XML files caused 30-second browser load times. For the authority files, the pre-built index cut the download by about 15× (47.3 MB of XML to ~3.1 MB, [ADR-001](DECISIONS.md)) and the indexes eliminate parsing overhead. Trade-off: requires Python build step when XML sources change.
@@ -97,7 +97,7 @@ Located in `/publications/` (outside `docs/`):
 - `BLOG-POST-POS-WORKFLOW.md` – DHCraft blog draft on PoS disambiguation
 - `BLOG-POST-WZB-PIPELINE.md` – DHCraft blog draft on the WZB (Wenzelsbibel) ingest pipeline (unpublished, v3)
 - `JAHRESBERICHT-2025.md` – CLARIAH-AT annual report
-- `BERICHT-REKTORAT-MITTELVERWENDUNG-2026.md` – voluntary report and letter of thanks to the rectorate about the funds released in October 2025 (#145, draft, KZW review before sending)
+- `BERICHT-REKTORAT-MITTELVERWENDUNG-2026.md` – voluntary report and letter of thanks to the rectorate about the funds released in October 2025 (#145, sent)
 
 ### Example review pages
 
@@ -115,9 +115,7 @@ The newer pages, #364 and #390/#115, implement the review pattern from [#443](ht
 
 Answers are stored in the browser that was used, not written into the HTML file. To return them, use the page's own exports. Moving to a different file location or web address does not reliably carry the browser state over; on the newer pages, save the JSON first and import it afterwards.
 
-The #554 page is built by [`pruefseite-bauen.py`](../scripts/ingest/glossar-554/pruefseite-bauen.py) from its template next to it (call in the script's docstring) and tested by `npm test -- review-glossar-554.spec.js`. Generators for new working snapshots: [`build-review-364.py`](../scripts/audit/build-review-364.py) and [`build-review-klaus.py`](../scripts/audit/build-review-klaus.py), each with its HTML template in the same folder. Run from the repository: `python scripts/audit/build-review-364.py` or `python scripts/audit/build-review-klaus.py`. They read the local TEI and authority files and write working files into the repository root; the archived examples are not overwritten. The Klaus template uses the base styling of the 364 template. There is no generator for stat here; the external Kuratorik app documents its build in its own repository.
-
-Browser tests for the archived newer examples: `npm test -- review-364.spec.js review-klaus.spec.js` (Windows: `npm.cmd`). Do not add `--reporter`: it replaces the JSON reporter from the config, and the run then ends in `VERDICT: KEIN ERGEBNIS` even when every test passes. **The specs test the archived copies, not the templates.** After changing a template, regenerate the page and replace the archived example, or the green tests keep vouching for the old version. That only works while the generator still passes its scope asserts (35/66/29 for #364, 39/264/22 for #390/#115); once the issue has been worked off, it aborts and the archived copy is the last instance. A regenerated page embeds today's date and the current commit, so the "Data snapshot" column above changes with it, and the specs check counts from the data, not only the template. The examples contain no applied changes to the research data.
+The examples contain no applied changes to the research data. How the pages are generated and tested, and why a changed template needs a regenerated archive copy, is in [DEVELOPMENT.md → Review pages: generators and tests](DEVELOPMENT.md#review-pages-generators-and-tests).
 
 
 ## Project Status
@@ -129,7 +127,7 @@ Post-MVP and **in active operation**. Three things every session should know:
 - **Today:** an active project with ongoing data ingest (WZB/Wenzelsbibel, ARITHMETIC #92, more planned) and ongoing manual corpus corrections. Not frozen.
 - **Consequence:** every change in `tei/` or `authority-files/` must carry the derived layer with it (indexes, corpus-derived `variants.xml`). The **corpus leads**, `lexicon.xml` is an index and follows (see [CONTRACTS.md → Authority Source Rules](CONTRACTS.md#f-authority-source-rules)); otherwise it drifts silently. Binding step sequence: [DATA-MODEL.md → Data-Change-Lifecycle](DATA-MODEL.md#data-change-lifecycle).
 
-For the current index versions see [TEI-MODEL.md §11](TEI-MODEL.md#11-versioning) (as of 2026-11-17: Corpus Index v4.2.38, Authority Index v1.9.36).
+For the current index versions see [TEI-MODEL.md §11](TEI-MODEL.md#11-versioning) (as of 2026-11-30: Corpus Index v4.3.2, Authority Index v1.10.2).
 
 ### What was finished recently
 

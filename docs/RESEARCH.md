@@ -189,7 +189,7 @@ An interactive chatbot answering questions on medieval history and on Middle Hig
 - GitHub: https://github.com/ssciwr/parzivAI (organization `ssciwr` = Scientific Software Center Heidelberg)
 - Video: https://unitv.org/beitrag.asp?ID=1288&Keyword=ki
 
-**Why this is relevant here:** Vlastimil Brom (lead editor of TKR/TKA/VTC/PUC, Masaryk University Brno) asked in recent correspondence about own or fine-tuned language models trained on MHDBDB data; he experiments with GHisBERT and dbmdz-bert-base-german-europeana himself and is looking for more professional approaches. ParzivAI is the closest existing answer, and an introduction between Brom and Nieser could be worthwhile for both sides. Tracked as a people task in [ROADMAP.md → Next: pings to people](ROADMAP.md#next-pings-to-people-after-the-merges).
+**Why this is relevant here:** Vlastimil Brom (lead editor of TKR/TKA/VTC/PUC, Masaryk University Brno) asked in recent correspondence about own or fine-tuned language models trained on MHDBDB data; he experiments with GHisBERT and dbmdz-bert-base-german-europeana himself and is looking for more professional approaches. ParzivAI is the closest existing answer, and an introduction between Brom and Nieser could be worthwhile for both sides. Tracked as a people task in [ROADMAP.md → Next: pings to people](ROADMAP.md#next-pings-to-people).
 
 ## Corpus Scope and Rights Basis
 
@@ -236,6 +236,8 @@ The underlying assumption about the `editio princeps` rests on: Melichar, Ferdin
 
 The texts this applies to are marked in the TEI and listed in #267.
 
+**Translations and print proofs with uncleared rights are used, not published.** This is a project decision (#743, 2026-11-26), not a reading of the law, in the same way as the PDF rule above. Where the rights to a translation or a print edition are not cleared, as with the Hirzel print proofs of the Weingrüße (#147), the material may inform our decisions, but none of its wording goes into the repository, onto the website, into a commit message, a PR body or an issue comment. It lies outside the repository and is listed in `sources/INVENTAR-ARCHIV.md`. How it enters the annotation is set out in [DATA-MODEL.md → Ingest procedure](DATA-MODEL.md#ingest-procedure-taking-in-new-texts).
+
 ### License compatibility when taking in outside material
 
 Our data are **CC BY-NC-SA 4.0** (`LICENSE-DATA`). That is a narrower license than it looks when material arrives from elsewhere. CC BY-SA 4.0, section 3(b) ShareAlike:
@@ -249,9 +251,8 @@ The License Elements of BY-SA are BY and SA; BY-NC-SA has BY, NC and SA, so they
 ### Current Limitations
 
 **Corpus scope:**
-- Limited to pre-encoded texts (no dynamic addition)
+- No live updates: new and corrected texts reach search and the playground only after an index rebuild and deploy (the corpus itself grows through ongoing ingest, see INDEX.md → Known Limitations)
 - Desktop-only interface (not mobile-optimized)
-- Static corpus (requires rebuild for updates)
 
 **Technical constraints:**
 - Client-only architecture (all processing in browser)

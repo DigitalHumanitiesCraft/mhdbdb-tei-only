@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weingrüße: offene Fragen zu einzelnen Wörtern</title>
+<style>
+:root{color-scheme:light;--bg:#f2f4f3;--paper:#fff;--ink:#20332e;--muted:#52665e;--line:#cdd8d2;--accent:#17674f;--soft:#edf5f0;--mark:#ffe3a0;--warn:#835114;--draft:#5b5f9e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+a{color:var(--accent)}
+button,input,textarea{font:inherit}
+button,input,textarea{padding:.5rem .75rem;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}
+button{cursor:pointer}button:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.primary{background:var(--accent);color:#fff;font-weight:700}
+header,main,footer{max-width:980px;margin:auto;padding:0 20px}
+header{padding-top:28px}
+h1{font:700 clamp(1.7rem,3vw,2.4rem)/1.2 Georgia,serif;margin:.3rem 0 1rem}
+h2{font:700 1.35rem Georgia,serif;margin:.2rem 0 .6rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;color:var(--accent);font-weight:750}
+.muted,small{color:var(--muted)}
+.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+.card{border-top:5px solid var(--line);scroll-margin-top:120px}
+.card[data-status=decided]{border-top-color:var(--accent)}.card[data-status=open]{border-top-color:var(--warn)}.card[data-status=draft]{border-top-color:var(--draft)}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+ol.schritte{padding-left:1.3rem}ol.schritte li{margin:.55rem 0}
+.toolbar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 20px;box-shadow:0 3px 14px #0001}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:940px;margin:auto}
+.tools label{display:flex;align-items:center;gap:8px}.tools input[type=text]{width:230px}
+.progress{max-width:940px;margin:6px auto 0;display:flex;gap:14px;align-items:center;font-size:.9rem;flex-wrap:wrap}
+progress{width:160px;accent-color:var(--accent)}
+.stelle{font-size:.88rem;color:var(--muted);margin-top:12px}
+.context{font:1.1rem/1.8 Georgia,serif;padding:12px 18px;background:var(--soft);border-radius:8px;margin:6px 0;overflow-wrap:anywhere}
+.verse{display:block}
+.verse .num{font:12px system-ui,sans-serif;color:var(--muted);display:inline-block;min-width:4.4em;margin-right:8px}
+.context mark{background:var(--mark);color:var(--ink);padding:2px 4px;border-radius:3px;font-weight:700}
+.question{font-size:1.15rem;font-weight:650;margin:1rem 0 .3rem}
+.hinweis{border-left:4px solid var(--draft);padding:8px 14px;background:#f1f1fa;margin:10px 0;font-size:.95rem}
+.aktuell{border-left:4px solid var(--accent);padding:8px 14px;background:var(--soft);margin:10px 0}
+fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:700;margin-bottom:6px}
+.option{display:block;border:1px solid var(--line);border-radius:8px;margin:7px 0;padding:10px 14px;cursor:pointer}
+.option:has(input:checked){background:var(--soft);border-color:var(--accent)}
+input[type=radio]{accent-color:var(--accent);margin-right:10px}
+.frei{margin-top:8px;width:100%}
+label.l{display:block;font-weight:650;margin-top:12px}
+textarea{display:block;width:100%;min-height:72px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.feedback{color:var(--warn);min-height:1.4em;margin:8px 0 0}
+details{margin:10px 0}summary{cursor:pointer;color:var(--accent)}
+footer{padding-bottom:50px;font-size:.9rem}
+@media print{.toolbar,.actions{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">MHDBDB, Weingrüße (Brevitas-Edition)</div>
+<h1>Offene Fragen zu einzelnen Wörtern</h1>
+<p>Die 21 Überlieferungszeugen der Weingrüße sind in der MHDBDB online. Zu <strong id="anzahl"></strong> Fragen (<span id="stellen"></span> Belegstellen) bitten wir um Ihr Urteil. Bei den ersten kann die Datenbank nicht sicher sagen, welches Wort der Text meint. Bei den übrigen hat sie eine Lesart, die wir gern bestätigt hätten, oder die Zeugen sind an derselben Stelle unterschiedlich zugeordnet. Die Transkriptionen stammen aus dem Brevitas-Wiki, die Zuordnung der Wörter zu Lexikoneinträgen (Lemmata) hat die MHDBDB zum Teil maschinell vorgenommen.</p>
+<section class="panel">
+<h2>So gehen Sie vor</h2>
+<ol class="schritte">
+<li><strong>Datei öffnen.</strong> Diese Datei einmal speichern und per Doppelklick im Browser öffnen (Chrome, Edge oder Firefox). Es muss nichts installiert werden. Eine Internetverbindung braucht es nur für die Links zum Wiki und zum Lexikon.</li>
+<li><strong>Namen eintragen.</strong> Oben links in das Feld „Name“.</li>
+<li><strong>Karten der Reihe nach lesen.</strong> Jede Karte zeigt eine Stelle mit dem betroffenen Wort <mark>markiert</mark>, die Verse davor und danach, einen Link zur Transkription im Wiki und die Frage. Darunter stehen die möglichen Antworten. <strong>Nichts ist vorausgewählt.</strong></li>
+<li><strong>Eine Antwort anklicken</strong>, bei Bedarf unter „Anmerkung“ ein paar Worte dazu schreiben, dann auf <strong>„Antwort festhalten“</strong> drücken. Erst dann zählt die Antwort. Wenn die richtige Möglichkeit fehlt, „Andere Angabe“ wählen und das Wort eintragen.</li>
+<li><strong>Wenn Sie es nicht beurteilen können</strong>, drücken Sie „Offen lassen“. Das ist eine gültige Antwort und hilft uns, weil wir dann wissen, dass die Stelle geprüft wurde.</li>
+<li><strong>Antworten sichern.</strong> Ihre Antworten werden automatisch in diesem Browser gespeichert. Zusätzlich bitte am Ende (gern auch zwischendurch) auf <strong>„Antworten als Datei sichern“</strong> drücken. Es entsteht eine Datei mit der Endung .json. Diese Datei bitte an <a href="mailto:mhdbdb@plus.ac.at">mhdbdb@plus.ac.at</a> schicken.</li>
+<li><strong>Später weitermachen.</strong> Diese Seite wieder öffnen. Wenn die Antworten nicht mehr erscheinen (anderer Browser oder verschobene Datei), „Datei laden“ drücken und die gesicherte .json-Datei wählen.</li>
+</ol>
+<p><strong>Was nicht nötig ist:</strong> alle Karten in einer Sitzung zu bearbeiten, etwas zu installieren oder etwas an den Daten zu ändern. Die Seite verändert keine Daten, sie sammelt nur Ihre Antworten. Die Texte stehen unabhängig davon schon online und können jederzeit ergänzt oder korrigiert werden.</p>
+<details><summary>Was ist ein „Lemma“?</summary><p>Das Lemma ist der Wörterbucheintrag, unter dem ein Wort im MHDBDB-Lexikon steht, in normalisiert mittelhochdeutscher Form (zum Beispiel <em>lîte</em> für „an leiten“). Hinter „Lemma online“ öffnet sich der Eintrag mit den Belegen.</p></details>
+<p id="datensatz" class="muted"></p>
+</section>
+</header>
+<section class="toolbar" aria-label="Speichern und Fortschritt">
+<div class="tools">
+<label for="reviewer">Name <input type="text" id="reviewer" autocomplete="name" placeholder="Vor- und Nachname"></label>
+<button id="json">Antworten als Datei sichern</button>
+<button id="importButton">Datei laden</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<div class="progress"><progress id="progress" value="0" aria-label="Bearbeitete Karten"></progress><span id="progressText" aria-live="polite"></span><span id="save" class="muted" role="status"></span></div>
+</section>
+<main id="main"></main>
+<footer>MHDBDB, Stand <span id="date"></span>. Transkriptionen: Brevitas-Wiki (Silvan Wagner), CC BY-NC-SA 4.0. Semantische Annotationen: MHDBDB, CC BY-NC-SA 4.0.</footer>
+<script type="application/json" id="review-data">__REVIEW_DATA__</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('review-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUS={untouched:'Noch nicht bearbeitet',draft:'Entwurf, noch nicht festgehalten',decided:'Festgehalten',open:'Offen gelassen'};
+const STORED=['unreviewed','decided','open'];
+const KEY='mhdbdb-bre-147-silvan-'+DATA.fingerprint;
+const byId=Object.fromEntries(DATA.cases.map(c=>[c.id,c]));
+let state={reviewer:'',answers:{}};
+const blank=()=>({status:'unreviewed',wahl:'',frei:'',anmerkung:'',reviewer:'',updatedAt:null});
+const answer=id=>state.answers[id]||blank();
+const touched=a=>!!(a.wahl||a.frei||a.anmerkung);
+const shown=a=>a.status!=='unreviewed'?a.status:touched(a)?'draft':'untouched';
+function lemmaLink(id){const m=/^lemma_(\d+)/.exec(id);return m?' <a target="_blank" rel="noopener" href="https://dhcraft.org/mhdbdb-tei-only/lemma/?id='+m[1]+'">Lemma online</a>':'';}
+function checkFinal(a,target){
+ if(target==='unreviewed')return '';
+ if(!a.reviewer.trim())return 'Bitte zuerst oben den Namen eintragen.';
+ if(target==='open')return '';
+ if(!a.wahl)return 'Bitte eine Antwort anklicken. Wenn Sie es nicht beurteilen können: „Offen lassen“.';
+ if(a.wahl==='frei'&&!a.frei.trim())return 'Bitte bei „Andere Angabe“ das Wort eintragen.';
+ return '';
+}
+function validate(raw){
+ if(!raw||raw.schema!==DATA.schema||raw.issue!==147||raw.fingerprint!==DATA.fingerprint)throw Error('Diese Datei gehört nicht zu dieser Seite oder zu diesem Datenstand.');
+ if(typeof raw.reviewer!=='string'||!Array.isArray(raw.decisions)||raw.decisions.length!==DATA.cases.length)throw Error('Name oder vollständige Kartenliste fehlt.');
+ const answers={},seen=new Set();
+ for(const a of raw.decisions){
+  if(!a||!byId[a.id]||seen.has(a.id))throw Error('Unbekannte oder doppelte Karte.');
+  seen.add(a.id);const c=byId[a.id];
+  if(a.xml_id!==c.xmlIds.join(' '))throw Error('Karte passt nicht zu dieser Seite: '+a.id);
+  if(!STORED.includes(a.status)||['wahl','frei','anmerkung','reviewer'].some(k=>typeof a[k]!=='string')||!(a.updatedAt===null||typeof a.updatedAt==='string'))throw Error('Ungültige Antwort bei '+a.id);
+  if(a.wahl&&a.wahl!=='frei'&&!c.optionen.some(o=>o.id===a.wahl))throw Error('Unbekannte Antwort bei '+a.id);
+  const n={status:a.status,wahl:a.wahl,frei:a.frei,anmerkung:a.anmerkung,reviewer:a.reviewer,updatedAt:a.updatedAt};
+  const err=checkFinal(n,n.status);if(err)throw Error(err+' ('+a.id+')');
+  answers[a.id]=n;
+ }
+ return {reviewer:raw.reviewer,answers};
+}
+function payload(){return {schema:DATA.schema,issue:147,fingerprint:DATA.fingerprint,sourceCommit:DATA.commit,sourceDate:DATA.date,sources:DATA.sources,exportedAt:new Date().toISOString(),reviewer:state.reviewer,
+ decisions:DATA.cases.map(c=>{const a=answer(c.id);return {id:c.id,xml_id:c.xmlIds.join(' '),wort:c.wort,aktuell:c.aktuell.id,antwort:a.status==='decided'?(a.wahl==='frei'?a.frei.trim():a.wahl):'',status:a.status,wahl:a.wahl,frei:a.frei,anmerkung:a.anmerkung,reviewer:a.reviewer,updatedAt:a.updatedAt};})};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(payload()));$('save').textContent='Im Browser gespeichert, '+new Date().toLocaleTimeString('de-AT');}catch(e){$('save').textContent='Der Browser kann nicht speichern. Bitte „Antworten als Datei sichern“ drücken.';}}
+try{const saved=localStorage.getItem(KEY);if(saved){state=validate(JSON.parse(saved));$('save').textContent='Gespeicherte Antworten wiederhergestellt';}}catch(e){$('save').textContent='Gespeicherter Stand konnte nicht geladen werden. Bitte „Datei laden“ verwenden.';}
+function updateProgress(){const s=DATA.cases.map(c=>shown(answer(c.id)));const d=s.filter(x=>x==='decided').length,o=s.filter(x=>x==='open').length;$('progress').max=s.length;$('progress').value=d+o;$('progressText').textContent=d+' festgehalten, '+o+' offen gelassen, '+(s.length-d-o)+' noch zu bearbeiten (von '+s.length+')';}
+function stelleHTML(st){
+ const zeilen=st.verse.map(v=>'<span class="verse"><span class="num">'+esc(v.kopf?'Überschrift':'Vers '+v.n)+'</span>'+v.tokens.map((t,i)=>(i&&!t.links&&!t.pc?' ':'')+(t.ziel?'<mark>'+esc(t.t)+'</mark>':esc(t.t))).join('')+'</span>').join('');
+ return '<div class="stelle">'+esc(st.zeuge)+' ('+esc(st.sigle)+')'+(st.blatt?', Bl. '+esc(st.blatt):'')+(st.vers?', Vers '+esc(st.vers):'')+', <a target="_blank" rel="noopener" href="'+esc(st.wiki)+'">Transkription im Brevitas-Wiki</a></div><div class="context">'+zeilen+'</div>';
+}
+function card(c,i){
+ const a=answer(c.id),st=shown(a);
+ return '<article class="card" data-case="'+c.id+'" data-status="'+st+'"><h2>Karte '+(i+1)+' von '+DATA.cases.length+': „'+esc(c.wort)+'“ <span class="badge status">'+STATUS[st]+'</span></h2>'
+ +(c.xmlIds.length>1?'<p class="muted">Dasselbe Wort steht an '+c.xmlIds.length+' Stellen. Ihre Antwort gilt für alle; gezeigt werden alle Stellen.</p>':'')
+ +c.stellen.map(stelleHTML).join('')
+ +'<p class="question">'+esc(c.frage)+'</p>'
+ +'<div class="aktuell"><strong>Aktuell im Datensatz:</strong> '+esc(c.aktuell.label)+lemmaLink(c.aktuell.id)+'</div>'
+ +(c.hinweis?'<div class="hinweis"><strong>Hinweis der MHDBDB (nicht bestätigt):</strong> '+esc(c.hinweis)+'</div>':'')
+ +'<fieldset><legend>Ihre Antwort</legend>'+c.optionen.map(o=>'<label class="option"><input type="radio" name="wahl-'+c.id+'" value="'+esc(o.id)+'"'+(a.wahl===o.id?' checked':'')+'>'+esc(o.label)+lemmaLink(o.id)+'</label>').join('')
+ +'<label class="option"><input type="radio" name="wahl-'+c.id+'" value="frei"'+(a.wahl==='frei'?' checked':'')+'>Andere Angabe (bitte unten eintragen)</label>'
+ +'<input class="frei" data-field="frei" placeholder="Wort oder Lemma, wie Sie es lesen" value="'+esc(a.frei)+'"'+(a.wahl==='frei'?'':' hidden')+'></fieldset>'
+ +'<label class="l" for="anm-'+c.id+'">Anmerkung (freiwillig)</label><textarea id="anm-'+c.id+'" data-field="anmerkung" placeholder="Begründung, Quelle, Rückfrage">'+esc(a.anmerkung)+'</textarea>'
+ +'<div class="actions"><button class="primary" data-action="decided">Antwort festhalten</button><button data-action="open">Offen lassen</button><button data-action="unreviewed">Zurück auf Entwurf</button></div><p class="feedback" role="status"></p></article>';
+}
+function render(){$('main').innerHTML=DATA.cases.map(card).join('');updateProgress();}
+function updateCard(id){const el=document.querySelector('[data-case="'+id+'"]');if(el){const st=shown(answer(id));el.dataset.status=st;el.querySelector('.status').textContent=STATUS[st];}updateProgress();save();}
+$('main').addEventListener('input',e=>{const el=e.target.closest('[data-case]');if(!el)return;const id=el.dataset.case,a={...answer(id)},war=a.status!=='unreviewed';
+ if(e.target.type==='radio'){a.wahl=e.target.value;el.querySelector('[data-field=frei]').hidden=a.wahl!=='frei';}else if(e.target.dataset.field)a[e.target.dataset.field]=e.target.value;else return;
+ a.status='unreviewed';a.updatedAt=new Date().toISOString();a.reviewer=state.reviewer.trim();state.answers[id]=a;
+ el.querySelector('.feedback').textContent=war?'Antwort geändert. Bitte erneut festhalten oder offen lassen.':'';updateCard(id);});
+$('main').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const el=b.closest('[data-case]'),id=el.dataset.case,t=b.dataset.action,a={...answer(id),reviewer:state.reviewer.trim()};
+ const err=checkFinal(a,t);if(err){el.querySelector('.feedback').textContent=err;return;}
+ a.status=t;a.updatedAt=new Date().toISOString();state.answers[id]=a;el.querySelector('.feedback').textContent=t==='unreviewed'?'Zurück auf Entwurf.':STATUS[t]+'.';updateCard(id);});
+$('reviewer').value=state.reviewer;$('reviewer').addEventListener('input',()=>{state.reviewer=$('reviewer').value;save();});
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);}
+$('json').addEventListener('click',()=>download('weingruesse-147-silvan-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(payload(),null,2),'application/json;charset=utf-8'));
+$('importButton').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const next=validate(JSON.parse(await f.text()));if(Object.keys(state.answers).length&&!confirm('Das Laden ersetzt die Antworten, die jetzt in dieser Seite stehen. Vorher bei Bedarf sichern. Fortfahren?'))return;state=next;$('reviewer').value=state.reviewer;render();save();$('save').textContent='Datei geladen';}catch(err){alert(err.message);}finally{e.target.value='';}});
+$('anzahl').textContent=DATA.cases.length;$('stellen').textContent=DATA.cases.reduce((n,c)=>n+c.xmlIds.length,0);
+$('datensatz').textContent='Gebaut am '+DATA.date+' aus Commit '+DATA.commit.slice(0,12)+', Kennung dieses Fragenbogens '+DATA.fingerprint+'.';
+$('date').textContent=DATA.date;render();
+</script>
+</body>
+</html>

@@ -86,24 +86,25 @@ Full-text immersive reader with multi-lemma highlighting and rich metadata.
 - **Context navigation:** Prev/next buttons to jump between occurrences
 - **Jump to a verse (#655, wish of Linda Beutel-Thurow):** a field „Zu Vers" in the reading header. Where the numeric `<l @n>` of a text are unique, a plain number jumps (ROL 5579). Where they repeat, the input is section and verse, `339.26`, keyed by the `@n` of the nearest `<div>`, or failing that the nearest `<div>` or `<lg>`; every numeric verse must then have such a section. Where neither key is unique, and in texts without numeric verse numbers, the field stays hidden: no guessing between several candidates (decided by chsteiner on 2026-11-04). Measured on 2026-11-04 over the 667 texts: 378 plain, 9 by `<div>`, 71 by `<div>` or `<lg>`, 209 without the field. The counting runs on the rendered text in `assets/js/lib/verse-jump.js`; the jump reuses the highlight pulse of the deep links
 - **Back to the start of the text (#138):** a round jump button at the bottom right, as soon as the panel header has scrolled out of the viewport; it jumps back to title and metadata, not to the top of the page
-- **Verse numbering per counting range (#138):** the visible margin numbering restarts at 1 in every `<div>` that begins its own **continuous** count at `n="1"`. Two conditions make the criterion: the first numeric `<l>` carries `n="1"`, and the 1 occurs exactly once inside the `<div>`. Lines of an embedded parallel witness (`div[@type="parallel"]` inside another `<div>`) do not count towards this: every witness is measured on its own lines only (#250, see below). Of 7,256 `<div>`s in the corpus 3,128 meet the first condition, of which **1,959 in 138 texts** qualify (1,364 `chapter`, 252 `song`, 159 without `@type`, 156 `section`, 21 `parallel`, 7 `number`). This makes **1,818 additional margin numbers in 50 texts** visible. The largest case is PZ (Parzival) with +826, followed by WH (+466, which entered this statistic only with the Willehalm rebuild in #358), FR3 (+136), CHH (+53), TKR (+40) and HUG (+39, Julia's original case). Measured 2026-09-08. The basis is `python scripts/audit/count-verse-numbering-resets.py`, which rebuilds the render order and compares „with reset" against „without reset"; since #302 it carries the witness separation, so every number in this paragraph is reproducible.
+- **Verse numbering per counting range (#138):** the visible margin numbering restarts at 1 in every `<div>` that begins its own **continuous** count at `n="1"`. Two conditions make the criterion: the first numeric `<l>` carries `n="1"`, and the 1 occurs exactly once inside the `<div>`. Lines of an embedded parallel witness (`div[@type="parallel"]` inside another `<div>`) do not count towards this: every witness is measured on its own lines only (#250, see below). Of 7,516 `<div>`s in the corpus 3,388 meet the first condition, of which **2,196 in 159 texts** qualify (1,364 `chapter`, 252 `song`, 160 without `@type`, 392 `section`, 21 `parallel`, 7 `number`). This makes **2,033 additional margin numbers in 70 texts** visible. The largest case is PZ (Parzival) with +826, followed by WH (+466, which entered this statistic only with the Willehalm rebuild in #358), FR3 (+136), CHH (+53), TKR (+40) and HUG (+39, Julia's original case). Measured 2026-09-08. The basis is `python scripts/audit/count-verse-numbering-resets.py`, which rebuilds the render order and compares „with reset" against „without reset"; since #302 it carries the witness separation, so every number in this paragraph is reproducible.
 
   **Witness separation (#250, as of 2026-07-31):** since the Frauenlob rebuild (#236) FR3 carries a `div[@type="parallel"]` inside the `div[@type="section"]` of the base witness. Both witnesses start at `n="1"`, so the subtree of the `section` contained two ones, the `section` failed the second condition, and the visible 1 wandered from the base witness to the parallel one. **19 of the 127** FR3 `section`s were affected. Since the witness separation the base witness gets its 1 back and the parallel witness keeps its own. Measuring across all 667 texts shows the effect in FR3 only: 19 `section`s qualify in addition, not a single one loses its qualification, and the 21 qualifying `parallel` divs stay unchanged. DES2 and PKP also have nested `parallel` divs and do not change.
 
-  The second condition is the actual protection: texts with **stanza-local** counting inside a `<div>` deliberately get no anchor. It discards 1,169 `<div>`s in 84 texts corpus-wide and thereby prevents 1,007 unmotivated margin ones. NLA (Nibelungenlied ms. A) is the textbook case: 38 untyped `<div>`s in which every stanza starts at 1 again and which render no heading at all for lack of `@type`/`@n`; without the condition the text would get exactly 38 additional margin ones, that is the #127 regression through `<div>` instead of through `<lg>`. NBB is structurally untouched by the change, because the text contains no `<div>` elements
+  The second condition is the actual protection: texts with **stanza-local** counting inside a `<div>` deliberately get no anchor. It discards 1,192 `<div>`s in 104 texts corpus-wide and thereby prevents 1,007 unmotivated margin ones. NLA (Nibelungenlied ms. A) is the textbook case: 38 untyped `<div>`s in which every stanza starts at 1 again and which render no heading at all for lack of `@type`/`@n`; without the condition the text would get exactly 38 additional margin ones, that is the #127 regression through `<div>` instead of through `<lg>`. NBB is structurally untouched by the change, because the text contains no `<div>` elements
 - **URL parameters:** `?textId=ABG&lemmaIds=879,7532&position=310`
 - **URL state of the corpus search (#434):** what the search page itself writes into the address is the search term and the open text, nothing else: `?search=minne` after a search, `?search=minne&textId=ABG` once a text is open, with `&position=310` when it was opened from a KWIC hit. A search replaces the current history entry; opening a text adds one, so the browser's back button closes the reading panel and leaves the hit list as it was, and forward reopens the text. Reload, bookmark and a copied address restore search and text (search first, then the text, highlighted from the hits). Text selection, filters, page and sort order are not in the address. An incoming deep link (`?textId=ABG&lemmaIds=879,7532&position=310`) keeps its address as handed over, including `lemmaIds`, `verse` and `verseId`, until the next search rewrites it. A text opened from a sigle link inside the reading panel is not a history step yet
 - **Excerpt context (#134):** texts with `biblScope unit="verse"` in the header (excerpts of a larger work, e.g. AK from the Steirische Reimchronik) show a visible banner above the text plus an „Ausschnitt" metadata section (excerpt, whole work, verse range, context); see TEI-MODEL.md §2.1
-- **Editorial interventions (#250):** an expandable metadata section with the statements from the `<editorialDecl>` of the text, in document order. It carries the note that where the MHDBDB intervened in the text, the printed edition is authoritative for quotation. The clearest case is FR3: there the two appendices of the edition are swapped (appendix I counted as XV) and an error in the editors' verse numbering is corrected. Not shown is the repository boilerplate about resolving local file references, which 666 headers carry word for word in German and English; after that filter every text keeps at least one paragraph (1 to 43, as of 2026-10-08). A text without any would show no section; CEFB, GWTK and KVO were such texts until #493 added the statement on semantic disambiguation to their headers. Numbers reproducible via `python scripts/audit/count-editorial-notes-and-div-heads.py`
+- **Editorial interventions (#250):** an expandable metadata section with the statements from the `<editorialDecl>` of the text, in document order. It carries the note that where the MHDBDB intervened in the text, the printed edition is authoritative for quotation. The clearest case is FR3: there the two appendices of the edition are swapped (appendix I counted as XV) and an error in the editors' verse numbering is corrected. Not shown is the repository boilerplate about resolving local file references, which 666 headers carry word for word in German and English; after that filter every text keeps at least one paragraph (1 to 43, as of 2026-10-08), except the 21 Weingrüße witnesses (#147), whose headers carry only the boilerplate and therefore show no such section (2026-11-30). A text without any paragraph shows no section; CEFB, GWTK and KVO were such texts until #493 added the statement on semantic disambiguation to their headers. Numbers reproducible via `python scripts/audit/count-editorial-notes-and-div-heads.py`
 - **Thirty-verse sections and books (#358):** a `<div type="chapter" subtype="dreissiger">` (PZ, WH) is labelled „Strophe N" instead of „Kapitel N" (KZW, 2026-09-11, after Alan's check against Leitzmann); `type` stays `chapter`, so the numbering restart and the `verseId` deep links are untouched, and `div type="chapter"` without that subtype keeps „Kapitel N". `<milestone unit="book" n="II"/>` renders as a heading „Buch II" at its position (Books II, III and IV of the Parzival begin inside a thirty-verse section, which is why they are milestones and not enclosing divs). A book that begins at the start of a section is shown above that section's „Strophe N" label, not below it
-- **Section label above an own heading (#250):** if a typed `<div>` carries a `<head>` of its own, the synthetic label („Lied 5", „Rezept 1") becomes the superordinate line of that heading instead of a second heading of equal rank next to it. This affects 1,097 of the 5,143 typed `<div>`s in 35 texts (403 `song`, 320 `chapter`, 301 `recipe`, 72 `number`, 1 `section`), led by NEI and NEIC (124 each), WZB (97) and KBL4/SUB1 (66 each). Measured 2026-09-08; the denominator stood at 4,676 until then, which was the state before #358 gave the Willehalm its 467 typed `<div>`s. The numerator is untouched by that, because WH carries no `<head>` at all. The label stays visible because in none of these cases does the `<head>` carry the number from `@n` (AC1: `n="1"` and „das i capitel", ABS: `n="1"` and „basteten .") and 932 of the divs have an `@n`; suppressing it would remove the only visible count of the section
+- **Section label above an own heading (#250):** if a typed `<div>` carries a `<head>` of its own, the synthetic label („Lied 5", „Rezept 1") becomes the superordinate line of that heading instead of a second heading of equal rank next to it. This affects 1,268 of the 5,379 typed `<div>`s in 51 texts (403 `song`, 320 `chapter`, 301 `recipe`, 72 `number`, 172 `section`), led by NEI and NEIC (124 each), WZB (97) and KBL4/SUB1 (66 each). Counted on 2026-11-30, the Weingrüße (#147) included; on 2026-09-08 it was 1,097 of 5,143 in 35 texts, and the 21 witnesses added 236 `section` to the denominator and 171 of them with a `<head>`, in 16 texts, to the numerator. Before #358 gave the Willehalm its 467 typed `<div>`s the denominator stood at 4,676; the numerator was untouched by that, because WH carries no `<head>` at all. The label stays visible because, but for one chance hit (BRE_MSCRM50, `n="7"` and a marginal note „7tr" in the `<head>`), in none of these cases does the `<head>` carry the number from `@n` (AC1: `n="1"` and „das i capitel", ABS: `n="1"` and „basteten .") and 1103 of the divs have an `@n`; suppressing it would remove the only visible count of the section
 
 **TEI elements rendered:**
 - Text structure: `<head>`, `<p>`, `<div>`, `<lg>` (stanzas), `<l>` (verse lines)
 - Layout markers: `<pb>` (page breaks), `<lb>` (line breaks), `<cb>` (column breaks)
 - Verse elements: `<caesura>` (metrical pauses)
 - Editorial markup: `<hi>` (highlighting with @rend), `<supplied>` (editor insertions)
-- Special elements: `<num>` (numbers), `<pc>` (punctuation with `@join`)
+- Special elements: `<num>` (numbers), `<pc>` (punctuation with `@join`), `<gap>` (transmission gaps as „[…]"), `<milestone>` (verse markers, book headings, #358), `<note type="date|year">` (badges)
+- Not rendered: `<note type="transcription">` and `<note type="editorial">`, the transcription notes of the Weingrüße (62 in 14 files on 2026-11-30); they stay in the TEI but not in the reading text (KZW, 2026-11-27, #147/#760)
 
 **Visual design:**
 - Side-by-side 3-column grid (search + results + reading)
@@ -114,7 +115,7 @@ Full-text immersive reader with multi-lemma highlighting and rich metadata.
 
 ### Dictionary, the A–Z register (#117)
 
-A conventional dictionary entry page (`woerterbuch.html`) for all 43,712 lemma pages.
+A conventional dictionary entry page (`woerterbuch.html`) for all 43,713 lemma pages.
 
 **How it works:**
 - An A–Z index bar (plus `#` for numeric lemmata) with the entry count per letter as a tooltip
@@ -183,13 +184,14 @@ Browse and search the controlled vocabularies with consistent interface patterns
 - Resting state is the typology as an expandable tree, from its two roots
   (*Epik, Lyrik und Dramatik*, *Wissensliteratur und Gebrauchsliteratur*),
   9 levels deep. Each node names the works of its whole branch and, where fewer, how many are assigned to it directly (#433); branches leading to no work at all are dimmed and labelled, because
-  482 of the 615 categories are in that position (#361)
+  480 of the 615 categories are in that position (#361; 2026-11-30, counted over
+  `genres[].parents` and `works[].genres` of the authority index)
 - The 171 categories with more than one parent are shown at every one of those
   positions, and each position opens and closes on its own. A *Predigtmärlein*
   is a *Märe* and a *Predigt*, and the tree says both
 - The #119 filter applies to the tree as well, and there it drops the empty
-  branches rather than dimming them: 1,167 tree positions become 246, behind
-  them the 133 categories that lead anywhere. Dropping cannot tear the tree
+  branches rather than dimming them: 1,167 tree positions become 248, behind
+  them the 135 categories that lead anywhere (2026-11-30, same count). Dropping cannot tear the tree
   apart, because a parent's work set is the superset of every child branch;
   both roots survive. Since #433 the checkbox means the same in both views: the category has works somewhere in its branch. Until then the result list counted only works assigned directly, which #433 revised after KZW's decision of 2026-09-15 that subgenres always come along; „Werke anzeigen" now lists the whole branch
 - Detail panel per category: every root-to-category path (up to 9), plus the works of its whole branch, with the number assigned directly
@@ -236,7 +238,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 **Multi-lemma search „Im selben Vers" (#106 point 8):**
 - Co-occurrence restricted to a shared `<l>` (syntactically tighter than the word window of the proximity search)
 - Data basis: `lineStarts[]`/`lineEnds[]` from corpus index v4.1.0+, no new build step
-- Verse texts only (600 of 667); prose is skipped automatically
+- Verse texts only (621 of 688); prose is skipped automatically
 - Hits name the verse number; expand and reader deep link as in the proximity search
 - URL routing: `#multi-lemma&lemmata=…&mode=verse`
 
@@ -245,7 +247,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 - Finds lemmata sitting exactly at the first or last `<w>` of an `<l>`
 - Use case: rhyme analysis, stylistics of verse endings („how often does Wolfram rhyme on `minne`?")
 - Hit list with the share per text („54 % of all `minne` occurrences in Tristan sit at the verse end"). Numerator and denominator both come from `text.lemmata`, so the ratio holds up even for tokens with multiple lemma references, unlike the rhyme pressure of the verse-ending profile: [CONTRACTS §H.5](CONTRACTS.md#h5-normalized-figures-in-the-remaining-tools)
-- Verse texts only (600 of 667, about 90 % of the corpus); prose is skipped automatically
+- Verse texts only (621 of 688, about 90 % of the corpus); prose is skipped automatically
 - Clicking a hit opens the reading view with highlighting
 
 **Word frequency analysis (#88):**
@@ -263,7 +265,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 - Lemma ids without an authority entry are shown with a badge (curation finds, 99 of them as of 2026-07)
 - Tab „Beitrag pro Text": rarities per text, absolute and per 1,000 tokens, sortable
 - CSV export of the filtered list (UTF-8 BOM, semicolon); pagination at 100 entries
-- A deliberate limit: no freely chosen subcorpus (hapax relative to a text selection), a follow-up candidate, see issue #196
+- A deliberate limit: no freely chosen subcorpus (hapax relative to a text selection), a follow-up candidate noted in #196, which is closed (2026-07-29); no open ticket carries it
 
 **Text statistics (#89, selection UI #136):**
 - Per text: token count, lemma diversity (unique / total), hapax rate, average lemma frequency
@@ -288,7 +290,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 - Below the intro and in the „Kein Begriff gefunden" box, a link to the Begriffshilfe (#498)
 
 **Text comparison (#108):**
-- Choose two texts through dropdown menus (all 667 sigles with title and author)
+- Choose two texts through dropdown menus (all 688 sigles with title and author)
 - Three lemma sets are computed: only in A, in both, only in B
 - Per lemma: frequency in A, frequency in B, absolute difference |A−B|
 - Sorting by frequency, difference or alphabetically, plus a substring filter on the lemma name
@@ -411,12 +413,16 @@ Where a lemma carries curated prose from `lexicon.xml` (origin, a stated meaning
 
 Under the title block, a lemma page shows „Als Wortbestandteil erfasst; kein eigenständiger Beleg im aktuellen Korpus." for exactly those entries the dictionary tags as „nur als Wortbestandteil" (same rule, see Dictionary above). The Belegstellen section stays hidden for them, as for any lemma without attestations.
 
+### What „Im Korpus suchen" searches (#698)
+
+The button „Im Korpus suchen" opens the corpus search, and a line under it says what that search does. For a lemma whose headword is a word, the search goes by the spelling, so attestations of further lemmata with the same spelling come along (three-stage resolution, CONTRACTS §C); the line says so and names the lemma id as the input that finds only this lemma. For a lemma whose headword would itself be read as a lemma id (a numeral), the search goes by the id, and the line says it searches exactly this lemma (`korpusSuchbegriff` in `lemma/lemma-page.js`).
+
 ### Similar Lemmata
 
 Concept-based similarity section on each lemma page.
 
 **How it works:**
-- Scans all 43,712 lemmata for shared concept references (pre-built `sense.conceptIds` in the authority index, extracted at build time from `<sense>`/`<ptr target="concepts.xml#...">`)
+- Scans all 43,713 lemmata for shared concept references (pre-built `sense.conceptIds` in the authority index, extracted at build time from `<sense>`/`<ptr target="concepts.xml#...">`)
 - Ranks by concept overlap with the current lemma
 - Displays top 50 as clickable chip links
 - Performance: client-side full scan over all lemmata (sub-100 ms in practice)
@@ -432,7 +438,7 @@ Static JSON API under `/api/`, served directly by GitHub Pages – stable, citab
 **What it offers:**
 - Root manifest at [`api/index.json`](https://dhcraft.org/mhdbdb-tei-only/api/index.json) listing all collections with counts
 - Individual records (`api/persons/person_445.json`, `api/works/work_WZB.json`, ...) plus a summary `index.json` per collection (persons, works, concepts, genres, names, texts)
-- Lemmata as a single bundle (`api/lemmata/index.json`, 43,712 full records) instead of 43k individual files
+- Lemmata as a single bundle (`api/lemmata/index.json`, 43,713 full records) instead of 43k individual files
 - Every file carries its license (`CC BY-NC-SA 4.0`)
 
 **Documentation:** human-readable docs page at [`api/index.html`](https://dhcraft.org/mhdbdb-tei-only/api/index.html) (German), linked from `hilfe-daten.html`.
@@ -468,7 +474,7 @@ The former website of the MHDBDB text-series typology, a controlled SKOS vocabul
 Two subpages of the help area, each reached from a tile on the help hub, with no menu entry; "Publikationen" also from the footer.
 
 - **Publikationen (`hilfe-publikationen.html`):** two sections from the public Zotero group 5043625, "Eigene Publikationen" (collection `WB4HTUGC`) and "Erwähnende Publikationen" (`Z2N4SWWI`). Per entry the title, authors and year, and a DOI link or, without a valid DOI, the entry's web address; an entry with neither shows "kein Link hinterlegt" (87 of 293 on 2026-10-18, counted on the built page). The page is built from the frozen state `data/zotero-publikationen.json` and never queries Zotero in the browser. Above the lists: a box with a prominent link to the Zotero library, and a client-side filter by team member (names from `authority-files/contributors.xml`, matched on first and last name in the author, editor and contributor roles; only members with a hit are offered) and by year range (entries without a year drop out once a year is set). There is no Open Access filter, because the Zotero data carries no reliable marker for it (#417). The section "Eigene Publikationen" tells readers to contact the team by e-mail for a non-public publication they need for their own research.
-- **Demnächst im Korpus (`hilfe-demnaechst.html`):** the planned ingests, taken from the open issues with the label `ingest`. Only issues released under `freigegeben` in `data/demnaechst-zeitplan.json` appear (chsteiner, 2026-10-18); an issue without an entry stays invisible and is counted in the build log as "nicht freigegeben: #N". Issues that wait on external parties (`wait:extern`) are left out even when released. Texts with an open rights question are named only after the release (KZW, #537, 2026-10-08); the issues held back, with their reason and, where there is one, a proposed quarter and title, sit under `nicht_freigegeben` (e.g. #262, #263, #264, #265, #266). Each entry carries a quarter (`2027-Q1`) or a span of quarters (`2026-Q4/2027-Q1`, sorted by its start) from that file, or "Zeitpunkt offen"; the page says that times are estimates. While the file carries `"vorschlag": true`, the page also says the quarters are not yet agreed.
+- **Demnächst im Korpus (`hilfe-demnaechst.html`):** the planned ingests, taken from the open issues with the label `ingest`. Only issues released under `freigegeben` in `data/demnaechst-zeitplan.json` appear (chsteiner, 2026-10-18); an issue without an entry stays invisible and is counted in the build log as "nicht freigegeben: #N". Issues that wait on external parties (`wait:extern`) are left out even when released. Texts with an open rights question are named only after the release (KZW, #537, 2026-10-08); the issues held back, with their reason and, where there is one, a proposed quarter and title, sit under `nicht_freigegeben` (e.g. #262, #263, #264, #265, #266). Each entry carries a quarter (`2027-Q1`) or a span of quarters (`2026-Q4/2027-Q1`, sorted by its start; entries in the same quarter keep their order under `freigegeben`, which is KZW's order from #537, 2026-10-21) from that file, or "Zeitpunkt offen"; the page says that times are estimates. While the file carries `"vorschlag": true`, the page also says the quarters are not yet agreed.
 - **Upkeep:** `.github/workflows/monthly-pages.yml` refreshes both states on the 1st of the month (or by hand via `workflow_dispatch`) and opens a PR when something changed. A Zotero or GitHub outage leaves the old state in place and fails nothing, while an unexpected response format is a hard error (exit 1, #627); if only one collection fails, the others may still produce a PR, the failed section keeps its old date, and the warning stands in the build log of the PR body.
 
 ---

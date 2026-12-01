@@ -1,19 +1,19 @@
 # Roadmap
 
-Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05; the #28 and #216 lines updated 2026-10-09; the lines on #58, #251, #93, #123, #404, #406, #228 and #369 updated 2026-10-19; the lines on #58, #63, #93, #109 and #139 updated 2026-10-20 (doc check); the #216 line updated 2026-11-09 (doc check, numbers).
+Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05, latest partial update 2026-11-30 (doc check). Which line changed when is in `git log docs/ROADMAP.md`, not here: a list of partial updates in this header would be a chronicle like the "Recently Completed" table #316 removed.
 
 See [Issue #44](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/44) for the full triage matrix with per-issue status.
 
-## Now: decisions still dominate, but a session has work again
+## Now: decisions dominate
 
-**Measured 2026-10-05 over all open issues: 90 open, the evergreen #44 and 89
-others. Of those 89: 51 `auto:blocked`, 11 `auto:pair`, 3 `auto:frozen`, 23
-`auto:checkin` and 1 `auto:full`.** Sixty-five of the eighty-nine wait for a
-person or a date, so the backlog is still mainly a decision backlog. But it is
-no longer only that: on 2026-09-07 there were 6 `auto:checkin` tickets out of 62
-open, today a session can move 24. The numbers change with every ticket, so
-re-measure them (`gh issue list --state open --limit 300 --json labels`) rather
-than quoting this paragraph.
+**Measured 2026-11-30 over all open issues: 70 open, the evergreen #44 and 69
+others. Of those 69: 53 `auto:blocked`, 7 `auto:frozen`, 5 `auto:pair` and 4
+`auto:full`.** Sixty of the sixty-nine wait for a person or a date, so the
+backlog is mainly a decision backlog. (On 2026-10-05 a session could move 24 of
+89, most of them `auto:checkin`, a label merged into `auto:pair` on 2026-11-04.)
+The numbers change with every ticket, so re-measure them (`gh issue list --state
+open --limit 300 --json labels`, or the daily matrix in #44) rather than quoting
+this paragraph.
 
 **The annotation series have reached their target values, and what is left of
 them are decisions plus a few named repairs.**
@@ -23,7 +23,7 @@ them are decisions plus a few named repairs.**
   annotated. Measured on 2026-10-05, 19 tokens of the forms `stat`, `stât`,
   `stät`, `stát` still carry no `@lemmaRef`, in 13 files. They are the 17 cases
   KZW left open and the 2 that would need a new lemma, and both groups sit with
-  her. #371 stays open for her acceptance.
+  her. #371 waits on her decision on them (question of 2026-09-21).
 - `minne` (#216) applied 5,435 tokens and held back 1,547. The NAM lemma
   "Minne" (`lemma_79830`, 321 tokens in 55 texts, the seven WVV address cases
   among them), the repair case `MR2_27022210102100_5` and the rule in
@@ -34,15 +34,18 @@ them are decisions plus a few named repairs.**
 - Series 3 (`sere`, `not`, `nam`, `leit` and the rest of the list from PR #210)
   does not start while two series wait on editorial feedback.
 
-**#28 (foreign language) has its pre-check done and owes one step of its
-own.** On 2026-09-23 the 26 lemmata with more than 500 attestations were checked
+**#28 (foreign language) has its pre-check done and both announced steps
+of its own.** On 2026-09-23 the 26 lemmata with more than 500 attestations were checked
 against corpus context, existing annotation and a dictionary each: 16 borrowed,
 1 Latin quotation word, 7 not foreign at all, 2 uncertain. One question went to
 KZW: does "UR no" from 2026-07-29 also hold for the origin layer in the lexicon?
 Two steps were announced in the same comment as not waiting for that answer.
 One is done: the unattested sense copies at `engebrechen` and `gebrechenhaft`
 (KZW's decision of 2026-09-10) were removed on 2026-10-09, authority index
-1.9.21. The other is still ours: the list of Latin attestations for layer A.
+1.9.21. The other followed on 2026-11-08 with #687: the list of Latin attestations
+for layer A (`ingest/foreign-lang/28-schicht-a-belegliste.csv`). Ready-made Latin
+gloss lists do not exist, so the glosses would be hand work (Julia, 2026-11-12); the
+question on layer B is still with KZW.
 
 **Some tickets carry no work of ours any more, only an acceptance or one
 answer:** #251 and #58 had their remaining work merged on 2026-10-18 (#619
@@ -98,10 +101,9 @@ been since its relabelling on 2026-09-23.
 | # | What | Key question |
 |---|------|-------------|
 | #92 | ARITHMETIC ingest: stage 0 is built and the six manuscripts are converted in `ingest/ari/`, the schema extension (PD-001) is on `main` | Carina's metadata per manuscript, open since 2026-05-16 |
-| #139 | ingest the CoReMA corpus: pilot of Bs1, GR1, M11 and W1 as proposed by Helmut Klug; H2 left the pilot on 2026-10-09 (no recipe objects on GAMS) | which cookbook replaces H2 and whether the `COR_*` sigles stay, in a joint session with Chris |
-| #141 | Borte ingest: task 0 (the borte.md metadata template) is delivered in the issue | Alan's metadata; scheduled after #139 |
-| #118 | language stages in the TEI headers: the two first-ranked sources of the concept are empty (no header dating, only print years in `works.xml`), the virgule marks 16 texts as a calibration set | KZW's four format and threshold questions; then it is a procurement project |
-| #93 | moving the text series typology: the subsite is live since 2026-10-13 (#555) on the SKOS state, without a reconciliation against `genres.xml` (KZW, 2026-10-08); the footer logo followed on 2026-10-18 (#624) | none left in the thread: KZW allowed the logos, start image and screenshots on 2026-10-13, Julia accepted the footer logo on 2026-10-19; whether the ticket can close |
+| #139 | ingest the CoReMA corpus: pilot of Bs1, GR1, M11 and W1 as proposed by Helmut Klug; H2 left the pilot on 2026-10-09 and nothing replaces it, the sigles stay `COR_*` (both chsteiner, 2026-11-05); stage 0 is built in `ingest/cor/` (#689, 2026-11-08), licence CC BY 4.0 (#695) | the content questions of the ingest, in a joint session with Chris |
+| #141 | Borte ingest: Alan's metadata arrived on 2026-11-11 and are complete against the required fields (2026-11-13) | whether the edition text (Ridder/Ziegeler 2020) may go in under CC BY 4.0 or stays `restricted` (asked 2026-11-17); KZW has handed that question and the ingest, as a teaching project, to Alan (2026-11-18) |
+| #118 | language stages in the TEI headers: the two first-ranked sources of the concept are empty (no header dating, only print years in `works.xml`), the virgule marks 16 texts as a calibration set | KZW's two remaining questions (2026-10-21): are the thresholds 1350/1450 tenable, and which source wins when Verfasserlexikon, edition and Handschriftencensus disagree; the format questions are decided. The dating is no mechanical procurement, because the headers carry Handschriftencensus work ids, not manuscript ids (correction of 2026-10-21) |
 | #109 | FWF single project (deep corpus analysis, NER pipeline, phonetic rhyme analysis, visualizations): proposal by KZW, small budget, max. 50 % external funds | whether the proposal has been submitted and still needs technical clarifications from us (asked 2026-10-09) |
 
 **Index size and a splitting strategy** stands here without an issue number, and
@@ -135,7 +137,7 @@ journal-archive.md under 2026-07-08, 2026-07-09, 2026-07-29 and 2026-07-31.
 
 ## Strategic Direction
 
-1. **TEI model consolidation done** – the target model (#32) is fully implemented, the #32 follow-up is complete at 17/17 (P1-5 with 3 context-specific enum patterns for `idno/@type`, plus the WZB shelfmark, the stage 1 PI cleanup, the CI push trigger). Both schemas written (`mhdbdb.rnc`, `mhdbdb-authority.rnc`), all 667 corpus + 8 authority files validated. Target models: [TEI-MODEL.md](TEI-MODEL.md) + [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md). Architecture Decision Record: [ADR-013 "Data Consolidation Before Schema Relaxation"](DECISIONS.md#adr-013-data-consolidation-before-schema-relaxation).
+1. **TEI model consolidation done** – the target model (#32) is fully implemented, the #32 follow-up is complete at 17/17 (P1-5 with 3 context-specific enum patterns for `idno/@type`, plus the WZB shelfmark, the stage 1 PI cleanup, the CI push trigger). Both schemas written (`mhdbdb.rnc`, `mhdbdb-authority.rnc`), every corpus and authority file validated (CI, `data-integrity.yml`). Target models: [TEI-MODEL.md](TEI-MODEL.md) + [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md). Architecture Decision Record: [ADR-013 "Data Consolidation Before Schema Relaxation"](DECISIONS.md#adr-013-data-consolidation-before-schema-relaxation).
 
 2. **TEI data quality** – the structural fixes of the first half of 2026 (#23, #26, #30, #85, #110) and the Wenzelsbibel ingest (#34) are closed. The active workstreams are the content-word homograph series (#216, and #371 after `stat` #369 was closed on 2026-10-10), corpus cleanup tickets such as #252, #390 and #470, and the ingests waiting in the table above (#92, #139, #141).
 
