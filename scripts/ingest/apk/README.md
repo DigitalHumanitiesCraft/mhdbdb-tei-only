@@ -16,9 +16,9 @@ Ute Recker-Hamm (MWB Trier) hat der Aufnahme am 27.11.2026 zugestimmt (#262). Bi
 | `10-lemma-assign.py` | Phase 1: Auto-Match der Wortformen gegen `variants.xml`, `@lemmaRef` bei genau einem Kandidaten, die mehrdeutigen nach Stufen | `ingest/apk/phase1/lemma-pending.tsv`, `lemma-unmatched.tsv` |
 | `11-batches.py` | Schneidet die Pending-TSV einer Phase in LLM-Batches zu 50 Zeilen (`temp/apk-batches/`, gitignoriert). `--nur` mit `--stufe instance` schneidet alle Tokens der genannten Gruppen (für SPLIT) | |
 | `12-entscheidungen.py` | Sammelt die LLM-Antworten (`temp/apk-entscheidungen/`), prüft sie gegen die Kandidaten, schreibt Bulk- und Patch-Tabelle mit `decision_type`, `confidence`, `reviewer` | `ingest/apk/phaseN/<phase>-bulk.tsv`, `-patch.tsv` |
-| `13-lemma-apply.py` | Phase 1: `@lemmaRef` aus Bulk und Patch | TEI |
+| `13-lemma-apply.py` | Phase 1: `@lemmaRef` aus Bulk und Patch | TEI, `phase1/lemma-pending.tsv` (Auflösungsspalten) |
 | `14-pos-assign.py` | Phase 2: Wortart vom Lemma, bei genau einem Kandidaten direkt | TEI, `phase2/pos-pending.tsv` |
-| `15-apply.py` | Phase 2 und 3: `@pos` oder `@ana` aus Bulk und Patch | TEI |
+| `15-apply.py` | Phase 2 und 3: `@pos` oder `@ana` aus Bulk und Patch | TEI, `phase2/pos-pending.tsv` oder `phase3/sense-pending.tsv` (Auflösungsspalten) |
 | `16-sense-assign.py` | Phase 3: Sense bei genau einem Kandidaten direkt, sonst Kandidaten mit Konzeptlabels | TEI, `phase3/sense-pending.tsv` |
 | `18-corresp.py` | Phase 3: `@corresp` auf den Variantentyp, nur bei genau einem Treffer. Ein vorhandener Wert, der der Einteilung widerspricht, bricht ab. `--neu-bestimmen` ersetzt ihn stattdessen (am 01.12.2026 nach #753 gelaufen: 1.014 entfernt, 5.388 neu gesetzt). Hat `phase3/corresp-neu-bestimmt.tsv` schon Datenzeilen, bricht ein weiterer Lauf mit `--neu-bestimmen` ohne `--trocken` ab | TEI, `phase3/corresp-mehrdeutig.tsv`, mit `--neu-bestimmen` `phase3/corresp-neu-bestimmt.tsv` |
 | `20-pruefpaket.py` | Prüfpaket: alle low-Zeilen, dazu eine Stichprobe der medium-Zeilen je Phase | `ingest/apk/pruefung/*.tsv` |
