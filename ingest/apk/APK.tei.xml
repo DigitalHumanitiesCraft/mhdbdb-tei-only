@@ -93,7 +93,7 @@
                 </respStmt>
                 <date when="2002">2002</date>
                 <ref target="https://mhdwb-online.de/textarchiv.php"/>
-                <note type="provenance">E-Text aus dem Mittelhochdeutschen Textarchiv (MHGTA), Kooperationsprojekt von Mainz, Trier und Virginia, im Textarchiv des Mittelhochdeutschen Wörterbuchs unter der Sigle HeslApk. Vorlage ist die TEI.2-Fassung des Electronic Text Center von 2002 (Revision September 2002: Lesley C. Pleasant und Cindy Filer Speer), Datei apk_free.xml aus dem MHDBDB-Archiv (SHA-256 6d8ebb253ef1e277ae3a051108af51a5ed73299cc67ec51031099c198e86e7da). Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/apk/01-convert-apk-to-mhdbdb.py, 2026-11-19). Danach von Hand nach dem MWB-Textarchiv (Trier) korrigiert, Abgleich vom 27.11.2026: 27 übergeschriebene Vokale und ein Lesefehler, siehe editorialDecl.</note>
+                <note type="provenance">E-Text aus dem Mittelhochdeutschen Textarchiv (MHGTA), Kooperationsprojekt von Mainz, Trier und Virginia, im Textarchiv des Mittelhochdeutschen Wörterbuchs unter der Sigle HeslApk. Vorlage ist die TEI.2-Fassung des Electronic Text Center von 2002 (Revision September 2002: Lesley C. Pleasant und Cindy Filer Speer), Datei apk_free.xml aus dem MHDBDB-Archiv (SHA-256 6d8ebb253ef1e277ae3a051108af51a5ed73299cc67ec51031099c198e86e7da). Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/apk/01-convert-apk-to-mhdbdb.py, 2026-11-19). Danach hat die MHDBDB von Hand in die Fassung von 2002 eingegriffen: nach dem MWB-Textarchiv (Trier), Abgleich vom 27.11.2026, 27 übergeschriebene Vokale und ein Lesefehler, am 01.12.2026 ein weiterer übergeschriebener Vokal, siehe editorialDecl.</note>
                 <note type="fidelity">Keine diplomatische Transkription der Druckedition. Abweichungen sind möglich. Die editorischen Beigaben der Ausgabe (Einleitung, Apparat, Glossar, sprachliche Analyse) fehlen. Seiten der Ausgabe als pb type="edition", Blatt und Spalte der Handschrift als cb type="manuscript". Worttrennungen am Druckzeilenende sind aufgehoben, die Druckzeilen und die Spalten der Ausgabe nicht übernommen.</note>
               </bibl>
             </listBibl>
@@ -109,7 +109,7 @@
       <editorialDecl>
         <p xml:lang="de">Lokale Dateireferenzen (z.B. persons.xml#person_445, lexicon.xml#lemma_879, genres.xml#genre_XXX) verweisen auf kontrollierte Vokabulare im authority-files Verzeichnis dieses Repositorys. Diese internen Querverweise ermöglichen die Verknüpfung mit Personen-, Werk-, Lemma-, Konzept-, Genre- und Namensautoritätsdateien.</p>
         <p xml:lang="en">Local file references (e.g. persons.xml#person_445, lexicon.xml#lemma_879, genres.xml#genre_XXX) point to controlled vocabularies in the authority-files directory of this repository. These internal cross-references enable linking to person, work, lemma, concept, genre, and name authority files.</p>
-        <p xml:lang="de">Gesperrt gesetzter Text (hi rend="doublespace") entspricht nach der Vorlage Bibelzitaten. Kursiv (hi rend="italic") steht, wo die Vorlage ein hi ohne rend trägt. Korrekturen (corr resp="editor") stehen mit ihrem Inhalt im Text, die Auszeichnung der Vorlage samt sic wörtlich als Kommentar dahinter. Nach dem MWB-Textarchiv (Trier) vom 27.11.2026 sind 27 übergeschriebene Vokale, die in der Vorlage fehlen, und ein Lesefehler (gesprine zu gesprinc) korrigiert: die Form der Vorlage steht im Kommentar dahinter, der übergeschriebene Vokal ist als kombinierendes Zeichen U+0364 (o oder u mit übergeschriebenem e) bzw. U+0366 (u mit übergeschriebenem o) codiert.</p>
+        <p xml:lang="de">Gesperrt gesetzter Text (hi rend="doublespace") entspricht nach der Vorlage Bibelzitaten. Kursiv (hi rend="italic") steht, wo die Vorlage ein hi ohne rend trägt. Korrekturen (corr resp="editor") stehen mit ihrem Inhalt im Text, die Auszeichnung der Vorlage samt sic wörtlich als Kommentar dahinter. Nach dem MWB-Textarchiv (Trier) vom 27.11.2026 sind 27 übergeschriebene Vokale, die in der Vorlage fehlen, und ein Lesefehler (gesprine zu gesprinc) korrigiert, am 01.12.2026 ein weiterer übergeschriebener Vokal derselben Art, der auch im MWB-Textarchiv fehlt (V. 23064). Die Form der Vorlage steht im Kommentar dahinter, der übergeschriebene Vokal ist als kombinierendes Zeichen U+0364 (o oder u mit übergeschriebenem e) bzw. U+0366 (u mit übergeschriebenem o) codiert.</p>
         <p xml:lang="de">Die Verse tragen nur @n. Die Vers-ID der Vorlage ist daraus ableitbar (n="1" entspricht id="Apk-00001", Muster Apk- und n fünfstellig mit führenden Nullen). Der Konverter prüft das für jeden Vers und bricht bei einer Abweichung ab.</p>
         <normalization>
           <p>Groß- und Kleinschreibung, Interpunktion und Verszählung folgen der Ausgabe in der Fassung des MHGTA.</p>
@@ -119,8 +119,45 @@
       <classDecl>
         <taxonomy xml:id="genres">
           <bibl>Genreklassifikation gemäß der Textreihentypologie <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/></bibl>
-          <category xml:id="genre_TBD" corresp="genres.xml#genre_TBD">
-            <gloss xml:lang="de">TBD (Vorschlag in ingest/apk/normdaten-vorschlag.md)</gloss>
+          <category xml:id="genre_0480b285" ana="parent" corresp="genres.xml#genre_0480b285">
+            <gloss xml:lang="de">Geistliche Literatur</gloss>
+            <gloss xml:lang="de">Geistliche Dichtung</gloss>
+            <gloss xml:lang="de">Religiöse Dichtung</gloss>
+            <gloss xml:lang="de">Religiöse Literatur</gloss>
+            <gloss xml:lang="en">Spiritual Literature</gloss>
+            <gloss xml:lang="en">Religious Literature</gloss>
+            <gloss xml:lang="en">Spiritual Poetry</gloss>
+            <gloss xml:lang="en">Religious Poetry</gloss>
+          </category>
+          <category xml:id="genre_058eb9a7" ana="parent" corresp="genres.xml#genre_058eb9a7">
+            <gloss xml:lang="de">Epik, Lyrik und Dramatik</gloss>
+            <gloss xml:lang="de">Poetische Literatur</gloss>
+            <gloss xml:lang="de">Fiktionale Literatur</gloss>
+            <gloss xml:lang="de">Epische, lyrische und dramatische Literatur</gloss>
+            <gloss xml:lang="en">Epic, Lyric and Drama</gloss>
+            <gloss xml:lang="en">Poetic Literature</gloss>
+            <gloss xml:lang="en">Epic, Lyric and Dramatic Literature</gloss>
+            <gloss xml:lang="en">Fictional Literature</gloss>
+          </category>
+          <category xml:id="genre_9eee7c13" ana="parent" corresp="genres.xml#genre_9eee7c13">
+            <gloss xml:lang="de">Mystik</gloss>
+            <gloss xml:lang="de">Mystischer Text</gloss>
+            <gloss xml:lang="en">Mysticism</gloss>
+            <gloss xml:lang="en">Mystical Text</gloss>
+          </category>
+          <category xml:id="genre_f3daf714" corresp="genres.xml#genre_f3daf714">
+            <gloss xml:lang="de">Bibeldichtung</gloss>
+            <gloss xml:lang="de">Religiöse Versdichtung</gloss>
+            <gloss xml:lang="en">Bible Poetry</gloss>
+            <gloss xml:lang="en">Religious Verse Poetry</gloss>
+          </category>
+          <category xml:id="genre_4a1c4ec3" corresp="genres.xml#genre_4a1c4ec3">
+            <gloss xml:lang="de">Exegetischer Text</gloss>
+            <gloss xml:lang="de">Bibelexegese</gloss>
+            <gloss xml:lang="de">Bibelkommentar</gloss>
+            <gloss xml:lang="en">Exegetical Text</gloss>
+            <gloss xml:lang="en">Bible Exegesis</gloss>
+            <gloss xml:lang="en">Commentary on the Bible</gloss>
           </category>
         </taxonomy>
       </classDecl>
@@ -141,6 +178,7 @@
       <change when="2026-11-19" who="#mhdbdb-team">#262: Initiale Konversion aus apk_free.xml (TEI.2, Electronic Text Center 2002) via scripts/ingest/apk/01-convert-apk-to-mhdbdb.py.</change>
       <change when="2026-11-19" who="#mhdbdb-team">#262, Phasen 1 bis 3: Lemma, Wortart, Bedeutung und Variantentyp maschinell gesetzt via scripts/ingest/apk/10 bis 18; keine neuen Lemmata oder Bedeutungen.</change>
       <change when="2026-11-27" who="#mhdbdb-team">#262: 27 übergeschriebene Vokale und ein Lesefehler nach dem MWB-Textarchiv (Trier) korrigiert, Abgleich vom 27.11.2026; Form der Vorlage je als Kommentar hinter dem Wort; bei zwei Wörtern (APK_3541_3, APK_7857_1) das Lemma von ir bzw. ûr auf viur (lemma_7108) gesetzt und @corresp mit 18-corresp.py neu bestimmt (APK_7857_1: vüre, APK_3541_3: kein Typ in variants.xml).</change>
+      <change when="2026-12-01" who="#mhdbdb-team">#262: ein weiterer übergeschriebener Vokal ergänzt, der auch im MWB-Textarchiv fehlt (V. 23064 Sme zu Suͤme); Form der Vorlage als Kommentar hinter dem Wort.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -177675,7 +177713,8 @@
             <pc join="left" xml:id="APK_23063_6">,</pc>
           </l>
           <l n="23064">
-            <w xml:id="APK_23064_0">Sme</w>
+            <w xml:id="APK_23064_0">Suͤme</w>
+            <!-- apk_free.xml: Sme; übergeschriebener Vokal ergänzt durch die MHDBDB (fehlt auch im MWB-Textarchiv), 01.12.2026 -->
             <pc join="left" xml:id="APK_23064_1">,</pc>
             <w xml:id="APK_23064_2" lemmaRef="lexicon.xml#lemma_43077" pos="NOM" ana="lexicon.xml#lemma_43077_sense_66825" corresp="variants.xml#type_247521">vinder</w>
             <w xml:id="APK_23064_3" lemmaRef="lexicon.xml#lemma_1119" pos="DET" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>

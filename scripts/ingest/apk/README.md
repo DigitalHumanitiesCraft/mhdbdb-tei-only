@@ -6,7 +6,7 @@ Ostmitteldeutsche Versdichtung des Deutschen Ordens (um 1300): Nacherzählung un
 
 Die Rohdatei kommt nicht ins Repository, auch nicht in Teilen als Testfixture. Sie liegt im DHCraft-Drive unter `Projekte/mhdbdb/extern/` (Eintrag in `sources/INVENTAR-ARCHIV.md`) und lokal unter `sources/hesler-apokalypse/apk_free.xml` (gitignoriert). `apk_common.rohdatei()` prüft Größe (1.565.852 Bytes) und SHA-256 (`6d8ebb25…e7da`). Unter `.claude/worktrees/` sucht sie auch im Main Worktree.
 
-Ob der Text aufgenommen werden darf, ist offen: Ute Recker-Hamm (MWB Trier) soll den Ingest vorher sehen (#262). Bis dahin liegt alles in `ingest/apk/`, nichts in `tei/` oder `authority-files/`.
+Ute Recker-Hamm (MWB Trier) hat der Aufnahme am 27.11.2026 zugestimmt (#262). Bis zur Übernahme liegt alles in `ingest/apk/`, nichts in `tei/` oder `authority-files/`.
 
 ## Skripte
 

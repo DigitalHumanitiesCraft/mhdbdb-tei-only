@@ -33,6 +33,7 @@ Die Quelle selbst schreibt den Namen zweimal anders: „Heinrich von Heseler“ 
   <idno type="sigle">APK</idno>
   <idno type="handschriftencensus">http://www.handschriftencensus.de/werke/488</idno>
   <ptr target="genres.xml#genre_f3daf714"/>
+  <ptr target="genres.xml#genre_4a1c4ec3"/>
   <author ref="persons.xml#person_NNNN">Heinrich von Hesler</author>
   <relatedItem>
     <biblStruct type="book" xml:id="APK_APK" key="APK">
@@ -49,7 +50,7 @@ Die Quelle selbst schreibt den Namen zweimal anders: „Heinrich von Heseler“ 
 | Handschriftencensus | Werk 488, „Heinrich von Hesler: 'Apokalypse'“ | https://handschriftencensus.de/werke/488 |
 | GND (Werk) | 4343318-2, „Apokalypse“, Verfasser „Heinrich, von Hesler“ | https://d-nb.info/gnd/4343318-2 (lobid) |
 | Wikidata (Werk) | Q139619460 „Die Apokalypse“, Ziel von P800 in Q121644. **Vorbehalt:** das Objekt ist als Übersetzungswerk modelliert und führt als Autor (P50) Johannes (Q44015), nicht Hesler, und es trägt keine GND. Ob die MHDBDB darauf verweisen will, ist offen. | https://www.wikidata.org/wiki/Q139619460 |
-| Gattung | `genre_f3daf714` Bibeldichtung (Oberbegriffe Geistliche Literatur, Epik/Lyrik/Dramatik). Möglich als zweite Gattung: `genre_4a1c4ec3` Exegetischer Text (Bibelexegese, Bibelkommentar), weil Hesler den Text nicht nur nacherzählt, sondern Stück für Stück auslegt. `genre_bba5ba78` Offenbarungsschrift ist im Begriffssystem unter Mystik eingeordnet und passt deshalb weniger. **Entscheidung KZW.** | `authority-files/genres.xml`; 26 Werke tragen heute Bibeldichtung, keines Exegetischer Text (`grep -c` in `works.xml`) |
+| Gattung | `genre_f3daf714` Bibeldichtung (Oberbegriffe Geistliche Literatur, Epik/Lyrik/Dramatik). Möglich als zweite Gattung: `genre_4a1c4ec3` Exegetischer Text (Bibelexegese, Bibelkommentar), weil Hesler den Text nicht nur nacherzählt, sondern Stück für Stück auslegt. `genre_bba5ba78` Offenbarungsschrift ist im Begriffssystem unter Mystik eingeordnet und passt deshalb weniger. **Entschieden von KZW am 01.12.2026:** Bibeldichtung als Hauptgattung, Exegetischer Text als zweite. Im Header von `APK.tei.xml` gesetzt, mit den Obergattungen als `ana="parent"`. | `authority-files/genres.xml`; 26 Werke tragen heute Bibeldichtung, keines Exegetischer Text (`grep -c` in `works.xml`) |
 | ID | `work_NNN`: die nächste freie Nummer beim Schreiben. Am 19.11.2026 war die höchste numerische `work_668` | |
 
 Beim Schreiben gilt die Kette aus `docs/DATA-MODEL.md` → Backward sync and registration: die Gattung kommt als `<ptr>` in `works.xml` und wiederholt sich im Header (`check-header-genres.py --check`), der Header-`biblStruct` muss zum `works.xml`-Eintrag passen (`sync_tei_headers.py --works --check`).

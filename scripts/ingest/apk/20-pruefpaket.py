@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""20-pruefpaket.py: Pruefpaket fuer Julia und KZW (APK, #262; uebertragen aus scripts/ingest/bre/, BRE #147).
+"""20-pruefpaket.py: Pruefpaket fuer KZW (seit 01.12.2026 statt Julia; APK, #262; uebertragen aus scripts/ingest/bre/, BRE #147).
 
 Je Phase (Lemma, Wortart, Bedeutung): alle Entscheidungen mit confidence=low und eine
 Zufallsstichprobe von 20 % der Entscheidungen mit confidence=medium (aufgerundet, fester Seed SEED,
