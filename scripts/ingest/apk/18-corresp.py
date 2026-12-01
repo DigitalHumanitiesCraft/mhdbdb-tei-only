@@ -21,6 +21,9 @@ umgesetzt, wenn sie genau einen anderen Typ ergibt. Ausgenommen ist @corresp auf
 phase3/corresp-neu-bestimmt.tsv. Anlass: nach dem Merge von main mit #753 (mehr Typen je Sense in
 lexicon.xml) widersprachen vorhandene Werte der Einteilung (Review-Bot, PR #724, Runde 5).
 
+--trocken schreibt weder die TEI noch eine der beiden TSV-Dateien (seit 01.12.2026, vorher schrieb es
+die TSV-Dateien auch trocken und ueberschrieb so die Liste, auf die die change-Zeile im Header zeigt).
+
 Aufruf: python -P -E scripts/ingest/apk/18-corresp.py [--trocken] [--neu-bestimmen]
 """
 import argparse
@@ -91,9 +94,10 @@ def main():
                 stat["kein"] += 1
         if not a.trocken:
             ba.schreibe(baum, pfad)
-    ba.schreibe_tsv(ba.PHASE3 / "corresp-mehrdeutig.tsv", MEHR_FELDER, mehr)
-    if a.neu_bestimmen:
-        ba.schreibe_tsv(ba.PHASE3 / "corresp-neu-bestimmt.tsv", NEU_FELDER, neu)
+    if not a.trocken:
+        ba.schreibe_tsv(ba.PHASE3 / "corresp-mehrdeutig.tsv", MEHR_FELDER, mehr)
+        if a.neu_bestimmen:
+            ba.schreibe_tsv(ba.PHASE3 / "corresp-neu-bestimmt.tsv", NEU_FELDER, neu)
     n = stat["mit_ana"]
     print(f"<w> mit @lemmaRef und @ana: {n}")
     print(f"  @corresp gesetzt: {ba.prozent(stat['gesetzt'] + stat['schon'], n)}, davon schon vorhanden "
@@ -106,7 +110,7 @@ def main():
               f"{stat['neu_entfernt'] + stat['neu_umgesetzt']} "
               f"({stat['neu_entfernt']} entfernt + {stat['neu_umgesetzt']} umgesetzt; die umgesetzten zaehlen "
               f"oben unter 'gesetzt', die entfernten unter 'kein Typ' oder 'mehrere Typen')")
-    print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
+    print("(trocken: TEI und TSV nicht geschrieben)" if a.trocken else "TEI und TSV geschrieben")
 
 
 if __name__ == "__main__":
