@@ -54,7 +54,7 @@ Leere Zeilen gelten als nicht geprüft. Die ausgefüllte Datei bitte im Issue #2
 
 ## Was dieses Paket nicht zeigt
 
-- **Wörter, für die das Lexikon gar kein Lemma kennt:** 4.786 Wörter in 2.756 Schreibungen, viele davon ostmitteldeutsche Formen wie „dutet“ (deutet) oder „irkornen“ (erkoren). Sie stehen nach Häufigkeit sortiert in `../phase1/lemma-unmatched.tsv` und sind eine Liste für das Lexikonteam, keine Prüfaufgabe.
+- **Wörter, für die das Lexikon gar kein Lemma kennt:** 4.768 Wörter in 2.743 Schreibungen (Stand 01.12.2026), viele davon ostmitteldeutsche Formen wie „dutet“ (deutet) oder „irkornen“ (erkoren). Sie stehen nach Häufigkeit sortiert in `../phase1/lemma-unmatched.tsv` und sind eine Liste für das Lexikonteam, keine Prüfaufgabe.
 - **Entscheidungen, bei denen das Modell keine der Möglichkeiten für richtig hielt (`abstain`):** Diese Wörter haben die Angabe nicht bekommen. Sie stehen in den Tabellen unter `../phase1/` bis `../phase3/`.
 - **Formen mit mehreren Möglichkeiten, die nur einmal vorkommen:** Sie wurden bewusst nicht entschieden und haben die Angabe nicht.
 - **Gemischte Gruppen bei Wortart und Bedeutung:** Wo eine Schreibung in den Beispielen unterschiedlich gebraucht wird, etwa „daz“ als Artikel und als Nebensatzeinleitung, müsste jedes Wort einzeln entschieden werden. Das ist für Wortart (13.925 Wörter) und Bedeutung (9.014 Wörter) noch nicht geschehen, diese Wörter haben die Angabe nicht. Beim Lemma ist es geschehen. Ein Teil der gemischten Gruppen bei der Bedeutung geht nach den Begründungen des Modells auf falsche Lemmata zurück (etwa „wert“ statt *werden*, „lut“ statt *liute*). Sie stehen deshalb nicht in `lemma-verdacht.tsv`, gehören der Sache nach aber dazu.

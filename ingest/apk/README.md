@@ -24,7 +24,7 @@ Wie die Vorlage abgebildet ist und warum, steht in `scripts/ingest/apk/README.md
 
 Bezugsgröße sind die 115.566 Wörter im Text ohne die Rubrik am Anfang. Die Zahlen gibt `python -P -E scripts/ingest/apk/21-abdeckung.py` aus.
 
-- **Lemma:** Ohne Lemma sind 4.786 Wörter, deren Schreibung das Lexikon nicht kennt (oft ostmitteldeutsche Formen, Liste in `phase1/lemma-unmatched.tsv`). Dazu kommen 207, bei denen kein Vorschlag des Lexikons passte, und 332 Formen, die nur einmal vorkommen und mehrdeutig sind.
+- **Lemma:** Ohne Lemma sind 4.768 Wörter, deren Schreibung das Lexikon nicht kennt (Stand 01.12.2026) (oft ostmitteldeutsche Formen, Liste in `phase1/lemma-unmatched.tsv`). Dazu kommen 207, bei denen kein Vorschlag des Lexikons passte, und 332 Formen, die nur einmal vorkommen und mehrdeutig sind.
 - **Wortart und Bedeutung:** 13.925 Wörter (Wortart) und 9.014 Wörter (Bedeutung) gehören zu Schreibungen, die im Text unterschiedlich gebraucht werden. Sie müssten einzeln entschieden werden. Das ist noch nicht geschehen.
 - **Variantentyp:** Er wird nur gesetzt, wenn das Variantenverzeichnis für Schreibung und Bedeutung genau einen Typ kennt. Bei 34.392 Wörtern kennt es mehrere, bei 2.763 keinen (`18-corresp.py`). Stand der Normdaten ist `main` vom 01.12.2026, nach #753: dabei sind 1.014 vorher gesetzte Typen entfallen, weil jetzt mehrere passen (`phase3/corresp-neu-bestimmt.tsv`).
 
