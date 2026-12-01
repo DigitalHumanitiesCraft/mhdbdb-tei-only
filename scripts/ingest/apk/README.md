@@ -106,10 +106,12 @@ Die Zahlen gibt der Lauf aus:
 python -P -E scripts/ingest/apk/01-convert-apk-to-mhdbdb.py --trocken --datum 2026-11-19
 ```
 
-## Offene Fragen an die Fachseite
+## Fragen an die Fachseite
 
-- **Kursive:** Was markiert ein `hi` ohne `rend` in der Vorlage, aufgelöste Abkürzungen der Handschrift oder Ergänzungen der Ausgabe? Abgebildet ist es als `italic` ohne Deutung.
-- **Drei Trennungen weichen von `@reg` ab:** `vorsuchen` (reg `vosuchen`), `entrieten,` (reg `entrieten`), `anderswar` (reg `anderwar`). Im Text steht die Form ohne `@reg`.
-- **Korrekturen der Ausgabe:** 5 `corr` stehen als Kommentar. Ob die Lesart der Handschrift (`sic`) sichtbar werden soll, braucht eine Schemaentscheidung.
+Entschieden von KZW am 01.12.2026 (#262): die drei ersten Punkte bleiben, wie sie abgebildet sind.
+
+- **Kursive:** Was markiert ein `hi` ohne `rend` in der Vorlage, aufgelöste Abkürzungen der Handschrift oder Ergänzungen der Ausgabe? Abgebildet ist es als `italic` ohne Deutung. Bleibt so.
+- **Drei Trennungen weichen von `@reg` ab:** `vorsuchen` (reg `vosuchen`), `entrieten,` (reg `entrieten`), `anderswar` (reg `anderwar`). Im Text steht die Form ohne `@reg`. Bleibt so.
+- **Korrekturen der Ausgabe:** 5 `corr` stehen als Kommentar. Die Lesart der Handschrift (`sic`) wird nicht sichtbar gemacht.
 - **Fett:** nur Initialen am Abschnittsanfang? Sie stehen als `hi rend="bold"` im Wort.
 - **Spalten des Drucks** entfallen. Die Seiten der Ausgabe bleiben als `pb`.

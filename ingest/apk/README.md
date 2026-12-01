@@ -1,6 +1,6 @@
 # Hesler-Apokalypse (APK) zur Ansicht (#262)
 
-Die Apokalypse Heinrichs von Hesler in der Fassung des Mittelhochdeutschen Textarchivs (MHGTA, heute im Textarchiv des MWB unter `HeslApk`), umgesetzt in das TEI der MHDBDB und maschinell annotiert. **Das ist ein Entwurf zur Ansicht, nicht Teil des Korpus.** Nichts davon steht in `tei/` oder in den Normdaten, nichts ist auf der Website zu sehen. Aufgenommen wird der Text erst, wenn das MWB in Trier (Ute Recker-Hamm) zugestimmt hat.
+Die Apokalypse Heinrichs von Hesler in der Fassung des Mittelhochdeutschen Textarchivs (MHGTA, heute im Textarchiv des MWB unter `HeslApk`), umgesetzt in das TEI der MHDBDB und maschinell annotiert. **Das ist ein Entwurf zur Ansicht, nicht Teil des Korpus.** Nichts davon steht in `tei/` oder in den Normdaten, nichts ist auf der Website zu sehen. Das MWB in Trier (Ute Recker-Hamm) hat der Aufnahme am 27.11.2026 zugestimmt.
 
 ## Was hier liegt
 
@@ -32,7 +32,8 @@ Neue Lemmata oder Bedeutungen sind nicht angelegt worden.
 
 ## Offen
 
-- **Zustimmung des MWB Trier** zur Aufnahme (über KZW, #262).
-- **Normdaten:** Werk, Person und Gattung stehen im Header als Platzhalter `TBD`. Die Gattung (Bibeldichtung oder zusätzlich Exegetischer Text) entscheidet KZW, Vorschlag in `normdaten-vorschlag.md`.
-- **Prüfung der maschinellen Zuweisungen** über `pruefung/`.
-- **Fragen zur Abbildung** der Vorlage (Kursive, drei abweichende Trennungen, Korrekturen der Ausgabe): `scripts/ingest/apk/README.md`, Abschnitt „Offene Fragen an die Fachseite“.
+- **Normdaten:** Werk und Person stehen im Header als Platzhalter `TBD`, Vorschlag in `normdaten-vorschlag.md`. Die Gattung ist gesetzt (KZW, 01.12.2026: Bibeldichtung, dazu Exegetischer Text).
+- **Prüfung der maschinellen Zuweisungen** über `pruefung/`, durch KZW.
+- **V. 13295 `crn cewis`:** Lesung offen (Frage an KZW in #262).
+
+Die Zustimmung des MWB Trier liegt seit dem 27.11.2026 vor. Die Fragen zur Abbildung der Vorlage hat KZW am 01.12.2026 entschieden (`scripts/ingest/apk/README.md`, Abschnitt „Fragen an die Fachseite“).
