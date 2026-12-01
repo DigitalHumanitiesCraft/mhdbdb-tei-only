@@ -961,7 +961,7 @@ KLASSEN.extend([
       'lokal-lang', 'parst alle Korpusdateien, rund 263 s (gemessen 10.10.2026, measured-counts.yml:6)'),
     E('measured-counts.yml', 'measured-counts', 'Laufzeitbudget (#564)', 'b6ca3c740bcb',
       'ausgelassen', 'Laufzeitbudget liest die Dauern der CI-Schritte ueber die Actions-API (github.token, job.status); lokal ohne Gegenstueck'),
-    E('no-cdn-check.yml', 'check', 'Arbeitsbaum vollstaendig ausser tei/*.tei.xml und data/*.json.gz (#564)', '4e054cf635fb',
+    E('no-cdn-check.yml', 'check', 'Arbeitsbaum vollstaendig ausser den Ausschluessen des sparse-Checkout (#564)', '325fa1d94b91',
       'ausgelassen', 'Kontrollwert fuer den sparse-Checkout der CI; lokal ist der Baum voll'),
     E('no-cdn-check.yml', 'check', 'Diff-Base bestimmen (#292)', '11f87ebc25ab',
       'ersetzt', 'Diff-Base: HEAD^1 des Merge-Refs gibt es lokal nicht; ci-lokal setzt sha = merge-base mit der Basis und rechnet naming_changed aus der Dateiliste'),
