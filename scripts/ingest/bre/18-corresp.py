@@ -19,6 +19,9 @@ build-corpus-index.py und die Suche lesen ebenfalls itertext. Ausgenommen sind W
 <supplied>: deren ergaenzte Buchstaben stehen nicht in der Handschrift, die Form waere eine
 Form des Herausgebers, keine Variante des Schreibers. Begruendung auch im README.
 
+--trocken schreibt weder die TEI noch phase3/corresp-mehrdeutig.tsv (seit 01.12.2026, vorher
+schrieb es die TSV-Datei auch trocken).
+
 Aufruf: python -P -E scripts/ingest/bre/18-corresp.py [--trocken]
 """
 import argparse
@@ -87,7 +90,8 @@ def main():
                 stat["kein"] += 1
         if not a.trocken:
             ba.schreibe(baum, pfad)
-    ba.schreibe_tsv(ba.PHASE3 / "corresp-mehrdeutig.tsv", MEHR_FELDER, mehr)
+    if not a.trocken:
+        ba.schreibe_tsv(ba.PHASE3 / "corresp-mehrdeutig.tsv", MEHR_FELDER, mehr)
     n = stat["mit_ana"]
     print(f"<w> mit @lemmaRef und @ana: {n}")
     print(f"  @corresp gesetzt: {ba.prozent(stat['gesetzt'] + stat['schon'], n)}, davon schon vorhanden "
@@ -96,7 +100,7 @@ def main():
     print(f"  mehrere Typen (nicht gesetzt, phase3/corresp-mehrdeutig.tsv): {stat['mehrdeutig']}")
     print(f"  mehrere Typen, vorhandener Wert ist einer davon und bleibt: {stat['mehrdeutig_behalten']}")
     print(f"  ausgenommen, <supplied> im Wort: {stat['supplied']}")
-    print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
+    print("(trocken: TEI und TSV nicht geschrieben)" if a.trocken else "TEI und TSV geschrieben")
 
 
 if __name__ == "__main__":
