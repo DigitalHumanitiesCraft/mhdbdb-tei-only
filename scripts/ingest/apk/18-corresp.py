@@ -22,8 +22,8 @@ phase3/corresp-neu-bestimmt.tsv. Anlass: nach dem Merge von main mit #753 (mehr 
 lexicon.xml) widersprachen vorhandene Werte der Einteilung (Review-Bot, PR #724, Runde 5).
 Hat phase3/corresp-neu-bestimmt.tsv schon Datenzeilen, bricht ein Lauf mit --neu-bestimmen (ohne
 --trocken) vor jeder Aenderung ab: ein zweiter Lauf faende bei unveraenderten Normdaten keine
-Widersprueche mehr und schriebe
-die Liste leer, auf die die change-Zeile im Header zeigt (seit 01.12.2026).
+Widersprueche mehr und schriebe die Liste leer, auf die die change-Zeile im Header zeigt (seit
+01.12.2026).
 
 --trocken schreibt weder die TEI noch eine der beiden TSV-Dateien (seit 01.12.2026, vorher schrieb es
 die TSV-Dateien auch trocken und ueberschrieb so die Liste, auf die die change-Zeile im Header zeigt).
@@ -54,7 +54,7 @@ def main():
     neu_pfad = ba.PHASE3 / "corresp-neu-bestimmt.tsv"
     if a.neu_bestimmen and not a.trocken and neu_pfad.exists() and \
             len(neu_pfad.read_text(encoding="utf-8").splitlines()) > 1:
-        raise bc.HarterFehler(f"{neu_pfad} hat schon Zeilen (die change-Zeile im Header zeigt darauf); "
+        raise bc.HarterFehler(f"{neu_pfad} hat schon Datenzeilen (die change-Zeile im Header zeigt darauf); "
                               f"erst bewusst verschieben, dann neu bestimmen")
     lex = ba.lade_lexikon()
     sense_typen = {s["id"]: s["typen"] for e in lex.values() for s in e["senses"]}
