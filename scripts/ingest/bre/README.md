@@ -26,7 +26,7 @@ Ingest der Weingrüße aus der Hybridedition von Silvan Wagner (Issue [#147](htt
 | `14-pos-assign.py` | Phase 2: Wortart vom Lemma, bei genau einem Kandidaten direkt | TEI, `ingest/bre/phase2/pos-pending.tsv` |
 | `15-apply.py` | Phase 2 und 3: setzt `@pos` oder `@ana` aus Bulk und Patch (`--phase pos\|sense`) | TEI |
 | `16-sense-assign.py` | Phase 3: Sense bei genau einem Kandidaten direkt, sonst Kandidaten mit Konzeptlabels | TEI, `ingest/bre/phase3/sense-pending.tsv` |
-| `18-corresp.py` | Phase 3: `@corresp` auf den Variantentyp, nur bei genau einem Treffer. Ein vorhandener Wert, der einer von mehreren Treffern ist, bleibt stehen (seit 01.12.2026) | TEI, `ingest/bre/phase3/corresp-mehrdeutig.tsv` |
+| `18-corresp.py` | Phase 3: `@corresp` auf den Variantentyp, nur bei genau einem Treffer. Ein vorhandener Wert, der einer von mehreren Treffern ist, bleibt stehen (seit 01.12.2026). `--trocken` schreibt auch die TSV-Datei nicht (seit 01.12.2026) | TEI, `ingest/bre/phase3/corresp-mehrdeutig.tsv` |
 | `20-pruefpaket.py` | Prüfpaket für Julia und KZW | `ingest/bre/pruefung/*.tsv` |
 | `21-abdeckung.py` | Abdeckung je Zeuge und Attribut, prüft Referenzen, 19er-Tagset, `@ana` passend zu `@lemmaRef`, `<head>` unannotiert und das Schema; Exit 1 bei Fehlern | |
 | `22-pruefseite.py` | HTML-Prüfseite zum Prüfpaket (aus `lemma-verdacht.tsv` die vorgesichteten Zeilen laut `vorschlaege-verdacht.tsv`, aus den drei anderen TSV je eine geschichtete Stichprobe, Seed 147), aus `pruefseite-template.html`; Exportformat im Docstring | `ingest/bre/pruefung/pruefseite.html` |
