@@ -7,7 +7,9 @@ Fuer jedes <w> mit @lemmaRef und @ana:
             @lemmaRef gehoeren, geschnitten mit der Typliste im @ana des Senses (lexicon.xml)
     genau 1 Treffer -> @corresp = variants.xml#type_K
     0 Treffer       -> Form fehlt in variants.xml fuer diesen Sense (gezaehlt)
-    >1 Treffer      -> nicht gesetzt (gezaehlt, phase3/corresp-mehrdeutig.tsv)
+    >1 Treffer      -> nicht gesetzt (gezaehlt, phase3/corresp-mehrdeutig.tsv); steht schon ein
+                       Wert und ist er einer der Treffer, bleibt er (gezaehlt, nicht in der TSV,
+                       #147 01.12.2026)
 
 Welche Form zaehlt (Hinweis vom 2026-11-08 in #147): die aufgeloeste Form, ''.join(w.itertext()),
 also mit dem Text von <expan>, <add> und <hi>. Die Graphie der Abkuerzung selbst ist nicht
@@ -48,7 +50,8 @@ def main():
                 continue
             stat["mit_ana"] += 1
             # Einteilung unabhaengig vom vorhandenen @corresp, damit ein zweiter Lauf dieselben
-            # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler
+            # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler,
+            # ausser er ist einer von mehreren Treffern (dann bleibt er, siehe unten)
             if w.find(f".//{ba.T}supplied") is not None:
                 if w.get("corresp"):
                     raise bc.HarterFehler(f"{t['id']}: @corresp auf einem Wort mit <supplied>")
