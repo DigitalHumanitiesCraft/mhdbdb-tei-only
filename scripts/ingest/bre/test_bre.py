@@ -550,6 +550,31 @@ pruefe("Normdaten: Handschrift mit unbekannter Aufbewahrung ist ein harter Fehle
 pruefe("Normdaten: unbekannter Typ ist ein harter Fehler",
        wirft(lambda: norm.werktitel_von({**ZT, "typ": "Rolle"})))
 
+# Werkeintraege gegen works.xml (#147): vor der Uebernahme Schema, danach inhaltsgleich, Teilstand ist ein Fehler.
+# Grundlage sind das versionierte Fragment und die echte works.xml.
+FRAG = [b for b in conv.etree.parse(str(norm.FRAGMENT)).getroot() if b.tag == f"{{{conv.TEI_NS}}}bibl"]
+
+
+def frag_kopie(umbenennen=0, titel=None):
+    """Kopie der Werkeintraege, die ersten `umbenennen` mit neuer xml:id, der erste mit anderem Titel."""
+    kopie = [conv.etree.fromstring(conv.etree.tostring(b)) for b in FRAG]
+    for b in kopie[:umbenennen]:
+        b.set(norm.XML_ID, b.get(norm.XML_ID) + "_NEU")
+    if titel:
+        kopie[0].find(f"{{{conv.TEI_NS}}}title").text = titel
+    return kopie
+
+
+pruefe("Normdaten: Fragment hat 21 Werkeintraege", len(FRAG) == 21, str(len(FRAG)))
+pruefe("Normdaten: übernommene Werkeinträge, in works.xml inhaltsgleich",
+       norm.fragment_validieren(frag_kopie()) == "uebernommen")
+pruefe("Normdaten: Werkeintrag weicht von works.xml ab ist ein harter Fehler",
+       wirft(lambda: norm.fragment_validieren(frag_kopie(titel="Weingrüße (Anders)"))))
+pruefe("Normdaten: nur ein Teil der Werkeinträge in works.xml ist ein harter Fehler",
+       wirft(lambda: norm.fragment_validieren(frag_kopie(umbenennen=1))))
+pruefe("Normdaten: keiner der Werkeinträge in works.xml, Schema-Prüfung",
+       norm.fragment_validieren(frag_kopie(umbenennen=len(FRAG))) == "neu")
+
 # Header: setzen und ein zweites Mal setzen
 _, _, tei_n, _, _ = baue(SEITE, ROWS, "B")
 WT = "Weingrüße (Test, Cgm 713)"

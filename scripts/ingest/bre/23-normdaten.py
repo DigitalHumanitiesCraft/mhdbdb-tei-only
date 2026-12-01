@@ -24,7 +24,9 @@ von dem Werk, das es benennt (bre_common.VORSPANN_WERK), ein Text ohne Einzelsei
 Zweite Ausgabe: ingest/bre/works-eintraege.xml, die Werkeintraege als Fragment (Muster
 work_WZB in works.xml). Sie gehen NICHT nach authority-files/works.xml, solange die Zeugen
 nicht in tei/ stehen. Das Fragment wird gegen schema/mhdbdb-authority.rng validiert, in eine
-Kopie von works.xml eingesetzt.
+Kopie von works.xml eingesetzt. Seit der Uebernahme (#147, 27.11.2026) stehen alle Eintraege in
+works.xml: dann muss jeder dort inhaltsgleich zum erzeugten stehen (Vergleich ohne Leerraum und
+Kommentare), sonst harter Fehler. Stehen nur einige drin, ist das ebenfalls ein harter Fehler.
 
 Idempotent: ein zweiter Lauf aendert kein Byte. Jedes Feld akzeptiert genau zwei Zustaende,
 den Platzhalter aus 02 und den Sollzustand; alles andere ist ein harter Fehler.
@@ -401,13 +403,33 @@ def fragment_bauen(eintraege):
     return etree.tostring(wurzel, encoding="UTF-8", xml_declaration=True) + b"\n"
 
 
-def fragment_validieren(eintraege):
-    """Setzt die Eintraege in eine Kopie von works.xml ein und validiert gegen das Authority-Schema."""
-    works = etree.parse(str(WORKS))
-    vorhanden = {b.get(XML_ID) for b in works.iter(q("bibl"))}
-    doppelt = sorted(e.get(XML_ID) for e in eintraege if e.get(XML_ID) in vorhanden)
-    if doppelt:
-        raise bc.HarterFehler(f"schon in works.xml, das Fragment ist ueberholt: {doppelt}")
+def kanonisch(el):
+    """Vergleichsform eines Werkeintrags: c14n ohne Kommentare, Leerraum um Text und zwischen Elementen entfernt."""
+    el = etree.fromstring(etree.tostring(el))
+    for x in el.iter():
+        if isinstance(x.tag, str):
+            x.text = (x.text or "").strip() or None
+        x.tail = None
+    return etree.tostring(el, method="c14n", with_comments=False)
+
+
+def fragment_validieren(eintraege, works_pfad=None):
+    """Vor der Uebernahme: setzt die Eintraege in eine Kopie von works.xml ein und validiert gegen das
+    Authority-Schema. Nach der Uebernahme (alle schon in works.xml): jeder muss dort inhaltsgleich stehen.
+    Gibt "neu" oder "uebernommen" zurueck, ein Teilstand ist ein harter Fehler."""
+    works = etree.parse(str(works_pfad or WORKS))
+    vorhanden = {b.get(XML_ID): b for b in works.iter(q("bibl"))}
+    drin = [e.get(XML_ID) for e in eintraege if e.get(XML_ID) in vorhanden]
+    if drin and len(drin) != len(eintraege):
+        fehlt = sorted(e.get(XML_ID) for e in eintraege if e.get(XML_ID) not in vorhanden)
+        raise bc.HarterFehler(f"works.xml enthaelt {len(drin)} von {len(eintraege)} Werkeintraegen, "
+                              f"es fehlen {fehlt}")
+    if drin:
+        anders = sorted(e.get(XML_ID) for e in eintraege
+                        if kanonisch(e) != kanonisch(vorhanden[e.get(XML_ID)]))
+        if anders:
+            raise bc.HarterFehler(f"works.xml weicht vom erzeugten Werkeintrag ab: {anders}")
+        return "uebernommen"
     listen = works.xpath("//t:listBibl", namespaces=NS)
     if len(listen) != 1:
         raise bc.HarterFehler(f"works.xml: {len(listen)} listBibl statt 1")
@@ -418,6 +440,7 @@ def fragment_validieren(eintraege):
     if not rng.validate(works):
         raise bc.HarterFehler("Werkeintraege ungueltig gegen mhdbdb-authority.rng: "
                               + "; ".join(str(m) for m in list(rng.error_log)[:5]))
+    return "neu"
 
 
 # ---------------------------------------------------------------- main
@@ -466,12 +489,14 @@ def main():
         print(f"{mh}: {werktitel} | Autor {autorentext(pids, personen)} | "
               f"{n_r} von {n} Texten nennen {personen[PERSON_ROSEN]['name']} | "
               f"geändert: {', '.join(geaendert) if geaendert else 'nichts'}")
-    fragment_validieren(eintraege)
+    zustand = fragment_validieren(eintraege)
     neu = fragment_bauen(eintraege)
     alt = FRAGMENT.read_bytes() if FRAGMENT.exists() else None
     if neu != alt and not a.trocken:
         FRAGMENT.write_bytes(neu)
-    print(f"Werkeintraege: {len(eintraege)}, gültig gegen mhdbdb-authority.rng, "
+    pruefung = ("alle in works.xml und dort inhaltsgleich" if zustand == "uebernommen"
+                else "gültig gegen mhdbdb-authority.rng")
+    print(f"Werkeintraege: {len(eintraege)}, {pruefung}, "
           f"{FRAGMENT.name} {'unverändert' if neu == alt else 'neu'}")
     print(f"{geschrieben} von {len(eintraege)} Dateien geschrieben"
           + (" (trocken: nichts geschrieben)" if a.trocken else ""))
