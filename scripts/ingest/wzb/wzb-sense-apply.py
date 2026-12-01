@@ -26,6 +26,7 @@ Output:
 import csv
 import sys
 import argparse
+import unicodedata
 from pathlib import Path
 
 try:
@@ -76,7 +77,7 @@ def build_sense_ana_index(lex_path):
 
 
 def build_variant_index(var_path):
-    """Return {normalized_form: [(type_id, lemma_id), ...]} from variants.xml."""
+    """Return {normalized_form: [(type_id, lemma_id, form), ...]} from variants.xml."""
     tree = etree.parse(str(var_path))
     ns = {"tei": NS_TEI}
     index: dict[str, list] = {}
@@ -89,23 +90,34 @@ def build_variant_index(var_path):
             if not text or not type_id:
                 continue
             norm = normalize_mhg(text.lower())
-            index.setdefault(norm, []).append((type_id, lemma_id))
+            index.setdefault(norm, []).append((type_id, lemma_id, text))
     return index
 
 
+def exact_form(s):
+    """Exact form for the #768 rule: NFC, stripped, lower-cased, no normalize_mhg."""
+    return unicodedata.normalize("NFC", s.strip()).lower()
+
+
 def resolve_corresp(form, lemma_id, sense_id, sense_ana_index, variant_index):
-    """Return corresp type ID (e.g. type_42) or None."""
+    """Return corresp type ID (e.g. type_42) or None.
+
+    Same rule as wzb-sense-assign.py: among the matches (same normalized form, same lemma, in the
+    sense's type list) the types with exactly the same form count first (#768), otherwise all.
+    """
     ana_types = sense_ana_index.get(sense_id, set())
     if not ana_types:
         return None
     norm = normalize_mhg(form.lower())
     candidates = variant_index.get(norm, [])
-    matches = [
-        type_id for type_id, var_lemma_id in candidates
+    matches = {
+        type_id: text for type_id, var_lemma_id, text in candidates
         if var_lemma_id == lemma_id and type_id in ana_types
-    ]
-    if len(matches) == 1:
-        return matches[0]   # just 'type_42', caller prepends 'variants.xml#'
+    }
+    exact = [t for t, text in matches.items() if exact_form(text) == exact_form(form)]
+    counting = exact or list(matches)
+    if len(counting) == 1:
+        return counting[0]   # just 'type_42', caller prepends 'variants.xml#'
     return None
 
 
