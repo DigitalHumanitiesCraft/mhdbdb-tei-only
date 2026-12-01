@@ -54,7 +54,8 @@ def main():
                 continue
             stat["mit_ana"] += 1
             # Einteilung unabhaengig vom vorhandenen @corresp, damit ein zweiter Lauf dieselben
-            # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler
+            # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler,
+            # mit --neu-bestimmen wird er ersetzt
             if w.find(f".//{ba.T}supplied") is not None:
                 if w.get("corresp"):
                     raise bc.HarterFehler(f"{t['id']}: @corresp auf einem Wort mit <supplied>")
@@ -101,7 +102,8 @@ def main():
     if a.neu_bestimmen:
         print(f"  neu bestimmt (phase3/corresp-neu-bestimmt.tsv): "
               f"{stat['neu_entfernt'] + stat['neu_umgesetzt']} "
-              f"({stat['neu_entfernt']} entfernt + {stat['neu_umgesetzt']} umgesetzt, in 'gesetzt' mitgezaehlt)")
+              f"({stat['neu_entfernt']} entfernt + {stat['neu_umgesetzt']} umgesetzt; die umgesetzten zaehlen "
+              f"oben unter 'gesetzt', die entfernten unter 'kein Typ' oder 'mehrere Typen')")
     print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
 
 
