@@ -16,7 +16,8 @@ nicht), sie greift hier also nicht.
 
 Ein vorhandenes @corresp, das der Einteilung widerspricht, ist ein harter Fehler. Mit --neu-bestimmen
 wird es stattdessen nach der Einteilung ersetzt: entfernt, wenn sie keinen oder mehrere Typen ergibt,
-umgesetzt, wenn sie genau einen anderen Typ ergibt. Jede Aenderung steht in
+umgesetzt, wenn sie genau einen anderen Typ ergibt. Ausgenommen ist @corresp auf einem Wort mit
+<supplied>: das bleibt auch mit dem Flag ein harter Fehler. Jede Aenderung steht in
 phase3/corresp-neu-bestimmt.tsv. Anlass: nach dem Merge von main mit #753 (mehr Typen je Sense in
 lexicon.xml) widersprachen vorhandene Werte der Einteilung (Review-Bot, PR #724, Runde 5).
 
@@ -40,7 +41,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--trocken", action="store_true")
     ap.add_argument("--neu-bestimmen", action="store_true",
-                    help="widersprechendes @corresp nach der Einteilung ersetzen statt abbrechen")
+                    help="widersprechendes @corresp nach der Einteilung ersetzen statt abbrechen "
+                         "(nicht bei <supplied>)")
     a = ap.parse_args()
     lex = ba.lade_lexikon()
     sense_typen = {s["id"]: s["typen"] for e in lex.values() for s in e["senses"]}
@@ -55,7 +57,7 @@ def main():
             stat["mit_ana"] += 1
             # Einteilung unabhaengig vom vorhandenen @corresp, damit ein zweiter Lauf dieselben
             # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler,
-            # mit --neu-bestimmen wird er ersetzt
+            # mit --neu-bestimmen wird er ersetzt (ausser bei <supplied>, das bleibt ein harter Fehler)
             if w.find(f".//{ba.T}supplied") is not None:
                 if w.get("corresp"):
                     raise bc.HarterFehler(f"{t['id']}: @corresp auf einem Wort mit <supplied>")
