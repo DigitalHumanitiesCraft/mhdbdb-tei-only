@@ -59,8 +59,15 @@ def main():
             treffer = sorted({tid for tid, tl, _ in typen.get(ba.norm(t["form"]), [])
                               if tl == lid and tid in sense_typen.get(sid, set())})
             ziel = f"variants.xml#{treffer[0]}" if len(treffer) == 1 else None
-            if w.get("corresp") and w.get("corresp") != ziel:
-                raise bc.HarterFehler(f"{t['id']}: @corresp {w.get('corresp')} != {ziel}")
+            ist = w.get("corresp")
+            if ist and ist != ziel:
+                # Ein vorhandener Wert, der unter mehreren Treffern ist, bleibt stehen (#147,
+                # 01.12.2026): die Typliste eines Senses kann nach dem Setzen wachsen (hat und hat
+                # mit Zirkumflex unter lemma_2598_sense_77622 seit #758), normalisiert fallen sie zusammen.
+                if len(treffer) > 1 and ist.split("#")[-1] in treffer:
+                    stat["mehrdeutig_behalten"] += 1
+                    continue
+                raise bc.HarterFehler(f"{t['id']}: @corresp {ist} != {ziel}")
             if ziel:
                 if w.get("corresp"):
                     stat["schon"] += 1
@@ -84,6 +91,7 @@ def main():
           f"{stat['schon']}, mit <expan> im Wort {stat['gesetzt_expan']}")
     print(f"  kein Typ (Form fuer diesen Sense nicht in variants.xml): {stat['kein']}")
     print(f"  mehrere Typen (nicht gesetzt, phase3/corresp-mehrdeutig.tsv): {stat['mehrdeutig']}")
+    print(f"  mehrere Typen, vorhandener Wert ist einer davon und bleibt: {stat['mehrdeutig_behalten']}")
     print(f"  ausgenommen, <supplied> im Wort: {stat['supplied']}")
     print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
 
