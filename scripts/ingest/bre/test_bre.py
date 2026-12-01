@@ -555,13 +555,17 @@ pruefe("Normdaten: unbekannter Typ ist ein harter Fehler",
 FRAG = [b for b in conv.etree.parse(str(norm.FRAGMENT)).getroot() if b.tag == f"{{{conv.TEI_NS}}}bibl"]
 
 
-def frag_kopie(umbenennen=0, titel=None):
-    """Kopie der Werkeintraege, die ersten `umbenennen` mit neuer xml:id, der erste mit anderem Titel."""
+def frag_kopie(umbenennen=0, titel=None, tail=None):
+    """Kopie der Werkeintraege, die ersten `umbenennen` mit neuer xml:id, der erste mit anderem Titel
+    oder mit Text hinter seinem title (tail)."""
     kopie = [conv.etree.fromstring(conv.etree.tostring(b)) for b in FRAG]
     for b in kopie[:umbenennen]:
         b.set(norm.XML_ID, b.get(norm.XML_ID) + "_NEU")
     if titel:
         kopie[0].find(f"{{{conv.TEI_NS}}}title").text = titel
+    if tail is not None:
+        t0 = kopie[0].find(f"{{{conv.TEI_NS}}}title")
+        t0.tail = tail + (t0.tail or "")
     return kopie
 
 
@@ -570,6 +574,10 @@ pruefe("Normdaten: übernommene Werkeinträge, in works.xml inhaltsgleich",
        norm.fragment_validieren(frag_kopie()) == "uebernommen")
 pruefe("Normdaten: Werkeintrag weicht von works.xml ab ist ein harter Fehler",
        wirft(lambda: norm.fragment_validieren(frag_kopie(titel="Weingrüße (Anders)"))))
+pruefe("Normdaten: Leerraum hinter einem Element zählt nicht",
+       norm.fragment_validieren(frag_kopie(tail="\n      ")) == "uebernommen")
+pruefe("Normdaten: Text hinter einem Element ist eine Abweichung",
+       wirft(lambda: norm.fragment_validieren(frag_kopie(tail=" und andere"))))
 pruefe("Normdaten: nur ein Teil der Werkeinträge in works.xml ist ein harter Fehler",
        wirft(lambda: norm.fragment_validieren(frag_kopie(umbenennen=1))))
 pruefe("Normdaten: keiner der Werkeinträge in works.xml, Schema-Prüfung",

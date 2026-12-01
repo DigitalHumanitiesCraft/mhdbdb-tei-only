@@ -409,7 +409,7 @@ def kanonisch(el):
     for x in el.iter():
         if isinstance(x.tag, str):
             x.text = (x.text or "").strip() or None
-        x.tail = None
+        x.tail = (x.tail or "").strip() or None
     return etree.tostring(el, method="c14n", with_comments=False)
 
 
