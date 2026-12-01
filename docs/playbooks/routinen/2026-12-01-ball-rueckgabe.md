@@ -68,7 +68,7 @@ Belege: Thread vollständig gelesen, Body plus 13 Kommentare (`gh api --paginate
 
 ### #147 (Katharina)
 
-**Vorschlag:** `auto:blocked` durch `auto:pair` ersetzen und `wait:kzw` entfernen. `ingest`, `area:data` und `effort:large` bleiben. Nicht schließen. `auto:pair` und nicht `auto:full`, weil das Arbeitspaket im Anhang vorab eine Wahl von Christian braucht und Druckfahnen-Gate und Chrome-Prüfung seinen Rechner brauchen (`CLAUDE.md`, „Issue Labels“). Ohne das Umlabeln bleibt #147 auf „Ball bei uns“, weil `scripts/audit/build-issue-matrix.py` die Einträge nach den vorhandenen `wait:*`-Labels zuordnet, und ab dem 04.12. (7 Tage nach der Antwort vom 27.11.) wird der Tageslauf rot.
+**Vorschlag:** `auto:blocked` durch `auto:pair` ersetzen und `wait:kzw` entfernen. `ingest`, `area:data` und `effort:large` bleiben. Nicht schließen. `auto:pair` und nicht `auto:full`, weil das Arbeitspaket im Anhang vorab eine Wahl von Christian braucht und Druckfahnen-Gate und Chrome-Prüfung seinen Rechner brauchen (`CLAUDE.md`, „Issue Labels“). Ohne das Umlabeln bleibt #147 auf „Ball bei uns“, weil `scripts/audit/build-issue-matrix.py` die Einträge nach den vorhandenen `wait:*`-Labels zuordnet, und ab dem Lauf vom 05.12. wird der Tageslauf rot (das Skript vergleicht das Antwortdatum 2026-11-27 strikt mit heute minus 7 Tage).
 
 Katharinas Antwort vom [27.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7213785520) beantwortet unsere Frage vom [27.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7212486624) (Merge von #742): gemergt als `2c59a1b1e`. Seither ist auf `main` zu #147 gelandet (`git log HEAD --since=2026-11-27 -E --grep="#147([^0-9]|$)"`):
 
