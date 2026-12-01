@@ -12,7 +12,7 @@ Artefakte des Ingests der Weingrüße aus dem Brevitas-Wiki (Issue [#147](https:
 | `works-eintraege.xml` | Die 21 Werkeinträge (`work_BRE_*`) als Fragment; sie stehen seit der Registrierung am 27.11.2026 in `authority-files/works.xml`, das Fragment bleibt die Ausgabe von `23` | `23-normdaten.py` |
 | `phase1/` | Lemma: mehrdeutige Wörter mit Entscheidung (`lemma-pending.tsv`), Bulk- und Patch-Entscheidungen, Wörter ohne Lemma nach Häufigkeit (`lemma-unmatched.tsv`) | `10`, `12`, `13` |
 | `phase2/` | Wortart: dasselbe für `@pos` | `14`, `12`, `15` |
-| `phase3/` | Bedeutung: dasselbe für `@ana`, dazu die Wörter mit mehreren Variantentypen und ohne gesetzten Wert (`corresp-mehrdeutig.tsv`) | `16`, `12`, `15`, `18` |
+| `phase3/` | Bedeutung: dasselbe für `@ana`, dazu die Wörter mit mehreren Variantentypen und ohne gesetzten Wert (`corresp-mehrdeutig.tsv`) und die am 01.12.2026 umgeschriebenen Werte (`corresp-umgeschrieben.tsv`, #768) | `16`, `12`, `15`, `18` |
 | `pruefung/` | Prüfpaket für Julia und KZW, mit eigenem [README](pruefung/README.md), dazu die Prüfseite `pruefseite.html` | `20-pruefpaket.py`, `22-pruefseite.py` |
 
 Die Daten stehen unter CC BY-NC-SA 4.0 (Freigabe Silvan Wagner, 23.10.2026). `zeugen.tsv` gibt Angaben aus der Einleitung der Hirzel-Ausgabe als Fakten mit Seitenbeleg wieder, ohne deren Text zu übernehmen.

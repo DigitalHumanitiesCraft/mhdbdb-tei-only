@@ -829,6 +829,7 @@ CORR_TEI = """<?xml version='1.0' encoding='UTF-8'?>
 <w xml:id="c3" lemmaRef="lexicon.xml#lemma_T" ana="lexicon.xml#sense_T">hât</w>
 <w xml:id="c4" lemmaRef="lexicon.xml#lemma_U" ana="lexicon.xml#sense_U">hat</w>
 <w xml:id="c5" lemmaRef="lexicon.xml#lemma_U" ana="lexicon.xml#sense_U" corresp="variants.xml#type_u1">hat</w>
+<w xml:id="c6" lemmaRef="lexicon.xml#lemma_V" ana="lexicon.xml#sense_V">hat</w>
 </l></div></body></text></TEI>
 """
 
@@ -843,10 +844,12 @@ def corresp_lauf(tei_text, trocken=False, corresp_c2=None):
         tei.write_bytes(tei_text.encode("utf-8"))
         vor = tei.read_bytes()
         typen = {"hat": [("type_hat", "lemma_T", "hat"), ("type_hatc", "lemma_T", "hât"),
-                         ("type_u1", "lemma_U", "hat"), ("type_u2", "lemma_U", "hat")]}
+                         ("type_u1", "lemma_U", "hat"), ("type_u2", "lemma_U", "hat"),
+                         ("type_v", "lemma_V", "hât")]}
         corr.ba.lade_lexikon = lambda: {
             "lemma_T": {"senses": [{"id": "sense_T", "typen": {"type_hat", "type_hatc"}}]},
-            "lemma_U": {"senses": [{"id": "sense_U", "typen": {"type_u1", "type_u2"}}]}}
+            "lemma_U": {"senses": [{"id": "sense_U", "typen": {"type_u1", "type_u2"}}]},
+            "lemma_V": {"senses": [{"id": "sense_V", "typen": {"type_v"}}]}}
         corr.ba.lade_varianten = lambda: (None, {corr.ba.norm("hat"): typen["hat"]})
         corr.ba.zeugen_dateien = lambda: [("T", tei)]
         corr.ba.PHASE3 = td / "phase3"
@@ -877,6 +880,8 @@ pruefe("corresp: die Umschreibung steht in corresp-umgeschrieben.tsv (alt und ne
        str(umg_tsv))
 pruefe("corresp: zwei Typen mit genau gleicher Form bleiben mehrdeutig, ein vorhandener Wert bleibt",
        werte["c4"] is None and werte["c5"] == "variants.xml#type_u1", str(werte))
+pruefe("corresp: ohne Typ mit genau gleicher Form gilt der einzige normalisierte Treffer (hat bekommt hât)",
+       werte["c6"] == "variants.xml#type_v", str(werte))
 meldung, werte, umg_tsv, unveraendert = corresp_lauf(CORR_TEI, trocken=True)
 pruefe("corresp: --trocken schreibt weder TEI noch Umschreib-TSV",
        meldung is None and unveraendert and umg_tsv is None, f"{meldung} {unveraendert} {umg_tsv}")

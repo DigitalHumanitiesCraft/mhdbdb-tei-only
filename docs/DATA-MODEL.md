@@ -877,6 +877,8 @@ for every <w> with an @lemmaRef to lemma L:
 
 @corresp resolution (once @ana is set):
     types = variants.xml lookup of the word form  ∩  type list in the @ana of the sense
+    exact form first (#768): if some of these types have exactly the word's spelling
+        (lower-cased, BRE also folded), only they count, otherwise all of them
     exactly 1 hit → @corresp = variants.xml#type_K
     0 hits → the form is missing from variants.xml → editorial list; >1 → manual review
 ```

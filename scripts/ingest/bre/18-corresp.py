@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """18-corresp.py: Phase 3, @corresp (Variantentyp) setzen (BRE, #147), Algorithmus wie
-wzb-sense-assign.py.resolve_corresp und docs/DATA-MODEL.md -> Phase 3.
+wzb-sense-assign.py.resolve_corresp und docs/DATA-MODEL.md -> Phase 3 (seit #768 beide mit
+genauer Form zuerst).
 
 Fuer jedes <w> mit @lemmaRef und @ana:
     typen = Typen aus variants.xml, deren Form normalisiert gleich der Wortform ist und die zum
@@ -67,7 +68,8 @@ def main():
             stat["mit_ana"] += 1
             # Einteilung unabhaengig vom vorhandenen @corresp, damit ein zweiter Lauf dieselben
             # Zahlen ausgibt; ein vorhandener Wert, der der Einteilung widerspricht, ist ein Fehler,
-            # ausser er ist einer von mehreren Treffern (dann bleibt er, siehe unten)
+            # ausser er ist unter den normalisierten Treffern: dann wird er bei eindeutigem Ziel
+            # umgeschrieben (#768), ohne eindeutiges Ziel bleibt er (#147), siehe unten
             if w.find(f".//{ba.T}supplied") is not None:
                 if w.get("corresp"):
                     raise bc.HarterFehler(f"{t['id']}: @corresp auf einem Wort mit <supplied>")
@@ -95,7 +97,7 @@ def main():
                     if w.find(f".//{ba.T}expan") is not None:
                         stat["gesetzt_expan"] += 1
                     continue
-                # Ein vorhandener Wert, der unter mehreren Treffern ist, bleibt stehen (#147,
+                # Ohne eindeutiges Ziel bleibt ein vorhandener Wert unter mehreren Treffern stehen (#147,
                 # 01.12.2026): die Typliste eines Senses kann nach dem Setzen wachsen (hat und hat
                 # mit Zirkumflex unter lemma_2598_sense_77622 seit #758), normalisiert fallen sie zusammen.
                 if ziel is None and alt in formen:
