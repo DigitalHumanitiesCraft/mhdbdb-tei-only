@@ -20,6 +20,10 @@ umgesetzt, wenn sie genau einen anderen Typ ergibt. Ausgenommen ist @corresp auf
 <supplied>: das bleibt auch mit dem Flag ein harter Fehler. Jede Aenderung steht in
 phase3/corresp-neu-bestimmt.tsv. Anlass: nach dem Merge von main mit #753 (mehr Typen je Sense in
 lexicon.xml) widersprachen vorhandene Werte der Einteilung (Review-Bot, PR #724, Runde 5).
+Hat phase3/corresp-neu-bestimmt.tsv schon Datenzeilen, bricht ein Lauf mit --neu-bestimmen (ohne
+--trocken) vor jeder Aenderung ab: ein zweiter Lauf faende bei unveraenderten Normdaten keine
+Widersprueche mehr und schriebe
+die Liste leer, auf die die change-Zeile im Header zeigt (seit 01.12.2026).
 
 --trocken schreibt weder die TEI noch eine der beiden TSV-Dateien (seit 01.12.2026, vorher schrieb es
 die TSV-Dateien auch trocken und ueberschrieb so die Liste, auf die die change-Zeile im Header zeigt).
@@ -47,6 +51,11 @@ def main():
                     help="widersprechendes @corresp nach der Einteilung ersetzen statt abbrechen "
                          "(nicht bei <supplied>)")
     a = ap.parse_args()
+    neu_pfad = ba.PHASE3 / "corresp-neu-bestimmt.tsv"
+    if a.neu_bestimmen and not a.trocken and neu_pfad.exists() and \
+            len(neu_pfad.read_text(encoding="utf-8").splitlines()) > 1:
+        raise bc.HarterFehler(f"{neu_pfad} hat schon Zeilen (die change-Zeile im Header zeigt darauf); "
+                              f"erst bewusst verschieben, dann neu bestimmen")
     lex = ba.lade_lexikon()
     sense_typen = {s["id"]: s["typen"] for e in lex.values() for s in e["senses"]}
     _, typen = ba.lade_varianten()
@@ -97,7 +106,7 @@ def main():
     if not a.trocken:
         ba.schreibe_tsv(ba.PHASE3 / "corresp-mehrdeutig.tsv", MEHR_FELDER, mehr)
         if a.neu_bestimmen:
-            ba.schreibe_tsv(ba.PHASE3 / "corresp-neu-bestimmt.tsv", NEU_FELDER, neu)
+            ba.schreibe_tsv(neu_pfad, NEU_FELDER, neu)
     n = stat["mit_ana"]
     print(f"<w> mit @lemmaRef und @ana: {n}")
     print(f"  @corresp gesetzt: {ba.prozent(stat['gesetzt'] + stat['schon'], n)}, davon schon vorhanden "

@@ -19,6 +19,9 @@ Stufen der Disambiguierung (Spalte stufe), nach Haeufigkeit der normalisierten F
 mehrdeutigen Tokens: >= 3 bulk (eine Entscheidung je Form, Ausnahmen je xml_id), 2 instance
 (je Token), 1 hapax (bewusst zurueckgestellt, DATA-MODEL Phase 1b).
 
+--trocken schreibt weder die TEI noch die beiden TSV-Dateien (seit 01.12.2026, vorher schrieb es
+die TSV-Dateien auch trocken).
+
 Aufruf: python -P -E scripts/ingest/apk/10-lemma-assign.py [--trocken]
 """
 import argparse
@@ -47,7 +50,7 @@ def stufe(n):
 def main():
     bc.ausgabe_utf8()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--trocken", action="store_true", help="TEI nicht schreiben")
+    ap.add_argument("--trocken", action="store_true", help="weder TEI noch TSV schreiben")
     a = ap.parse_args()
 
     lemmata, _ = ba.lade_varianten()
@@ -107,7 +110,6 @@ def main():
         p["anzahl"] = haeufig[p["norm"]]
         p["stufe"] = stufe(haeufig[p["norm"]])
     pending.sort(key=lambda p: (-p["anzahl"], p["norm"], p["xml_id"]))
-    ba.schreibe_tsv(ba.PHASE1 / "lemma-pending.tsv", PENDING_FELDER, pending)
     um = []
     for n, lst in unmatched.items():
         um.append({"norm": n, "anzahl": len(lst),
@@ -115,9 +117,9 @@ def main():
                    "zeugen": " ".join(sorted({z for _, z, *_ in lst})),
                    "beispiel_xml_id": lst[0][2], "beispiel_kontext": lst[0][3]})
     um.sort(key=lambda r: (-r["anzahl"], r["norm"]))
-    ba.schreibe_tsv(ba.PHASE1 / "lemma-unmatched.tsv", UNMATCHED_FELDER, um)
-
     if not a.trocken:
+        ba.schreibe_tsv(ba.PHASE1 / "lemma-pending.tsv", PENDING_FELDER, pending)
+        ba.schreibe_tsv(ba.PHASE1 / "lemma-unmatched.tsv", UNMATCHED_FELDER, um)
         for baum, pfad in baeume:
             ba.schreibe(baum, pfad)
 
@@ -136,7 +138,7 @@ def main():
                       for s in ("bulk", "instance", "hapax")))
     print(f"  ohne Treffer: {ba.prozent(stat['ohne'], lexn)} in {len(um)} Formen "
           f"(phase1/lemma-unmatched.tsv)")
-    print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
+    print("(trocken: TEI und TSV nicht geschrieben)" if a.trocken else "TEI und TSV geschrieben")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,9 @@ Fuer jedes <w> mit @lemmaRef (nicht in <head>), nie @ana ohne @lemmaRef:
   kein Sense               -> phase3/sense-ohne.tsv (redaktionelle Liste, kein @ana)
 @corresp setzt erst 18-corresp.py, wenn alle @ana stehen. Idempotent.
 
+--trocken schreibt weder die TEI noch die beiden TSV-Dateien (seit 01.12.2026, vorher schrieb es
+die TSV-Dateien auch trocken).
+
 Aufruf: python -P -E scripts/ingest/apk/16-sense-assign.py [--trocken]
 """
 import argparse
@@ -79,10 +82,11 @@ def main():
         p["anzahl"] = h[p["gruppe"]]
         p["stufe"] = stufe(h[p["gruppe"]])
     pending.sort(key=lambda p: (-p["anzahl"], p["gruppe"], p["xml_id"]))
-    ba.schreibe_tsv(ba.PHASE3 / "sense-pending.tsv", FELDER, pending)
-    ba.schreibe_tsv(ba.PHASE3 / "sense-ohne.tsv", OHNE_FELDER, sorted(
-        ({"lemma_id": l, "lemma": ba.lemma_label(l, lex), "anzahl": len(x), "beispiel_xml_id": x[0]}
-         for l, x in ohne.items()), key=lambda r: (-r["anzahl"], r["lemma_id"])))
+    if not a.trocken:
+        ba.schreibe_tsv(ba.PHASE3 / "sense-pending.tsv", FELDER, pending)
+        ba.schreibe_tsv(ba.PHASE3 / "sense-ohne.tsv", OHNE_FELDER, sorted(
+            ({"lemma_id": l, "lemma": ba.lemma_label(l, lex), "anzahl": len(x), "beispiel_xml_id": x[0]}
+             for l, x in ohne.items()), key=lambda r: (-r["anzahl"], r["lemma_id"])))
     n = stat["mit_lemma"]
     print(f"<w> mit @lemmaRef: {n}")
     print(f"  @ana auto (genau ein Sense): {ba.prozent(stat['auto'] + stat['schon'], n)}, "
@@ -92,7 +96,7 @@ def main():
                       f"{sum(1 for c in h.values() if stufe(c) == s)} Lemmata"
                       for s in ("bulk", "instance", "hapax")))
     print(f"  Lemma ohne Sense: {stat['ohne']} Tokens in {len(ohne)} Lemmata (phase3/sense-ohne.tsv)")
-    print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
+    print("(trocken: TEI und TSV nicht geschrieben)" if a.trocken else "TEI und TSV geschrieben")
 
 
 if __name__ == "__main__":

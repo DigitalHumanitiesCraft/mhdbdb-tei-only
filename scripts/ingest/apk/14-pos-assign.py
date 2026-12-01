@@ -11,6 +11,9 @@ nach docs/POS-TAGSET.md §3, ein Lemma nur mit GRA wird ADJ; wzb-pos-assign.py b
 Jeder geschriebene Tag ist aus dem 19er-Set (harter Fehler sonst). Idempotent: ein zweiter Lauf nach
 15-apply.py --phase pos teilt gleich ein, 15 fuellt die Aufloesungsspalten wieder.
 
+--trocken schreibt weder die TEI noch die TSV-Datei (seit 01.12.2026, vorher schrieb es die
+TSV-Datei auch trocken).
+
 Aufruf: python -P -E scripts/ingest/apk/14-pos-assign.py [--trocken]
 """
 import argparse
@@ -83,7 +86,8 @@ def main():
         p["anzahl"] = h[p["gruppe"]]
         p["stufe"] = stufe(h[p["gruppe"]])
     pending.sort(key=lambda p: (-p["anzahl"], p["gruppe"], p["xml_id"]))
-    ba.schreibe_tsv(ba.PHASE2 / "pos-pending.tsv", FELDER, pending)
+    if not a.trocken:
+        ba.schreibe_tsv(ba.PHASE2 / "pos-pending.tsv", FELDER, pending)
     n = stat["mit_lemma"]
     print(f"<w> mit @lemmaRef: {n}")
     print(f"  @pos geerbt (genau eine Wortart): {ba.prozent(stat['auto'] + stat['schon'], n)}, "
@@ -93,7 +97,7 @@ def main():
                       f"{sum(1 for c in h.values() if stufe(c) == s)} Gruppen"
                       for s in ("bulk", "instance", "hapax")))
     print(f"  Lemma ohne Wortart im Lexikon: {stat['ohne_pos']}")
-    print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
+    print("(trocken: TEI und TSV nicht geschrieben)" if a.trocken else "TEI und TSV geschrieben")
 
 
 if __name__ == "__main__":
