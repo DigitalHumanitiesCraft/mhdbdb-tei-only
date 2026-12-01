@@ -20,7 +20,7 @@ Ute Recker-Hamm (MWB Trier) hat der Aufnahme am 27.11.2026 zugestimmt (#262). Bi
 | `14-pos-assign.py` | Phase 2: Wortart vom Lemma, bei genau einem Kandidaten direkt | TEI, `phase2/pos-pending.tsv` |
 | `15-apply.py` | Phase 2 und 3: `@pos` oder `@ana` aus Bulk und Patch | TEI |
 | `16-sense-assign.py` | Phase 3: Sense bei genau einem Kandidaten direkt, sonst Kandidaten mit Konzeptlabels | TEI, `phase3/sense-pending.tsv` |
-| `18-corresp.py` | Phase 3: `@corresp` auf den Variantentyp, nur bei genau einem Treffer | TEI, `phase3/corresp-mehrdeutig.tsv` |
+| `18-corresp.py` | Phase 3: `@corresp` auf den Variantentyp, nur bei genau einem Treffer. Ein vorhandener Wert, der der Einteilung widerspricht, bricht ab. `--neu-bestimmen` ersetzt ihn stattdessen (am 01.12.2026 nach #753 gelaufen: 1.014 entfernt, 5.388 neu gesetzt) | TEI, `phase3/corresp-mehrdeutig.tsv`, mit `--neu-bestimmen` `phase3/corresp-neu-bestimmt.tsv` |
 | `20-pruefpaket.py` | Prüfpaket: alle low-Zeilen, dazu eine Stichprobe der medium-Zeilen je Phase | `ingest/apk/pruefung/*.tsv` |
 | `21-abdeckung.py` | Abdeckung je Attribut mit Nenner, prüft Referenzen, Tagset, `@ana` passend zu `@lemmaRef`, `<head>` unannotiert, Schema | |
 | `22-header-stand.py` | Schreibt die gemessene Abdeckung in `normalization` und eine `change`-Zeile in den Header. `--stand JJJJ-MM-TT` setzt nur das Datum im Absatz (Vorgabe `--datum`), `--handkorrektur "<Satz>"` hängt einen Satz über von Hand gesetzte Wörter an den Absatz. Ein zweiter Lauf auf demselben Stand mit denselben Argumenten ändert nichts | TEI |
@@ -44,7 +44,7 @@ python -P -E scripts/ingest/apk/13-lemma-apply.py
 #   Phase 2 und 3 entsprechend: 14 bzw. 16, 11, 12, 15 --phase pos|sense; danach 18, 21, 22, 20
 #   22 seit dem MWB-Abgleich (27.11.2026) nur mit den Argumenten des letzten Laufs, sonst faellt
 #   der Satz zur Handkorrektur weg:
-python -P -E scripts/ingest/apk/22-header-stand.py --datum 2026-11-19 --stand 2026-11-27 --handkorrektur "Von Hand gesetzt nach dem MWB-Abgleich vom 27.11.2026: Lemma, Wortart und Bedeutung von APK_3541_3 und APK_7857_1 (siehe revisionDesc)."
+python -P -E scripts/ingest/apk/22-header-stand.py --datum 2026-11-19 --stand 2026-12-01 --handkorrektur "Von Hand gesetzt nach dem MWB-Abgleich vom 27.11.2026: Lemma, Wortart und Bedeutung von APK_3541_3 und APK_7857_1 (siehe revisionDesc)."
 ```
 
 ## Lauf vom 19.11.2026

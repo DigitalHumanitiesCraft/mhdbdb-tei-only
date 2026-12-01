@@ -14,7 +14,13 @@ Kursive, Sperrung), wie extract-variants.py, build-corpus-index.py und die Suche
 <supplied> stammt aus BRE (#147) und bleibt stehen; APK hat kein <supplied> (Stufe 0 erzeugt es
 nicht), sie greift hier also nicht.
 
-Aufruf: python -P -E scripts/ingest/apk/18-corresp.py [--trocken]
+Ein vorhandenes @corresp, das der Einteilung widerspricht, ist ein harter Fehler. Mit --neu-bestimmen
+wird es stattdessen nach der Einteilung ersetzt: entfernt, wenn sie keinen oder mehrere Typen ergibt,
+umgesetzt, wenn sie genau einen anderen Typ ergibt. Jede Aenderung steht in
+phase3/corresp-neu-bestimmt.tsv. Anlass: nach dem Merge von main mit #753 (mehr Typen je Sense in
+lexicon.xml) widersprachen vorhandene Werte der Einteilung (Review-Bot, PR #724, Runde 5).
+
+Aufruf: python -P -E scripts/ingest/apk/18-corresp.py [--trocken] [--neu-bestimmen]
 """
 import argparse
 import collections
@@ -26,17 +32,20 @@ import apk_annot as ba  # noqa: E402
 import apk_common as bc  # noqa: E402
 
 MEHR_FELDER = ["xml_id", "form", "lemma_id", "sense_id", "typen"]
+NEU_FELDER = ["xml_id", "form", "lemma_id", "sense_id", "alt", "neu", "typen"]
 
 
 def main():
     bc.ausgabe_utf8()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--trocken", action="store_true")
+    ap.add_argument("--neu-bestimmen", action="store_true",
+                    help="widersprechendes @corresp nach der Einteilung ersetzen statt abbrechen")
     a = ap.parse_args()
     lex = ba.lade_lexikon()
     sense_typen = {s["id"]: s["typen"] for e in lex.values() for s in e["senses"]}
     _, typen = ba.lade_varianten()
-    stat, mehr = collections.Counter(), []
+    stat, mehr, neu = collections.Counter(), [], []
     for _, pfad in ba.zeugen_dateien():
         baum = ba.lies(pfad)
         for t in ba.tokens(baum):
@@ -57,7 +66,12 @@ def main():
                               if tl == lid and tid in sense_typen.get(sid, set())})
             ziel = f"variants.xml#{treffer[0]}" if len(treffer) == 1 else None
             if w.get("corresp") and w.get("corresp") != ziel:
-                raise bc.HarterFehler(f"{t['id']}: @corresp {w.get('corresp')} != {ziel}")
+                if not a.neu_bestimmen:
+                    raise bc.HarterFehler(f"{t['id']}: @corresp {w.get('corresp')} != {ziel}")
+                neu.append({"xml_id": t["id"], "form": t["form"], "lemma_id": lid, "sense_id": sid,
+                            "alt": w.get("corresp"), "neu": ziel or "", "typen": " ".join(treffer)})
+                del w.attrib["corresp"]
+                stat["neu_umgesetzt" if ziel else "neu_entfernt"] += 1
             if ziel:
                 if w.get("corresp"):
                     stat["schon"] += 1
@@ -75,6 +89,8 @@ def main():
         if not a.trocken:
             ba.schreibe(baum, pfad)
     ba.schreibe_tsv(ba.PHASE3 / "corresp-mehrdeutig.tsv", MEHR_FELDER, mehr)
+    if a.neu_bestimmen:
+        ba.schreibe_tsv(ba.PHASE3 / "corresp-neu-bestimmt.tsv", NEU_FELDER, neu)
     n = stat["mit_ana"]
     print(f"<w> mit @lemmaRef und @ana: {n}")
     print(f"  @corresp gesetzt: {ba.prozent(stat['gesetzt'] + stat['schon'], n)}, davon schon vorhanden "
@@ -82,6 +98,10 @@ def main():
     print(f"  kein Typ (Form fuer diesen Sense nicht in variants.xml): {stat['kein']}")
     print(f"  mehrere Typen (nicht gesetzt, phase3/corresp-mehrdeutig.tsv): {stat['mehrdeutig']}")
     print(f"  ausgenommen, <supplied> im Wort: {stat['supplied']}")
+    if a.neu_bestimmen:
+        print(f"  neu bestimmt (phase3/corresp-neu-bestimmt.tsv): "
+              f"{stat['neu_entfernt'] + stat['neu_umgesetzt']} "
+              f"({stat['neu_entfernt']} entfernt + {stat['neu_umgesetzt']} umgesetzt, in 'gesetzt' mitgezaehlt)")
     print("(trocken: TEI nicht geschrieben)" if a.trocken else "TEI geschrieben")
 
 
