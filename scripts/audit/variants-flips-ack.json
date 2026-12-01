@@ -1,6 +1,6 @@
 {
-  "from": "1.9.39",
-  "to": "1.10.0",
-  "flips": 16,
-  "reason": "#147 Weingruesse: die 21 neuen Zeugen BRE_* bringen fruehneuhochdeutsche Schreibungen, die in 16 Formen die knappe Rangfolge nach Vorschrift B drehen (ars, getranck, inn, ins, kum, leon, manes, mas, neuer, sant, sorg, waden, waß, wegen, weich, wind). Belegt am Bestand: bei sant liegen Sankt 61 plus 7 und Sand 66, bei kum komen 188 plus 35 und kume 207, bei wegen wec 59 plus 3 gegen wegen 62 (Gleichstand 62 zu 62, die kleinere Lemma-Nummer gewinnt); bei ins, getranck, ars, waden, wind, weich, waß, neuer, leon stehen dem Altbestand 1 bis 14 Belege gegenueber. Die BRE-Belege der Formen ars, kum, neuer, ins, wegen, weich, leon, manes und getranck habe ich im Kontext gelesen (ars im Gesaess, kum als Imperativ, neuer als nur, ins als in das, wegen als Wege, manes als Mond, leon als Loewe, getranck als Getraenk). Die zweite Moeglichkeit bleibt in variantCandidates. Keine Typnummer wurde umgehaengt."
+  "from": "1.10.2",
+  "to": "1.10.3",
+  "flips": 2,
+  "reason": "#768 @corresp nach genauer Form: Das Skript hat in BRE 12043 @corresp neu gesetzt und 191 umgeschrieben, in WZB 1035 umgeschrieben; die Belegzahlen von 606 Typen wachsen oder wandern, und bei zwei Formen dreht das die knappe Rangfolge nach Vorschrift B: mach (lemma_4240 mügen 56, lemma_3917 machen vorher 43, nachher 75) und machst (lemma_4240 mügen 18, lemma_3917 machen vorher 2, nachher 193). Gemessen aus variants.xml gegen origin/main. Die Zunahme bei machst sind 191 BRE-Tokens mit @corresp auf type_265882 (machen), vorher trug keines der BRE-Tokens diesen Typ. Die zweite Möglichkeit bleibt in variantCandidates. Keine Typnummer wurde umgehängt."
 }
