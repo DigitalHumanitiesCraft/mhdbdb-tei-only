@@ -134,9 +134,9 @@ jobs:
         # lesen. Die Datendateien darunter (tsv, csv, xml, json) liest kein
         # Schritt dieses Jobs: check-no-cdn.py nimmt nur *.html, der
         # Em-Dash-Vollscan hat ingest/ in keinem GLOB, der Diff-Modus nimmt
-        # nur *.md. Ausgeschlossen seit #262 (APK brachte 87 MiB, Checkout
-        # 30 und 34 s gegen eine Grenze von 20,8 s); sie sind 233 der
-        # 237 MiB unter ingest/.
+        # nur *.md. Ausgeschlossen seit 01.12.2026 (#564): der Checkout lag
+        # auf main bei 17 bis 21 s, auf einem PR bei 30 s, gegen eine Grenze
+        # von 20,8 s. Sie sind 146 der 150 MiB unter ingest/ (main, 01.12.2026).
         uses: actions/checkout@v6
         with:
           fetch-depth: 2
