@@ -2,7 +2,9 @@
 """21-abdeckung.py: Abdeckung und Pruefungen nach Phase 1 bis 3 (APK, #262; uebertragen aus scripts/ingest/bre/, BRE #147).
 
 Je Zeuge und gesamt: Anteil der lexikalischen <w> (nicht in <head>) mit @lemmaRef, @pos, @ana,
-@corresp, jeweils mit Nenner. Dazu die Pruefungen aus docs/DATA-MODEL.md -> Coverage reference
+@corresp, jeweils mit Nenner. Dazu die Woerter ohne @lemmaRef nach dem Grund (Schreibung nicht
+im Lexikon, mehrdeutig mit Form nur einmal oder oefter, eindeutig aber nicht gesetzt), eingeteilt
+wie in 10-lemma-assign.py. Dazu die Pruefungen aus docs/DATA-MODEL.md -> Coverage reference
 values and QA, als harte Fehler (Exit 1):
   - jedes @lemmaRef und jedes @ana zeigt auf eine ID in lexicon.xml, jedes @corresp auf einen Typ
     in variants.xml, der zum @lemmaRef gehoert
@@ -14,6 +16,7 @@ Aufruf: python -P -E scripts/ingest/apk/21-abdeckung.py [--markdown]
 """
 import argparse
 import collections
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +27,7 @@ import apk_annot as ba  # noqa: E402
 import apk_common as bc  # noqa: E402
 
 ATTR = ["lemmaRef", "pos", "ana", "corresp"]
+RE_ROEMISCH = re.compile(r"^[IVXLCM]+$")  # wie 10-lemma-assign.py
 
 
 def main():
@@ -43,6 +47,21 @@ def main():
     fehler = []
     zeilen = []
     gesamt = collections.Counter()
+    lemmata, _ = ba.lade_varianten()
+    ohne_formen, mehrdeutig_norm = [], collections.Counter()
+
+    def ohne_lemma(formen, haeufig):
+        """Woerter ohne @lemmaRef nach dem Grund, Einteilung wie 10-lemma-assign.py."""
+        c = collections.Counter()
+        for n in formen:
+            k = lemmata.get(n, {}) if n is not None else None
+            if n is None or len(k) == 1:
+                c["eindeutig"] += 1
+            elif not k:
+                c["ohne_treffer"] += 1
+            else:
+                c["mehrdeutig_hapax" if haeufig[n] == 1 else "mehrdeutig_sonst"] += 1
+        return c
     for zeuge, pfad in ba.zeugen_dateien():
         baum = ba.lies(pfad)
         if not rng.validate(baum):
@@ -56,6 +75,13 @@ def main():
                 continue
             z["w"] += 1
             lr, pos, ana, cor = (w.get(x) for x in ATTR)
+            n = ba.norm(ba.wort(w))
+            if RE_ROEMISCH.match(ba.wort(w)):
+                n = None
+            elif len(lemmata.get(n, {})) > 1:
+                mehrdeutig_norm[n] += 1
+            if not lr:
+                ohne_formen.append(n)
             lid = lr.split("#")[-1] if lr else None
             if lr:
                 z["lemmaRef"] += 1
@@ -80,6 +106,7 @@ def main():
         zeilen.append((zeuge, pfad.name[:-8], z))
         gesamt.update(z)
     zeilen.append(("gesamt", "", gesamt))
+    ohne = ohne_lemma(ohne_formen, mehrdeutig_norm)
     if a.markdown:
         print("| Zeuge | Datei | lexikalische `<w>` | `@lemmaRef` | `@pos` | `@ana` | `@corresp` |")
         print("|---|---|--:|--:|--:|--:|--:|")
@@ -91,6 +118,9 @@ def main():
         for zeuge, name, z in zeilen:
             print(f"{zeuge:7} {name:15} {z['w']:6d} " + " ".join(
                 f"{z[x]:6d} ({100 * z[x] / z['w']:5.1f} %)" for x in ATTR))
+    print(f"ohne @lemmaRef: {sum(ohne.values())} ({ohne['ohne_treffer']} Schreibung nicht im Lexikon + "
+          f"{ohne['mehrdeutig_hapax']} mehrdeutig, Form nur einmal + {ohne['mehrdeutig_sonst']} mehrdeutig, "
+          f"Form oefter + {ohne['eindeutig']} genau ein Lemma, nicht gesetzt)")
     print(f"Pruefungen: {len(fehler)} Fehler")
     for f in fehler[:30]:
         print("  " + f)
