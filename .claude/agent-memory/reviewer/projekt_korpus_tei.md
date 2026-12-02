@@ -15,6 +15,7 @@ metadata:
 - Prosa mit `<l>` als Satzeinheit (ohne `@n`) und `<lb/>` für die Handschriftenzeile, gegen TEI-MODEL.md („`<l>` is reserved for verse"): Zählungen „in Verszeilen" per Sigle aufschlüsseln.
 - Die xml:id `WZB_<blatt>_<zeile>_<n>` zählt ab 0 über `<w>` **und** `<pc>`, Suffix auch `13b`: „Wort n+1" aus der id ist bei Satzzeichen davor falsch.
 - **Einzige CRLF-Datei in tei/, im Blob selbst** (gemischte Zeilenenden). Ein Handedit kann LF-Zeilen kippen, `git diff --stat` zeigt nur eine zu hohe Zeilenzahl. Gegenprobe: `(?<!\r)\n` vor und nach zählen, oder `difflib` auf `split(b"\n")` gegen den Basis-Blob mit `endswith(b"\r")`. „Byte-identisch" gilt nur modulo CR.
+- **Neue `<change>`-Zeile im revisionDesc:** Einfügung byteweise gegen den Vor-Blob prüfen (gleicher Präfix, ein Stück, gleicher Rest, CRLF/LF-Paar), und `@when` gegen den Lauf: `stat -c %y` auf das Provenienz-Log (nur der echte Lauf schreibt es) und die Commit-Zeit. #768 (PR #777): Log 02.12.2026 00:00:03 CET, `when="2026-12-01"`, Commit sagt „Tag des Laufs“; lokal ist das ein Tag daneben.
 - `grep -o ' ana="'` auf `tei/WZB.tei.xml` zählt eine `<category ana=…>` im Header mit: Zählungen von `w/@ana` per lxml auf `<w>` einschränken.
 - Breve-Tokens auf `w`/`n` lemmatisieren (#526) bewegt Sätze in CONTRACTS §A (Breve-Absatz und Messabsatz, „already lemmatized forms") und ADR-017. Zählweg: Text enthält w/n + U+0306 (roh NFD, eine vorkomponierte Form gibt es nicht), mit/ohne `lemmaRef`, Formen **case-sensitiv** (so zählen ADR-017 und CONTRACTS, lowercase ergibt kleinere Zahlen).
 

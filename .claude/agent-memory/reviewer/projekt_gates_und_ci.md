@@ -30,7 +30,7 @@ metadata:
 - `--corpus-only`, `--authority-only` und `--sample` überspringen den NEW/GONE-Abgleich gegen `KNOWN_TEI_ALL_BASELINE` (`is_full_run`): nur der volle Lauf belegt die Menge. NEW ist rot, GONE ein Hinweis. Eine Datei mit erstem `@reason` an `<w>` braucht den Baseline-Eintrag.
 - Die Baselinezahl steht auch deutsch (`schema/README.md`, `hilfe-daten-beitragen.html`), neben TEI-MODEL.md §10 und DECISIONS.md: `git grep -n -E "\b<alt>\b" -- '*.md' '*.html' schema/`.
 
-**extract-variants.py:** „Typ mit >1 Lemma" endet mit return 0, kein Gate. Ohne `--apply` (auch bei `--help`) schreibt es `authority-files/variants.regen.xml` (nicht gitignoriert, löschen). `--apply` bereinigt auch sense/@ana, der Textanker-Abbruch kommt erst NACH dem variants-Write. Die Zähler des Dry Runs sehen nur `<w>` mit `@lemmaRef` UND `@corresp`: alle 0 entscheidet nur Schritt 5 der Routing-Tabelle (DATA-MODEL.md), nicht die anderen.
+**extract-variants.py:** „Typ mit >1 Lemma" endet mit return 0, kein Gate. Ohne `--apply` (auch bei `--help`) schreibt es `authority-files/variants.regen.xml` (nicht gitignoriert, löschen): im geprüften Worktree nur `--check` (schreibt nichts, prüft aber nur K ohne L), die Zähler im Archiv oder Clone (am 02.12.2026 trotz dieser Zeile im Worktree gefahren, weil vor dem Lauf nicht nach dem Skriptnamen im Memory gesucht). `--apply` bereinigt auch sense/@ana, der Textanker-Abbruch kommt erst NACH dem variants-Write. Die Zähler des Dry Runs sehen nur `<w>` mit `@lemmaRef` UND `@corresp`: alle 0 entscheidet nur Schritt 5 der Routing-Tabelle (DATA-MODEL.md), nicht die anderen.
 
 **build-issue-matrix.py**
 - Proben in-process per importlib mit gesetztem `GH_REPO`.
