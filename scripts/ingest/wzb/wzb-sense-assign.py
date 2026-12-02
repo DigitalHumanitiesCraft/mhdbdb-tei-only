@@ -28,6 +28,7 @@ Output:
 import csv
 import sys
 import argparse
+import unicodedata
 from pathlib import Path
 
 try:
@@ -117,7 +118,7 @@ def build_lexicon_sense_index(lex_path):
 
 
 def build_variant_index(var_path):
-    """Return {normalized_form: [(type_id, lemma_id), ...]} from variants.xml.
+    """Return {normalized_form: [(type_id, lemma_id, form), ...]} from variants.xml.
 
     type_id = e.g. 'type_42'  (xml:id of <form>)
     lemma_id = e.g. 'lemma_7' (from @corresp)
@@ -134,7 +135,7 @@ def build_variant_index(var_path):
             if not text or not type_id:
                 continue
             norm = normalize_mhg(text.lower())
-            index.setdefault(norm, []).append((type_id, lemma_id))
+            index.setdefault(norm, []).append((type_id, lemma_id, text))
     return index
 
 
@@ -170,16 +171,29 @@ def sense_label(sense_dict, concept_index):
 # wordRef resolver
 # ---------------------------------------------------------------------------
 
+def exact_form(s):
+    """Exact form for the #768 rule: NFC, stripped, lower-cased, no normalize_mhg."""
+    return unicodedata.normalize("NFC", s.strip()).lower()
+
+
 def resolve_corresp(form, lemma_id, sense_dict, variant_index):
-    """Return corresp type ID (e.g. 'type_42') for variants.xml reference, or None."""
+    """Return corresp type ID (e.g. 'type_42') for variants.xml reference, or None.
+
+    Matches are the types with the same normalized form, the same lemma and a place in the
+    sense's type list. Among them the types whose form equals the word form exactly count first
+    (#768: hat vs. hat with circumflex fall together once normalized); only without such a type
+    do all matches count. Exactly one counting type is set.
+    """
     norm = normalize_mhg(form.lower())
     candidates = variant_index.get(norm, [])
-    matches = [
-        type_id for type_id, var_lemma_id in candidates
+    matches = {
+        type_id: text for type_id, var_lemma_id, text in candidates
         if var_lemma_id == lemma_id and type_id in sense_dict["ana_types"]
-    ]
-    if len(matches) == 1:
-        return matches[0]
+    }
+    exact = [t for t, text in matches.items() if exact_form(text) == exact_form(form)]
+    counting = exact or list(matches)
+    if len(counting) == 1:
+        return counting[0]
     return None
 
 

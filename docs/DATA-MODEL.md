@@ -291,7 +291,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
   variants: {
     "brot": "lemma_879",   // normalized form → lemma ID
     "brott": "lemma_879",
-    // ... 234,265 mappings (2026-10-02). Where several lemmata claim a form
+    // ... 234,269 mappings (2026-12-02). Where several lemmata claim a form
     // the value is the first candidate by Vorschrift B (v1.9.18, ADR-021, #378)
   },
 
@@ -877,6 +877,8 @@ for every <w> with an @lemmaRef to lemma L:
 
 @corresp resolution (once @ana is set):
     types = variants.xml lookup of the word form  ∩  type list in the @ana of the sense
+    exact form first (#768): if some of these types have exactly the word's spelling
+        (lower-cased, BRE also folded), only they count, otherwise all of them
     exactly 1 hit → @corresp = variants.xml#type_K
     0 hits → the form is missing from variants.xml → editorial list; >1 → manual review
 ```

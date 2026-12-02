@@ -815,6 +815,81 @@ finally:
 pruefe("Schluss: eine Schlusszeile, die es nicht gibt, ist ein harter Fehler",
        f_schluss is not None and "SCHLUSS" in f_schluss, str(f_schluss))
 
+# 18-corresp.py (#768, 01.12.2026): genaue Form zuerst, dann normalisiert; ein vorhandener Wert, der der
+# Regel widerspricht, wird umgeschrieben. Lauf von main() des echten Skripts auf einer Mini-TEI in einem
+# temporaeren Ordner, die Authority-Daten und der Ablageort der TSV sind ersetzt, die Regel selbst nicht.
+spec_c = importlib.util.spec_from_file_location("corr18", HIER / "18-corresp.py")
+corr = importlib.util.module_from_spec(spec_c)
+spec_c.loader.exec_module(corr)
+
+CORR_TEI = """<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="section"><l>
+<w xml:id="c1" lemmaRef="lexicon.xml#lemma_T" ana="lexicon.xml#sense_T">hat</w>
+<w xml:id="c2" lemmaRef="lexicon.xml#lemma_T" ana="lexicon.xml#sense_T" corresp="variants.xml#type_hatc">hat</w>
+<w xml:id="c3" lemmaRef="lexicon.xml#lemma_T" ana="lexicon.xml#sense_T">hât</w>
+<w xml:id="c4" lemmaRef="lexicon.xml#lemma_U" ana="lexicon.xml#sense_U">hat</w>
+<w xml:id="c5" lemmaRef="lexicon.xml#lemma_U" ana="lexicon.xml#sense_U" corresp="variants.xml#type_u1">hat</w>
+<w xml:id="c6" lemmaRef="lexicon.xml#lemma_V" ana="lexicon.xml#sense_V">hat</w>
+</l></div></body></text></TEI>
+"""
+
+
+def corresp_lauf(tei_text, trocken=False, corresp_c2=None):
+    """main() von 18-corresp.py auf CORR_TEI. -> (Fehlermeldung oder None, {xml:id: @corresp},
+    Inhalt der Umschreib-TSV oder None, TEI-Bytes vor dem Lauf == nach dem Lauf)"""
+    alt = (corr.ba.lade_lexikon, corr.ba.lade_varianten, corr.ba.zeugen_dateien, corr.ba.PHASE3, sys.argv)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        tei = td / "T.tei.xml"
+        tei.write_bytes(tei_text.encode("utf-8"))
+        vor = tei.read_bytes()
+        typen = {"hat": [("type_hat", "lemma_T", "hat"), ("type_hatc", "lemma_T", "hât"),
+                         ("type_u1", "lemma_U", "hat"), ("type_u2", "lemma_U", "hat"),
+                         ("type_v", "lemma_V", "hât")]}
+        corr.ba.lade_lexikon = lambda: {
+            "lemma_T": {"senses": [{"id": "sense_T", "typen": {"type_hat", "type_hatc"}}]},
+            "lemma_U": {"senses": [{"id": "sense_U", "typen": {"type_u1", "type_u2"}}]},
+            "lemma_V": {"senses": [{"id": "sense_V", "typen": {"type_v"}}]}}
+        corr.ba.lade_varianten = lambda: (None, {corr.ba.norm("hat"): typen["hat"]})
+        corr.ba.zeugen_dateien = lambda: [("T", tei)]
+        corr.ba.PHASE3 = td / "phase3"
+        sys.argv = ["18-corresp.py"] + (["--trocken"] if trocken else [])
+        meldung = None
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                corr.main()
+        except corr.bc.HarterFehler as e:
+            meldung = str(e)
+        finally:
+            (corr.ba.lade_lexikon, corr.ba.lade_varianten, corr.ba.zeugen_dateien,
+             corr.ba.PHASE3, sys.argv) = alt
+        werte = {w.get(corr.ba.XML_ID): w.get("corresp")
+                 for w in corr.ba.lies(tei).getroot().iter(corr.ba.T + "w")}
+        umg = td / "phase3" / "corresp-umgeschrieben.tsv"
+        return meldung, werte, (umg.read_text(encoding="utf-8") if umg.exists() else None), tei.read_bytes() == vor
+
+
+meldung, werte, umg_tsv, unveraendert = corresp_lauf(CORR_TEI)
+pruefe("corresp: genaue Form zuerst, hat bekommt hat und hât bekommt hât (kein Treffer-Gleichstand mehr)",
+       meldung is None and werte["c1"] == "variants.xml#type_hat" and werte["c3"] == "variants.xml#type_hatc",
+       f"{meldung} {werte}")
+pruefe("corresp: ein vorhandener Wert auf die Form mit Zirkumflex wird auf die genaue Form umgeschrieben",
+       werte["c2"] == "variants.xml#type_hat", str(werte))
+pruefe("corresp: die Umschreibung steht in corresp-umgeschrieben.tsv (alt und neu)",
+       umg_tsv is not None and "c2\that\tlemma_T\tsense_T\ttype_hatc\ttype_hat" in umg_tsv.replace("\r", ""),
+       str(umg_tsv))
+pruefe("corresp: zwei Typen mit genau gleicher Form bleiben mehrdeutig, ein vorhandener Wert bleibt",
+       werte["c4"] is None and werte["c5"] == "variants.xml#type_u1", str(werte))
+pruefe("corresp: ohne Typ mit genau gleicher Form gilt der einzige normalisierte Treffer (hat bekommt hât)",
+       werte["c6"] == "variants.xml#type_v", str(werte))
+meldung, werte, umg_tsv, unveraendert = corresp_lauf(CORR_TEI, trocken=True)
+pruefe("corresp: --trocken schreibt weder TEI noch Umschreib-TSV",
+       meldung is None and unveraendert and umg_tsv is None, f"{meldung} {unveraendert} {umg_tsv}")
+meldung, werte, umg_tsv, unveraendert = corresp_lauf(
+    CORR_TEI.replace('corresp="variants.xml#type_hatc"', 'corresp="variants.xml#type_fremd"'))
+pruefe("corresp: ein vorhandener Wert, der nicht unter den Treffern ist, bleibt ein harter Fehler",
+       meldung is not None and "type_fremd" in meldung and unveraendert, str(meldung))
+
 # Druckfahnen (Kickoff #147, #743): kein Wortlaut aus Text, Uebersetzung oder Kommentar der
 # Druckfassung im Repo und in dem, was der Push traegt. Der Code steht in druck_quelle.py (Quellen,
 # Scope) und scripts/audit/wortlaut_gate.py (Kern), derselbe Aufruf laeuft ohne diese Suite als
