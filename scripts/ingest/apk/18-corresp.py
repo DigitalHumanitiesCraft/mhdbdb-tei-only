@@ -43,12 +43,12 @@ import apk_annot as ba  # noqa: E402
 import apk_common as bc  # noqa: E402
 
 MEHR_FELDER = ["xml_id", "form", "lemma_id", "sense_id", "typen"]
+NEU_FELDER = ["xml_id", "form", "lemma_id", "sense_id", "alt", "neu", "typen"]
 
 
 def genau(s):
     """Genaue Form (#768): gefaltet wie die Vergleichsform, aber ohne normalize_mhg."""
     return ba.falte(s.strip()).lower()
-NEU_FELDER = ["xml_id", "form", "lemma_id", "sense_id", "alt", "neu", "typen"]
 
 
 def main():
