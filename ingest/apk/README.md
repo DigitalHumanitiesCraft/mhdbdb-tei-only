@@ -17,16 +17,16 @@ Wie die Vorlage abgebildet ist und warum, steht in `scripts/ingest/apk/README.md
 
 | Angabe | Wörter mit Angabe | Anteil |
 |---|---|---|
-| Lemma (`@lemmaRef`) | 110.241 | 95,4 % |
-| Wortart (`@pos`) | 94.676 | 81,9 % |
-| Bedeutung (`@ana`) | 100.585 | 87,0 % |
-| Variantentyp (`@corresp`) | 63.430 | 54,9 % |
+| Lemma (`@lemmaRef`) | 110.255 | 95,4 % |
+| Wortart (`@pos`) | 94.685 | 81,9 % |
+| Bedeutung (`@ana`) | 100.598 | 87,0 % |
+| Variantentyp (`@corresp`) | 97.817 | 84,6 % |
 
-Bezugsgröße sind die 115.566 Wörter im Text ohne die Rubrik am Anfang. Die Zahlen gibt `python -P -E scripts/ingest/apk/21-abdeckung.py` aus.
+Bezugsgröße sind die 115.566 Wörter im Text ohne die Rubrik am Anfang. Die Zahlen gibt `python -P -E scripts/ingest/apk/21-abdeckung.py` aus, Stand 02.12.2026, nach dem Nachlauf von Phase 1 bis 3 für die ergänzten übergeschriebenen Vokale.
 
-- **Lemma:** Ohne Lemma sind am 01.12.2026 5.325 Wörter. Bei 4.767 kennt das Lexikon die Schreibung nicht (oft ostmitteldeutsche Formen, Liste in `phase1/lemma-unmatched.tsv`, die außerdem `APK_3541_3` mit seinem von Hand gesetzten Lemma führt). 334 sind mehrdeutig und kommen nur einmal vor. 210 weitere sind mehrdeutig und ohne Lemma geblieben (im Lauf vom 19.11. waren es 207, bei denen kein Vorschlag des Lexikons passte). Bei 14 trifft die Schreibung seit der Ergänzung der übergeschriebenen Vokale genau ein Lemma, Phase 1 ist für sie aber noch nicht neu gelaufen.
+- **Lemma:** Ohne Lemma sind 5.311 Wörter (Aufschlüsselung in der Ausgabe von `21-abdeckung.py`). Bei 4.767 kennt das Lexikon die Schreibung nicht (oft ostmitteldeutsche Formen, Liste in `phase1/lemma-unmatched.tsv`, die außerdem `APK_3541_3` mit seinem von Hand gesetzten Lemma führt). 334 sind mehrdeutig und kommen nur einmal vor. 210 weitere sind mehrdeutig und ohne Lemma geblieben (im Lauf vom 19.11. waren es 207, bei denen kein Vorschlag des Lexikons passte).
 - **Wortart und Bedeutung:** 13.925 Wörter (Wortart) und 9.014 Wörter (Bedeutung) gehören zu Schreibungen, die im Text unterschiedlich gebraucht werden. Sie müssten einzeln entschieden werden. Das ist noch nicht geschehen.
-- **Variantentyp:** Er wird nur gesetzt, wenn das Variantenverzeichnis für Schreibung und Bedeutung genau einen Typ kennt. Bei 34.392 Wörtern kennt es mehrere, bei 2.763 keinen (`18-corresp.py`). Stand der Normdaten ist `main` vom 01.12.2026, nach #753: dabei sind 1.014 vorher gesetzte Typen entfallen, weil jetzt mehrere passen (`phase3/corresp-neu-bestimmt.tsv`).
+- **Variantentyp:** Er wird nur gesetzt, wenn das Variantenverzeichnis für Schreibung und Bedeutung genau einen Typ kennt. Unter mehreren Typen gilt zuerst der mit genau der Schreibung des Wortes (#768). Bei 17 Wörtern bleiben mehrere, bei 2.764 kennt es keinen (`18-corresp.py`). Stand der Normdaten ist `main` vom 01.12.2026, nach #753: dabei sind 1.014 vorher gesetzte Typen entfallen, weil damals mehrere passten (`phase3/corresp-neu-bestimmt.tsv`). Die Regel aus #768 hat am 02.12.2026 34.387 Typen neu gesetzt.
 
 Neue Lemmata oder Bedeutungen sind nicht angelegt worden.
 
