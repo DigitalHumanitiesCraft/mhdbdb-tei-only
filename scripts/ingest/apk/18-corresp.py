@@ -5,9 +5,12 @@ wzb-sense-assign.py.resolve_corresp und docs/DATA-MODEL.md -> Phase 3.
 Fuer jedes <w> mit @lemmaRef und @ana:
     typen = Typen aus variants.xml, deren Form normalisiert gleich der Wortform ist und die zum
             @lemmaRef gehoeren, geschnitten mit der Typliste im @ana des Senses (lexicon.xml)
-    genau 1 Treffer -> @corresp = variants.xml#type_K
+    Unter diesen Treffern gelten zuerst die, deren Typform genau gleich der Wortform ist (beide
+    Seiten ba.falte(x.strip()).lower(), #768, wie scripts/ingest/bre/18-corresp.py); gibt es
+    keinen solchen, gelten alle Treffer.
+    genau 1 geltender Treffer -> @corresp = variants.xml#type_K
     0 Treffer       -> Form fehlt in variants.xml fuer diesen Sense (gezaehlt)
-    >1 Treffer      -> nicht gesetzt (gezaehlt, phase3/corresp-mehrdeutig.tsv)
+    >1 geltende Treffer -> nicht gesetzt (gezaehlt, phase3/corresp-mehrdeutig.tsv)
 
 Welche Form zaehlt: ''.join(w.itertext()), also mit dem Text von <hi> (Initiale, Hochstellung,
 Kursive, Sperrung), wie extract-variants.py, build-corpus-index.py und die Suche. Die Regel fuer
@@ -40,6 +43,11 @@ import apk_annot as ba  # noqa: E402
 import apk_common as bc  # noqa: E402
 
 MEHR_FELDER = ["xml_id", "form", "lemma_id", "sense_id", "typen"]
+
+
+def genau(s):
+    """Genaue Form (#768): gefaltet wie die Vergleichsform, aber ohne normalize_mhg."""
+    return ba.falte(s.strip()).lower()
 NEU_FELDER = ["xml_id", "form", "lemma_id", "sense_id", "alt", "neu", "typen"]
 
 
@@ -77,9 +85,13 @@ def main():
                 continue
             lid = w.get("lemmaRef").split("#")[-1]
             sid = w.get("ana").split("#")[-1]
-            treffer = sorted({tid for tid, tl, _ in typen.get(ba.norm(t["form"]), [])
-                              if tl == lid and tid in sense_typen.get(sid, set())})
-            ziel = f"variants.xml#{treffer[0]}" if len(treffer) == 1 else None
+            formen = {tid: tf for tid, tl, tf in typen.get(ba.norm(t["form"]), [])
+                      if tl == lid and tid in sense_typen.get(sid, set())}
+            treffer = sorted(formen)
+            # genaue Form zuerst (#768), erst ohne solchen Treffer gelten alle normalisierten
+            gleich = [tid for tid in treffer if genau(formen[tid]) == genau(t["form"])]
+            gelten = gleich or treffer
+            ziel = f"variants.xml#{gelten[0]}" if len(gelten) == 1 else None
             if w.get("corresp") and w.get("corresp") != ziel:
                 if not a.neu_bestimmen:
                     raise bc.HarterFehler(f"{t['id']}: @corresp {w.get('corresp')} != {ziel}")
@@ -98,7 +110,7 @@ def main():
             elif treffer:
                 stat["mehrdeutig"] += 1
                 mehr.append({"xml_id": t["id"], "form": t["form"], "lemma_id": lid, "sense_id": sid,
-                             "typen": " ".join(treffer)})
+                             "typen": " ".join(gelten)})
             else:
                 stat["kein"] += 1
         if not a.trocken:
