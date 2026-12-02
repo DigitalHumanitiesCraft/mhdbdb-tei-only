@@ -1,5 +1,5 @@
 {
- "abgerufen": "2026-11-27",
+ "abgerufen": "2026-12-02",
  "issues": [
   {
    "nummer": 92,
@@ -38,10 +38,9 @@
    "titel": "Ingest: Weingrüße (Silvan Wagner, Uni Bayreuth) — kleinepische Texte",
    "labels": [
     "area:data",
-    "auto:blocked",
+    "auto:pair",
     "effort:large",
-    "ingest",
-    "wait:kzw"
+    "ingest"
    ]
   },
   {
@@ -73,7 +72,6 @@
     "auto:blocked",
     "effort:large",
     "ingest",
-    "wait:julia",
     "wait:kzw"
    ]
   },
@@ -175,6 +173,50 @@
   {
    "nummer": 730,
    "titel": "Ingest-Kandidat: Rontzier, Kunstbuch von mancherley Essen (Wolfenbüttel 1598), Transkription Ralf Vitasek",
+   "labels": [
+    "area:data",
+    "auto:blocked",
+    "effort:large",
+    "ingest",
+    "wait:extern"
+   ]
+  },
+  {
+   "nummer": 769,
+   "titel": "Ingest-Kandidat: Historie von Simon zu Trient (Trient 1475, TEI-Edition Marco Heiles)",
+   "labels": [
+    "area:data",
+    "auto:blocked",
+    "effort:medium",
+    "ingest",
+    "wait:extern"
+   ]
+  },
+  {
+   "nummer": 770,
+   "titel": "Ingest-Kandidat: Würfelbuch für Liebende (Augsburg: Johann Blaubirer, 1480er), Edition Marco Heiles",
+   "labels": [
+    "area:data",
+    "auto:blocked",
+    "effort:large",
+    "ingest",
+    "wait:extern"
+   ]
+  },
+  {
+   "nummer": 771,
+   "titel": "Ingest-Kandidat: Würfelbuch „Der Morgenstern“ (Edition in der Dissertation von Marco Heiles)",
+   "labels": [
+    "area:data",
+    "auto:blocked",
+    "effort:large",
+    "ingest",
+    "wait:extern"
+   ]
+  },
+  {
+   "nummer": 772,
+   "titel": "Ingest-Kandidat: Liebeszauber aus München, BSB, Clm 671 (Sammlung Conrad Buitzruss, Heidelberg 1424), Edition Marco Heiles",
    "labels": [
     "area:data",
     "auto:blocked",
