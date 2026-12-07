@@ -206,8 +206,8 @@ def zaehlzeile(stand, zeitplan, offene):
     return f"freigegeben: {frei} von {offene} offenen ingest-Issues, sichtbar: {sichtbar}"
 
 
-def region_bauen(stand, zeitplan):
-    sichtbar = zeilen(stand, zeitplan)
+def region_bauen(stand, zeitplan, melden=True):
+    sichtbar = zeilen(stand, zeitplan, melden)
     if sichtbar:
         liste = "\n".join(
             f'<li><p class="pub-titel">{e(titel)}</p><p class="pub-meta">{e(zeit)}</p></li>'
@@ -266,13 +266,15 @@ def selftest():
         except SystemExit:
             continue
         raise AssertionError(f"Zeitangabe {falsch} wurde angenommen")
-    region = region_bauen(stand, plan)
+    # melden=False: die Fixture-Nummern sind keine echten Issues, und "::warning::" auf stdout
+    # waere in der CI eine Annotation (#537)
+    region = region_bauen(stand, plan, melden=False)
     for t in ("gesperrter Text", "Neuer Text ohne jeden Eintrag", "wartet extern"):
         assert t not in region, t
     assert "Freigegebener Text" in region
     zl = zaehlzeile(stand, plan, len(stand["issues"]))
     assert zl == "freigegeben: 2 von 4 offenen ingest-Issues, sichtbar: 1", zl
-    assert "pub-leer" in region_bauen(stand, {"freigegeben": {}, "nicht_freigegeben": {}})
+    assert "pub-leer" in region_bauen(stand, {"freigegeben": {}, "nicht_freigegeben": {}}, melden=False)
     # Antwortformat: fehlendes Feld und falscher Typ sind harte Fehler, eine leere Liste ist gueltig
     assert normalisieren([]) == []
     gut = {"number": 5, "title": "x", "labels": [{"name": "ingest"}]}
