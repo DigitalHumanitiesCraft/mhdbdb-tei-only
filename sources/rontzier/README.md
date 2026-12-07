@@ -19,8 +19,8 @@
 - **Licence:** CC BY 4.0, stated in the `LICENSE` line of the file header. The print of 1598
   is in the public domain.
 
-The transcription rules and the meaning of every marker (`|SCAN:n|`, `{rot}`, `‹…›`, `⸗`,
-`[Kustode]`, `[Signatur]`, `[sic]`, `[?]`) are explained in the header lines of the file
+The transcription rules and the meaning of every marker (`|SCAN:n|`, `##`, `{rot}`, `‹…›`, `⸗`,
+`[Kolumnentitel]`, `[Kustode]`, `[Signatur]`, `[Abbildung]`, `[sic]`, `[?]`) are explained in the header lines of the file
 itself and are not repeated here.
 
 ## File
@@ -45,7 +45,7 @@ file**: corrections go into the TEI at ingest, not into the source.
 
 **Open:** the delivery note for the recipe text gives 2,678 as the sum of that column, which
 is also the highest recipe id in the TEI (`ron-2678`). The column in this file sums to 2,680.
-The difference of 2 is not explained yet; it is a question for the transcriber and has to be
+The difference of 2 is not explained yet. It is a question for the transcriber and has to be
 settled before the register is used to check the recipe count.
 
 ## Where the recipe text is
