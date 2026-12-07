@@ -41,7 +41,8 @@ file**: corrections go into the TEI at ingest, not into the source.
   (a number as printed), title, `Blat` (printed page number).
 - 460 of the 462 entries carry a number in the `Eſſen` column, and these numbers sum to
   2,680. The two entries without a number are both "Wie man Obſt …" (file lines 669 and 707).
-- 11 readings are marked `[?]` as uncertain, 5 places `[sic]` as printing errors.
+- 10 readings are marked `[?]` as uncertain, 4 places `[sic]` as printing errors (counted
+  below the header, whose legend names each marker once).
 
 **Open:** the delivery note for the recipe text gives 2,678 as the sum of that column, which
 is also the highest recipe id in the TEI (`ron-2678`). The column in this file sums to 2,680.
