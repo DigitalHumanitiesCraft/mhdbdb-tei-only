@@ -76,7 +76,7 @@ Nicht versioniert sind die LLM-Ausgaben selbst (`temp/`), versioniert sind die E
 | Vorlage (`apk_free.xml`) | MHDBDB-TEI | Begründung |
 |---|---|---|
 | CSS-Vorspann vor dem Doctype, Doctype `mhg-tei.dtd` | entfällt | Darstellungsanweisung des Textarchivs, kein Text. Der Block muss mit `@namespace html` beginnen und darf kein `<` enthalten, sonst bricht der Konverter ab |
-| `teiHeader` (AACR2) | neuer Header nach dem Muster von `tei/BIB.tei.xml` | Projektleitung Akademie Mainz, digitale Erfassung Kompetenzzentrum Trier, TEI-Auszeichnung ETC 2002 als `bibl type="digitalIntermediary"`. Werk, Person und Gattung als `TBD`, Vorschlag in `ingest/apk/normdaten-vorschlag.md` |
+| `teiHeader` (AACR2) | neuer Header nach dem Muster von `tei/BIB.tei.xml` | Projektleitung Akademie Mainz, digitale Erfassung Kompetenzzentrum Trier, TEI-Auszeichnung ETC 2002 als `bibl type="digitalIntermediary"`. Werk und Person als `TBD`, entschieden am 07.12.2026 und geschrieben beim Schritt nach `tei/` (`ingest/apk/normdaten-vorschlag.md`). Die Gattung steht seit dem 01.12.2026 als `category` im Header |
 | `div1` | `div` | |
 | `lg1/head` (Rubrik „Dys ist Apokalipsis.“) | `head`, Token `APK_0_i` | unannotiert wie in den anderen Ingests |
 | `lg2` (415) | `div type="section"` | Abschnitte der Ausgabe |

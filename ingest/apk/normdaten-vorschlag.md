@@ -1,6 +1,6 @@
-# Normdaten für die Hesler-Apokalypse: Vorschlag, nicht geschrieben
+# Normdaten für die Hesler-Apokalypse: entschieden, nicht geschrieben
 
-Stand 19.11.2026, #262. Nichts davon steht in `authority-files/`. Geschrieben wird es beim Schritt nach `tei/` (Zustimmung des MWB Trier seit 27.11.2026). Bis dahin trägt der Header von `ingest/apk/APK.tei.xml` die Platzhalter `works.xml#work_TBD` und `#person_TBD`. Die Gattung steht seit dem 01.12.2026 im Header (unten).
+Vorschlag vom 19.11.2026, entschieden am 07.12.2026 (Abschnitt unten), #262. Nichts davon steht in `authority-files/`. Geschrieben wird es beim Schritt nach `tei/` (Zustimmung des MWB Trier seit 27.11.2026). Bis dahin trägt der Header von `ingest/apk/APK.tei.xml` die Platzhalter `works.xml#work_TBD` und `#person_TBD`. Die Gattung steht seit dem 01.12.2026 im Header (unten).
 
 Jede Kennung unten ist bei der Quelle selbst abgefragt, mit dem Link daneben. Was dort nicht steht, ist `UNKNOWN`.
 
