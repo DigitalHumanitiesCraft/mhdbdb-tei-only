@@ -27,10 +27,9 @@ Aufruf:
   python -P -E scripts/ingest/apk/01-convert-apk-to-mhdbdb.py [--quelle PFAD] [--trocken]
       [--datum JJJJ-MM-TT] [--ueberschreiben]
 Eine Ausgabedatei, die schon @lemmaRef traegt, wird nur mit --ueberschreiben ersetzt.
-Ein Neulauf verliert dabei die Eingriffe von Hand, die dieser Konverter nicht kennt
-(chsteiner, 07.12.2026): die Vokalkorrekturen nach dem MWB-Abgleich und die von Hand
-gesetzten Lemmata (revisionDesc, Eintraege 2026-11-27 und 2026-12-01 zu Vokalen), Gattung und provenance-Satz im Header
-(b98db8f47). Vor --ueberschreiben diese Stellen sichern und danach wieder einsetzen.
+Ein Neulauf verliert dabei alles, was weder dieser Konverter noch 22-header-stand.py
+schreibt, also die Eingriffe von Hand in Text und Header (chsteiner, 07.12.2026). Die
+Liste steht in scripts/ingest/apk/README.md, Zeile zu diesem Skript: vorher sichern.
 """
 import argparse
 import collections
@@ -646,7 +645,7 @@ def main():
                     help="Datum in Header und revisionDesc (Vorgabe heute)")
     ap.add_argument("--ueberschreiben", action="store_true",
                     help="eine schon annotierte Ausgabedatei (Phase 1 bis 3) ersetzen; verliert "
-                         "die Eingriffe von Hand (siehe Docstring)")
+                         "die Eingriffe von Hand (Liste in scripts/ingest/apk/README.md)")
     a = ap.parse_args()
     pfad, daten = ac.rohdatei(a.quelle)
     tei, stat, protokoll, quell_l = konvertiere(daten, SOLL, a.datum)
@@ -655,9 +654,8 @@ def main():
             and "lemmaRef=" in ac.AUSGABE.read_text(encoding="utf-8")):
         raise ac.HarterFehler(f"{ac.AUSGABE.name} traegt schon Annotationen aus Phase 1 bis 3; "
                               "--trocken zum Pruefen oder --ueberschreiben, dann die Phasen neu fahren. "
-                              "--ueberschreiben verliert die Eingriffe von Hand (Vokalkorrekturen und "
-                              "Lemmata laut revisionDesc 2026-11-27 und 2026-12-01 (Vokal), Gattung und provenance aus "
-                              "b98db8f47): vorher sichern")
+                              "--ueberschreiben verliert die Eingriffe von Hand in Text und Header "
+                              "(Liste in scripts/ingest/apk/README.md): vorher sichern")
 
     if not a.trocken:
         ac.INGEST_DIR.mkdir(parents=True, exist_ok=True)
