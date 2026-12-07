@@ -5,8 +5,9 @@
 > Die Linecode-Dateien in diesem Verzeichnis (`linecode/`, `legacy-tooling/` und die
 > Verzeichnisse dazu) sind **historische Ingest-Vorlagen** aus der Zeit vor der TEI-Migration.
 > Dazu kommen Exporte fremder Quellen (bisher `glossar-kochbuchforschung/`, #554), die keine
-> Ingest-Vorlagen sind, und mit `mantis-textliste-2017/` ein weiterer Auszug aus dem Archiv,
-> der keine Ingest-Vorlage ist, sondern die historische Textplanung dokumentiert. Alles hier wird **nicht** validiert, **nicht** indexiert, von **keinem**
+> Ingest-Vorlagen sind, mit `mantis-textliste-2017/` ein weiterer Auszug aus dem Archiv,
+> der keine Ingest-Vorlage ist, sondern die historische Textplanung dokumentiert, und mit
+> `rontzier/` eine gelieferte Quelle für einen geplanten Ingest (#730). Alles hier wird **nicht** validiert, **nicht** indexiert, von **keinem**
 > Build-Skript gelesen und nie als Beleg für den aktuellen Datenstand zitiert. Wer eine Aussage
 > über das Korpus braucht, liest `tei/`. Wer wissen will, was der Ingest verloren hat, liest
 > die Linecode-Dateien.
@@ -20,7 +21,7 @@ Freigabe durch KZW am 2026-07-30.
 Die Linecode-Bestände in diesem Verzeichnis sind ein **Auszug** aus einem 9,1 GB großen Archiv
 (Stand der Aufnahme 2026-07-30, siehe `INVENTAR-ARCHIV.md`), das
 **ausschließlich lokal auf Katharina Zeppezauer-Wachauers OneDrive** liegt (der
-Glossar-Export stammt nicht daher):
+Glossar-Export und die Rontzier-Paratexte stammen nicht daher):
 
 ```
 MHDBDB_Inhaltliches/Texte/     (im MHDBDB-Sharefolder-Backup)
@@ -43,6 +44,7 @@ existiert genau dafür.
 | [`archiv-inventar.csv`](archiv-inventar.csv) | Dateiweises Verzeichnis des Archivs, 5.037 Zeilen (alles außer den 14.771 FineReader-Projektdateien) |
 | [`glossar-kochbuchforschung/`](glossar-kochbuchforschung/README.md) | **Kein Legacy-Bestand und nicht aus dem Archiv:** bereinigter WordPress-Export des Glossars Kochbuchforschung (5.790.889 Bytes, ohne Mailadressen, Telefonnummer und Logins), von KZW am 08.10.2026 geliefert, CC BY-NC-SA 4.0 (#554). Gleiche Einstufung wie der Rest dieses Ordners: nicht normativ, nicht indexiert |
 | [`mantis-textliste-2017/`](mantis-textliste-2017/README.md) | **Aus dem Archiv, aber keine Ingest-Vorlage:** die einzige erhaltene Seite des alten Mantis-Bugtrackers (Projekt `MHDBDB_TEXTE`, Einträge 1 bis 50 von 97, Browser-Sicherung vom 23.02.2017, Inventarzeile 5008) als CSV und Screenshot. Arbeitsliste der Textaufnahme 2015 bis 2017; die Ticket-Datenbank selbst ist verloren. Desiderata daraus in #710 |
+| [`rontzier/`](rontzier/README.md) | **Kein Legacy-Bestand und nicht aus dem Archiv:** `rontzier_paratexte.txt`, die Paratexte (Titelblatt, Wappen, Vorrede, Register, Kolophon) zu Frantz de Rontzier, *Kunstbuch von mancherley Essen* (Wolfenbüttel 1598), transkribiert von Ralf René Vitasek und am 07.12.2026 geliefert (#730), 23.861 Bytes, CC BY 4.0. Quelle für den geplanten Ingest; der Rezepttext selbst liegt nicht hier, sondern als TEI in `neongrau/fyndling-tei` |
 | `weingruesse/` | **Nur lokal, gitignoriert**, alles von Silvan Wagner am 23.10.2026 geschickt (#147): `wagner-2023-weingruesse-druckfahnen.pdf` (geschickt als `Druckfahnen endgültig.pdf`), die Druckfahnen der Hirzel-Ausgabe der Weingrüße mit Einleitung (114 Seiten, 2.591.482 Bytes), Verlagsrechte ungeklärt; `Transkriptionen.zip`, seine Word-Transkriptionen der 21 Zeugen vom April 2022 (754.759 Bytes); `docling/`, deren Umwandlung mit docling 2.128.0 in Markdown und docling-JSON. Maßgeblich für den Ingest ist das Wiki, die Word-Dateien sind Gegenprobe. Eine Kopie liegt seit 26.11.2026 im DHCraft-Drive, siehe `INVENTAR-ARCHIV.md` → Bestände im DHCraft-Drive |
 | `hesler-apokalypse/` | **Nur lokal, gitignoriert:** `apk_free.xml`, die Apokalypse Heinrichs von Hesler als TEI.2 aus dem MHGTA (Trier/Virginia 2002), aus `Neue Texte Klaus/` im Archiv, von KZW am 18.11.2026 geschickt (#262). 1.565.852 Bytes wie in `archiv-inventar.csv`, SHA-256 `6d8ebb253ef1e277ae3a051108af51a5ed73299cc67ec51031099c198e86e7da`. Unverändert, also mit dem CSS-Block vom Browser-Export vor dem Doctype, der erst in Stufe 0 wegfällt. Kommt nicht ins Repo, bevor Ute Recker-Hamm (MWB Trier) den fertigen Ingest gesehen hat. Eine Kopie liegt im DHCraft-Drive, siehe `INVENTAR-ARCHIV.md` → Bestände im DHCraft-Drive |
 
