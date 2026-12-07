@@ -27,8 +27,8 @@ Aufruf:
   python -P -E scripts/ingest/apk/01-convert-apk-to-mhdbdb.py [--quelle PFAD] [--trocken]
       [--datum JJJJ-MM-TT] [--ueberschreiben]
 Eine Ausgabedatei, die schon @lemmaRef traegt, wird nur mit --ueberschreiben ersetzt.
-Ein Neulauf verliert dabei die Annotationen der Phasen (10 bis 18 und 22 schreiben sie
-wieder) und alles, was kein Skript dieses Ordners schreibt, also die Eingriffe von Hand
+Ein Neulauf verliert dabei die Annotationen der Phasen und den Stand im Header (10 bis 18
+und 22 schreiben sie wieder) und alles, was kein Skript dieses Ordners schreibt, also die Eingriffe von Hand
 in Text und Header (chsteiner, 07.12.2026). Die Liste und die Reihenfolge beim
 Wiedereinsetzen stehen in scripts/ingest/apk/README.md, Zeile zu diesem Skript.
 """
