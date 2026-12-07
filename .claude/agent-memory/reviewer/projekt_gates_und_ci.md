@@ -66,4 +66,6 @@ metadata:
 
 **naming-index-update.yml (#59):** nur schedule/dispatch, `ci-lokal.py` sieht es nicht. Der Build ruft ohne `--ref`, `source.ref` ist in jedem committeten Index `master` (Freshness-Step baut mit `--ref <Pin>` und normalisiert ref weg). Gelesen werden nur `CITATION.cff`, `data/instance_types.json`, `data/lemma_normalization.json`, `data/<Buch>/categorization_<Buch>.json` (`grep -n "fetch(" 01-fetch-and-build-index.py`). Jede Bedingung, die den PR-Schritt auslässt, auch auf einen offenen PR von `chore/naming-index-update` prüfen: der bleibt sonst mit überholtem Inhalt stehen (Runde 1 zu `--nur-metadaten`, 26.11.2026).
 
+**Datengetriebene Specs verlieren ihren Fall still:** `hilfe-unterseiten.spec.js` (Reihenfolge im selben Quartal, #537) unterscheidet nur, solange zwei freigegebene Einträge ein Quartal teilen. Seit #147 aus `freigegeben` raus ist (07.12.2026) hat jedes Quartal einen Eintrag, die Regel prüft nur noch `build-demnaechst.py --selftest`, und das läuft in keinem Workflow (`grep -n build-demnaechst .github/workflows/*.yml`). Bei jeder Änderung an `demnaechst-zeitplan.json` die Gruppengrößen je Quartal zählen.
+
 **main-Schutz** ist nur ein Ruleset (`deletion`, `non_fast_forward`): `branches/main .protected=true` heißt nicht PR-Pflicht.
