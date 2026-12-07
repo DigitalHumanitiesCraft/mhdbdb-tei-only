@@ -253,6 +253,9 @@ jobs:
         run: |
           python3 scripts/build-publikationen.py --check
           python3 scripts/build-demnaechst.py --check
+          # Ordnungsregel aus #537 (Reihenfolge im selben Quartal) an festen
+          # Beispielen; die Spec prueft sie nur, wenn die echten Daten einen Fall haben
+          python3 scripts/build-demnaechst.py --selftest
 
       - name: Seitenchrome und SEO-Block gegen includes/ und die Seiten (build-pages --check)
         run: python3 scripts/build-pages.py --check

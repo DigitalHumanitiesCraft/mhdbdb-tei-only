@@ -977,7 +977,7 @@ KLASSEN.extend([
       'lokal', 'Pruefschritt, laeuft in Git Bash'),
     E('no-cdn-check.yml', 'check', 'Specs und Audit-Skripte stehen in ihren Inventaren (#329)', '3360cbf95db7',
       'lokal', 'Pruefschritt, laeuft in Git Bash'),
-    E('no-cdn-check.yml', 'check', 'Hilfe-Unterseiten gegen ihre Stände (#417/#537)', '653e0c14d156',
+    E('no-cdn-check.yml', 'check', 'Hilfe-Unterseiten gegen ihre Stände (#417/#537)', '9b2a46449491',
       'lokal', 'Pruefschritt, laeuft in Git Bash'),
     E('no-cdn-check.yml', 'check', 'Seitenchrome und SEO-Block gegen includes/ und die Seiten (build-pages --check)', '7572777f2b91',
       'lokal', 'Pruefschritt, laeuft in Git Bash'),
