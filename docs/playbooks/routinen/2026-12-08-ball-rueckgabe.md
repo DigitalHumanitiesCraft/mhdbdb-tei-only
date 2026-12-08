@@ -32,7 +32,7 @@ Kontext darunter, postfertig (die erste Zeile nur, wenn das Arbeitspaket gemergt
 ```
 Die Greisenklage steht jetzt auf https://dhcraft.org/mhdbdb-tei-only/hilfe-demnaechst.html, mit dem 2. Quartal 2027, nach CoReMA und Der Borte (deine Freigabe nach Marco Heiles' Antwort vom 01.12.).
 
-Zu deiner Frage nach einem Dauerissue: Ein eigenes Ticket brauchen wir dafür nicht mehr. Die Seite baut sich aus den offenen Ingest-Tickets, und der Monatslauf öffnet jeden Monat einen PR, der jedes neue Ingest-Ticket ohne Freigabe als „nicht freigegeben: #N“ nennt (zuletzt #778 am 02.12.). Daraus fragen wir im jeweiligen Ingest-Ticket, ob und mit welchem Quartal es genannt werden darf, so wie du es bei der Greisenklage in #651 schon gemacht hast. Als Dauerissue ist bei uns nur #44 gedacht; ein zweites würde nie fertig und stünde dauerhaft in deiner Liste.
+Zu deiner Frage nach einem Dauerissue: Ein eigenes Ticket brauchen wir dafür nicht mehr. Die Seite baut sich aus den offenen Ingest-Tickets, und sobald ein neues Ingest-Ticket dazukommt, öffnet der Monatslauf einen PR, der jedes Ingest-Ticket ohne Freigabe als „nicht freigegeben: #N“ nennt (zuletzt #778 am 02.12.). Daraus fragen wir im jeweiligen Ingest-Ticket, ob und mit welchem Quartal es genannt werden darf, so wie du es bei der Greisenklage in #651 schon gemacht hast. Als Dauerissue ist bei uns nur #44 gedacht; ein zweites würde nie fertig und stünde dauerhaft in deiner Liste.
 ```
 
 Was die Antwort sagt und was die Quellen schon beantworten:
@@ -40,14 +40,14 @@ Was die Antwort sagt und was die Quellen schon beantworten:
 - **Katharinas Antwort ([01.12.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/537#issuecomment-7305504790))**: Marco Heiles erlaubt die Nennung der Greisenklage, Zeitraum „wahrscheinlich 2. Quartal 2027“; dazu ihre Frage „Sollen wir das hier als Dauerissue markieren und immer offen lassen oder wie handhaben wir das zukünftig?“. Dieselbe Freigabe steht ausführlicher in #651 ([01.12.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/651#issuecomment-7305936399)): „Die Greisenklage darf genannt werden, voraussichtlicher Zeitraum 2. Quartal 2027 … die Seite selbst wird über #537 nachgezogen.“
 - **Noch nicht umgesetzt:** `data/demnaechst-zeitplan.json` auf `63351a7` führt unter `freigegeben` nur #139 und #141, #651 steht weder dort noch unter `nicht_freigegeben`. Die Live-Seite (`hilfe-demnaechst.html` Zeile 146) zeigt „Geplante Aufnahmen (2)“, CoReMA und Der Borte.
 - **Commits seit der Antwort** (`git log origin/main --since=2026-11-30 -E --grep="#(537|651)([^0-9]|$)"`): `19a28de` (#778, Monatslauf 02.12.), `6c4c597` (#782, Weingrüße von der Seite genommen, stehen seit 27.11. im Korpus), `34c1d89` (#783, Selbsttest der Ordnungsregel in der CI). Keiner trägt die Greisenklage ein.
-- **Der Weg ohne Dauerissue existiert schon:** `scripts/build-demnaechst.py` Zeile 191 schreibt `nicht freigegeben: #N` ins Build-Log, und der PR-Body von #778 listet diese Zeilen (#92, #191, #237, #262 bis #266). Die vier neuen Heiles-Tickets #769 bis #772 tragen `ingest` und `wait:extern` und werden im nächsten Monatslauf ebenso auftauchen.
+- **Der Weg ohne Dauerissue existiert schon:** `scripts/build-demnaechst.py` Zeile 191 schreibt `nicht freigegeben: #N` ins Build-Log, und der PR-Body von #778 listet 18 solche Zeilen, darunter #651 und die vier neuen Heiles-Tickets #769 bis #772 (`gh api repos/.../pulls/778 --jq .body`). Einen PR öffnet der Monatslauf nur, wenn sich ein Stand geändert hat (`.github/workflows/monthly-pages.yml`, Schritt „Auf Änderung prüfen“); ein neues Ingest-Ticket ändert `data/demnaechst-issues.json` und löst damit einen aus.
 - **Warum kein `evergreen`:** `CLAUDE.md` (Issue Labels) führt das Flag für #44 allein, als einziges Ticket außerhalb der Achsen. Ein zweites bräuchte eine Regeländerung, die Christian treffen müsste.
 
 Warum B und nicht A: Die Greisenklage ist entschieden, Katharinas eigene Frage aber nicht; die Antwort darauf ist ein Vorschlag, den sie annehmen oder ablehnen kann. Ohne Fragezeile an sie bliebe #537 nach dem Umsetzen weiter auf „Ball bei uns“.
 
 **Labels nach dem Posten:** `auto:blocked`, `wait:kzw`, `area:docs`, `effort:medium` (also nur `wait:julia` weg, siehe D). Sagt Katharina ja, wird #537 geschlossen.
 
-**Nebenbei, keine Frage dieses Laufs:** `data/demnaechst-zeitplan.json` sagt zu #262 „Zustimmung MWB Trier seit 27.11.2026 (#262), Nennung erst nach Freigabe durch KZW (#537)“, und #262 trägt `wait:kzw`; der Ingest läuft schon (offener Branch `claude/262-apk-ingest`). In #537 steht keine Frage dazu an Katharina. Wenn Christian die Apokalypse nennen will, gehört die Frage nach der Regel oben in #262, nicht in #537.
+**Nebenbei, keine Frage dieses Laufs:** `data/demnaechst-zeitplan.json` sagt zu #262 „Zustimmung MWB Trier seit 27.11.2026 (#262), Nennung erst nach Freigabe durch KZW (#537)“, und #262 trägt `wait:kzw`; der Ingest läuft schon (offener Branch `claude/262-apk-ingest`). In #537 steht seit der Trierer Zustimmung vom 27.11. keine Frage dazu an Katharina (die Frage vom [18.10.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/537#issuecomment-6250386925) nannte #262, damals mit offener Rechtefrage). Wenn Christian die Apokalypse nennen will, gehört die Frage nach der Regel oben in #262, nicht in #537.
 
 Belege: Thread vollständig gelesen, Body plus 15 Kommentare (`gh api --paginate .../issues/537/comments`); #651 Body plus 2 Kommentare.
 
@@ -74,7 +74,8 @@ Kein A-Eintrag aus diesem Lauf. Der folgende Anhang setzt den entschiedenen Teil
 
 **Plan:**
 - `data/demnaechst-zeitplan.json`: unter `freigegeben` nach #141 der Eintrag `"651": {"quartal": "2027-Q2", "titel": "Greisenklage"}`. Den Titel wählt die Session nach dem Muster der beiden anderen (Werktitel, ggf. Zusatz in Klammern); „Greisenklage (18 Zeugen, Edition Marco Heiles)“ wäre möglich, die Zahl der Zeugen ist laut #651 aber noch nicht als Aufnahmeumfang vereinbart und gehört deshalb nicht in den Titel.
-- `python scripts/build-demnaechst.py` (Seite neu bauen), dann `--check` und `--selftest`.
+- `python scripts/build-demnaechst.py` ohne `--offline` (Seite neu bauen). Das Skript liest die Labels aus dem eingefrorenen Stand `data/demnaechst-issues.json`, in dem #651 heute `wait:extern` trägt; bei Weg 1 wirkt das Umlabeln nur über einen frischen Abruf, und `data/demnaechst-issues.json` samt „Stand:“-Datum der Seite ändert sich dabei mit. Fällt der Abruf aus, bleibt der alte Stand liegen (Warnung „Issues nicht aktualisiert“, Exit 0).
+- **Abnahme des Baus:** die Zählzeile sagt „sichtbar: 3“, keine Zeile `::warning::#651 trägt wait:extern`, und `grep -c Greisenklage hilfe-demnaechst.html` ist größer als 0. `--check` und `--selftest` allein reichen nicht: Der Reviewer dieses Laufs hat in einer Kopie #651 freigegeben und mit `--offline` gebaut, beide waren grün und die Greisenklage fehlte.
 - Bei Weg 2 zusätzlich die Ausschlussregel in `scripts/build-demnaechst.py` samt Docstring und Selbsttest.
 - `python scripts/audit/ci-lokal.py` vor dem Push; Chrome-Prüfung der Seite (oder die Zeile `Chrome-Prüfung nicht möglich` nach `CLAUDE.md`).
 
@@ -91,7 +92,7 @@ Nach `docs/playbooks/KICKOFF-VORLAGE.md`. Der Betriebsvertrag wird beim Abschick
 
 2. Betriebsvertrag: [hier BETRIEBSVERTRAG.md vollständig einfügen]
 
-3. Umfang: #537, der Anhang aus docs/playbooks/routinen/2026-12-08-ball-rueckgabe.md: die Greisenklage (#651) unter "freigegeben" in data/demnaechst-zeitplan.json, 2. Quartal 2027, nach #141; Seite neu bauen. Plan und Belege stehen dort.
+3. Umfang: #537, der Anhang aus docs/playbooks/routinen/2026-12-08-ball-rueckgabe.md: die Greisenklage (#651) unter "freigegeben" in data/demnaechst-zeitplan.json, 2. Quartal 2027, nach #141; Seite ohne --offline neu bauen (data/demnaechst-issues.json und hilfe-demnaechst.html ändern sich mit). Abnahme: "sichtbar: 3" und die Greisenklage steht in hilfe-demnaechst.html. Plan und Belege stehen dort.
 
 4. Weichen: npm test frei. python scripts/audit/ci-lokal.py vor dem Push.
 
