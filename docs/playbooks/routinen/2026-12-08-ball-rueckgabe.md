@@ -92,7 +92,7 @@ Nach `docs/playbooks/KICKOFF-VORLAGE.md`. Der Betriebsvertrag wird beim Abschick
 
 2. Betriebsvertrag: [hier BETRIEBSVERTRAG.md vollständig einfügen]
 
-3. Umfang: #537, der Anhang aus docs/playbooks/routinen/2026-12-08-ball-rueckgabe.md: die Greisenklage (#651) unter "freigegeben" in data/demnaechst-zeitplan.json, 2. Quartal 2027, nach #141; Seite ohne --offline neu bauen (data/demnaechst-issues.json und hilfe-demnaechst.html ändern sich mit). Abnahme: "sichtbar: 3" und die Greisenklage steht in hilfe-demnaechst.html. Plan und Belege stehen dort.
+3. Umfang: #537, der Anhang aus docs/playbooks/routinen/2026-12-08-ball-rueckgabe.md: die Greisenklage (#651) unter "freigegeben" in data/demnaechst-zeitplan.json, 2. Quartal 2027, nach #141; Seite ohne --offline neu bauen (bei Weg 1 ändern sich data/demnaechst-issues.json und das Datum der Seite mit, bei Weg 2 nicht). Abnahme: "sichtbar: 3" und die Greisenklage steht in hilfe-demnaechst.html. Plan und Belege stehen dort.
 
 4. Weichen: npm test frei. python scripts/audit/ci-lokal.py vor dem Push.
 
