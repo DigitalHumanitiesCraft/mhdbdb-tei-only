@@ -291,7 +291,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
   variants: {
     "brot": "lemma_879",   // normalized form → lemma ID
     "brott": "lemma_879",
-    // ... 234,269 mappings (2026-12-02). Where several lemmata claim a form
+    // ... 234,264 mappings (2026-12-12). Where several lemmata claim a form
     // the value is the first candidate by Vorschrift B (v1.9.18, ADR-021, #378)
   },
 
@@ -848,7 +848,7 @@ for every <w> in the text (the text content is the matching form):
     |candidates| >  1 → ambiguous  → report
 ```
 
-**Critical:** the MHG normalization (`â→a, ê→e, î→i, ô→o, û→u, ä→ae, ö→oe, ü→ue, ŏ→oe, ŭ→ue`) has to be applied to **both sides**, because `variants.xml` is not pre-normalized. Python side: `scripts/mhg_normalizer.py`, parity-tested against `assets/js/lib/text-normalizer.js` (`testing/tests/normalization-parity.spec.js`).
+**Critical:** the MHG normalization (`â→a, ê→e, î→i, ô→o, û→u, ä→ae, ö→oe, ü→ue, ŏ→oe, ŭ→ue`, plus a/o/u + U+0364 → ae/oe/ue, #780) has to be applied to **both sides**, because `variants.xml` is not pre-normalized. Python side: `scripts/mhg_normalizer.py`, parity-tested against `assets/js/lib/text-normalizer.js` (`testing/tests/normalization-parity.spec.js`).
 
 **1b disambiguation:** a pending TSV (`xml_id`, `form`, `context` of ±5 words, `match_type`, `candidate_lemmas`, `count`, `resolved_lemma`, `confidence`, `reviewer`), with tiers staggered by frequency: resolve high-frequency ambiguous forms in bulk (plus a patch file for minority readings), medium-frequency ones per instance with a human sample, and deliberately defer hapaxes and the unmatched long tail (an accepted coverage gap). Check unmatched real words against BMZ/Lexer ([Wörterbuchnetz API](https://api.woerterbuchnetz.de)); hand what cannot be resolved to the lexicon team as a frequency-sorted editorial list (`wzb-extract-unmatched.py`). **New lemmata come into being only through an editorial decision**, then a rerun (a closed loop).
 

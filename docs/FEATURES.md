@@ -387,7 +387,7 @@ Consistent search behavior across the authority explorers, the analysis tools an
 
 **Normalization rules:**
 - Long vowels: â→a, ê→e, î→i, ô→o, û→u
-- Umlauts: ä→ae, ö→oe, ü→ue; the breve umlauts of the Wenzelsbibel: ŏ→oe, ŭ→ue (#224)
+- Umlauts: ä→ae, ö→oe, ü→ue; the breve umlauts of the Wenzelsbibel: ŏ→oe, ŭ→ue (#224); the superscript e of the Weingrüße prints and manuscripts after a/o/u: aͤ→ae, oͤ→oe, uͤ→ue (#780)
 - Ligatures: æ→ae, œ→oe
 
 **Implementation:**

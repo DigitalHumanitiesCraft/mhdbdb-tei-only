@@ -173,7 +173,7 @@ Seit 19.10.2026 schreibt es zusätzlich die Region `SEO:START`/`SEO:END` (Canoni
 Validiert Struktur und Integrität der generierten Index-Dateien.
 
 ### `mhg_normalizer.py`
-Mittelhochdeutsche Textnormalisierung in fünf Schritten: NFC-Komposition (#224), Kleinschreibung, Länge zu Kürze (â→a, ê→e, î→i, ô→o, û→u samt der Makron-Varianten ā ē ī ō ū), Umlaute zu **Digraphen** (ä→ae, ö→oe, ü→ue, dazu die Breve-Umlaute der Wenzelsbibel ŏ→oe, ŭ→ue), Ligaturen (æ→ae, œ→oe) und ǒ→o. **Muss identische Ergebnisse liefern wie die JS-Version** (`assets/js/lib/text-normalizer.js`); verbindlich ist Contract A in `docs/CONTRACTS.md`, diese Zeile ist die Kurzfassung.
+Mittelhochdeutsche Textnormalisierung in fünf Schritten: NFC-Komposition (#224), Kleinschreibung, Länge zu Kürze (â→a, ê→e, î→i, ô→o, û→u samt der Makron-Varianten ā ē ī ō ū), Umlaute zu **Digraphen** (ä→ae, ö→oe, ü→ue, dazu die Breve-Umlaute der Wenzelsbibel ŏ→oe, ŭ→ue, dazu a/o/u + U+0364 → ae/oe/ue, #780), Ligaturen (æ→ae, œ→oe) und ǒ→o. **Muss identische Ergebnisse liefern wie die JS-Version** (`assets/js/lib/text-normalizer.js`); verbindlich ist Contract A in `docs/CONTRACTS.md`, diese Zeile ist die Kurzfassung.
 
 ## audit/ — Korpus- & Authority-Analyse
 
