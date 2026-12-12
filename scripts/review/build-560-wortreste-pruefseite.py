@@ -369,9 +369,9 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
         vs = dict(text=e('KI-Vorschlag (Regel E, %d Belege): %s %s, Wortart %s.'
                          % (n_vergleich, vorschlag['lemma'], vorschlag['orth'], vorschlag['pos'])),
                   begruendung=e('Die Form %s steht in der WZB %d-mal als eigenes Token, alle mit %s %s und Wortart %s '
-                                '(ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: %s.'
+                                '(ohne Beachtung der Groß- und Kleinschreibung gezählt). Die ersten Belege: %s%s.'
                                 % (verbunden, n_vergleich, vorschlag['lemma'], vorschlag['orth'], vorschlag['pos'],
-                                   ', '.join(vorschlag['belege'][:3]) + (' u. a.' if n_vergleich > 3 else ''))),
+                                   ', '.join(vorschlag['belege'][:3]), ' und weitere' if n_vergleich > 3 else '')),
                   unsicherheit=e('Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. '
                                  'Das ist die Frage oben.'))
         optionen = ['Verbinden mit %s zu %s, Lemma wie vorgeschlagen' % (nb['text'], verbunden),
@@ -488,7 +488,7 @@ def main():
             ('Lexikon', 'authority-files/lexicon.xml, SHA-256 %s (Lemmata der Vorschläge gegen das Lexikon geprüft)' % sha(LEXIKON)[:16]),
             ('Fallliste', '%d Tokens am Lemma abc mit Text %s, aus dem TEI ermittelt, Zahl je Form gegen die Erwartung geprüft'
              % (len(faelle), form_summe)),
-            ('Seite erzeugt mit', 'scripts/review/build-560-wortreste-pruefseite.py am %s, Commit %s'
+            ('Seite erzeugt mit', 'scripts/review/build-560-wortreste-pruefseite.py am %s, auf dem Stand von Commit %s'
              % (date.today().strftime('%d.%m.%Y'), git('rev-parse', '--short', 'HEAD'))),
         ],
         gruppen=GRUPPEN,
