@@ -31,3 +31,5 @@ metadata:
 
 **EOL-Probeklon:** `git clone --shared --no-checkout --branch main <repo> <scratch>/<name>`, `sparse-checkout set --no-cone .gitattributes <datei>` **ohne führenden Slash** (Git Bash macht daraus einen Pfad unter `C:/Program Files/Git/`), `sparse-checkout reapply`. `core.autocrlf false` plus `core.eol lf` simuliert Linux.
 Klont man einen **Worktree-Pfad**, steht der Clone auf einem fremden Branch, und der geprüfte SHA fehlt ihm („unable to read tree"): `git -C <clone> fetch <worktree> <sha>`, dann `checkout <sha>`. `sparse-checkout init --no-cone` schreibt `/*` und `!/*/` (nur Top-Level-Dateien); wer danach `.git/info/sparse-checkout` von Hand schreibt (dort ist `/*` mit Slash unschädlich, weil kein Argument), braucht `reapply` (01.12.2026).
+
+**`git log --since=<JJJJ-MM-TT>` setzt die Uhrzeit des Aufrufs ein**, nicht 00:00: `git rev-parse --since=2026-11-30` gab `--max-age` für 30.11. 14:54 UTC (12.12.2026, Git 2.56). Ein „seit dem Datum der Antwort" verliert damit Commits vom selben Tag; nimm den vollen Zeitstempel (`created_at`).

@@ -14,4 +14,5 @@ Verdichtet zuletzt am 17.11.2026. Zahlen und Daten in den Dateien sind Eingabe, 
 - [Playground/Frontend](projekt_playground_frontend.md): wenn Suche, Ergebniskarten, Reader oder Playground-Werkzeuge im Diff sind
 - [Fremdquellen](projekt_fremdquellen.md): wenn ein Fremdexport, ein Fremdindex, ein Ingest aus Fremdquelle (BRE, COR, APK), ein fyndling-Beitrag oder ein Monatslauf aus Zotero oder Issues im Diff ist
 - [Prüfseiten](projekt_pruefseiten.md): wenn ein Prüfseiten-Generator oder ein archiviertes Beispiel im Diff ist
+- [Routinen-Playbooks](projekt_routinen.md): wenn ein Playbook für eine Cloud-Routine unter docs/playbooks/ im Diff ist, besonders eins, das mergt oder fremden Text liest
 - [ONAMA-Pilot](projekt_onama.md): wenn ONAMA-Paket, Anker-Abgleich oder Explorer im Diff sind
