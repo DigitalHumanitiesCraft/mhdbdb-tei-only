@@ -130,6 +130,7 @@
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 5 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 5 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
       <change when="2026-09-23" who="#editor">#252 zweiter Durchgang: 1 Stelle des Auslassungsmusters ( caesura ) innerhalb einer Zeile mit Wortlaut auf &lt;gap reason="lost"/&gt; migriert, nach der Freigabe von KZW vom 22.09.2026. Nur das Muster ersetzt, umliegender Text sowie Satz- und Redezeichen unverändert.</change>
       <change when="2026-10-08" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (793 von 1092 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;&#34;</change>
+      <change when="2026-12-12" who="#editor">#358: n an den 21 lg (Strophe im Lied) und den 7 div type song (Lied), Lied 3 als eigenes div</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -141,8 +142,8 @@
         <w xml:id="SUB_1_1" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
         <w xml:id="SUB_1_2" lemmaRef="lexicon.xml#lemma_40610" pos="NAM" ana="lexicon.xml#lemma_40610_sense_63044" corresp="variants.xml#type_215071">baumburg</w>
         </p>
-      <div type="song">
-        <lg type="stanza">
+      <div type="song" n="1">
+        <lg type="stanza" n="1">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_101010_0">in</w>
@@ -244,7 +245,7 @@
           <pc xml:id="SUB_101130_6" join="left">!</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="2">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_102010_0" lemmaRef="lexicon.xml#lemma_2511" pos="VRB" corresp="variants.xml#type_61846">grîfent</w>
@@ -354,7 +355,7 @@
           <pc xml:id="SUB_102130_8" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="3">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_103010_0" lemmaRef="lexicon.xml#lemma_5280" pos="ADJ" ana="lexicon.xml#lemma_5280_sense_8229" corresp="variants.xml#type_18385">schoenez</w>
@@ -460,8 +461,8 @@
         </l>
         </lg>
         </div>
-      <div type="song">
-        <lg type="stanza">
+      <div type="song" n="2">
+        <lg type="stanza" n="1">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_201010_0">war</w>
@@ -553,7 +554,7 @@
           <pc xml:id="SUB_201100_7" join="left">!</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="2">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_202010_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
@@ -657,7 +658,7 @@
           <pc xml:id="SUB_202100_7" join="left">!</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="3">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_203010_0">ougen</w>
@@ -756,7 +757,9 @@
           <pc xml:id="SUB_203100_7" join="left">!</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        </div>
+      <div type="song" n="3">
+        <lg type="stanza" n="1">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_301010_0">waz</w>
@@ -867,7 +870,7 @@
           <pc xml:id="SUB_301100_7" join="left">!</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="2">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_302010_0">wan</w>
@@ -988,7 +991,7 @@
           <pc xml:id="SUB_302100_9" join="left">!</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="3">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_303010_0">sich</w>
@@ -1099,8 +1102,8 @@
         </l>
         </lg>
         </div>
-      <div type="song">
-        <lg type="stanza">
+      <div type="song" n="4">
+        <lg type="stanza" n="1">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_401010_0">sange</w>
@@ -1195,7 +1198,7 @@
           <pc xml:id="SUB_401090_8" join="left">&gt;</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="2">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_402010_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
@@ -1287,7 +1290,7 @@
           <pc xml:id="SUB_402090_6" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="3">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_403010_0" lemmaRef="lexicon.xml#lemma_7260" pos="NOM" ana="lexicon.xml#lemma_7260_sense_11763" corresp="variants.xml#type_25986">frowe</w>
@@ -1383,8 +1386,8 @@
         </l>
         </lg>
         </div>
-      <div type="song">
-        <lg type="stanza">
+      <div type="song" n="5">
+        <lg type="stanza" n="1">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_501010_0" lemmaRef="lexicon.xml#lemma_5607" pos="ADJ" ana="lexicon.xml#lemma_5607_sense_8770" corresp="variants.xml#type_19644">solichen</w>
@@ -1487,7 +1490,7 @@
           <pc xml:id="SUB_501110_5" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="2">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_502010_0">minne</w>
@@ -1599,7 +1602,7 @@
           <pc xml:id="SUB_502110_7" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="3">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_503010_0" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_78474">mînre</w>
@@ -1712,8 +1715,8 @@
         </l>
         </lg>
         </div>
-      <div type="song">
-        <lg type="stanza">
+      <div type="song" n="6">
+        <lg type="stanza" n="1">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_601010_0" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20940">swaz</w>
@@ -1862,7 +1865,7 @@
           <pc xml:id="SUB_601170_5" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="2">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_602010_0" lemmaRef="lexicon.xml#lemma_7534" pos="NOM" corresp="variants.xml#type_27265">wîp</w>
@@ -2018,7 +2021,7 @@
           <pc xml:id="SUB_602170_8" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="3">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_603010_0" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
@@ -2176,8 +2179,8 @@
         </l>
         </lg>
         </div>
-      <div type="song">
-        <lg type="stanza">
+      <div type="song" n="7">
+        <lg type="stanza" n="1">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_701010_0" lemmaRef="lexicon.xml#lemma_13943" pos="VRB" ana="lexicon.xml#lemma_13943_sense_23022" corresp="variants.xml#type_55327">trutz</w>
@@ -2315,7 +2318,7 @@
           <pc xml:id="SUB_701140_7" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="2">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_702010_0" lemmaRef="lexicon.xml#lemma_13943" pos="VRB" ana="lexicon.xml#lemma_13943_sense_23022" corresp="variants.xml#type_55327">trutz</w>
@@ -2462,7 +2465,7 @@
           <pc xml:id="SUB_702140_9" join="left">.</pc>
         </l>
         </lg>
-        <lg type="stanza">
+        <lg type="stanza" n="3">
           <l n="1">
           <hi rend="initial">
             <w xml:id="SUB_703010_0" lemmaRef="lexicon.xml#lemma_13943" pos="VRB" ana="lexicon.xml#lemma_13943_sense_23022" corresp="variants.xml#type_55327">trutz</w>

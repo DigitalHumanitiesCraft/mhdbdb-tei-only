@@ -128,11 +128,13 @@
       <change when="2026-09-23" who="#editor">#418 hawe: 1 Token nach der Zuordnung von KZW vom 11.09.2026 auf lemma_2923 houwen bzw. lemma_9644 houwe gesetzt (lemmaRef/pos/corresp, @ana beim Substantiv). Im ganzen Lauf: zwei Belege auf den neuen Sense lemma_9644_sense_119194 „Schlag“; hawe erhält unter beiden Lemmata einen neu geprägten Variantentyp, type_117159 von lemma_2598 haben entfällt damit.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (26352 von 35948 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Lemmatisiert, nicht disambiguiert.&#34;</change>
       <change when="2026-11-08" who="#editor">#216 Frau Minne: 3 Tokens auf das Namenlemma lexicon.xml#lemma_79830 (Minne, NAM) gesetzt (3 neu annotiert); 1 Token (mynne nach vrouwen) auf das Verb lemma_4133. Regel: unmittelbar vorangehendes Token mit lemma_7260, Form ohne -n (Entscheidung chsteiner und K. Zeppezauer-Wachauer 2026-08-31, Umsetzung 2026-11-08; Provenienz-Log: ingest/pos-disambig/216-minne-nam/).</change>
+      <change when="2026-12-12" who="#editor">#358: die 33 Nummern der Minnereden als div mit type number und n gegliedert (das p im body durch 32 div mit je einem p ersetzt)</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <p>
+      <div type="number" n="1">
+        <p>
         <hi rend="italic">
           <supplied>
             <hi rend="upper_case_first_letter">
@@ -705,6 +707,10 @@
           </hi>
           <pc xml:id="MR2_1251200063100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="2">
+        <p>
         <pb n="314v"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -1439,6 +1445,10 @@
           </hi>
           <pc xml:id="MR2_2316100089100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="3">
+        <p>
         <pb n="343v"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -2939,6 +2949,10 @@
           </hi>
           <pc xml:id="MR2_3346100160100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="4">
+        <p>
         <pb n="362v"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -3729,6 +3743,10 @@
           </hi>
           <pc xml:id="MR2_4364100103200_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="5">
+        <p>
         <supplied>
           <hi rend="upper_case_first_letter">
             <w xml:id="MR2_5364100000310_0">klage</w>
@@ -4752,6 +4770,10 @@
           </hi>
           <pc xml:id="MR2_5366100121300_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="6">
+        <p>
         <pb n="381r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -6379,6 +6401,10 @@
           </hi>
           <pc xml:id="MR2_6384100188100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="7">
+        <p>
         <supplied>
           <hi rend="upper_case_first_letter">
             <w xml:id="MR2_7384100000110_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -9945,6 +9971,10 @@
           </hi>
           <pc xml:id="MR2_7391200463100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="8">
+        <p>
         <pb n="398r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -10820,6 +10850,10 @@
           </hi>
           <pc xml:id="MR2_8400100109200_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="9">
+        <p>
         <pb n="406v"/>
         <supplied>
           <w xml:id="MR2_9406200000110_0" lemmaRef="lexicon.xml#lemma_51669" pos="NAM" ana="lexicon.xml#lemma_51669_sense_84044" corresp="variants.xml#type_287933">kaltenbach</w>
@@ -12155,6 +12189,10 @@
           </supplied>
           <pc xml:id="MR2_9409100143100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="10">
+        <p>
         <pb n="466r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -15281,6 +15319,10 @@
           </hi>
           <pc xml:id="MR2_10472100358100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="11">
+        <p>
         <pb n="479r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -16886,6 +16928,10 @@
           </hi>
           <pc xml:id="MR2_11481100179200_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="12">
+        <p>
         <pb n="481v"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -21050,6 +21096,10 @@
           </hi>
           <pc xml:id="MR2_12490100456100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="13">
+        <p>
         <pb n="490r"/>
         <supplied>
           <w xml:id="MR2_13490100000110_0" lemmaRef="lexicon.xml#lemma_2774" pos="NAM" ana="lexicon.xml#lemma_2774_sense_4473" corresp="variants.xml#type_288822">hermann</w>
@@ -25004,6 +25054,10 @@
           </hi>
           <pc xml:id="MR2_13496100443100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="14">
+        <p>
         <supplied>
           <w xml:id="MR2_14019100000110_0">hans</w>
           <w xml:id="MR2_14019100000110_1">zukunft</w>
@@ -27231,6 +27285,10 @@
           </hi>
           <pc xml:id="MR2_14023100263100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="15">
+        <p>
         <pb n="121r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -29842,6 +29900,10 @@
           </hi>
           <pc xml:id="MR2_15127100287100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="16">
+        <p>
         <pb n="127v"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -32859,6 +32921,10 @@
           </hi>
           <pc xml:id="MR2_16134200317100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="17">
+        <p>
         <pb n="135r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -34333,6 +34399,10 @@
           </hi>
           <pc xml:id="MR2_17138100163100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="18">
+        <p>
         <pb n="138v"/>
         <supplied>
           <w xml:id="MR2_18138200000110_0" lemmaRef="lexicon.xml#lemma_2774" pos="NAM" ana="lexicon.xml#lemma_2774_sense_4473" corresp="variants.xml#type_288822">hermann</w>
@@ -37734,6 +37804,10 @@
           </hi>
           <pc xml:id="MR2_18145200341100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="19">
+        <p>
         <pb n="146r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -38448,6 +38522,10 @@
           </hi>
           <pc xml:id="MR2_19147100081100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="20">
+        <p>
         <pb n="155v"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -38697,6 +38775,10 @@
           <w xml:id="MR2_20156100025100_5" lemmaRef="lexicon.xml#lemma_5710" pos="VRB" corresp="variants.xml#type_44727">stän</w>
           <pc xml:id="MR2_20156100025100_6" join="left">!</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="21">
+        <p>
         <supplied>
           <hi rend="upper_case_first_letter">
             <w xml:id="MR2_21156100000110_0">klage</w>
@@ -40848,6 +40930,10 @@
           </hi>
           <pc xml:id="MR2_21161100255100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="22">
+        <p>
         <pb n="11r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -41697,6 +41783,10 @@
         </l>
         <l n="95"><gap reason="lost"/></l>
         <l n="96"><gap reason="lost"/></l>
+        </p>
+      </div>
+      <div type="number" n="23">
+        <p>
         <pb n="12r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -44670,6 +44760,10 @@
           </hi>
           <pc xml:id="MR2_23014120349100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="24">
+        <p>
         <pb n="18r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -46045,6 +46139,10 @@
           </hi>
           <pc xml:id="MR2_24019110153300_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="25">
+        <p>
         <supplied>
           <hi rend="upper_case_first_letter">
             <w xml:id="MR2_25019110000410_0">lob</w>
@@ -46582,6 +46680,10 @@
           </hi>
           <pc xml:id="MR2_25019210061400_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="26">
+        <p>
         <supplied>
           <hi rend="upper_case_first_letter">
             <w xml:id="MR2_26019210000110_0" lemmaRef="lexicon.xml#lemma_52610" pos="NOM" ana="lexicon.xml#lemma_52610_sense_85763" corresp="variants.xml#type_293018">fehde</w>
@@ -49212,6 +49314,10 @@
           </hi>
           <pc xml:id="MR2_26021220309100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="27">
+        <p>
         <supplied>
           <hi rend="upper_case_first_letter">
             <w xml:id="MR2_27021220000110_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -54019,6 +54125,10 @@
           <w xml:id="MR2_27025220547100_2" lemmaRef="lexicon.xml#lemma_4428" pos="NOM" ana="lexicon.xml#lemma_4428_sense_6906" corresp="variants.xml#type_244490">nota</w>
           <pc xml:id="MR2_27025220547100_3" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="28">
+        <p>
         <pc xml:id="MR2_28026110000110_0" join="right">&lt;</pc>
         <pb n="26r"/>
         <supplied>
@@ -55289,6 +55399,10 @@
           </hi>
           <pc xml:id="MR2_28026220143100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="29">
+        <p>
         <pb n="27r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -57034,6 +57148,10 @@
           </hi>
           <pc xml:id="MR2_29028110185100_1" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="30">
+        <p>
         <pb n="34r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -61043,6 +61161,10 @@
           <w xml:id="MR2_30036210449100_4" lemmaRef="lexicon.xml#lemma_7857" pos="NOM" ana="lexicon.xml#lemma_7857_sense_12879" corresp="variants.xml#type_82641">zyt</w>
           <pc xml:id="MR2_30036210449100_5" join="left">.</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="31">
+        <p>
         <pb n="42r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -68309,6 +68431,10 @@
           <pc xml:id="MR2_31049220852100_7" join="left">.</pc>
           <pc xml:id="MR2_31049220852100_8" join="left">&gt;</pc>
         </l>
+        </p>
+      </div>
+      <div type="number" n="32">
+        <p>
         <pb n="125r"/>
         <supplied>
           <hi rend="upper_case_first_letter">
@@ -78035,8 +78161,9 @@
           <w xml:id="MR2_32130211088100_5">sal</w>
           <pc xml:id="MR2_32130211088100_6" join="left">.</pc>
         </l>
-      </p>
-      <div>
+        </p>
+      </div>
+      <div type="number" n="33">
         <head>
           <l n="1089">
             <hi rend="upper_case_first_letter">

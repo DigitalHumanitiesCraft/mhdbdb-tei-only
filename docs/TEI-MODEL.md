@@ -399,15 +399,15 @@ Katharina: "volume and part had purely obsolete technical reasons. This can move
 
 | Type | Count | Examples | Status |
 |-----|-------|-----------|--------|
-| **`song`** | 1,406 | BOP, BRH | ✓ accepted |
+| **`song`** | 1,407 | BOP, BRH | ✓ accepted |
 | **`chapter`** | 2,107 | AC1, BDK, PZ, WH | ✓ accepted |
 | **`recipe`** | 606 | ABS, BRIX | ✓ accepted |
 | **`section`** | 696 | DL1, DL2, EHB, KVM | ✓ accepted (incl. ex-part/subsection/§) |
-| **`number`** | 498 | HZU, ADP, BDK, BOP | ✓ accepted (incl. ex-deed/sermon/sigil/paragraph) |
+| **`number`** | 546 | HZU, ADP, BDK, BOP | ✓ accepted (incl. ex-deed/sermon/sigil/paragraph) |
 | **`parallel`** | 51 | BRW, DES2, FR3 | ✓ accepted (parallel transmission) |
 | **`colophon`** | 15 | ALX, APO | ✓ accepted (TEI has `<colophon>`, but `div type` is compatible) |
 
-All numbers recounted on 2026-11-30 across all 688 corpus files (`div[@type]`, 5,379 in total, no further types). The recount of 2026-08-09 across 667 files had given 5,143; against the count of 2026-07-30 only `chapter` had moved then, 1,640 → 2,107: #358 gave the Willehalm the 467 `<div type="chapter">` its thirty-line sections had never had. Until then all 14,002 of its `<l>` hung in a single `<p>` and the section number lived only in the word ids plus a `<pb n="77"/>`, which claimed a page beginning where 465 of the 467 units hold exactly 30 verses. The Parzival, same author and same convention, had encoded it as `<div>` from the start and carries no `<pb>` at all. Five of the seven values had been wrong before, and only three of the deviations go back to #236: `song` −13 and `parallel` +36 (FR3 rebuilds 23 equally ranked Töne into 10 Töne with 36 `div[@type="parallel"]`), `section` −36 from the same rehanging. `chapter` 604 → 1,640, `recipe` 452 → 606 and the rest of `section` had already drifted before that, presumably since the WZB ingest; they are corrected here as well, so that the table is not half right. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) brought 236 `div[@type="section"]`, so `section` rose from 460 to 696 and the total from 5,143 to 5,379; the other six values are unchanged.
+All numbers recounted on 2026-11-30 across all 688 corpus files (`div[@type]`, 5,379 in total, no further types). The recount of 2026-08-09 across 667 files had given 5,143; against the count of 2026-07-30 only `chapter` had moved then, 1,640 → 2,107: #358 gave the Willehalm the 467 `<div type="chapter">` its thirty-line sections had never had. Until then all 14,002 of its `<l>` hung in a single `<p>` and the section number lived only in the word ids plus a `<pb n="77"/>`, which claimed a page beginning where 465 of the 467 units hold exactly 30 verses. The Parzival, same author and same convention, had encoded it as `<div>` from the start and carries no `<pb>` at all. Five of the seven values had been wrong before, and only three of the deviations go back to #236: `song` −13 and `parallel` +36 (FR3 rebuilds 23 equally ranked Töne into 10 Töne with 36 `div[@type="parallel"]`), `section` −36 from the same rehanging. `chapter` 604 → 1,640, `recipe` 452 → 606 and the rest of `section` had already drifted before that, presumably since the WZB ingest; they are corrected here as well, so that the table is not half right. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) brought 236 `div[@type="section"]`, so `section` rose from 460 to 696 and the total from 5,143 to 5,379; the other six values are unchanged. On 2026-12-12 #358 gave five more texts the sections that had lived only in their word ids (§3.5b): `number` 498 → 546 (MR1 +15, of which 7 were untyped `<div>` before and 8 are new; MR2 +33, of which 1 was untyped and 32 are new), `song` 1,406 → 1,407 (SUB, one new `<div>`), total 5,379 → 5,428 (counted with a regular expression for `<div … type="…">` over all 688 files).
 
 **Stanza check (verified):** `div type="stanza"` historically existed only in LZT (1,122) and has been migrated to `lg type="stanza"` since #23/v4.1.1; currently **0** `div type="stanza"` in the corpus (LZT now uses `lg type="stanza"`).
 
@@ -428,6 +428,25 @@ Parzival (PZ) and Willehalm (WH) are cut into sections of thirty lines (Dreißig
 - `@unit` is a closed list with the single value `book`; a second unit is a schema change.
 
 No effect on the indexes: the corpus index reads `<w>` and `<l>` in document order, so `data/corpus-index.json.gz` stays byte-identical (measured by rebuilding on a clean tree). The reading view ignores `milestone` with any `@unit` other than `verse`, so until it shows the book boundary the new elements render nothing.
+
+### 3.5b Sections that lived only in the word ids: WRB, MR1, MR2, NAR, SUB (#358)
+
+Five more texts counted their verses per section (`<l n>` restarts at 1) while the section stood only in the word ids (the field layout is in `docs/data/linecode-templates.csv`). `scripts/insert-sections-358.py` moved it into the markup on 2026-12-12 (decided by the project owner the same day). It touches structure only: no `<w>`, `<pc>`, `<l>`, `<head>` content or `xml:id` changed or moved, and the script aborts if the sequence of all other elements differs afterwards.
+
+| Text | Field | Before | After |
+|---|---|---|---|
+| **WRB** | `ppa--hii`: leaf, column (1-4), line | 57 `<pb>`, no column | 226 `<cb n type="manuscript"/>`, one at every change of leaf/column (the text starts on leaf 1, column 3; 224 of them open at `l/@n="1"`, the two others, 24/2 and 26/1, open at `l/@n` 12 and 8 after the prose insertions) |
+| **MR1** | `zzpppv----hk`: number (15) | 7 `<div>` without `@type`; Nos. 2-4 and 10-14 inside the `<p>` of their predecessor | 15 `<div type="number" n="1…15">`, the `<p>` split at the boundaries; a number's title line (`<supplied>` tokens) and a `<pb>` right before it move into the new `<div>` |
+| **MR2** | `zzpppvl----ukh`: number (33, the last is the appendix) | one `<p>` in the body plus one `<div>` | 33 `<div type="number" n="1…33">`, each with one `<p>` whose children keep their indentation |
+| **NAR** | `aaa---hk` | 118 `<div>` with `<head>` | `@n` on 113 of them, taken from the Roman numeral in the `<head>` (`110`, `110a`, `110b`, `111`, `112`), not from the field `aaa`, which disagrees with the numeral for exactly the four `<div>` from `110a` on (field values 111, 112, 113, 114 for `110a`, `110b`, `111`, `112`) |
+| **SUB** | `uddss--h`: song (7), stanza (3 each) | 6 `<div type="song">`, song 3 inside the `<div>` of song 2 | `@n` on 21 `<lg>` (stanza in the song) and 7 `<div type="song">`, song 3 in a `<div>` of its own |
+
+Decisions and things deliberately left alone:
+
+- **No `@n` is invented.** Five NAR `<div>` carry no number in their `<head>` and stay without `@n`: the three of the front matter, `von nuwen funden` (its field value, 004, would be the missing No. 4 of the sequence 1-112) and the closing `deo gracias`. The reading view prints no label for a `<div>` without `@type`, so NAR looks unchanged.
+- **Headings stay where they are.** MR1 No. 7 and MR2 No. 33 start with a `<head>` whose word ids belong to the previous number (a verse of No. 6; the explicit of No. 32). The `<head>` is not moved and no `<head>` was invented for the unheaded numbers. MR1 No. 1's number line (`1 . der minne gericht`, `<supplied>` tokens) sits in a `<p>` before the first `<div>` and stays outside every `<div>`, as does SUB's title `<p>`.
+- **MR2's `<p>` is not optional.** A first version with the MR2 children directly in the `<div>`, as in WH, failed TEI-all (stage 1 of `validate-corpus.py`, one new failure outside the baseline): the number lines consist of `<hi>`, `<supplied>` and `<pc>`, which sit inside a `<p>` there.
+- **Indexes:** the corpus index reads `<w>` and `<l>` in document order and `<div>`, `<lg>`, `<pb>` and `<cb>` are invisible to it (routing table in DATA-MODEL.md, first row; the build scripts contain none of these names). No rebuild and no version bump follow from this change by that table. The sequence of `<w>`, `<pc>` and `<l>` was compared before and after.
 
 ---
 
@@ -767,7 +786,7 @@ Wraps `<w>` elements with numeric content (Roman numerals and the like). Rendere
 <cb n="{column no.}"/>
 ```
 
-Marks a column break. Rare (1,956 occurrences in 4 files on 2026-10-05: WZB 960, GWTK 823, EHB 114, CLV 59). Rendered as `[Sp. {n}]`.
+Marks a column break. Rare (2,182 occurrences in 5 files on 2026-12-12: WZB 960, GWTK 823, WRB 226, EHB 114, CLV 59; WRB gained its 226 in #358, the other four counted 1,956 on 2026-10-05). Rendered as `[Sp. {n}]`. Where a column starts a leaf, the `<cb>` follows the `<pb>` (seen in EHB, CLV, GWTK, WZB and WRB). The 1,222 numbered `<cb type="manuscript">` of GWTK, EHB, CLV and WRB carry the column as a digit; WZB's 960 carry letters and no `@type` (all 960 measured on 2026-12-12). In WRB, the one text whose lines are numbered per column, the `<cb>` carries the column from the word ids (`ppa--hii`), `@type="manuscript"` like the three others, and the text begins with `<cb n="3"/>` because it starts on leaf 1, column 3 (its `<pb n="1"/>` sits in the `<head>`).
 
 ### 6.8 Known errors in the existing data
 
