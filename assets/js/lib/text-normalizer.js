@@ -72,13 +72,13 @@ export class TextNormalizer {
             // es still verändern.
             .replace(/w\u0306/g, 'w')
             .replace(/n\u0306/g, 'n')
-            // \u00dcbergeschriebenes e (U+0364) nach a/o/u ist das Umlautzeichen
-            // der fr\u00fchneuhochdeutschen Drucke (#780, Weingr\u00fc\u00dfe #147): a/o/u
-            // + U+0364 = ae/oe/ue, wie \u00e4/\u00f6/\u00fc und die Breve-Umlaute oben. Es
-            // gibt keine pr\u00e4komponierte Form, NFC l\u00e4sst die Folge stehen,
-            // darum greift die Regel auf der Folge selbst. U+0366 (\u00fcbergeschr.
+            // Übergeschriebenes e (U+0364) nach a/o/u ist das Umlautzeichen
+            // der frühneuhochdeutschen Drucke (#780, Weingrüße #147): a/o/u
+            // + U+0364 = ae/oe/ue, wie ä/ö/ü und die Breve-Umlaute oben. Es
+            // gibt keine präkomponierte Form, NFC lässt die Folge stehen,
+            // darum greift die Regel auf der Folge selbst. U+0366 (übergeschr.
             // o) bleibt unangetastet. Nach .toLowerCase(), damit auch
-            // Gro\u00dfbuchstaben greifen; Escapes statt Literale wie oben.
+            // Großbuchstaben greifen; Escapes statt Literale wie oben.
             .replace(/a\u0364/g, 'ae')
             .replace(/o\u0364/g, 'oe')
             .replace(/u\u0364/g, 'ue')

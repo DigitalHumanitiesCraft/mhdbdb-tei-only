@@ -101,7 +101,7 @@ def normalize_mhg(text):
 
     # Uebergeschriebenes e (U+0364) nach a/o/u ist das Umlautzeichen der
     # fruehneuhochdeutschen Drucke (#780, Weingruesse #147): a+U+0364 = ae,
-    # o+U+0364 = oe, u+U+0364 = ue, wie \u00e4/\u00f6/\u00fc und die Breve-Umlaute oben.
+    # o+U+0364 = oe, u+U+0364 = ue, wie ae/oe/ue (Umlaute) und die Breve-Umlaute oben.
     # Es gibt keine praekomponierte Form, Schritt 0 laesst die Folge stehen,
     # darum greift die Regel auf der Folge selbst. Im Bestand steht U+0364
     # ausschliesslich nach a, o und u (527 Vorkommen in tei/ und
