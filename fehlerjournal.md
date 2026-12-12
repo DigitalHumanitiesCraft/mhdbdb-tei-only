@@ -1455,3 +1455,15 @@ Auto-Mode-Classifier abgelehnt, und die Blockade ging an Christian.
 **Was es getragen hat:** Rückfragen an Christian und KZW, die beide Zeit gekostet haben, und eine Korrektur, die ohne KZWs Einspruch liegen geblieben wäre.
 
 **Mechanismus:** Christian will eine Lösung über alle Projekte, weil das Verhalten global auftritt und nach seiner Beobachtung erst seit einigen Wochen. Vorschlag und Messung gehen nach `claude-code-setup`, nicht in dieses Projekt.
+
+### Fehler 167 (rot), 12.12.2026: einen vor dem Review vorbereiteten Kommentar ungelesen in #237 gepostet (12.12.2026, #237).
+
+**Rot.** Während die erste Runde des `reviewer` über die Doku-Korrektur zu AA-7 lief, habe ich den Abschlusskommentar für #237 im Scratchpad vorbereitet. Er enthielt den Satz, die gedruckte Vorlage stehe getrennt als `<editor>` im Editionsnachweis. Die Runde hat genau diesen Satz widerlegt (er trifft auf JT und VTC zu, nicht auf PUC, TKA und TKR), ich habe ihn in `docs/TEI-MODEL.md` behoben und nach dem Merge von PR #786 den Entwurf gepostet, ohne ihn noch einmal zu lesen: nur die PR-Nummer wurde per Skript eingesetzt. Bemerkt habe ich es an der Dateianzeige der Harness nach dem Posten und den Kommentar in derselben Minute berichtigt. Die Mail-Benachrichtigung an die Abonnentinnen des Issues trägt die erste Fassung.
+
+**Welche Lehre nicht gegriffen hat:** `eigene-quellen.md`, heute in `quellen-und-zahlen.md`: Der eigene Text von vor einer Stunde ist ein Bericht, keine Messung, und die Stelle in Reichweite wird geöffnet, gerade wenn sie von mir stammt. Dazu das Skill `warten`: Was in der Wartezeit entsteht, ist unfertig, bis das Erwartete zurück ist.
+
+**Letzte Zeile zu derselben Lehre:** Fehler 165, Gruppe L1a.
+
+**Was es getragen hat:** eine falsche Aussage über die Header von PUC, TKA und TKR in einem Issue-Kommentar, etwa eine Minute lang sichtbar und in der Benachrichtigung dauerhaft. Abgewendet hat es kein Mechanismus, deshalb gezählt.
+
+**Kein neuer Mechanismus von mir:** Die begründete Aussetzung für diese Gruppe (#64) gilt. Für mich folgt daraus: Ein Entwurf, der vor einem Gate entstanden ist, wird nach dem Gate neu gelesen, bevor er hinausgeht.
