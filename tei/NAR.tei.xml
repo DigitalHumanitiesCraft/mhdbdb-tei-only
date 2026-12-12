@@ -156,6 +156,7 @@
       <change when="2026-09-21" who="#editor">#371 stat, drittes Lemma: 1 bislang unlemmatisierte Tokens der Form stat/stât annotiert (lemmaRef/pos/corresp nach dem actions-Array in KZWs Review vom 15.09.2026; drei neu gepraegte Variantentypen; kein @ana, weil die Sense-Zuordnung kuratorisch ist; die 17 Faelle mit option OFFEN und die 2 mit NEU_STAND bleiben unangetastet; Provenienz-Log: ingest/pos-disambig/371-stat/).</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (25824 von 34583 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Lemmatisiert, aber nicht disambiguiert.&#34;</change>
       <change when="2026-10-16" who="#editor">#461 gebeine: 1 Token nach KZWs Antwort vom 2026-10-15 mit @ana auf ihren Sense gesetzt.</change>
+      <change when="2026-12-12" who="#editor">#358: n an den 113 Kapitel-div aus der römischen Zahl im head (1 bis 112 ohne 4, dazu 110a und 110b)</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -1927,7 +1928,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="1">
         <head>
           <l n="h_1">
             <hi rend="upper_case initial">
@@ -2350,7 +2351,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="2">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -2762,7 +2763,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="3">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -3605,7 +3606,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="5">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -4042,7 +4043,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="6">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -5172,7 +5173,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="7">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -5581,7 +5582,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="8">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -6013,7 +6014,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="9">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -6459,7 +6460,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="10">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -6881,7 +6882,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="11">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -7302,7 +7303,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="12">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -7759,7 +7760,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="13">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -8904,7 +8905,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="14">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -9375,7 +9376,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="15">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -9828,7 +9829,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="16">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -11018,7 +11019,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="17">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -11523,7 +11524,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="18">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -11943,7 +11944,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="19">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -13097,7 +13098,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="20">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -13562,7 +13563,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="21">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -13988,7 +13989,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="22">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -14447,7 +14448,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="23">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -14919,7 +14920,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="24">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -15358,7 +15359,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="25">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -15815,7 +15816,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="26">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -17034,7 +17035,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="27">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -17461,7 +17462,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="28">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -17905,7 +17906,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="29">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -18359,7 +18360,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="30">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -18804,7 +18805,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="31">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -19258,7 +19259,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="32">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -19704,7 +19705,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="33">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -20838,7 +20839,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="34">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -21292,7 +21293,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="35">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -21753,7 +21754,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="36">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -22178,7 +22179,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="37">
         <head>
           <l n="35">
             <hi rend="initial upper_case_first_letter">
@@ -22617,7 +22618,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="38">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -23726,7 +23727,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="39">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -24177,7 +24178,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="40">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -24602,7 +24603,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="41">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -25045,7 +25046,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="42">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -25469,7 +25470,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="43">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -25924,7 +25925,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="44">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -26371,7 +26372,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="45">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -26835,7 +26836,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="46">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -28004,7 +28005,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="47">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -28476,7 +28477,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="48">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -29527,7 +29528,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="49">
         <head>
           <l n="91">
             <hi rend="upper_case_first_letter">
@@ -29998,7 +29999,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="50">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -30453,7 +30454,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="51">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -30906,7 +30907,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="52">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -31371,7 +31372,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="53">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -31846,7 +31847,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="54">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -32320,7 +32321,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="55">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -32803,7 +32804,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="56">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -33999,7 +34000,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="57">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -35180,7 +35181,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="58">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -35621,7 +35622,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="59">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -36067,7 +36068,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="60">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -36518,7 +36519,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="61">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -36957,7 +36958,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="62">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -37399,7 +37400,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="63">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -38523,7 +38524,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="64">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -39684,7 +39685,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="65">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -40861,7 +40862,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="66">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -42730,7 +42731,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="67">
         <head>
           <l n="155">
             <hi rend="upper_case_first_letter">
@@ -43889,7 +43890,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="68">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -44365,7 +44366,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="69">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -44831,7 +44832,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="70">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -45268,7 +45269,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="71">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -45741,7 +45742,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="72">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -46916,7 +46917,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="73">
         <head>
           <l n="96">
             <hi rend="upper_case_first_letter">
@@ -48041,7 +48042,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="74">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -48521,7 +48522,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="75">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -49363,7 +49364,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="76">
         <head>
           <l n="65">
             <hi rend="upper_case_first_letter">
@@ -50569,7 +50570,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="77">
         <head>
           <l n="96">
             <hi rend="upper_case_first_letter">
@@ -51710,7 +51711,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="78">
         <head>
           <l n="96">
             <hi rend="upper_case_first_letter">
@@ -52174,7 +52175,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="79">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -52642,7 +52643,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="80">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -53098,7 +53099,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="81">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -53927,7 +53928,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="82">
         <head>
           <l n="65">
             <hi rend="upper_case_first_letter">
@@ -54713,7 +54714,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="83">
         <head>
           <l n="66">
             <hi rend="upper_case_first_letter">
@@ -56203,7 +56204,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="84">
         <head>
           <l n="126">
             <hi rend="upper_case_first_letter">
@@ -56661,7 +56662,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="85">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -58713,7 +58714,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="86">
         <head>
           <l n="156">
             <hi rend="upper_case_first_letter">
@@ -59525,7 +59526,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="87">
         <head>
           <l n="66">
             <hi rend="upper_case_first_letter">
@@ -60008,7 +60009,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="88">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -60497,7 +60498,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="89">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -60982,7 +60983,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="90">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -61428,7 +61429,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="91">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -61873,7 +61874,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="92">
         <head>
           <l n="35">
             <w xml:id="NAR_9103510_0" lemmaRef="lexicon.xml#lemma_13826" pos="DIG" ana="lexicon.xml#lemma_13826_sense_22789" corresp="variants.xml#type_109721">xcii</w>
@@ -63361,7 +63362,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="93">
         <head>
           <l n="125">
             <hi rend="upper_case_first_letter">
@@ -63846,7 +63847,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="94">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -64339,7 +64340,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="95">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -65157,7 +65158,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="96">
         <head>
           <l n="66">
             <hi rend="upper_case_first_letter">
@@ -65631,7 +65632,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="97">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -66111,7 +66112,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="98">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -66556,7 +66557,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="99">
         <head>
           <l n="36">
             <w xml:id="NAR_9803610_0" lemmaRef="lexicon.xml#lemma_13826" pos="DIG" ana="lexicon.xml#lemma_13826_sense_22789" corresp="variants.xml#type_109724">xcix</w>
@@ -69122,7 +69123,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="100">
         <head>
           <l n="215">
             <hi rend="upper_case_first_letter">
@@ -69562,7 +69563,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="101">
         <head>
           <l n="35">
             <hi rend="upper_case_first_letter">
@@ -70004,7 +70005,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="102">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -71155,7 +71156,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="103">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -72936,7 +72937,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="104">
         <head>
           <l n="152">
             <hi rend="upper_case_first_letter">
@@ -73736,7 +73737,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="105">
         <head>
           <l n="66">
             <hi rend="upper_case_first_letter">
@@ -74587,7 +74588,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="106">
         <head>
           <l n="66">
             <hi rend="upper_case_first_letter">
@@ -75053,7 +75054,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="107">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -76236,7 +76237,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="108">
         <head>
           <l n="95">
             <hi rend="upper_case_first_letter">
@@ -78071,7 +78072,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="109">
         <head>
           <l n="157">
             <hi rend="upper_case_first_letter">
@@ -78548,7 +78549,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="110">
         <head>
           <l n="36">
             <hi rend="upper_case_first_letter">
@@ -79015,7 +79016,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="110a">
         <head>
           <l n="35">
             <hi rend="upper_case">
@@ -81514,7 +81515,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="110b">
         <head>
           <l n="217">
             <hi rend="upper_case_first_letter">
@@ -82835,7 +82836,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="111">
         <head>
           <l n="116">
             <hi rend="upper_case_first_letter">
@@ -83947,7 +83948,7 @@
           </l>
         </p>
       </div>
-      <div>
+      <div n="112">
         <head>
           <l n="94">
             <hi rend="upper_case_first_letter">
