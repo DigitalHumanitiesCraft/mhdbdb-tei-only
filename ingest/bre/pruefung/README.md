@@ -80,7 +80,7 @@ Aufruf: `python -P -E scripts/ingest/bre/24-lemma-korrektur.py --trocken`. Ein z
 - Entscheidungen von KZW, die einen Vorschlag ohne Lemma ergänzen: nr 103 (`lemma_11184` mâz), nr 123 und 124 (`lemma_20221` quellen), nr 212 bis 214 und 216 bis 218 (`wer` als Pronomen, `lemma_5961` swer).
 - Kennung nachgetragen: nr 223 (Vorschlag nannte `wiʒʒen` ohne Kennung, `lemma_7672`).
 
-Offen sind nr 15 und 16 (`denest`, KZW unsicher, geht an Silvan) und nr 70 und 71 (`reucht`). Nr 156 bis 163 (`gespreng`, `gespring`) und `BRE_D6_7_20_6` (derselbe Vers, in d6 erst später annotiert) stehen seit dem 27.11.2026 unter dem neuen Lemma `lemma_79831` gesprinc (drei Bedeutungen, Konzepte wie bei brunne, ursprinc und Getränke; die Session hat sie angelegt, die Konzeptzuordnung ist kuratorisch und sollte ein Mensch ansehen).
+Nr 15 und 16 (`denest`) und nr 70 und 71 (`reucht`) waren am 27.11.2026 noch offen und sind seit Silvans Fragebogen vom 28.11.2026 entschieden (`lemma_1077` dannoch und `lemma_4875` rîchen, siehe oben). Nr 156 bis 163 (`gespreng`, `gespring`) und `BRE_D6_7_20_6` (derselbe Vers, in d6 erst später annotiert) stehen seit dem 27.11.2026 unter dem neuen Lemma `lemma_79831` gesprinc (drei Bedeutungen, Konzepte wie bei brunne, ursprinc und Getränke; die Session hat sie angelegt, die Konzeptzuordnung ist kuratorisch und sollte ein Mensch ansehen).
 
 ## Was dieses Paket nicht zeigt
 
