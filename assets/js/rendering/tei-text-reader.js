@@ -546,10 +546,13 @@ class TEITextReader {
      * 1.276 Fällen enthält der <head> die Nummer aus @n nur in 7 (einem
      * Zufallstreffer, BRE_MSCRM50 mit n="7" und einer Marginalie „7tr“ im
      * <head>, und sechs Nummern in MR1, n="5" bis "9" und "15", deren <head>
-     * mit der Nummer beginnt, etwa „5 . dis ist ein sproch"; dort steht sie seit
-     * #358 zweimal, als Label und im <head>), sonst nicht (AC1 hat n="1" und
-     * „das i capitel", ABS n="1" und „basteten."), und 1111 davon haben ein @n.
-     * Unterdrücken hieße, die einzige sichtbare Zählung zu entfernen. Stattdessen
+     * mit der Nummer beginnt, etwa „5 . dis ist ein sproch"), sonst nicht (AC1
+     * hat n="1" und „das i capitel", ABS n="1" und „basteten."), und 1111 davon
+     * haben ein @n. Unterdrücken hieße, die einzige sichtbare Zählung zu
+     * entfernen. Ausnahme ist MR1: dort ist in 14 der 15 number-divs (n="2" bis
+     * "15") das erste <w> die Nummer selbst, sechsmal im <head>, achtmal im
+     * ersten <p>, und die Leseansicht zeigt sie seit #358 zweimal, als Label
+     * und im Text. Ob das Label dort entfällt, ist in #358 offen. Stattdessen
      * wird das Label zur übergeordneten Zeile der Überschrift gesetzt, damit
      * beide als eine Einheit lesen statt als zwei konkurrierende Überschriften.
      *
