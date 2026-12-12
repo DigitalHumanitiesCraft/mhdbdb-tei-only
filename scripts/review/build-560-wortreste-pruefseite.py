@@ -15,16 +15,18 @@ Whitespace-Token, kein Substring) und dessen Text eine der sieben Formen ist.
 Weicht die Zahl je Form von der Erwartung ab, bricht er ab.
 
 Der Nachbarteil ergibt sich aus der Lage zum Zeilenumbruch:
-  davor    direkt vor dem Rest steht ein einfacher <lb/>, davor ein <w>
-           in der laufenden Spalte: der Rest ist der Zeilenanfang
-  danach   direkt hinter dem Rest steht ein einfacher <lb/>, dahinter ein <w>
-           Liegt ein Spalten- oder Seitenwechsel dazwischen, wird die Kopfzeile
-           der neuen Spalte (Zeile 1, der laufende Titel) uebersprungen, ein
-           Trennzeichen (- = ¬) am Zeilenende zaehlt nicht als Nachbar. Als
-           Wortteil gilt ein <w> oder ein <pc> aus Buchstaben ("a" in "a ber").
+  davor    direkt vor dem Rest steht ein einfacher <lb/>, davor ein Wortteil:
+           der Rest ist der Zeilenanfang
+  danach   direkt hinter dem Rest steht ein einfacher <lb/>, dahinter ein Wortteil
+  Fuer beide Seiten gilt: Liegt ein Spalten- oder Seitenwechsel dazwischen, wird
+  die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) uebersprungen;
+  ein Trennzeichen (- = ¬ und ⸗) am Zeilenende zaehlt nicht als Nachbar. Als
+  Wortteil gilt ein <w> oder ein <pc> aus Buchstaben ("a" in "a ber").
   nicht eindeutig   alles andere (Rest mitten in der Zeile, Satzzeichen als
-           Nachbar, Zeilenanfang und Zeilenende zugleich). Es werden beide
-           Nachbarn gezeigt, nichts wird vorgeschlagen.
+           Nachbar, Zeilenanfang und Zeilenende zugleich). Es wird nichts
+           vorgeschlagen. Die Karte bietet je Seite als Partner das naechste
+           Wortteil in den gezeigten Zeilen an, nie ein Satzzeichen; steht eines
+           dazwischen, sagt die Option und der Hinweis es.
 
 Regel E: Steht die verbundene Form sonst als eigenes Token in der WZB und
 tragen alle diese Belege dasselbe Lemma mit derselben Wortart, wird es als
@@ -232,7 +234,7 @@ def suche_nachbar(tokens, i, seite):
         if len(ev) != 1:
             return None, 'mehrere Umbrüche danach', False, False
     if not wortteil(nb):
-        return None, '%s steht ein Satzzeichen (%s)' % (seite, nb['text']), False, False
+        return None, 'Satzzeichen als Nachbar (%s)' % nb['text'], False, False
     return nb, '', kopf, trenn
 
 
@@ -283,26 +285,31 @@ def annotation_text(tok, orth):
 
 # ------------------------------------------------------------------- Fallbau
 
-def partner_option(tokens, i, seite, gezeigt):
-    """Antwortoption "Verbinden mit ..." fuer eine Seite, oder None.
+def partner_token(tokens, i, seite, gezeigt):
+    """(Partner, uebersprungene Zeichen) fuer eine Seite, oder (None, []).
 
-    Ein Satzzeichen ist nie Partner: Ist der unmittelbare Nachbar keiner, nennt die Option das naechste
-    Wortteil dahinter, soweit es in den gezeigten Zeilen (gezeigt = xml:ids) steht, und sagt, hinter
-    welchem Zeichen es steht. Gibt es keines, entfaellt die Option.
+    Ein Satzzeichen ist nie Partner: Ist der unmittelbare Nachbar keiner, ist der Partner das naechste
+    Wortteil dahinter, soweit es in den gezeigten Zeilen (gezeigt = xml:ids) steht. Gibt es keines,
+    gibt es keinen Partner. Die Zeichen dazwischen stehen in der Reihenfolge des Textes.
     """
     schritt = -1 if seite == 'davor' else 1
     j, uebersprungen = i + schritt, []
     while 0 <= j < len(tokens) and tokens[j]['id'] in gezeigt:
         if wortteil(tokens[j]):
-            wort = tokens[j]['text']
-            if not uebersprungen:
-                return 'Verbinden mit dem Token %s (%s), Lemma in die freie Antwort' % (seite, wort)
-            ab = ' '.join(reversed(uebersprungen) if seite == 'davor' else uebersprungen)
-            return ('Verbinden mit dem nächsten Wort %s (%s, %s %s), Lemma in die freie Antwort'
-                    % (seite, wort, 'vor' if seite == 'davor' else 'hinter', ab))
+            return tokens[j], (uebersprungen[::-1] if seite == 'davor' else uebersprungen)
         uebersprungen.append(tokens[j]['text'])
         j += schritt
-    return None
+    return None, []
+
+
+def partner_option(seite, partner, uebersprungen):
+    """Antwortoption "Verbinden mit ..." oder None, wenn es keinen Partner gibt."""
+    if partner is None:
+        return None
+    if not uebersprungen:
+        return 'Verbinden mit dem Token %s (%s), Lemma in die freie Antwort' % (seite, partner['text'])
+    return ('Verbinden mit dem nächsten Wort %s (%s, %s %s), Lemma in die freie Antwort'
+            % (seite, partner['text'], 'vor' if seite == 'davor' else 'hinter', ' '.join(uebersprungen)))
 
 
 def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
@@ -319,7 +326,19 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
     if len(teile) != 4 or teile[1] != z['col'] or teile[2] != z['n']:
         sys.exit('%s: xml:id passt nicht zur Zeile %s %s' % (t['id'], z['col'], z['n']))
 
+    # Zeilen: eine davor, die eigene, eine danach (hinter einer Kopfzeile noch eine).
+    davor = [zeilen[zi - 1]] if zi > 0 else []
+    if zi > 1 and zeilen[zi - 1]['erste']:
+        davor.insert(0, zeilen[zi - 2])
+    danach = []
+    if zi + 1 < len(zeilen):
+        danach.append(zeilen[zi + 1])
+        if zeilen[zi + 1]['erste'] and zi + 2 < len(zeilen):
+            danach.append(zeilen[zi + 2])
+    gezeigt = {x['id'] for zeile in davor + [z] + danach for x in zeile['tokens']}
+
     getilgt = False
+    partner = {}   # nur bei unklarer Lage: Seite -> (Partner, uebersprungene Zeichen)
     if lage == 'davor':
         stamm = nb['text'].rstrip(''.join(TRENNZEICHEN))
         getilgt = stamm != nb['text']
@@ -330,22 +349,13 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
         markiert = {nb['id']}
     else:
         verbunden = ''
-        markiert = {x['id'] for x in (prev, nxt) if x is not None}
+        partner = {s: partner_token(tokens, i, s, gezeigt) for s in ('davor', 'danach')}
+        markiert = {p['id'] for p, _ in partner.values() if p is not None}
 
     vorschlag, grund, n_vergleich = (None, '', 0)
     if verbunden:
         vorschlag, grund, n_vergleich = regel_e(formen, verbunden, {t['id'], nb['id']}, orth)
     gruppe = 'C' if lage == 'unklar' else ('A' if vorschlag else 'B')
-
-    # Zeilen: eine davor, die eigene, eine danach (hinter einer Kopfzeile noch eine).
-    davor = [zeilen[zi - 1]] if zi > 0 else []
-    if zi > 1 and zeilen[zi - 1]['erste']:
-        davor.insert(0, zeilen[zi - 2])
-    danach = []
-    if zi + 1 < len(zeilen):
-        danach.append(zeilen[zi + 1])
-        if zeilen[zi + 1]['erste'] and zi + 2 < len(zeilen):
-            danach.append(zeilen[zi + 2])
 
     def nummer(zeile):
         return dict(n=zeilenlabel(zeile, z),
@@ -359,8 +369,8 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
                  zeilen_danach=[nummer(x) for x in danach])
 
     # Hinweis unter den Belegen (HTML).
-    hinweis = ['‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (%s); ‖ einen Spalten- oder Seitenwechsel.'
-               % mono('<lb/>')]
+    hinweis = ['‹ › markiert %s, ↵ den Zeilenwechsel (%s); ‖ einen Spalten- oder Seitenwechsel.'
+               % ('den Nachbarteil' if lage != 'unklar' else 'die Wörter, zwischen denen die Antwort wählt', mono('<lb/>'))]
     if lage in ('davor', 'danach'):
         hinweis.append('Nachbarteil %s: %s, %s. Heutige Annotation: %s.'
                        % (lage, mono(nb['text']), mono(nb['id']), e(annotation_text(nb, orth))))
@@ -377,10 +387,15 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
                            % mono(nb['id']))
     else:
         hinweis.append('Nachbarteil nicht eindeutig (%s).' % e(grund_unklar))
-        for name, x in (('davor', prev), ('danach', nxt)):
-            if x is not None:
-                hinweis.append('Token %s: %s, %s. Heutige Annotation: %s.'
-                               % (name, mono(x['text']), mono(x['id']), e(annotation_text(x, orth))))
+        for name in ('davor', 'danach'):
+            x, zwischen = partner[name]
+            if x is None:
+                hinweis.append('Kein Wort %s in den gezeigten Zeilen.' % name)
+                continue
+            hinweis.append('Wort %s: %s, %s. Heutige Annotation: %s.'
+                           % (name, mono(x['text']), mono(x['id']), e(annotation_text(x, orth))))
+            if zwischen:
+                hinweis.append('Zwischen Rest und diesem Wort steht ein Satzzeichen (%s).' % mono(' '.join(zwischen)))
     if gruppe == 'B':
         hinweis.append('Warum kein Vorschlag: %s' % e(grund))
     if gruppe == 'C':
@@ -407,8 +422,7 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
     else:
         frage = 'Mit welchem Nachbarn gehört %s zu einem Wort?' % form
         vs = None
-        gezeigt = {x['id'] for zeile in davor + [z] + danach for x in zeile['tokens']}
-        optionen = [o for o in (partner_option(tokens, i, 'davor', gezeigt), partner_option(tokens, i, 'danach', gezeigt)) if o]
+        optionen = [o for o in (partner_option(s, *partner[s]) for s in ('davor', 'danach')) if o]
         optionen += ['Nicht verbinden', 'Unklar']
         for o in optionen:
             m = re.search(r'\(([^,)]*)', o)
@@ -430,6 +444,8 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
         ('nachbar_id', nb['id'] if nb else ''), ('nachbar_text', nb['text'] if nb else ''),
         ('nachbar_annotation', annotation_text(nb, orth) if nb else ''),
         ('token_davor', prev['text'] if prev else ''), ('token_danach', nxt['text'] if nxt else ''),
+        ('partner_davor', partner['davor'][0]['text'] if partner.get('davor') and partner['davor'][0] else ''),
+        ('partner_danach', partner['danach'][0]['text'] if partner.get('danach') and partner['danach'][0] else ''),
         ('verbunden', verbunden),
         ('vorschlag_lemma', vorschlag['lemma'] if vorschlag else ''), ('vorschlag_orth', vorschlag['orth'] if vorschlag else ''),
         ('vorschlag_wortart', vorschlag['pos'] if vorschlag else ''),
@@ -499,7 +515,8 @@ def main():
             'die Anzeige oben rechts sagt, ob das gelingt. Zum Zurückschicken drücken Sie <b>JSON</b>. '
             'Mit <b>Import</b> lesen Sie einen früheren Export wieder ein.',
             '<b>Eine Karte gilt für ein Token.</b> Unter jeder Karte steht der Vers mit der Zeile davor und danach. Das Token '
-            'selbst ist hervorgehoben, der vermutliche Nachbarteil steht in Winkelklammern, jeder Zeilenwechsel ist mit '
+            'selbst ist hervorgehoben, der vermutliche Nachbarteil steht in Winkelklammern (in Gruppe C die beiden Wörter, '
+            'zwischen denen die Antwort wählt, ein Satzzeichen dazwischen wird übersprungen), jeder Zeilenwechsel ist mit '
             '↵ gesetzt. Ihre Entscheidung zur Gruppe, <i>Tokenkorrektur: mit dem Nachbarteil verbinden</i>, ist der '
             'Ausgangspunkt. Gefragt ist nur, ob es in diesem Fall stimmt und welches Lemma das verbundene Wort bekommt.',
             'Jeder Fall hat drei Stände: <b>unbearbeitet</b>, <b>entschieden</b> und <b>geprüft, bleibt offen</b>. '

@@ -61,10 +61,21 @@ test('Keine Antwortoption nennt als Partner ein Token ohne Buchstaben', async ({
   const verbinden = werte.filter(w => w.startsWith('Verbinden'));
   expect(verbinden.length).toBeGreaterThan(0);
   for (const w of verbinden) {
-    // der Partner steht als erstes in der ersten Klammer, vor einem Komma
+    // Form "Verbinden mit dem Token davor (x), ..." oder "... nächsten Wort danach (x, hinter y), ...":
+    // der Partner steht als erstes in der Klammer, vor einem Komma
     const m = w.match(/\(([^,)]*)/);
     if (m) expect(m[1], 'Partner in: ' + w).toMatch(/\p{L}/u);
+    // Form "Verbinden mit x zu y, ...": der Partner steht zwischen "mit" und "zu"
+    const z = w.match(/^Verbinden mit (.+?) zu /);
+    if (z) expect(z[1], 'Partner in: ' + w).toMatch(/\p{L}/u);
+    // jede Verbinden-Option nennt überhaupt einen Partner
+    expect(m || z, 'kein Partner erkennbar in: ' + w).toBeTruthy();
   }
+  // Was die Karte in Winkelklammern als Nachbarteil markiert, trägt einen Buchstaben
+  const zitate = await page.locator('article.fall .zitat').allInnerTexts();
+  const markiert = zitate.flatMap(t => [...t.matchAll(/‹([^›]*)›/g)].map(x => x[1]));
+  expect(markiert.length).toBeGreaterThan(0);
+  for (const m of markiert) expect(m, 'markiertes Token ohne Buchstaben').toMatch(/\p{L}/u);
   // mindestens eine Karte hat den Ersatz "nächstes Wort hinter dem Satzzeichen" bekommen
   expect(verbinden.some(w => w.includes('nächsten Wort'))).toBe(true);
 });
