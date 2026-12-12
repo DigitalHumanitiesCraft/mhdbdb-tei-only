@@ -161,8 +161,8 @@ CLAIMS = [
      'heute liefert dasselbe Skript {qualifying_total:de} qualifizierende divs '
      'und {extra_total:de} zusätzliche Randnummern in {texts_with_extra} Texten'),
     (TR, 'isInNestedParallel: Herleitung',
-     '1.492 + 467 = {qualifying_total:de}, 1.352 + 466 = {extra_total:de}, '
-     '49 + 1 = {texts_with_extra}'),
+     '2.196 + 42 = {qualifying_total:de}, 2.033 + 40 = {extra_total:de}, '
+     '70 + 1 = {texts_with_extra}'),
     (TR, 'isInNestedParallel: Fall FR3 und section',
      'FR3 steht unverändert bei +{x_FR3}, die section-Zahl {v_section} gilt'),
     (TR, 'isInNestedParallel: Nenner der div-Zahl',
@@ -171,7 +171,7 @@ CLAIMS = [
      'Korpusweit betrifft das {with_head:de} der {labelled_total:de} '
      'typisierten divs in {texts_with_head} Texten'),
     (TR, 'hasOwnHeading: Herleitung des Nenners',
-     '(4.676 + 467 = {labelled_total:de})'),
+     '(4.676 + 467 = 5.143, + 236 = 5.379, + 49 = {labelled_total:de}'),
     (TR, 'hasOwnHeading: Nummer im head',
      'in keinem dieser {with_head:de} Fälle (bis auf einen Zufallstreffer: BRE_MSCRM50 mit n="7" und einer Marginalie „7tr“ im <head>) enthält der <head> die Nummer aus @n'),
     (TR, 'hasOwnHeading: davon mit @n',

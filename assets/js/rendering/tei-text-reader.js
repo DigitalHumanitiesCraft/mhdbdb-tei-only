@@ -436,16 +436,16 @@ class TEITextReader {
         //   b) die 1 kommt im ganzen div GENAU EINMAL vor
         //
         // (b) trennt DURCHLAUFENDE Zählung von STROPHENLOKALER, nicht "mit
-        // Überschrift" von "ohne": 160 der qualifizierenden divs haben gar kein
+        // Überschrift" von "ohne": 156 der qualifizierenden divs haben gar kein
         // @type und rendern ebenfalls keine Überschrift, die sind gewollt.
         // HUG zählt je Lied 1..27 durch, dort ist die 1 einmalig und der Anker
         // gewollt. NLA dagegen hat 38 untypisierte <div>, in denen jede Strophe
         // wieder bei 1 beginnt: ohne (b) bekäme der Text 38 zusätzliche
         // Randeinsen, also genau das unruhige Randbild, das #127 beseitigt hat,
         // nur über <div> statt über <lg> hereingekommen.
-        // Korpusweit hält (b) 2.196 divs und verwirft 1.192 strophenlokale in
-        // 104 Texten, was 1.007 unmotivierte Randeinsen verhindert
-        // (Stand 2026-09-08, Herleitung bei isInNestedParallel).
+        // Korpusweit hält (b) 2.238 divs und verwirft 1.191 strophenlokale in
+        // 103 Texten, was 1.007 unmotivierte Randeinsen verhindert
+        // (Stand 2026-12-12, Herleitung bei isInNestedParallel).
         return first === '1' && einsen === 1;
     }
 
@@ -478,15 +478,16 @@ class TEITextReader {
      *
      * Diese vier Vorher/Nachher-Paare beschreiben, was die Regel getan hat,
      * und bleiben deshalb stehen. Die Nachher-Werte sind aber Zeitpunkt-
-     * angaben: heute liefert dasselbe Skript 2.196 qualifizierende divs und
-     * 2.033 zusätzliche Randnummern in 70 Texten. Die Differenz ist genau
-     * ein Text und keine Regression dieser Regel. Der Willehalm hat seine
-     * 467 div[@type="chapter"] erst mit #358 bekommen und ist dadurch in
-     * die Statistik eingetreten: 1.492 + 467 = 2.196, 1.352 + 466 = 2.033,
-     * 49 + 1 = 70 und ein Diff der Pro-Text-Liste gegen den Stand vor #358
-     * enthält genau eine Zeile (WH +466). Kein anderer Text hat sich
-     * bewegt, FR3 steht unverändert bei +136, die section-Zahl 392 gilt
-     * unverändert.
+     * angaben: heute liefert dasselbe Skript 2.238 qualifizierende divs und
+     * 2.073 zusätzliche Randnummern in 71 Texten. Die Differenz ist keine
+     * Regression dieser Regel, sondern Zuwachs im Korpus. Der Willehalm hat
+     * seine 467 div[@type="chapter"] erst mit #358 bekommen und ist dadurch
+     * in die Statistik eingetreten. Am 2026-12-12 haben MR1 und MR2 mit #358
+     * ihre Abschnitte als div[@type="number"] bekommen. Gegen den Stand
+     * davor (2.196, 2.033, 70 Texte) heißt das: 2.196 + 42 = 2.238,
+     * 2.033 + 40 = 2.073, 70 + 1 = 71 (MR2 tritt als Text neu in die
+     * Statistik ein). FR3 steht unverändert bei +136, die section-Zahl 392
+     * gilt unverändert.
      *
      * Dieselben Zahlen stehen in drei weiteren Blöcken (oben bei
      * divRestartsNumbering, unten beim Zählungs-Anker, dazu docs/FEATURES.md
@@ -498,7 +499,7 @@ class TEITextReader {
      * Anker als nicht gefunden. doc-count-audit.py kennt diese Zahlen nicht.
      *
      * Und nicht nur die vier: an #358 hängt jede korpusweite div-Zahl im
-     * Repository. Der Nenner „5.379 typisierte divs" bei hasOwnHeading und
+     * Repository. Der Nenner „5.428 typisierte divs" bei hasOwnHeading und
      * in docs/FEATURES.md ist derselbe Fall und stand bis 2026-09-08 auf dem
      * Vor-#358-Stand. Wer nach einem Korpuszuwachs eine dieser Zahlen prüft,
      * sucht am besten nach der Bezugsgröße statt nach der Zahl.
@@ -531,18 +532,20 @@ class TEITextReader {
      *
      * Gebraucht wird das gegen die Doppelung aus #236: seit dort jeder Ton ein
      * <head> mit GA-Nummer und Tonnamen trägt, stand „Lied 5" über
-     * „V. Langer Ton". Korpusweit betrifft das 1.268 der 5.379 typisierten divs
-     * in 51 Texten (scripts/audit/count-editorial-notes-and-div-heads.py,
-     * Teil B, Stand 2026-09-08). Der Nenner hing an derselben Tatsache wie
+     * „V. Langer Ton". Korpusweit betrifft das 1.276 der 5.428 typisierten divs
+     * in 53 Texten (scripts/audit/count-editorial-notes-and-div-heads.py,
+     * Teil B, Stand 2026-12-12). Der Nenner hing an derselben Tatsache wie
      * die Verszählungs-Zahlen oben: er stand auf 4.676 und damit auf dem
      * Stand vor #358, der dem Willehalm 467 typisierte divs gebracht hat
-     * (4.676 + 467 = 5.379). Zähler, Texte und Typaufschlüsselung sind davon
+     * (4.676 + 467 = 5.143, + 236 = 5.379, + 49 = 5.428; die 236 section
+     * der Weingrüße (#147), die 49 number und song aus dem Abschnittsumbau
+     * von #358 am 2026-12-12). Zähler, Texte und Typaufschlüsselung sind davon
      * unberührt, weil WH keinen einzigen <head> trägt.
      *
      * Das synthetische Label wird deshalb NICHT unterdrückt: in keinem dieser
-     * 1.268 Fälle (bis auf einen Zufallstreffer: BRE_MSCRM50 mit n="7" und einer
+     * 1.276 Fälle (bis auf einen Zufallstreffer: BRE_MSCRM50 mit n="7" und einer
      * Marginalie „7tr“ im <head>) enthält der <head> die Nummer aus @n (AC1 hat n="1" und
-     * „das i capitel", ABS n="1" und „basteten."), und 1103 davon haben ein @n.
+     * „das i capitel", ABS n="1" und „basteten."), und 1111 davon haben ein @n.
      * Unterdrücken hieße, die einzige sichtbare Zählung zu entfernen. Stattdessen
      * wird das Label zur übergeordneten Zeile der Überschrift gesetzt, damit
      * beide als eine Einheit lesen statt als zwei konkurrierende Überschriften.
@@ -605,14 +608,14 @@ class TEITextReader {
                     // Ohne den Reset zeigt nur das erste Lied seine „1", alle
                     // folgenden setzen sichtbar erst bei 5 ein (#138, Julia 17.07.).
                     //
-                    // Reichweite: 2.196 divs in 159 Texten erfüllen das
-                    // Kriterium (1.364 chapter, 252 song, 160 ohne @type,
-                    // 392 section, 21 parallel, 7 number); sichtbar werden
-                    // dadurch 2.033 zusätzliche Randnummern in 70 Texten. Größter
+                    // Reichweite: 2.238 divs in 160 Texten erfüllen das
+                    // Kriterium (1.364 chapter, 252 song, 156 ohne @type,
+                    // 392 section, 21 parallel, 53 number); sichtbar werden
+                    // dadurch 2.073 zusätzliche Randnummern in 71 Texten. Größter
                     // Fall ist PZ mit +826, dann WH +466, FR3 +136, CHH +53,
-                    // TKR +40, HUG +39 (Stand 2026-09-08, nach #236, der
-                    // Zeugentrennung aus #250 und dem Willehalm-Umbau aus
-                    // #358). Texte
+                    // TKR +40, HUG +39 (Stand 2026-12-12, nach #236, der
+                    // Zeugentrennung aus #250, dem Willehalm-Umbau und dem
+                    // Abschnittsumbau von MR1 und MR2, beide #358). Texte
                     // mit durchlaufender Zählung sind unberührt, weil dort nur
                     // der erste div bei n="1" beginnt.
                     //

@@ -27,8 +27,9 @@ gemessen wird.
        ersetzt (Kinder behalten ihre Einrueckung; ohne <p> faellt die Nummernzeile
        aus <hi>/<supplied>/<pc> durch TEI-all); das 33. ist das bestehende <div>.
   NAR  Template aaa---hk   118 <div> mit <head> standen. Nur @n am <div>, aus
-       der roemischen Zahl im <head> (nicht aus dem Feld aaa, das ab "cxa"
-       um 2 voraus laeuft). <div> ohne Zahl im <head> bekommen KEIN @n.
+       der roemischen Zahl im <head> (nicht aus dem Feld aaa: 110a = Feld 111,
+       110b = Feld 112, ab 111 laeuft es um 2 voraus). <div> ohne Zahl im
+       <head> bekommen KEIN @n.
   SUB  Template uddss--h   7 Lieder, 21 Strophen. @n an den 21 <lg> (Strophe
        im Lied) und an den <div type="song"> (Lied). Lied 3 hing im <div> von
        Lied 2 und bekommt ein eigenes <div type="song" n="3">.
