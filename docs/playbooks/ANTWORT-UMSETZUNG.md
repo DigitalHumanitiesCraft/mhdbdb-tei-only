@@ -57,8 +57,14 @@ Was nicht umsetzbar ist, fasst der Lauf nicht an. Er nennt es in seiner letzten 
 
 - **Regel 1 (kein Merge ohne Merge-Autorisierung):** Der Lauf mergt seinen eigenen PR, wenn alle Bedingungen aus Punkt 6 unten erfüllt sind (chsteiner, 12.12.2026). Er pusht nie direkt nach `main`.
 - **Regel 14 (Chrome-Verifikation bei UI):** Die Cloud hat kein Chrome. Deshalb gilt, nach Entscheidung von chsteiner vom 12.12.2026:
-  - **Daten werden gemergt, ohne Chrome-Prüfung.** Daten sind Änderungen in `tei/`, `authority-files/` und `data/`, `api/` sowie was der Data-Change-Lifecycle aus `docs/DATA-MODEL.md` dazu schreibt (darunter die Versionszeilen unter `assets/` und `assets/downloads/`). PR-Body und Squash-Message tragen dann die Zeile `Chrome-Prüfung nicht möglich` am Zeilenanfang, und die nächste Session mit Chrome holt die Prüfung nach (`CLAUDE.md`, „Frontend work is verified in Chrome“).
-  - **Frontend wird nicht gemergt.** Ändert die Umsetzung darüber hinaus etwas unter `*.html`, `assets/`, `includes/`, `playground/`, `lemma/` oder `textreihen/`, wird der PR geöffnet und bleibt offen, mit derselben Zeile am Anfang seines Bodys.
+  - **Daten werden gemergt, ohne Chrome-Prüfung.** Daten sind genau diese Änderungen, die Liste ist geschlossen:
+    - Dateien unter `tei/`, `authority-files/` und `data/`,
+    - JSON-Dateien unter `api/` (`api/**/*.json`, was `scripts/build-api.py` schreibt),
+    - in `assets/js/lib/corpus-loader.js` nur die beiden Zeilen `INDEX_VERSION` und `AUTHORITY_INDEX_VERSION`,
+    - `assets/downloads/mhdbdb-begriffshilfe.md`, die der Lifecycle neu erzeugt.
+
+    PR-Body und Squash-Message tragen dann die Zeile `Chrome-Prüfung nicht möglich` am Zeilenanfang, und die nächste Session mit Chrome holt die Prüfung nach (`CLAUDE.md`, „Frontend work is verified in Chrome“).
+  - **Alles andere unter `*.html`, `assets/`, `api/`, `includes/`, `playground/`, `lemma/` und `textreihen/` ist Frontend und wird nicht gemergt**, auch eine HTML-Seite, die ein Build-Skript des Lifecycle neu erzeugt (etwa `hilfe-publikationen.html`), und `api/index.html`. Der PR wird geöffnet und bleibt offen, mit derselben Zeile am Anfang seines Bodys.
 - **`CLAUDE.md`, „Re-label every issue a session touches, in the same session“:** Der Lauf setzt kein Label. Das Umlabeln bleibt bei der Session, die die Abnahme-Zeile postet.
 
 Ablauf je Ticket, jedes in einem eigenen Branch und PR:
