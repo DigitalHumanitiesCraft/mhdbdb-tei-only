@@ -274,7 +274,7 @@ dieses Inventar ist der Zugriffsweg.
 Fremdmaterial ohne offene Lizenz, deshalb außerhalb des Repositoriums, aber anders als das Archiv
 ohne Anfrage erreichbar. Konto **office@dhcraft.org**, Ordner `Projekte/mhdbdb/extern/`
 ([Link](https://drive.google.com/drive/folders/120fF4kdvRbxlQLzKYxauThtgnui3EtLo)), Stand
-2026-09-22, die APK-Zeile 2026-11-19, die Weingrüße-Zeile 2026-11-26. Die ersten beiden stammen
+2026-09-22, die APK-Zeile 2026-11-19, die Weingrüße-Zeile 2026-11-26, die Dump-Zeile 2026-12-12. Die ersten beiden stammen
 nicht aus dem Archiv, der dritte ist eine Kopie daraus. Der vierte ist eine Kopie von
 `sources/weingruesse/` aus dem Main Worktree auf Christians Rechner. PDF und Zip hat Silvan Wagner
 am 23.10.2026 geschickt, `docling/` ist deren Umwandlung (`sources/README.md`).
@@ -285,6 +285,9 @@ am 23.10.2026 geschickt, `docling/` ist deren Umwandlung (`sources/README.md`).
 | `10.1515_9783110890587.pdf` (Hugo von Montfort: Das poetische Werk) | 29.312.370 Bytes | De Gruyter | nichts. Liegt auch noch in `data/audit/`, wird im Repo nirgends erwähnt, gehört der Bibliografie nach zu `tei/HUG.tei.xml` |
 | `apk_free.xml` (Apokalypse Heinrichs von Hesler, TEI.2 aus dem MHGTA, Kopie von `Neue Texte Klaus/apk_free.xml`, am 19.11.2026 hochgeladen) | 1.565.852 Bytes, SHA-256 in `sources/README.md` | Trier/Virginia 2002, Ute Recker-Hamm (MWB Trier) sieht den fertigen Ingest ([#262](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/262)) | Stufe 0 des APK-Ingests, lokale Kopie unter `sources/hesler-apokalypse/` (gitignoriert) |
 | `weingruesse/`: `wagner-2023-weingruesse-druckfahnen.pdf` (Druckfahnen der Hirzel-Ausgabe der Weingrüße mit Text, Übersetzung und Kommentar), `Transkriptionen.zip` (Silvan Wagners Word-Transkriptionen von 2022), `docling/` (deren Umwandlung), am 26.11.2026 hochgeladen | 44 Dateien, 7.966.184 Bytes: PDF 2.591.482, Zip 754.759, `docling/` 4.619.943 in 42 Dateien (lokal gemessen und gegen das `fileSize` der Uploads geprüft, 26.11.2026) | Verlagsrechte ungeklärt ([#147](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147)) | Kontext für die Annotation der Weingrüße, das Druckfahnen-Gate `scripts/ingest/bre/druckfahnen-gate.py` (auch aus `test_bre.py`), lokale Arbeitskopie unter `sources/weingruesse/` (gitignoriert) |
+| `mhdbdb_04.03.2025.tar.gz` (SQL-Dump der MHDBDB old vom März 2025) und `data-graph_09042025.zip` (Graph-Export vom April 2025, nicht geöffnet), am 12.12.2026 im Drive aus dem geteilten Relaunch-Ordner kopiert, dessen Dateien privaten Konten von KZW und Julia gehören | 2 Dateien, 2.459.106.175 Bytes: 119.132.651 und 2.339.973.524 (`fileSize` der Kopien, gleich dem der Vorlagen). Keine Prüfsumme, die Dateien sind nicht heruntergeladen | CC BY-NC-SA 4.0 für einen späteren Deposit, bis dahin privat (KZW am 16.11.2026 in [#195](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/195)) | nichts. Sicherung vor der Abschaltung der MHDBDB old. Es fehlen noch `Oracle_XML_Export`, `MHDBDB_XML_Export/` und die zwei graphDB-Exporte vom Februar 2025 |
+
+**Für die Dump-Dateien gilt:** nichts davon in ein Repositorium und nichts nach Zenodo, solange KZW die Veröffentlichung aufschiebt (#195).
 
 **Die Auflage aus #259 gilt für die ersten beiden:** nichts davon in ein Repositorium, einen Commit, einen
 Issue-Kommentar oder an einen externen Dienst. Aggregierte Zahlen über **unsere** Daten sind frei,
