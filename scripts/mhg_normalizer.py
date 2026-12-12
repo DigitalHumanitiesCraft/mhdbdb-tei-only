@@ -32,6 +32,7 @@ def normalize_mhg(text):
     - Umlauts → digraphs: ä→ae, ö→oe, ü→ue
     - Breve-Umlaute (WZB): ŏ→oe, ŭ→ue
     - Breve als boehmische Schreibkonvention (WZB): w-breve→w, n-breve→n
+    - Uebergeschriebenes e nach a/o/u (U+0364, #780): a→ae, o→oe, u→ue
     - Ligatures: æ→ae, œ→oe
     - Special: ǒ→o
     - Lowercase all
@@ -98,6 +99,19 @@ def normalize_mhg(text):
     normalized = normalized.replace('w\u0306', 'w')
     normalized = normalized.replace('n\u0306', 'n')
 
+    # Uebergeschriebenes e (U+0364) nach a/o/u ist das Umlautzeichen der
+    # fruehneuhochdeutschen Drucke (#780, Weingruesse #147): a+U+0364 = ae,
+    # o+U+0364 = oe, u+U+0364 = ue, wie \u00e4/\u00f6/\u00fc und die Breve-Umlaute oben.
+    # Es gibt keine praekomponierte Form, Schritt 0 laesst die Folge stehen,
+    # darum greift die Regel auf der Folge selbst. Im Bestand steht U+0364
+    # ausschliesslich nach a, o und u (527 Vorkommen in tei/ und
+    # authority-files/); U+0366 (uebergeschriebenes o) bleibt unangetastet.
+    # Steht nach Schritt 1, damit auch Grossbuchstaben greifen. Escapes statt
+    # Literale: ein kombinierendes Zeichen im Quelltext ist unsichtbar.
+    normalized = normalized.replace('a\u0364', 'ae')
+    normalized = normalized.replace('o\u0364', 'oe')
+    normalized = normalized.replace('u\u0364', 'ue')
+
     # Breve auf den uebrigen Basiszeichen bleibt unangetastet (23 WZB-Tokens:
     # y 5, a 5, v 4, r 2, m 2, i 2, e 2, z 1). Grund ist NICHT die fehlende
     # praekomponierte Form - fuer a/e/i gibt es sie (U+0103, U+0115, U+012D)
@@ -150,6 +164,12 @@ TEST_CASES = [
     ('few\u0306er', 'fewer'),    # -> lemma_7108 viur
     ('wenn\u0306', 'wenn'),      # -> lemma_7385 wan
     ('Ew\u0306er', 'ewer'),      # Grossbuchstabe, Schritt 1 greift zuerst
+    # Uebergeschriebenes e (U+0364) nach a/o/u ist ein Umlautzeichen (#780).
+    ('bu\u0364chlin', 'buechlin'),
+    ('ka\u0364len', 'kaelen'),
+    ('Ho\u0364rt', 'hoert'),         # o, dazu Grossbuchstabe
+    # U+0366 (uebergeschriebenes o) bleibt unangetastet.
+    ('gru\u0366s', 'gru\u0366s'),
     ('', ''),
     (None, ''),
 ]

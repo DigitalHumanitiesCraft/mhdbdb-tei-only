@@ -14,6 +14,7 @@
  * - Ligatures: æ→ae, œ→oe
  * - Breve-Umlaute (Wenzelsbibel): ŏ→oe, ŭ→ue
  * - Breve als böhmische Schreibkonvention (Wenzelsbibel): w̆→w, n̆→n
+ * - Übergeschriebenes e nach a/o/u (U+0364, #780): a→ae, o→oe, u→ue
  * - Special characters: ǒ→o
  */
 export class TextNormalizer {
@@ -71,6 +72,16 @@ export class TextNormalizer {
             // es still verändern.
             .replace(/w\u0306/g, 'w')
             .replace(/n\u0306/g, 'n')
+            // \u00dcbergeschriebenes e (U+0364) nach a/o/u ist das Umlautzeichen
+            // der fr\u00fchneuhochdeutschen Drucke (#780, Weingr\u00fc\u00dfe #147): a/o/u
+            // + U+0364 = ae/oe/ue, wie \u00e4/\u00f6/\u00fc und die Breve-Umlaute oben. Es
+            // gibt keine pr\u00e4komponierte Form, NFC l\u00e4sst die Folge stehen,
+            // darum greift die Regel auf der Folge selbst. U+0366 (\u00fcbergeschr.
+            // o) bleibt unangetastet. Nach .toLowerCase(), damit auch
+            // Gro\u00dfbuchstaben greifen; Escapes statt Literale wie oben.
+            .replace(/a\u0364/g, 'ae')
+            .replace(/o\u0364/g, 'oe')
+            .replace(/u\u0364/g, 'ue')
             // Breve auf den übrigen Basiszeichen bleibt unangetastet
             // (23 Tokens: y 5, a 5, v 4, r 2, m 2, i 2, e 2, z 1). Nicht weil
             // die präkomponierte Form fehlte, für a/e/i gibt es sie, sondern

@@ -49,6 +49,12 @@ const TEST_CASES = [
   { input: 'few\u0306er', expected: 'fewer' },   // -> lemma_7108 viur
   { input: 'wenn\u0306', expected: 'wenn' },     // -> lemma_7385 wan
   { input: 'Ew\u0306er', expected: 'ewer' },     // Grossbuchstabe
+  // \u00dcbergeschriebenes e (U+0364) nach a/o/u ist ein Umlautzeichen (#780).
+  { input: 'bu\u0364chlin', expected: 'buechlin' },
+  { input: 'ka\u0364len', expected: 'kaelen' },
+  { input: 'Ho\u0364rt', expected: 'hoert' },     // o, dazu Grossbuchstabe
+  // U+0366 (\u00fcbergeschriebenes o) bleibt unangetastet.
+  { input: 'gru\u0366s', expected: 'gru\u0366s' },
   { input: '', expected: '' },
 ];
 
