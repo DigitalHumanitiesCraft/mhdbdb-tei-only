@@ -95,6 +95,19 @@ def test_harte_fehler():
     assert "Text zwischen den Kindern" in fehler('<pb n="1r"/>lose')
 
 
+def test_text_ausserhalb():
+    b, _ = lauf('<ab xml:id="t.1" n="1" type="recipe">a b<note xml:lang="de">Anm.</note> c</ab>')
+    text = etree.fromstring(f"<text {NS}/>")
+    text.append(b)
+    assert conv.text_ausserhalb(text) == []
+    TEI = "{http://www.tei-c.org/ns/1.0}"
+    b.find(f".//{TEI}p").text = "lose"
+    assert conv.text_ausserhalb(text) == ["lose"]
+    b.find(f".//{TEI}p").text = None
+    b.find(f".//{TEI}w").tail = "lose2"
+    assert conv.text_ausserhalb(text) == ["lose2"]
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     n = 0

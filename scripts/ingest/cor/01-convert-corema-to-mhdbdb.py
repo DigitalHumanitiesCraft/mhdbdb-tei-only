@@ -701,6 +701,16 @@ def zaehle_quelle(body):
     return c
 
 
+def text_ausserhalb(text):
+    """Nicht leere Textknoten im <text> ausserhalb von <w>, <pc> und <note>.
+
+    Der Zeichenrundlauf sieht nur, was in w/pc steht; Text, der anderswo landet,
+    faellt ihm nicht auf. Hier darf ausserhalb nur Leerraum stehen."""
+    knoten = text.xpath(".//text()[not(ancestor::t:w or ancestor::t:pc or ancestor::t:note)]",
+                        namespaces={"t": TEI_NS})
+    return [str(k) for k in knoten if k.strip()]
+
+
 def konvertiere(buch, corema_dir, ausgabe_dir, trocken, heute, rng):
     sigle = BUECHER[buch]
     rel = f"data/published/annotated/{buch}.recipes.xml"
@@ -745,6 +755,9 @@ def konvertiere(buch, corema_dir, ausgabe_dir, trocken, heute, rng):
                  min(len(erwartet), len(erzeugt)))
         probleme.append(f"Zeichenrundlauf: {len(erwartet)} Zeichen Quelle, {len(erzeugt)} in w/pc, "
                         f"erste Abweichung bei {d}: {erwartet[max(0, d - 10):d + 10]!r} gegen {erzeugt[max(0, d - 10):d + 10]!r}")
+    fremd = text_ausserhalb(text)
+    if fremd:
+        probleme.append(f"{len(fremd)} nicht leere Textknoten ausserhalb von w/pc/note, z.B. {fremd[:3]!r}")
     n_div = len(tei.xpath("//t:div[@type]", namespaces={"t": TEI_NS}))
     if n_div != zaehler["ab"]:
         probleme.append(f"{n_div} <div type> gegen {zaehler['ab']} verarbeitete <ab>")
@@ -787,7 +800,12 @@ def konvertiere(buch, corema_dir, ausgabe_dir, trocken, heute, rng):
         ausgabe_dir.mkdir(parents=True, exist_ok=True)
         etree.ElementTree(tei).write(str(pfad), encoding="UTF-8", xml_declaration=True)
         schreibe_tsv(tsv, z.zeilen)
-        ok_datei, _ = schema_pruefen(etree.parse(str(pfad)).getroot(), rng)
+        gelesen = etree.parse(str(pfad)).getroot()
+        ok_datei, _ = schema_pruefen(gelesen, rng)
+        fremd_datei = text_ausserhalb(gelesen.find(f"{{{TEI_NS}}}text"))
+        if fremd_datei:
+            probleme.append(f"Datei nach dem Schreiben: {len(fremd_datei)} nicht leere Textknoten "
+                            f"ausserhalb von w/pc/note, z.B. {fremd_datei[:3]!r}")
 
     n_w = z.stat["w"]
     ausgabe = collections.OrderedDict()

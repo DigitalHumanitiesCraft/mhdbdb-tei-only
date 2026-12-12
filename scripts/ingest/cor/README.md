@@ -13,7 +13,7 @@ Stufe 0 für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraf
 | Skript | Was es tut | Schreibt |
 |---|---|---|
 | `01-convert-corema-to-mhdbdb.py` | Konvertiert ein Buch (`--buch bs1`) oder alle (`--buch alle`) nach MHDBDB-TEI, prüft Gegenproben und validiert gegen `schema/mhdbdb.rng`, im Speicher und nach dem Schreiben aus der Datei. `--trocken` schreibt nichts | `ingest/cor/<SIGLE>.tei.xml`, `<SIGLE>.annotationen.tsv`, bei `alle` auch `quellen.tsv` |
-| `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, harte Fehler | |
+| `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
 python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch alle --corema-dir <pfad>/corema
@@ -52,7 +52,7 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 - Ein Element oder Attribut außerhalb der Tabellen im Skript bricht ab (`HarterFehler`), ebenso Text zwischen den Kindern des äußeren `<div>`.
 - Zeichenrundlauf: die Zeichen aller `<w>`/`<pc>` (ohne Leerraum) sind gleich dem Text der Quelle ohne `<note>`.
 - Gleiche Zahl `<ab>`, `<pb>`, `<note>` und Datumszeilen in Quelle und Ausgabe, keine doppelte `xml:id`.
-- Noch nicht geprüft, für Stufe 1 vorgemerkt (chsteiner, 09.11.2026): Text, der außerhalb von `<w>`, `<pc>` und `<note>` im `<text>` landet, sieht kein Rundlauf (Hinweis des Reviewers zu #696). Die Gegenprobe wäre, dass dort nur Leerraum steht. In den vier Pilotdateien ist das so (gemessen 09.11.2026: kein nicht leerer Textknoten außerhalb).
+- Text, der außerhalb von `<w>`, `<pc>` und `<note>` im `<text>` landet, sieht kein Rundlauf (Hinweis des Reviewers zu #696). Die Gegenprobe `text_ausserhalb` verlangt deshalb, dass dort nur Leerraum steht, im Speicher und an der geschriebenen Datei. Ein Treffer bricht ab.
 
 ## Offen für die Sitzung
 
