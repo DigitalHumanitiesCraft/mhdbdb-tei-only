@@ -55,6 +55,20 @@ test('Fallzahl und Gruppen stimmen mit faelle.csv, alle unbearbeitet, kein Rück
   expect(await page.locator('body').innerText()).not.toContain('`');
 });
 
+test('Keine Antwortoption nennt als Partner ein Token ohne Buchstaben', async ({ page }) => {
+  const werte = await page.locator('article.fall input[type=radio]').evaluateAll(
+    els => els.map(e => e.value));
+  const verbinden = werte.filter(w => w.startsWith('Verbinden'));
+  expect(verbinden.length).toBeGreaterThan(0);
+  for (const w of verbinden) {
+    // der Partner steht als erstes in der ersten Klammer, vor einem Komma
+    const m = w.match(/\(([^,)]*)/);
+    if (m) expect(m[1], 'Partner in: ' + w).toMatch(/\p{L}/u);
+  }
+  // mindestens eine Karte hat den Ersatz "nächstes Wort hinter dem Satzzeichen" bekommen
+  expect(verbinden.some(w => w.includes('nächsten Wort'))).toBe(true);
+});
+
 test('Antwort, Kommentar und Stand überleben Neuladen; Export und Import laufen rund', async ({ page }) => {
   await page.locator('#name').fill('Testperson');
   const karte = page.locator('article.fall').first();

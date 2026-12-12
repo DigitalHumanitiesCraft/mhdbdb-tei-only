@@ -283,6 +283,28 @@ def annotation_text(tok, orth):
 
 # ------------------------------------------------------------------- Fallbau
 
+def partner_option(tokens, i, seite, gezeigt):
+    """Antwortoption "Verbinden mit ..." fuer eine Seite, oder None.
+
+    Ein Satzzeichen ist nie Partner: Ist der unmittelbare Nachbar keiner, nennt die Option das naechste
+    Wortteil dahinter, soweit es in den gezeigten Zeilen (gezeigt = xml:ids) steht, und sagt, hinter
+    welchem Zeichen es steht. Gibt es keines, entfaellt die Option.
+    """
+    schritt = -1 if seite == 'davor' else 1
+    j, uebersprungen = i + schritt, []
+    while 0 <= j < len(tokens) and tokens[j]['id'] in gezeigt:
+        if wortteil(tokens[j]):
+            wort = tokens[j]['text']
+            if not uebersprungen:
+                return 'Verbinden mit dem Token %s (%s), Lemma in die freie Antwort' % (seite, wort)
+            ab = ' '.join(reversed(uebersprungen) if seite == 'davor' else uebersprungen)
+            return ('Verbinden mit dem nächsten Wort %s (%s, %s %s), Lemma in die freie Antwort'
+                    % (seite, wort, 'vor' if seite == 'davor' else 'hinter', ab))
+        uebersprungen.append(tokens[j]['text'])
+        j += schritt
+    return None
+
+
 def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
     t = tokens[i]
     z = t['line']
@@ -385,9 +407,13 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
     else:
         frage = 'Mit welchem Nachbarn gehört %s zu einem Wort?' % form
         vs = None
-        optionen = ['Verbinden mit dem Token davor (%s), Lemma in die freie Antwort' % (prev['text'] if prev else 'keines'),
-                    'Verbinden mit dem Token danach (%s), Lemma in die freie Antwort' % (nxt['text'] if nxt else 'keines'),
-                    'Nicht verbinden', 'Unklar']
+        gezeigt = {x['id'] for zeile in davor + [z] + danach for x in zeile['tokens']}
+        optionen = [o for o in (partner_option(tokens, i, 'davor', gezeigt), partner_option(tokens, i, 'danach', gezeigt)) if o]
+        optionen += ['Nicht verbinden', 'Unklar']
+        for o in optionen:
+            m = re.search(r'\(([^,)]*)', o)
+            if m and not any(c.isalpha() for c in m.group(1)):
+                sys.exit('%s: Option nennt ein Satzzeichen als Partner: %s' % (t['id'], o))
 
     merkmale = [('Form', form), ('heute', 'lemma_2 abc')]
     if lage == 'unklar':
