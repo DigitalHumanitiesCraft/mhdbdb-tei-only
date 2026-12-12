@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WZB: Wortreste am Lemma abc</title>
+<meta name="generator" content="mhdbdb review_page.py 1.0.0">
+<style>
+:root {
+  --brand-50:  #f1f5fd;
+  --brand-100: #e2ebfa;
+  --brand-200: #c0d3f4;
+  --brand-500: #3b75d8;
+  --brand-600: #265cc4;
+  --brand-700: #1f4aa2;
+  --bg-page:      #f1f5f9;
+  --bg-primary:   #ffffff;
+  --bg-secondary: #f8fafc;
+  --text-primary:   #1f2937;
+  --text-secondary: #64748b;
+  --border-primary: #e2e8f0;
+  --accent-primary: #3b75d8;
+  --info-bg: #eff6ff; --info-br: #bfdbfe; --info-tx: #1e40af;
+  --warn-bg: #fefce8; --warn-br: #fde68a; --warn-tx: #854d0e;
+  --ok-bg:   #f0fdf4; --ok-br:   #bbf7d0; --ok-tx:   #15803d;
+  --open-bg: #fdf4ff; --open-br: #e9d5ff; --open-tx: #6b21a8;
+  --mark-bg: #fbbf24; --mark-tx: #78350f;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .08);
+}
+:root[data-theme="dark"] {
+  --bg-page:      #0f172a;
+  --bg-primary:   #1e293b;
+  --bg-secondary: #172033;
+  --text-primary:   #e2e8f0;
+  --text-secondary: #94a3b8;
+  --border-primary: #334155;
+  --brand-50:  #16243f;
+  --brand-100: #1c2f52;
+  --brand-200: #2a4472;
+  --brand-600: #8ab0f0;
+  --brand-700: #b7cdf7;
+  --info-bg: #17273f; --info-br: #2b4a7a; --info-tx: #bfdbfe;
+  --warn-bg: #2e2716; --warn-br: #5b4a1e; --warn-tx: #fde68a;
+  --ok-bg:   #14281d; --ok-br:   #1f5134; --ok-tx:   #bbf7d0;
+  --open-bg: #281a33; --open-br: #4b2a63; --open-tx: #e9d5ff;
+  --mark-bg: #92670a; --mark-tx: #fef3c7;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: var(--brand-600); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 96px; }
+
+/* Kopfleiste: Name, Fortschritt, Export. Bleibt beim Scrollen stehen. */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-primary);
+  backdrop-filter: blur(6px);
+}
+.bar-inner {
+  max-width: 1040px; margin: 0 auto; padding: 12px 24px;
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+}
+.bar-title { font-weight: 700; font-size: .95rem; margin-right: auto; }
+.bar-title span { display: block; font-weight: 500; font-size: .8rem; color: var(--text-secondary); }
+.field { display: flex; align-items: center; gap: 8px; }
+label { font-size: .8rem; font-weight: 600; color: var(--text-secondary); }
+input[type="text"], textarea, select {
+  font: inherit; color: var(--text-primary); background: var(--bg-primary);
+  border: 1px solid var(--border-primary); border-radius: 10px; padding: 7px 10px;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--brand-500); box-shadow: 0 0 0 3px var(--brand-100);
+}
+.btn {
+  font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 10px; padding: 7px 13px;
+  background: var(--brand-50); color: var(--brand-700);
+  border: 1px solid var(--brand-200);
+}
+.btn:hover { background: var(--brand-100); border-color: var(--brand-500); }
+.btn-plain { background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-primary); }
+.btn-plain:hover { background: var(--bg-secondary); border-color: var(--text-secondary); }
+.btn svg { width: 16px; height: 16px; }
+
+.saveflag { font-size: .78rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 5px; }
+.saveflag svg { width: 14px; height: 14px; }
+.saveflag.on { color: var(--ok-tx); }
+
+/* Fortschritt */
+.progress { min-width: 190px; }
+.progress-track { height: 7px; border-radius: 999px; background: var(--border-primary); overflow: hidden; display: flex; }
+.progress-track i { display: block; height: 100%; }
+.seg-done { background: #22c55e; }
+.seg-open { background: #a855f7; }
+.progress-text { font-size: .76rem; color: var(--text-secondary); margin-top: 3px; }
+
+/* Kopfbereich */
+header.page { padding: 34px 0 10px; }
+header.page h1 { font-size: 1.875rem; margin: 0 0 6px; line-height: 1.25; }
+header.page .sub { color: var(--text-secondary); margin: 0 0 22px; font-size: 1.02rem; }
+.panel {
+  background: var(--bg-primary); border: 1px solid var(--border-primary);
+  border-radius: 18px; padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.panel h2 { font-size: 1.1rem; margin: 0 0 10px; }
+.panel.wichtig { border-color: var(--warn-br); background: var(--warn-bg); }
+.panel.wichtig h2 { color: var(--warn-tx); }
+ul.nav { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+ul.nav a { text-decoration: none; font-weight: 600; }
+ul.nav li { font-size: .9rem; }
+ul.nav .anz { color: var(--text-secondary); font-weight: 400; }
+.panel p { margin: 0 0 10px; }
+.panel p:last-child { margin-bottom: 0; }
+.eyebrow {
+  font-size: .75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--text-secondary); margin: 0 0 8px;
+}
+dl.stand { display: grid; grid-template-columns: max-content 1fr; gap: 5px 18px; margin: 0; font-size: .88rem; }
+dl.stand dt { color: var(--text-secondary); }
+dl.stand dd { margin: 0; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+/* Ein zitierter Beleg im Fliesstext, gesetzt wie die Belege selbst. */
+.zit { font-family: Georgia, "Times New Roman", serif; font-size: 1.04em; }
+
+/* Filter */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 24px; }
+.chip {
+  font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
+  border-radius: 999px; padding: 5px 13px;
+  background: var(--bg-primary); color: var(--text-secondary);
+  border: 1px solid var(--border-primary);
+}
+.chip[aria-pressed="true"] { background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #0f172a; }
+
+/* Gruppen */
+section.gruppe { margin: 34px 0 0; }
+section.gruppe > h2 { font-size: 1.4rem; margin: 0 0 4px; }
+section.gruppe > .gruppe-text { color: var(--text-secondary); margin: 0 0 16px; max-width: 76ch; }
+
+/* Fallkarte */
+.fall {
+  background: var(--bg-primary); border: 1px solid var(--border-primary);
+  border-radius: 18px; padding: 0; box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden;
+}
+.fall[data-status="entschieden"] { border-color: var(--ok-br); }
+.fall[data-status="offen"] { border-color: var(--open-br); }
+.fall-kopf { padding: 18px 24px 14px; border-bottom: 1px solid var(--border-primary); }
+.fall-kopf h3 { margin: 0 0 6px; font-size: 1.12rem; }
+.fall-kopf h3 .form { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.fall-frage { margin: 0; font-weight: 600; }
+.merkmale { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.tag {
+  font-size: .75rem; border-radius: 999px; padding: 3px 10px;
+  background: var(--bg-secondary); border: 1px solid var(--border-primary); color: var(--text-secondary);
+}
+.tag b { font-weight: 600; color: var(--text-primary); }
+.statusmark { font-size: .75rem; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid; }
+.st-neu  { background: var(--bg-secondary); border-color: var(--border-primary); color: var(--text-secondary); }
+.st-ent  { background: var(--ok-bg);   border-color: var(--ok-br);   color: var(--ok-tx); }
+.st-off  { background: var(--open-bg); border-color: var(--open-br); color: var(--open-tx); }
+
+.fall-koerper { padding: 18px 24px 22px; }
+.block { margin-bottom: 20px; }
+.block:last-child { margin-bottom: 0; }
+
+/* Belege */
+.belege { border: 1px solid var(--border-primary); border-radius: 14px; overflow: hidden; }
+.beleg { padding: 13px 16px; border-bottom: 1px solid var(--border-primary); }
+.beleg:last-child { border-bottom: 0; }
+.beleg-kopf {
+  font-size: .78rem; color: var(--text-secondary);
+  display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 7px;
+}
+.beleg-kopf .werk { font-weight: 600; color: var(--text-primary); }
+.zitat { font-family: Georgia, "Times New Roman", serif; font-size: 1.06rem; line-height: 1.75; }
+.zitat .z { display: block; }
+.zitat .z.neben { color: var(--text-secondary); }
+.zitat .vnr {
+  display: inline-block; min-width: 3.6em; margin-right: .5em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .72rem; color: var(--text-secondary); text-align: right; user-select: none;
+}
+.zitat mark { background: var(--mark-bg); color: var(--mark-tx); font-weight: 600; padding: 0 2px; border-radius: 3px; }
+.beleg-mehr { padding: 10px 16px; font-size: .82rem; color: var(--text-secondary); background: var(--bg-secondary); }
+
+/* Vorschlag */
+.vorschlag { border: 1px solid var(--info-br); background: var(--info-bg); border-radius: 14px; padding: 15px 17px; }
+.vorschlag .eyebrow { color: var(--info-tx); display: flex; align-items: center; gap: 6px; }
+.vorschlag .eyebrow svg { width: 15px; height: 15px; }
+.vorschlag p { margin: 0 0 9px; }
+.vorschlag p:last-child { margin-bottom: 0; }
+.vorschlag .satz { font-weight: 600; }
+.vorschlag .unsicher { font-size: .88rem; color: var(--info-tx); }
+.kein-vorschlag { border: 1px dashed var(--border-primary); background: var(--bg-secondary); border-radius: 14px; padding: 15px 17px; color: var(--text-secondary); }
+.kein-vorschlag .eyebrow { color: var(--text-secondary); }
+
+/* Antwort */
+.optionen { display: grid; gap: 7px; }
+.opt {
+  display: flex; gap: 10px; align-items: flex-start;
+  border: 1px solid var(--border-primary); border-radius: 12px; padding: 10px 13px;
+  cursor: pointer; background: var(--bg-primary);
+}
+.opt:hover { border-color: var(--brand-200); background: var(--brand-50); }
+.opt input { margin: 3px 0 0; accent-color: var(--accent-primary); flex: none; }
+.opt span { font-size: .94rem; }
+.opt.gewaehlt { border-color: var(--brand-500); background: var(--brand-50); }
+details.mehr { margin-top: 7px; }
+details.mehr > summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--brand-600); list-style: none; padding: 5px 0; }
+details.mehr > summary::-webkit-details-marker { display: none; }
+details.mehr > summary::before { content: "+ "; }
+details[open].mehr > summary::before { content: "\2212 "; }
+.freitext { margin-top: 8px; }
+.freitext input { width: 100%; }
+
+textarea.komm { width: 100%; resize: vertical; min-height: 5.6em; line-height: 1.5; }
+
+.stand-wahl { display: flex; flex-wrap: wrap; gap: 7px; }
+.stand-wahl button {
+  font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer;
+  border-radius: 10px; padding: 7px 13px;
+  background: var(--bg-primary); color: var(--text-secondary); border: 1px solid var(--border-primary);
+}
+.stand-wahl button[aria-pressed="true"].w-ent { background: var(--ok-bg);   border-color: var(--ok-br);   color: var(--ok-tx); }
+.stand-wahl button[aria-pressed="true"].w-off { background: var(--open-bg); border-color: var(--open-br); color: var(--open-tx); }
+.stand-wahl button[aria-pressed="true"].w-neu { background: var(--bg-secondary); border-color: var(--text-secondary); color: var(--text-primary); }
+
+.leer { border: 1px dashed var(--border-primary); background: var(--bg-secondary); border-radius: 16px; padding: 26px; text-align: center; color: var(--text-secondary); }
+
+footer.page { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border-primary); font-size: .84rem; color: var(--text-secondary); }
+footer.page p { margin: 0 0 6px; }
+
+@media print {
+  .bar, .filters, .stand-wahl, .btn { display: none !important; }
+  .fall { break-inside: avoid; box-shadow: none; }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px 72px; }
+  .bar-inner { padding: 10px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-inner">
+    <div class="bar-title">WZB: Wortreste am Lemma abc<span>Vorgang #560</span></div>
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="wer prüft" autocomplete="name" size="18">
+    </div>
+    <div class="progress">
+      <div class="progress-track">
+        <i class="seg-done" id="seg-done" style="width:0"></i>
+        <i class="seg-open" id="seg-open" style="width:0"></i>
+      </div>
+      <div class="progress-text" id="fortschritt-text"></div>
+    </div>
+    <button type="button" class="btn" id="export-json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg> JSON</button>
+    <button type="button" class="btn" id="export-html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg> Bericht</button>
+    <label class="btn btn-plain" for="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M7.5 7.5L12 3m0 0l4.5 4.5M12 3v13.5"/></svg> Import
+      <input type="file" id="import" accept="application/json,.json" hidden></label>
+    <button type="button" class="btn btn-plain" id="thema" aria-pressed="false" title="Dunkelmodus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.752 15.002A9.72 9.72 0 0118 15.75 9.75 9.75 0 018.25 6c0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg></button>
+    <span class="saveflag" id="saveflag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span></span></span>
+  </div>
+</div>
+
+<div class="wrap">
+<header class="page">
+  <h1>WZB: Wortreste am Lemma abc</h1>
+  <p class="sub">36 Wortreste der Wenzelsbibel, die heute am Sammellemma <span class="mono">lemma_2</span> „abc“ hängen: Teile von Wörtern, die der Zeilenwechsel abgetrennt hat. Entschieden wird je Karte, ob und mit welchem Nachbarteil der Rest zu einem Wort verbunden wird.</p>
+
+  <div class="panel">
+    <h2>So wird geprüft</h2>
+    <p>Diese Datei ist vollständig. Sie brauchen kein Internet, keine Anmeldung und keine Installation.</p><p>Tragen Sie oben Ihren Namen ein. Antworten und Kommentare werden sofort im Browser gespeichert; die Anzeige oben rechts sagt, ob das gelingt. Zum Zurückschicken drücken Sie <b>JSON</b>. Mit <b>Import</b> lesen Sie einen früheren Export wieder ein.</p><p><b>Eine Karte gilt für ein Token.</b> Unter jeder Karte steht der Vers mit der Zeile davor und danach. Das Token selbst ist hervorgehoben, der vermutliche Nachbarteil steht in Winkelklammern, jeder Zeilenwechsel ist mit ↵ gesetzt. Ihre Entscheidung zur Gruppe, <i>Tokenkorrektur: mit dem Nachbarteil verbinden</i>, ist der Ausgangspunkt. Gefragt ist nur, ob es in diesem Fall stimmt und welches Lemma das verbundene Wort bekommt.</p><p>Jeder Fall hat drei Stände: <b>unbearbeitet</b>, <b>entschieden</b> und <b>geprüft, bleibt offen</b>. Das Kommentarfeld hängt an keiner Antwort.</p><p><b>Der KI-Vorschlag ist keine Entscheidung.</b> Er steht nur dort, wo die verbundene Form in der WZB sonst als eigenes Token vorkommt und alle diese Belege dasselbe Lemma mit derselben Wortart tragen (Regel E). Sonst steht auf der Karte, warum es keinen gibt. Es gibt keine Schaltfläche, die viele Fälle auf einmal setzt. Diese Seite ändert keine Daten.</p><p>Gruppe A hat 15 Fälle, B 12 und C 9.</p>
+  </div>
+
+  
+
+  <div class="panel">
+    <p class="eyebrow">Datenstand</p>
+    <dl class="stand"><dt>Korpus</dt><dd>tei/WZB.tei.xml, letzte Änderung 78b9f6142 2026-12-02, SHA-256 5a147f7677fee053</dd><dt>Lexikon</dt><dd>authority-files/lexicon.xml, SHA-256 37997c0984ebf006 (Lemmata der Vorschläge gegen das Lexikon geprüft)</dd><dt>Fallliste</dt><dd>36 Tokens am Lemma abc mit Text 36 (7+6+5+5+5+4+4), aus dem TEI ermittelt, Zahl je Form gegen die Erwartung geprüft</dd><dt>Seite erzeugt mit</dt><dd>scripts/review/build-560-wortreste-pruefseite.py am 12.12.2026, Commit 63351a785</dd></dl>
+  </div>
+</header>
+
+<div class="filters">
+  <span class="eyebrow" style="margin:0 4px 0 0">Anzeigen</span>
+  <button type="button" class="chip" data-filter="alle" aria-pressed="true">alle</button>
+  <button type="button" class="chip" data-filter="unbearbeitet" aria-pressed="false">unbearbeitet</button>
+  <button type="button" class="chip" data-filter="entschieden" aria-pressed="false">entschieden</button>
+  <button type="button" class="chip" data-filter="offen" aria-pressed="false">geprüft, bleibt offen</button>
+</div>
+
+<section class="gruppe" id="g-A"><h2>A: Nachbarteil eindeutig, Regel E nennt ein Lemma</h2><p class="gruppe-text">Der Rest steht am Zeilenanfang oder Zeilenende, der Nachbarteil liegt gleich hinter dem Zeilenwechsel. Die verbundene Form steht in der WZB sonst als eigenes Token, immer mit demselben Lemma und derselben Wortart.</p>
+<article class="fall" id="fall-WZB_89rb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ber  ·  Blatt 89rb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört ber mit dem Nachbarteil a zu einem Wort (aber)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ber</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: a</span><span class="tag"><b>verbunden</b> aber</span><span class="tag"><b>Vorschlag</b> Regel E, 609 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 89rb, Zeile 2</span><span class="mono">WZB_89rb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">89ra 21</span>in die tafeln. •‹a› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>DUS ↵</span><span class="z"><span class="vnr">2</span><mark>ber</mark> horte das geludem des volkes ↵</span><span class="z neben"><span class="vnr">3</span>schreiende vnd sprach czu ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">a</span>, <span class="mono">WZB_89ra_21_5</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 609 Belege): lemma_35 aber, Wortart CCNJ.</p><p>Die Form aber steht in der WZB 609-mal als eigenes Token, alle mit lemma_35 aber und Wortart CCNJ (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_2vb_3_7, WZB_3ra_13_5, WZB_3vb_18_5 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_89rb_2_0" value="Verbinden mit a zu aber, Lemma wie vorgeschlagen"><span>Verbinden mit a zu aber, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_89rb_2_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_89rb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_89rb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_89rb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_89rb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_161rb_24_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ber  ·  Blatt 161rb, Zeile 24</span></h3>
+    <p class="fall-frage">Gehört ber mit dem Nachbarteil a zu einem Wort (aber)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ber</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: a</span><span class="tag"><b>verbunden</b> aber</span><span class="tag"><b>Vorschlag</b> Regel E, 609 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 161rb, Zeile 24</span><span class="mono">WZB_161rb_24_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">23</span>‹a› ↵</span><span class="z"><span class="vnr">24</span><mark>ber</mark> •XXUICAPITULUM • ↵</span><span class="z neben"><span class="vnr">25</span>dornach, do der schuldigen ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">a</span>, <span class="mono">WZB_161rb_23_0</span>. Heutige Annotation: kein Lemma.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 609 Belege): lemma_35 aber, Wortart CCNJ.</p><p>Die Form aber steht in der WZB 609-mal als eigenes Token, alle mit lemma_35 aber und Wortart CCNJ (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_2vb_3_7, WZB_3ra_13_5, WZB_3vb_18_5 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_161rb_24_0" value="Verbinden mit a zu aber, Lemma wie vorgeschlagen"><span>Verbinden mit a zu aber, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_161rb_24_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_161rb_24_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_161rb_24_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_161rb_24_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_161rb_24_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_164ra_35_7" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">be  ·  Blatt 164ra, Zeile 35</span></h3>
+    <p class="fall-frage">Gehört be mit dem Nachbarteil sprenget zu einem Wort (besprenget)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> be</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> danach: sprenget</span><span class="tag"><b>verbunden</b> besprenget</span><span class="tag"><b>Vorschlag</b> Regel E, 31 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 164ra, Zeile 35</span><span class="mono">WZB_164ra_35_7</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">34</span>czehende teil semil der mase, ↵</span><span class="z"><span class="vnr">35</span>die do heisset eph, die do <mark>be</mark> - ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">164rb 1</span>ERI ↵</span><span class="z neben"><span class="vnr">164rb 2</span>‹sprenget› sei gar mit reinem ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil danach: <span class="mono">sprenget</span>, <span class="mono">WZB_164rb_2_0</span>. Heutige Annotation: lemma_5696 sprengen, Wortart VRB. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Zwischen Rest und Nachbarteil steht ein Trennzeichen (<span class="mono">- = ¬ ⸗</span>), das nicht zum Wort zählt.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 31 Belege): lemma_15034 besprengen, Wortart VRB.</p><p>Die Form besprenget steht in der WZB 31-mal als eigenes Token, alle mit lemma_15034 besprengen und Wortart VRB (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_84vb_5_5, WZB_85va_24_2, WZB_99vb_34_3 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_164ra_35_7" value="Verbinden mit sprenget zu besprenget, Lemma wie vorgeschlagen"><span>Verbinden mit sprenget zu besprenget, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_164ra_35_7" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_164ra_35_7" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_164ra_35_7" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_164ra_35_7">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_164ra_35_7" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_221vb_18_7" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">be  ·  Blatt 221vb, Zeile 18</span></h3>
+    <p class="fall-frage">Gehört be mit dem Nachbarteil gonden zu einem Wort (begonden)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> be</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> danach: gonden</span><span class="tag"><b>verbunden</b> begonden</span><span class="tag"><b>Vorschlag</b> Regel E, 6 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 221vb, Zeile 18</span><span class="mono">WZB_221vb_18_7</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">17</span>heten angeczunt, czogen ous ↵</span><span class="z"><span class="vnr">18</span>der stat gegen den iren| vnd <mark>be</mark> ↵ ‖ Blatt 222r, Spalte a</span><span class="z neben"><span class="vnr">222ra 1</span>IOSUE ↵</span><span class="z neben"><span class="vnr">222ra 2</span>‹gonden› in der mitte die veinde ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil danach: <span class="mono">gonden</span>, <span class="mono">WZB_222ra_2_0</span>. Heutige Annotation: lemma_2570 gunnen, Wortart VRB. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 6 Belege): lemma_446 beginnen, Wortart VRB.</p><p>Die Form begonden steht in der WZB 6-mal als eigenes Token, alle mit lemma_446 beginnen und Wortart VRB (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_8rb_29_1, WZB_14ra_10_7, WZB_70vb_14_5 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_221vb_18_7" value="Verbinden mit gonden zu begonden, Lemma wie vorgeschlagen"><span>Verbinden mit gonden zu begonden, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_221vb_18_7" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_221vb_18_7" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_221vb_18_7" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_221vb_18_7">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_221vb_18_7" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_46va_23_5" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">dei  ·  Blatt 46va, Zeile 23</span></h3>
+    <p class="fall-frage">Gehört dei mit dem Nachbarteil ner zu einem Wort (deiner)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> dei</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> danach: ner</span><span class="tag"><b>verbunden</b> deiner</span><span class="tag"><b>Vorschlag</b> Regel E, 189 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 46va, Zeile 23</span><span class="mono">WZB_46va_23_5</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">22</span>vns mit rechte entschuldigen? ↵</span><span class="z"><span class="vnr">23</span>Got hat funden die sunde <mark>dei</mark> ↵</span><span class="z neben"><span class="vnr">24</span>‹ner› knechte. •Sich alle sei wir ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil danach: <span class="mono">ner</span>, <span class="mono">WZB_46va_24_0</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Der Nachbarteil ist selbst ein Fall dieser Seite (<span class="mono">WZB_46va_24_0</span>): die Antworten zu beiden Karten sollten zusammenpassen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.</p><p>Die Form deiner steht in der WZB 189-mal als eigenes Token, alle mit lemma_1242 dû und Wortart POS (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1ra_13_3, WZB_1ra_19_7, WZB_1rb_2_6 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_46va_23_5" value="Verbinden mit ner zu deiner, Lemma wie vorgeschlagen"><span>Verbinden mit ner zu deiner, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_46va_23_5" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_46va_23_5" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_46va_23_5" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_46va_23_5">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_46va_23_5" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_51va_34_5" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">dei  ·  Blatt 51va, Zeile 34</span></h3>
+    <p class="fall-frage">Gehört dei mit dem Nachbarteil nes zu einem Wort (deines)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> dei</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> danach: nes</span><span class="tag"><b>verbunden</b> deines</span><span class="tag"><b>Vorschlag</b> Regel E, 159 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 51va, Zeile 34</span><span class="mono">WZB_51va_34_5</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">33</span>den helsen deiner veinde, dichł ↵</span><span class="z"><span class="vnr">34</span>werden an beten die kinder <mark>dei</mark> ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">51vb 1</span>SIS ↵</span><span class="z neben"><span class="vnr">51vb 2</span>‹nes› vaters. •Du lewen welf, zu dem roube, mein kint, bistu ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil danach: <span class="mono">nes</span>, <span class="mono">WZB_51vb_2_0</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 159 Belege): lemma_1242 dû, Wortart POS.</p><p>Die Form deines steht in der WZB 159-mal als eigenes Token, alle mit lemma_1242 dû und Wortart POS (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1vb_5_5, WZB_1vb_7_1, WZB_4vb_28_3 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_51va_34_5" value="Verbinden mit nes zu deines, Lemma wie vorgeschlagen"><span>Verbinden mit nes zu deines, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_51va_34_5" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_51va_34_5" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_51va_34_5" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_51va_34_5">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_51va_34_5" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_182va_37_4" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">dei  ·  Blatt 182va, Zeile 37</span></h3>
+    <p class="fall-frage">Gehört dei mit dem Nachbarteil ner zu einem Wort (deiner)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> dei</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> danach: ner</span><span class="tag"><b>verbunden</b> deiner</span><span class="tag"><b>Vorschlag</b> Regel E, 189 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 182va, Zeile 37</span><span class="mono">WZB_182va_37_4</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">36</span>| vnd von ganczer deiner ↵</span><span class="z"><span class="vnr">37</span>sele vnd von ganczer <mark>dei</mark> ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">182vb 1</span>NOMIUS ↵</span><span class="z neben"><span class="vnr">182vb 2</span>‹ner› craft. •Und dise wort, di ich ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil danach: <span class="mono">ner</span>, <span class="mono">WZB_182vb_2_0</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Der Nachbarteil ist selbst ein Fall dieser Seite (<span class="mono">WZB_182vb_2_0</span>): die Antworten zu beiden Karten sollten zusammenpassen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.</p><p>Die Form deiner steht in der WZB 189-mal als eigenes Token, alle mit lemma_1242 dû und Wortart POS (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1ra_13_3, WZB_1ra_19_7, WZB_1rb_2_6 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_182va_37_4" value="Verbinden mit ner zu deiner, Lemma wie vorgeschlagen"><span>Verbinden mit ner zu deiner, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_182va_37_4" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_182va_37_4" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_182va_37_4" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_182va_37_4">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_182va_37_4" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_194ra_21_4" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">dei  ·  Blatt 194ra, Zeile 21</span></h3>
+    <p class="fall-frage">Gehört dei mit dem Nachbarteil nen zu einem Wort (deinen)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> dei</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> danach: nen</span><span class="tag"><b>verbunden</b> deinen</span><span class="tag"><b>Vorschlag</b> Regel E, 229 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 194ra, Zeile 21</span><span class="mono">WZB_194ra_21_4</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">20</span>nicht ousseczikeit, •vnd sihest ↵</span><span class="z"><span class="vnr">21</span>der richter wort czwischen <mark>dei</mark> ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">194rb 1</span>NOMIUS ↵</span><span class="z neben"><span class="vnr">194rb 2</span>‹nen› pforten vorwandeln, stee ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil danach: <span class="mono">nen</span>, <span class="mono">WZB_194rb_2_0</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Der Nachbarteil ist selbst ein Fall dieser Seite (<span class="mono">WZB_194rb_2_0</span>): die Antworten zu beiden Karten sollten zusammenpassen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 229 Belege): lemma_1242 dû, Wortart POS.</p><p>Die Form deinen steht in der WZB 229-mal als eigenes Token, alle mit lemma_1242 dû und Wortart POS (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1rb_19_4, WZB_1rb_35_2, WZB_1va_20_0 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_194ra_21_4" value="Verbinden mit nen zu deinen, Lemma wie vorgeschlagen"><span>Verbinden mit nen zu deinen, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_194ra_21_4" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_194ra_21_4" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_194ra_21_4" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_194ra_21_4">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_194ra_21_4" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_26vb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">nen  ·  Blatt 26vb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört nen mit dem Nachbarteil wei zu einem Wort (weinen)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> nen</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: wei</span><span class="tag"><b>verbunden</b> weinen</span><span class="tag"><b>Vorschlag</b> Regel E, 5 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 26vb, Zeile 2</span><span class="mono">WZB_26vb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">26va 37</span>die tage meines vaters zu ‹wei›- ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>SIS ↵</span><span class="z"><span class="vnr">2</span><mark>nen</mark> , •wenne ich wil erslahen ↵</span><span class="z neben"><span class="vnr">3</span>, meinen bruder. •Und gesaget ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">wei</span>, <span class="mono">WZB_26va_37_5</span>. Heutige Annotation: lemma_40792 wei, Wortart INJ. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Zwischen Rest und Nachbarteil steht ein Trennzeichen (<span class="mono">- = ¬ ⸗</span>), das nicht zum Wort zählt.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 5 Belege): lemma_7459 weinen, Wortart VRB.</p><p>Die Form weinen steht in der WZB 5-mal als eigenes Token, alle mit lemma_7459 weinen und Wortart VRB (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_28ra_11_0, WZB_47rb_10_1, WZB_54va_8_2 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_26vb_2_0" value="Verbinden mit wei zu weinen, Lemma wie vorgeschlagen"><span>Verbinden mit wei zu weinen, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_26vb_2_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_26vb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_26vb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_26vb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_26vb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_165rb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">nen  ·  Blatt 165rb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört nen mit dem Nachbarteil busov zu einem Wort (busovnen)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> nen</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: busov</span><span class="tag"><b>verbunden</b> busovnen</span><span class="tag"><b>Vorschlag</b> Regel E, 22 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 165rb, Zeile 2</span><span class="mono">WZB_165rb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">165ra 37</span>vnd der ‹busov› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>ERI ↵</span><span class="z"><span class="vnr">2</span><mark>nen</mark> ist her. •Und opfern sult ↵</span><span class="z neben"><span class="vnr">3</span>ir gancz enczuntes opfer in ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">busov</span>, <span class="mono">WZB_165ra_37_2</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 22 Belege): lemma_961 busîne, Wortart NOM.</p><p>Die Form busovnen steht in der WZB 22-mal als eigenes Token, alle mit lemma_961 busîne und Wortart NOM (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_74ra_10_1, WZB_74ra_23_4, WZB_74vb_14_1 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_165rb_2_0" value="Verbinden mit busov zu busovnen, Lemma wie vorgeschlagen"><span>Verbinden mit busov zu busovnen, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_165rb_2_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_165rb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_165rb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_165rb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_165rb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_194rb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">nen  ·  Blatt 194rb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört nen mit dem Nachbarteil dei zu einem Wort (deinen)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> nen</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: dei</span><span class="tag"><b>verbunden</b> deinen</span><span class="tag"><b>Vorschlag</b> Regel E, 229 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 194rb, Zeile 2</span><span class="mono">WZB_194rb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">194ra 21</span>der richter wort czwischen ‹dei› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>NOMIUS ↵</span><span class="z"><span class="vnr">2</span><mark>nen</mark> pforten vorwandeln, stee ↵</span><span class="z neben"><span class="vnr">3</span>ouf vnd czeuch ouf zu der stat, ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">dei</span>, <span class="mono">WZB_194ra_21_4</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Der Nachbarteil ist selbst ein Fall dieser Seite (<span class="mono">WZB_194ra_21_4</span>): die Antworten zu beiden Karten sollten zusammenpassen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 229 Belege): lemma_1242 dû, Wortart POS.</p><p>Die Form deinen steht in der WZB 229-mal als eigenes Token, alle mit lemma_1242 dû und Wortart POS (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1rb_19_4, WZB_1rb_35_2, WZB_1va_20_0 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_194rb_2_0" value="Verbinden mit dei zu deinen, Lemma wie vorgeschlagen"><span>Verbinden mit dei zu deinen, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_194rb_2_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_194rb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_194rb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_194rb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_194rb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_46va_24_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ner  ·  Blatt 46va, Zeile 24</span></h3>
+    <p class="fall-frage">Gehört ner mit dem Nachbarteil dei zu einem Wort (deiner)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ner</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: dei</span><span class="tag"><b>verbunden</b> deiner</span><span class="tag"><b>Vorschlag</b> Regel E, 189 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 46va, Zeile 24</span><span class="mono">WZB_46va_24_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">23</span>Got hat funden die sunde ‹dei› ↵</span><span class="z"><span class="vnr">24</span><mark>ner</mark> knechte. •Sich alle sei wir ↵</span><span class="z neben"><span class="vnr">25</span>knechte meines herren •Und ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">dei</span>, <span class="mono">WZB_46va_23_5</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Der Nachbarteil ist selbst ein Fall dieser Seite (<span class="mono">WZB_46va_23_5</span>): die Antworten zu beiden Karten sollten zusammenpassen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.</p><p>Die Form deiner steht in der WZB 189-mal als eigenes Token, alle mit lemma_1242 dû und Wortart POS (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1ra_13_3, WZB_1ra_19_7, WZB_1rb_2_6 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_46va_24_0" value="Verbinden mit dei zu deiner, Lemma wie vorgeschlagen"><span>Verbinden mit dei zu deiner, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_46va_24_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_46va_24_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_46va_24_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_46va_24_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_46va_24_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_62rb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ner  ·  Blatt 62rb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört ner mit dem Nachbarteil die zu einem Wort (diener)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ner</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: die</span><span class="tag"><b>verbunden</b> diener</span><span class="tag"><b>Vorschlag</b> Regel E, 58 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 62rb, Zeile 2</span><span class="mono">WZB_62rb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">62ra 36</span>wort von den knechten,| der hies vlihen seine ‹die› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>DUS ↵</span><span class="z"><span class="vnr">2</span><mark>ner</mark> vnd ir vich in die heuser. • ↵</span><span class="z neben"><span class="vnr">3</span>Aber der do vorsoumte gotes ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">die</span>, <span class="mono">WZB_62ra_36_10</span>. Heutige Annotation: lemma_1139 die, Wortart DET. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 58 Belege): lemma_1144 dienære, Wortart NOM.</p><p>Die Form diener steht in der WZB 58-mal als eigenes Token, alle mit lemma_1144 dienære und Wortart NOM (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1rb_8_0, WZB_1rb_16_6, WZB_1va_26_1 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_62rb_2_0" value="Verbinden mit die zu diener, Lemma wie vorgeschlagen"><span>Verbinden mit die zu diener, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_62rb_2_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_62rb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_62rb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_62rb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_62rb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_182vb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ner  ·  Blatt 182vb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört ner mit dem Nachbarteil dei zu einem Wort (deiner)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ner</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: dei</span><span class="tag"><b>verbunden</b> deiner</span><span class="tag"><b>Vorschlag</b> Regel E, 189 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 182vb, Zeile 2</span><span class="mono">WZB_182vb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">182va 37</span>sele vnd von ganczer ‹dei› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>NOMIUS ↵</span><span class="z"><span class="vnr">2</span><mark>ner</mark> craft. •Und dise wort, di ich ↵</span><span class="z neben"><span class="vnr">3</span>dir heute gepite,| werden in deinem ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">dei</span>, <span class="mono">WZB_182va_37_4</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Der Nachbarteil ist selbst ein Fall dieser Seite (<span class="mono">WZB_182va_37_4</span>): die Antworten zu beiden Karten sollten zusammenpassen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.</p><p>Die Form deiner steht in der WZB 189-mal als eigenes Token, alle mit lemma_1242 dû und Wortart POS (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_1ra_13_3, WZB_1ra_19_7, WZB_1rb_2_6 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_182vb_2_0" value="Verbinden mit dei zu deiner, Lemma wie vorgeschlagen"><span>Verbinden mit dei zu deiner, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_182vb_2_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_182vb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_182vb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_182vb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_182vb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_138va_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">te  ·  Blatt 138va, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört te mit dem Nachbarteil gewich zu einem Wort (gewichte)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> te</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: gewich</span><span class="tag"><b>verbunden</b> gewichte</span><span class="tag"><b>Vorschlag</b> Regel E, 20 Belege</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 138va, Zeile 2</span><span class="mono">WZB_138va_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">138rb 37</span>hundert scot an dem ‹gewich› ↵ ‖ Blatt 138v, Spalte a</span><span class="z neben"><span class="vnr">1</span>NUM ↵</span><span class="z"><span class="vnr">2</span><mark>te</mark> des heiligtumes, beide voller ↵</span><span class="z neben"><span class="vnr">3</span>semil besprengt mit ŏle czu ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">gewich</span>, <span class="mono">WZB_138rb_37_4</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen.</div></div>
+    </div>
+    <div class="block"><div class="vorschlag"><p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg> Maschinenvorschlag, keine Entscheidung</p><p class="satz">KI-Vorschlag (Regel E, 20 Belege): lemma_19872 gewihte, Wortart NOM.</p><p>Die Form gewichte steht in der WZB 20-mal als eigenes Token, alle mit lemma_19872 gewihte und Wortart NOM (ohne Beachtung der Groß- und Kleinschreibung gezählt). Belege: WZB_80va_27_0, WZB_96va_14_4, WZB_119va_25_1 u. a..</p><p class="unsicher"><b>Unsicherheit:</b> Regel E prüft die Form, nicht ob der Rest hier wirklich zu diesem Nachbarn gehört. Das ist die Frage oben.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_138va_2_0" value="Verbinden mit gewich zu gewichte, Lemma wie vorgeschlagen"><span>Verbinden mit gewich zu gewichte, Lemma wie vorgeschlagen</span></label><label class="opt"><input type="radio" name="a-WZB_138va_2_0" value="Verbinden, aber anderes Lemma (in die freie Antwort)"><span>Verbinden, aber anderes Lemma (in die freie Antwort)</span></label><label class="opt"><input type="radio" name="a-WZB_138va_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_138va_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_138va_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_138va_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article></section>
+<section class="gruppe" id="g-B"><h2>B: Nachbarteil eindeutig, kein Vorschlag</h2><p class="gruppe-text">Der Nachbarteil ist eindeutig, die verbundene Form hat aber keinen einheitlichen Beleg in der WZB. Der Grund steht je Karte. Das Lemma des verbundenen Wortes bleibt offen.</p>
+<article class="fall" id="fall-WZB_11ra_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ber  ·  Blatt 11ra, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört ber mit dem Nachbarteil W zu einem Wort (Wber)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ber</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: W</span><span class="tag"><b>verbunden</b> Wber</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 11ra, Zeile 2</span><span class="mono">WZB_11ra_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">10vb 33</span>‹W› ↵ ‖ Blatt 11r, Spalte a</span><span class="z neben"><span class="vnr">1</span>GEN ↵</span><span class="z"><span class="vnr">2</span><mark>ber</mark> lebte, noch dem vnd er geperte ↵</span><span class="z neben"><span class="vnr">3</span>, dreissic vnd virhundert ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">W</span>, <span class="mono">WZB_10vb_33_0</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Warum kein Vorschlag: Die Form Wber steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_11ra_2_0" value="Verbinden mit W zu Wber, Lemma in die freie Antwort"><span>Verbinden mit W zu Wber, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_11ra_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_11ra_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_11ra_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_11ra_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_173vb_31_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ber  ·  Blatt 173vb, Zeile 31</span></h3>
+    <p class="fall-frage">Gehört ber mit dem Nachbarteil etcetera zu einem Wort (etceteraber)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ber</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: etcetera</span><span class="tag"><b>verbunden</b> etceteraber</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 173vb, Zeile 31</span><span class="mono">WZB_173vb_31_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">30</span>wonet vnder den kindern. •‹etcetera› ↵</span><span class="z"><span class="vnr">31</span><mark>ber</mark> • ↵</span><span class="z neben"><span class="vnr">32</span>hin zu giengen die fursten ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">etcetera</span>, <span class="mono">WZB_173vb_30_6</span>. Heutige Annotation: lemma_24489 etcetera, Wortart ADV. Warum kein Vorschlag: Die Form etceteraber steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_173vb_31_0" value="Verbinden mit etcetera zu etceteraber, Lemma in die freie Antwort"><span>Verbinden mit etcetera zu etceteraber, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_173vb_31_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_173vb_31_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_173vb_31_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_173vb_31_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_218rb_8_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ber  ·  Blatt 218rb, Zeile 8</span></h3>
+    <p class="fall-frage">Gehört ber mit dem Nachbarteil etcetera zu einem Wort (etceteraber)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ber</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: etcetera</span><span class="tag"><b>verbunden</b> etceteraber</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 218rb, Zeile 8</span><span class="mono">WZB_218rb_8_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">7</span>als im was gepoten. •‹etcetera› ↵</span><span class="z"><span class="vnr">8</span><mark>ber</mark> •• ↵</span><span class="z neben"><span class="vnr">9</span>was vorslossen ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">etcetera</span>, <span class="mono">WZB_218rb_7_6</span>. Heutige Annotation: lemma_24489 etcetera, Wortart ADV. Warum kein Vorschlag: Die Form etceteraber steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_218rb_8_0" value="Verbinden mit etcetera zu etceteraber, Lemma in die freie Antwort"><span>Verbinden mit etcetera zu etceteraber, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_218rb_8_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_218rb_8_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_218rb_8_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_218rb_8_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_76vb_37_8" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">be  ·  Blatt 76vb, Zeile 37</span></h3>
+    <p class="fall-frage">Gehört be mit dem Nachbarteil morgengaben zu einem Wort (bemorgengaben)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> be</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> danach: morgengaben</span><span class="tag"><b>verbunden</b> bemorgengaben</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 76vb, Zeile 37</span><span class="mono">WZB_76vb_37_8</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">36</span>die noch nicht ist vortrew̆et ↵</span><span class="z"><span class="vnr">37</span>vnd slefet bei ir, der sol sie <mark>be</mark> ↵ ‖ Blatt 77r, Spalte a</span><span class="z neben"><span class="vnr">77ra 1</span>EXO ↵</span><span class="z neben"><span class="vnr">77ra 2</span>‹morgengaben›| vnd im habn ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil danach: <span class="mono">morgengaben</span>, <span class="mono">WZB_77ra_2_0</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Warum kein Vorschlag: Die Form bemorgengaben steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_76vb_37_8" value="Verbinden mit morgengaben zu bemorgengaben, Lemma in die freie Antwort"><span>Verbinden mit morgengaben zu bemorgengaben, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_76vb_37_8" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_76vb_37_8" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_76vb_37_8">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_76vb_37_8" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_8vb_3_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">nen  ·  Blatt 8vb, Zeile 3</span></h3>
+    <p class="fall-frage">Gehört nen mit dem Nachbarteil ei¬ zu einem Wort (einen)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> nen</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: ei¬</span><span class="tag"><b>verbunden</b> einen</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 8vb, Zeile 3</span><span class="mono">WZB_8vb_3_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">2</span>czu im an dem abent tragende ‹ei¬› ↵</span><span class="z"><span class="vnr">3</span><mark>nen</mark> holczweig mit grunen bletern ↵</span><span class="z neben"><span class="vnr">4</span>in dem mvnde. •Do von vorname ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">ei¬</span>, <span class="mono">WZB_8vb_2_6</span>. Heutige Annotation: kein Lemma. Das Trennzeichen am Ende des Nachbarteils ist in der verbundenen Form weggelassen. Warum kein Vorschlag: Die Form einen steht 346-mal als eigenes Token, aber uneinheitlich: lemma_1331 ein DET (311), lemma_1331 ein NUM (35).</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_8vb_3_0" value="Verbinden mit ei¬ zu einen, Lemma in die freie Antwort"><span>Verbinden mit ei¬ zu einen, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_8vb_3_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_8vb_3_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_8vb_3_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_8vb_3_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_57rb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">nen  ·  Blatt 57rb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört nen mit dem Nachbarteil abbil zu einem Wort (abbilnen)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> nen</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: abbil</span><span class="tag"><b>verbunden</b> abbilnen</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 57rb, Zeile 2</span><span class="mono">WZB_57rb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">57ra 20</span>჻ hec •dicit •‹abbil› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>DUS ↵</span><span class="z"><span class="vnr">2</span><mark>nen</mark> esil| vnd czoch wider gegen ↵</span><span class="z neben"><span class="vnr">3</span>| vnd trug die rute gotis ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">abbil</span>, <span class="mono">WZB_57ra_20_5</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Warum kein Vorschlag: Die Form abbilnen steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_57rb_2_0" value="Verbinden mit abbil zu abbilnen, Lemma in die freie Antwort"><span>Verbinden mit abbil zu abbilnen, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_57rb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_57rb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_57rb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_57rb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_20ra_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ner  ·  Blatt 20ra, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört ner mit dem Nachbarteil e zu einem Wort (ener)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ner</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: e</span><span class="tag"><b>verbunden</b> ener</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 20ra, Zeile 2</span><span class="mono">WZB_20ra_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">19vb 24</span>‹e› ↵ ‖ Blatt 20r, Spalte a</span><span class="z neben"><span class="vnr">1</span>GENE ↵</span><span class="z"><span class="vnr">2</span><mark>ner</mark> stymme. •Und karte ↵</span><span class="z neben"><span class="vnr">3</span>wider zu seinen kinden| vnd ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">e</span>, <span class="mono">WZB_19vb_24_0</span>. Heutige Annotation: lemma_1281 êr, Wortart ADV. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Warum kein Vorschlag: Die Form ener steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_20ra_2_0" value="Verbinden mit e zu ener, Lemma in die freie Antwort"><span>Verbinden mit e zu ener, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_20ra_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_20ra_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_20ra_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_20ra_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_75va_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ner  ·  Blatt 75va, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört ner mit dem Nachbarteil W zu einem Wort (Wner)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ner</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: W</span><span class="tag"><b>verbunden</b> Wner</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 75va, Zeile 2</span><span class="mono">WZB_75va_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">75rb 38</span>‹W› ↵ ‖ Blatt 75v, Spalte a</span><span class="z neben"><span class="vnr">1</span>EXO ↵</span><span class="z"><span class="vnr">2</span><mark>ner</mark> alen| vnd wirt im ein ewiger ↵</span><span class="z neben"><span class="vnr">3</span>knecht. •Ist, das yemant ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">W</span>, <span class="mono">WZB_75rb_38_0</span>. Heutige Annotation: lemma_2 abc, Wortart NOM. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Warum kein Vorschlag: Die Form Wner steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_75va_2_0" value="Verbinden mit W zu Wner, Lemma in die freie Antwort"><span>Verbinden mit W zu Wner, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_75va_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_75va_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_75va_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_75va_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_204rb_7_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">st  ·  Blatt 204rb, Zeile 7</span></h3>
+    <p class="fall-frage">Gehört st mit dem Nachbarteil etcetera zu einem Wort (etceterast)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> st</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: etcetera</span><span class="tag"><b>verbunden</b> etceterast</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 204rb, Zeile 7</span><span class="mono">WZB_204rb_7_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">6</span>wirt alles volk: amen. •‹etcetera› ↵</span><span class="z"><span class="vnr">7</span><mark>st</mark> aber, • ↵</span><span class="z neben"><span class="vnr">8</span>das du horest die stimme deines ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">etcetera</span>, <span class="mono">WZB_204rb_6_7</span>. Heutige Annotation: lemma_24489 etcetera, Wortart ADV. Warum kein Vorschlag: Die Form etceterast steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_204rb_7_0" value="Verbinden mit etcetera zu etceterast, Lemma in die freie Antwort"><span>Verbinden mit etcetera zu etceterast, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_204rb_7_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_204rb_7_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_204rb_7_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_204rb_7_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_158ra_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">te  ·  Blatt 158ra, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört te mit dem Nachbarteil musch zu einem Wort (muschte)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> te</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: musch</span><span class="tag"><b>verbunden</b> muschte</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 158ra, Zeile 2</span><span class="mono">WZB_158ra_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">157vb 20</span>sich zu der want vnd ‹musch›- ↵ ‖ Blatt 158r, Spalte a</span><span class="z neben"><span class="vnr">1</span>NUM ↵</span><span class="z"><span class="vnr">2</span><mark>te</mark> den fus irs ouf siczenden vnd ↵</span><span class="z neben"><span class="vnr">3</span>her slug sie aber. •Und ein wenig ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">musch</span>, <span class="mono">WZB_157vb_20_5</span>. Heutige Annotation: lemma_4138 mischen, Wortart VRB. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Zwischen Rest und Nachbarteil steht ein Trennzeichen (<span class="mono">- = ¬ ⸗</span>), das nicht zum Wort zählt. Warum kein Vorschlag: Die Form muschte steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_158ra_2_0" value="Verbinden mit musch zu muschte, Lemma in die freie Antwort"><span>Verbinden mit musch zu muschte, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_158ra_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_158ra_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_158ra_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_158ra_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_226rb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">te  ·  Blatt 226rb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört te mit dem Nachbarteil entedir zu einem Wort (entedirte)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> te</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: entedir</span><span class="tag"><b>verbunden</b> entedirte</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 226rb, Zeile 2</span><span class="mono">WZB_226rb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">226ra 18</span>hette gepoten. •Ire ros ‹entedir› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>IOSUE ↵</span><span class="z"><span class="vnr">2</span><mark>te</mark> her vnd ire wegen vorbrante ↵</span><span class="z neben"><span class="vnr">3</span>her. •Und karte wider czu ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">entedir</span>, <span class="mono">WZB_226ra_18_6</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Warum kein Vorschlag: Die Form entedirte steht in der WZB sonst nicht als eigenes Token.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_226rb_2_0" value="Verbinden mit entedir zu entedirte, Lemma in die freie Antwort"><span>Verbinden mit entedir zu entedirte, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_226rb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_226rb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_226rb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_226rb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_230rb_2_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">te  ·  Blatt 230rb, Zeile 2</span></h3>
+    <p class="fall-frage">Gehört te mit dem Nachbarteil veuch zu einem Wort (veuchte)?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> te</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> davor: veuch</span><span class="tag"><b>verbunden</b> veuchte</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 230rb, Zeile 2</span><span class="mono">WZB_230rb_2_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">230ra 21</span>gib mir dorczu ouch ein ‹veuch› ↵ ‖ Spalte b</span><span class="z neben"><span class="vnr">1</span>IOSUE ↵</span><span class="z"><span class="vnr">2</span><mark>te</mark> . •Und also gab ir die ↵</span><span class="z neben"><span class="vnr">3</span>veuchte oben vnd niden. •Das ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil davor: <span class="mono">veuch</span>, <span class="mono">WZB_230ra_21_5</span>. Heutige Annotation: kein Lemma. Zwischen Rest und Nachbarteil liegt ein Spalten- oder Seitenwechsel. Die Kopfzeile der neuen Spalte (Zeile 1, der laufende Titel) wird übersprungen. Warum kein Vorschlag: Alle 2 eigenen Belege der Form veuchte tragen kein Lemma.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_230rb_2_0" value="Verbinden mit veuch zu veuchte, Lemma in die freie Antwort"><span>Verbinden mit veuch zu veuchte, Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_230rb_2_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_230rb_2_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_230rb_2_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_230rb_2_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article></section>
+<section class="gruppe" id="g-C"><h2>C: Nachbarteil nicht eindeutig</h2><p class="gruppe-text">Der Rest liegt mitten in der Zeile, hinter einem Spalten- oder Seitenwechsel oder neben einem Satzzeichen oder einer Kopfzeile. Beide Nachbarn werden gezeigt, vorgeschlagen wird nichts.</p>
+<article class="fall" id="fall-WZB_203rb_29_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ber  ·  Blatt 203rb, Zeile 29</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört ber zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ber</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 203rb, Zeile 29</span><span class="mono">WZB_203rb_29_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">28</span>hat. •etcetera ‹•› ↵</span><span class="z"><span class="vnr">29</span><mark>ber</mark> ‹•› ↵</span><span class="z neben"><span class="vnr">30</span>gepot vnd die ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: davor steht ein Satzzeichen (•); danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">•</span>, <span class="mono">WZB_203rb_28_4</span>. Heutige Annotation: kein Lemma. Token danach: <span class="mono">•</span>, <span class="mono">WZB_203rb_29_1</span>. Heutige Annotation: kein Lemma. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_203rb_29_0" value="Verbinden mit dem Token davor (•), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (•), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_203rb_29_0" value="Verbinden mit dem Token danach (•), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (•), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_203rb_29_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_203rb_29_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_203rb_29_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_203rb_29_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_219va_20_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">ber  ·  Blatt 219va, Zeile 20</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört ber zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> ber</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 219va, Zeile 20</span><span class="mono">WZB_219va_20_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">19</span>geoffenbart. •etcetera ‹•› ↵</span><span class="z"><span class="vnr">20</span><mark>ber</mark> ‹•› ↵</span><span class="z neben"><span class="vnr">21</span>vberkarten ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: davor steht ein Satzzeichen (•); danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">•</span>, <span class="mono">WZB_219va_19_4</span>. Heutige Annotation: kein Lemma. Token danach: <span class="mono">•</span>, <span class="mono">WZB_219va_20_1</span>. Heutige Annotation: kein Lemma. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_219va_20_0" value="Verbinden mit dem Token davor (•), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (•), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_219va_20_0" value="Verbinden mit dem Token danach (•), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (•), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_219va_20_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_219va_20_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_219va_20_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_219va_20_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_57va_11_5" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">be  ·  Blatt 57va, Zeile 11</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört be zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> be</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 57va, Zeile 11</span><span class="mono">WZB_57va_11_5</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">10</span>vnd das volke geloubte| vnd ↵</span><span class="z"><span class="vnr">11</span>horten, das vnser ‹herre› <mark>be</mark> ‹suchet› ↵</span><span class="z neben"><span class="vnr">12</span>hette vnd hette an gesehen ire ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: kein Zeilenwechsel direkt davor; danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">herre</span>, <span class="mono">WZB_57va_11_4</span>. Heutige Annotation: lemma_2684 herre, Wortart NOM. Token danach: <span class="mono">suchet</span>, <span class="mono">WZB_57va_11_6</span>. Heutige Annotation: lemma_5903 suochen, Wortart VRB. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_57va_11_5" value="Verbinden mit dem Token davor (herre), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (herre), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_57va_11_5" value="Verbinden mit dem Token danach (suchet), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (suchet), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_57va_11_5" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_57va_11_5" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_57va_11_5">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_57va_11_5" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_65ra_30_7" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">be  ·  Blatt 65ra, Zeile 30</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört be zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> be</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 65ra, Zeile 30</span><span class="mono">WZB_65ra_30_7</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">29</span>an dem selben tage| wil ich ous ↵</span><span class="z"><span class="vnr">30</span>furen ewer her ous. •‹Und› <mark>be</mark> ‹huten› ↵</span><span class="z neben"><span class="vnr">31</span>vnd halten sult ir den tag| yn ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: kein Zeilenwechsel direkt davor; danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">Und</span>, <span class="mono">WZB_65ra_30_6</span>. Heutige Annotation: lemma_6467 und, Wortart CCNJ. Token danach: <span class="mono">huten</span>, <span class="mono">WZB_65ra_30_8</span>. Heutige Annotation: lemma_2942 hüeten, Wortart VRB. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_65ra_30_7" value="Verbinden mit dem Token davor (Und), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (Und), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_65ra_30_7" value="Verbinden mit dem Token danach (huten), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (huten), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_65ra_30_7" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_65ra_30_7" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_65ra_30_7">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_65ra_30_7" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_66rb_28_1" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">be  ·  Blatt 66rb, Zeile 28</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört be zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> be</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 66rb, Zeile 28</span><span class="mono">WZB_66rb_28_1</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">27</span>knechtelin •Und denne ↵</span><span class="z"><span class="vnr">28</span>‹rechtlich› <mark>be</mark> ‹geet› her sie| vnd ↵</span><span class="z neben"><span class="vnr">29</span>wirt sam ein lantman der ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: kein Zeilenwechsel direkt davor; danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">rechtlich</span>, <span class="mono">WZB_66rb_28_0</span>. Heutige Annotation: lemma_11013 rehtlîche, Wortart ADV. Token danach: <span class="mono">geet</span>, <span class="mono">WZB_66rb_28_2</span>. Heutige Annotation: lemma_1844 gân, Wortart VRB. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_66rb_28_1" value="Verbinden mit dem Token davor (rechtlich), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (rechtlich), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_66rb_28_1" value="Verbinden mit dem Token danach (geet), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (geet), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_66rb_28_1" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_66rb_28_1" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_66rb_28_1">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_66rb_28_1" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_90ra_32_1" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">dei  ·  Blatt 90ra, Zeile 32</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört dei zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> dei</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 90ra, Zeile 32</span><span class="mono">WZB_90ra_32_1</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">31</span>vortilgen. •Nu alrerst leg von ↵</span><span class="z"><span class="vnr">32</span>‹dir› <mark>dei</mark> ‹czirheit›,| das ich wisse, ↵</span><span class="z neben"><span class="vnr">33</span>was ich dir sulle tvn. •Nu legten ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: kein Zeilenwechsel direkt davor; danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">dir</span>, <span class="mono">WZB_90ra_32_0</span>. Heutige Annotation: lemma_1242 dû, Wortart PRO. Token danach: <span class="mono">czirheit</span>, <span class="mono">WZB_90ra_32_2</span>. Heutige Annotation: lemma_36200 zierdeheit, Wortart NOM. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_90ra_32_1" value="Verbinden mit dem Token davor (dir), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (dir), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_90ra_32_1" value="Verbinden mit dem Token danach (czirheit), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (czirheit), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_90ra_32_1" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_90ra_32_1" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_90ra_32_1">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_90ra_32_1" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_196va_8_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">st  ·  Blatt 196va, Zeile 8</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört st zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> st</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 196va, Zeile 8</span><span class="mono">WZB_196va_8_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">7</span>fuz vmme fuz soltu nemen‹.› ↵</span><span class="z"><span class="vnr">8</span><mark>st</mark> ‹,› •• ↵</span><span class="z neben"><span class="vnr">9</span>das du ous czeuhest zu streiten ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: davor steht ein Satzzeichen (.); danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">.</span>, <span class="mono">WZB_196va_7_5</span>. Heutige Annotation: kein Lemma. Token danach: <span class="mono">,</span>, <span class="mono">WZB_196va_8_1</span>. Heutige Annotation: kein Lemma. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_196va_8_0" value="Verbinden mit dem Token davor (.), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (.), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_196va_8_0" value="Verbinden mit dem Token danach (,), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (,), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_196va_8_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_196va_8_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_196va_8_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_196va_8_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_200va_26_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">st  ·  Blatt 200va, Zeile 26</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört st zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> st</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 200va, Zeile 26</span><span class="mono">WZB_200va_26_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">25</span>nicht sneiden. •etcetera ‹•› ↵</span><span class="z"><span class="vnr">26</span><mark>st</mark> ‹,› das ein •• ↵</span><span class="z neben"><span class="vnr">27</span>mensch nymet ein housvrow ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: davor steht ein Satzzeichen (•); danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">•</span>, <span class="mono">WZB_200va_25_5</span>. Heutige Annotation: kein Lemma. Token danach: <span class="mono">,</span>, <span class="mono">WZB_200va_26_1</span>. Heutige Annotation: kein Lemma. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_200va_26_0" value="Verbinden mit dem Token davor (•), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (•), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_200va_26_0" value="Verbinden mit dem Token danach (,), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (,), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_200va_26_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_200va_26_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_200va_26_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_200va_26_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="fall" id="fall-WZB_201va_17_0" data-status="unbearbeitet">
+  <div class="fall-kopf">
+    <h3><span class="form">st  ·  Blatt 201va, Zeile 17</span></h3>
+    <p class="fall-frage">Mit welchem Nachbarn gehört st zu einem Wort?</p>
+    <div class="merkmale"><span class="tag"><b>Form</b> st</span><span class="tag"><b>heute</b> lemma_2 abc</span><span class="tag"><b>Nachbar</b> nicht eindeutig</span><span class="tag"><b>Vorschlag</b> keiner</span><span class="statusmark st-neu">unbearbeitet</span></div>
+  </div>
+  <div class="fall-koerper">
+    <div class="block">
+      <p class="eyebrow">Belegstellen</p>
+      <div class="belege"><div class="beleg"><div class="beleg-kopf"><span class="werk">Wenzelsbibel (WZB)</span><span>Blatt 201va, Zeile 17</span><span class="mono">WZB_201va_17_0</span><span>NOM</span></div><div class="zitat"><span class="z neben"><span class="vnr">16</span>dink tust. •etcetera ‹•› ↵</span><span class="z"><span class="vnr">17</span><mark>st</mark> ‹,› das • ↵</span><span class="z neben"><span class="vnr">18</span>kein sache wirt czwischen ↵</span></div></div><div class="beleg-mehr">‹ › markiert den Nachbarteil, ↵ den Zeilenwechsel (<span class="mono">&lt;lb/&gt;</span>); ‖ einen Spalten- oder Seitenwechsel. Nachbarteil nicht eindeutig (davor: davor steht ein Satzzeichen (•); danach: kein Zeilenwechsel direkt danach). Token davor: <span class="mono">•</span>, <span class="mono">WZB_201va_16_5</span>. Heutige Annotation: kein Lemma. Token danach: <span class="mono">,</span>, <span class="mono">WZB_201va_17_1</span>. Heutige Annotation: kein Lemma. Warum kein Vorschlag: Es steht keine verbundene Form fest, an der Regel E prüfen könnte.</div></div>
+    </div>
+    <div class="block"><div class="kein-vorschlag"><p class="eyebrow">Kein Maschinenvorschlag</p><p>Zu diesem Fall gibt es keinen Vorschlag. Die Begründung steht darüber: entweder tragen die Belegstellen keinen, oder es gibt keine.</p></div></div>
+    <div class="block">
+      <p class="eyebrow">Ihre Antwort</p>
+      <div class="optionen"><label class="opt"><input type="radio" name="a-WZB_201va_17_0" value="Verbinden mit dem Token davor (•), Lemma in die freie Antwort"><span>Verbinden mit dem Token davor (•), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_201va_17_0" value="Verbinden mit dem Token danach (,), Lemma in die freie Antwort"><span>Verbinden mit dem Token danach (,), Lemma in die freie Antwort</span></label><label class="opt"><input type="radio" name="a-WZB_201va_17_0" value="Nicht verbinden"><span>Nicht verbinden</span></label><label class="opt"><input type="radio" name="a-WZB_201va_17_0" value="Unklar"><span>Unklar</span></label></div><label class="opt freitext" style="display:block"><span>Andere Antwort</span><input type="text" placeholder="eigene Formulierung, auch neben einer gewählten Option"></label>
+    </div>
+    <div class="block">
+      <p class="eyebrow"><label for="k-WZB_201va_17_0">Kommentar</label></p>
+      <textarea class="komm" id="k-WZB_201va_17_0" rows="4"
+        placeholder="Freier Text. Bleibt erhalten, egal welche Antwort gewählt ist, und steht im Export."></textarea>
+    </div>
+    <div class="block">
+      <p class="eyebrow">Bearbeitungsstand</p>
+      <div class="stand-wahl">
+        <button type="button" class="w-neu" data-stand="unbearbeitet" aria-pressed="true">unbearbeitet</button>
+        <button type="button" class="w-ent" data-stand="entschieden" aria-pressed="false">entschieden</button>
+        <button type="button" class="w-off" data-stand="offen" aria-pressed="false">geprüft, bleibt offen</button>
+      </div>
+    </div>
+  </div>
+</article></section>
+
+<div class="leer" id="nichts" hidden>In dieser Ansicht steht kein Fall. Wählen Sie oben einen anderen Filter.</div>
+
+<footer class="page">
+  
+</footer>
+</div>
+
+<script>window.__PRUEFDATEN__ = {"kennung": "mhdbdb-560-wzb-wortreste", "titel": "WZB: Wortreste am Lemma abc", "vorgang": "#560", "datenstand": [["Korpus", "tei/WZB.tei.xml, letzte Änderung 78b9f6142 2026-12-02, SHA-256 5a147f7677fee053"], ["Lexikon", "authority-files/lexicon.xml, SHA-256 37997c0984ebf006 (Lemmata der Vorschläge gegen das Lexikon geprüft)"], ["Fallliste", "36 Tokens am Lemma abc mit Text 36 (7+6+5+5+5+4+4), aus dem TEI ermittelt, Zahl je Form gegen die Erwartung geprüft"], ["Seite erzeugt mit", "scripts/review/build-560-wortreste-pruefseite.py am 12.12.2026, Commit 63351a785"]], "formatVersion": "1.0.0", "faelle": [{"id": "WZB_89rb_2_0", "gruppe": "A", "kopfText": "ber  ·  Blatt 89rb, Zeile 2", "frage": "Gehört ber mit dem Nachbarteil a zu einem Wort (aber)?", "vorschlagText": "KI-Vorschlag (Regel E, 609 Belege): lemma_35 aber, Wortart CCNJ.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">89ra 21<\/span>in die tafeln. •‹a› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>DUS ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>ber<\/mark> horte das geludem des volkes ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>schreiende vnd sprach czu ↵<\/span><\/div>"}, {"id": "WZB_161rb_24_0", "gruppe": "A", "kopfText": "ber  ·  Blatt 161rb, Zeile 24", "frage": "Gehört ber mit dem Nachbarteil a zu einem Wort (aber)?", "vorschlagText": "KI-Vorschlag (Regel E, 609 Belege): lemma_35 aber, Wortart CCNJ.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">23<\/span>‹a› ↵<\/span><span class=\"z\"><span class=\"vnr\">24<\/span><mark>ber<\/mark> •XXUICAPITULUM • ↵<\/span><span class=\"z neben\"><span class=\"vnr\">25<\/span>dornach, do der schuldigen ↵<\/span><\/div>"}, {"id": "WZB_164ra_35_7", "gruppe": "A", "kopfText": "be  ·  Blatt 164ra, Zeile 35", "frage": "Gehört be mit dem Nachbarteil sprenget zu einem Wort (besprenget)?", "vorschlagText": "KI-Vorschlag (Regel E, 31 Belege): lemma_15034 besprengen, Wortart VRB.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">34<\/span>czehende teil semil der mase, ↵<\/span><span class=\"z\"><span class=\"vnr\">35<\/span>die do heisset eph, die do <mark>be<\/mark> - ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">164rb 1<\/span>ERI ↵<\/span><span class=\"z neben\"><span class=\"vnr\">164rb 2<\/span>‹sprenget› sei gar mit reinem ↵<\/span><\/div>"}, {"id": "WZB_221vb_18_7", "gruppe": "A", "kopfText": "be  ·  Blatt 221vb, Zeile 18", "frage": "Gehört be mit dem Nachbarteil gonden zu einem Wort (begonden)?", "vorschlagText": "KI-Vorschlag (Regel E, 6 Belege): lemma_446 beginnen, Wortart VRB.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">17<\/span>heten angeczunt, czogen ous ↵<\/span><span class=\"z\"><span class=\"vnr\">18<\/span>der stat gegen den iren| vnd <mark>be<\/mark> ↵ ‖ Blatt 222r, Spalte a<\/span><span class=\"z neben\"><span class=\"vnr\">222ra 1<\/span>IOSUE ↵<\/span><span class=\"z neben\"><span class=\"vnr\">222ra 2<\/span>‹gonden› in der mitte die veinde ↵<\/span><\/div>"}, {"id": "WZB_46va_23_5", "gruppe": "A", "kopfText": "dei  ·  Blatt 46va, Zeile 23", "frage": "Gehört dei mit dem Nachbarteil ner zu einem Wort (deiner)?", "vorschlagText": "KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">22<\/span>vns mit rechte entschuldigen? ↵<\/span><span class=\"z\"><span class=\"vnr\">23<\/span>Got hat funden die sunde <mark>dei<\/mark> ↵<\/span><span class=\"z neben\"><span class=\"vnr\">24<\/span>‹ner› knechte. •Sich alle sei wir ↵<\/span><\/div>"}, {"id": "WZB_51va_34_5", "gruppe": "A", "kopfText": "dei  ·  Blatt 51va, Zeile 34", "frage": "Gehört dei mit dem Nachbarteil nes zu einem Wort (deines)?", "vorschlagText": "KI-Vorschlag (Regel E, 159 Belege): lemma_1242 dû, Wortart POS.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">33<\/span>den helsen deiner veinde, dichł ↵<\/span><span class=\"z\"><span class=\"vnr\">34<\/span>werden an beten die kinder <mark>dei<\/mark> ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">51vb 1<\/span>SIS ↵<\/span><span class=\"z neben\"><span class=\"vnr\">51vb 2<\/span>‹nes› vaters. •Du lewen welf, zu dem roube, mein kint, bistu ↵<\/span><\/div>"}, {"id": "WZB_182va_37_4", "gruppe": "A", "kopfText": "dei  ·  Blatt 182va, Zeile 37", "frage": "Gehört dei mit dem Nachbarteil ner zu einem Wort (deiner)?", "vorschlagText": "KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">36<\/span>| vnd von ganczer deiner ↵<\/span><span class=\"z\"><span class=\"vnr\">37<\/span>sele vnd von ganczer <mark>dei<\/mark> ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">182vb 1<\/span>NOMIUS ↵<\/span><span class=\"z neben\"><span class=\"vnr\">182vb 2<\/span>‹ner› craft. •Und dise wort, di ich ↵<\/span><\/div>"}, {"id": "WZB_194ra_21_4", "gruppe": "A", "kopfText": "dei  ·  Blatt 194ra, Zeile 21", "frage": "Gehört dei mit dem Nachbarteil nen zu einem Wort (deinen)?", "vorschlagText": "KI-Vorschlag (Regel E, 229 Belege): lemma_1242 dû, Wortart POS.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">20<\/span>nicht ousseczikeit, •vnd sihest ↵<\/span><span class=\"z\"><span class=\"vnr\">21<\/span>der richter wort czwischen <mark>dei<\/mark> ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">194rb 1<\/span>NOMIUS ↵<\/span><span class=\"z neben\"><span class=\"vnr\">194rb 2<\/span>‹nen› pforten vorwandeln, stee ↵<\/span><\/div>"}, {"id": "WZB_26vb_2_0", "gruppe": "A", "kopfText": "nen  ·  Blatt 26vb, Zeile 2", "frage": "Gehört nen mit dem Nachbarteil wei zu einem Wort (weinen)?", "vorschlagText": "KI-Vorschlag (Regel E, 5 Belege): lemma_7459 weinen, Wortart VRB.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">26va 37<\/span>die tage meines vaters zu ‹wei›- ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>SIS ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>nen<\/mark> , •wenne ich wil erslahen ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>, meinen bruder. •Und gesaget ↵<\/span><\/div>"}, {"id": "WZB_165rb_2_0", "gruppe": "A", "kopfText": "nen  ·  Blatt 165rb, Zeile 2", "frage": "Gehört nen mit dem Nachbarteil busov zu einem Wort (busovnen)?", "vorschlagText": "KI-Vorschlag (Regel E, 22 Belege): lemma_961 busîne, Wortart NOM.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">165ra 37<\/span>vnd der ‹busov› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>ERI ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>nen<\/mark> ist her. •Und opfern sult ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>ir gancz enczuntes opfer in ↵<\/span><\/div>"}, {"id": "WZB_194rb_2_0", "gruppe": "A", "kopfText": "nen  ·  Blatt 194rb, Zeile 2", "frage": "Gehört nen mit dem Nachbarteil dei zu einem Wort (deinen)?", "vorschlagText": "KI-Vorschlag (Regel E, 229 Belege): lemma_1242 dû, Wortart POS.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">194ra 21<\/span>der richter wort czwischen ‹dei› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>NOMIUS ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>nen<\/mark> pforten vorwandeln, stee ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>ouf vnd czeuch ouf zu der stat, ↵<\/span><\/div>"}, {"id": "WZB_46va_24_0", "gruppe": "A", "kopfText": "ner  ·  Blatt 46va, Zeile 24", "frage": "Gehört ner mit dem Nachbarteil dei zu einem Wort (deiner)?", "vorschlagText": "KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">23<\/span>Got hat funden die sunde ‹dei› ↵<\/span><span class=\"z\"><span class=\"vnr\">24<\/span><mark>ner<\/mark> knechte. •Sich alle sei wir ↵<\/span><span class=\"z neben\"><span class=\"vnr\">25<\/span>knechte meines herren •Und ↵<\/span><\/div>"}, {"id": "WZB_62rb_2_0", "gruppe": "A", "kopfText": "ner  ·  Blatt 62rb, Zeile 2", "frage": "Gehört ner mit dem Nachbarteil die zu einem Wort (diener)?", "vorschlagText": "KI-Vorschlag (Regel E, 58 Belege): lemma_1144 dienære, Wortart NOM.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">62ra 36<\/span>wort von den knechten,| der hies vlihen seine ‹die› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>DUS ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>ner<\/mark> vnd ir vich in die heuser. • ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>Aber der do vorsoumte gotes ↵<\/span><\/div>"}, {"id": "WZB_182vb_2_0", "gruppe": "A", "kopfText": "ner  ·  Blatt 182vb, Zeile 2", "frage": "Gehört ner mit dem Nachbarteil dei zu einem Wort (deiner)?", "vorschlagText": "KI-Vorschlag (Regel E, 189 Belege): lemma_1242 dû, Wortart POS.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">182va 37<\/span>sele vnd von ganczer ‹dei› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>NOMIUS ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>ner<\/mark> craft. •Und dise wort, di ich ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>dir heute gepite,| werden in deinem ↵<\/span><\/div>"}, {"id": "WZB_138va_2_0", "gruppe": "A", "kopfText": "te  ·  Blatt 138va, Zeile 2", "frage": "Gehört te mit dem Nachbarteil gewich zu einem Wort (gewichte)?", "vorschlagText": "KI-Vorschlag (Regel E, 20 Belege): lemma_19872 gewihte, Wortart NOM.", "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">138rb 37<\/span>hundert scot an dem ‹gewich› ↵ ‖ Blatt 138v, Spalte a<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>NUM ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>te<\/mark> des heiligtumes, beide voller ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>semil besprengt mit ŏle czu ↵<\/span><\/div>"}, {"id": "WZB_11ra_2_0", "gruppe": "B", "kopfText": "ber  ·  Blatt 11ra, Zeile 2", "frage": "Gehört ber mit dem Nachbarteil W zu einem Wort (Wber)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">10vb 33<\/span>‹W› ↵ ‖ Blatt 11r, Spalte a<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>GEN ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>ber<\/mark> lebte, noch dem vnd er geperte ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>, dreissic vnd virhundert ↵<\/span><\/div>"}, {"id": "WZB_173vb_31_0", "gruppe": "B", "kopfText": "ber  ·  Blatt 173vb, Zeile 31", "frage": "Gehört ber mit dem Nachbarteil etcetera zu einem Wort (etceteraber)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">30<\/span>wonet vnder den kindern. •‹etcetera› ↵<\/span><span class=\"z\"><span class=\"vnr\">31<\/span><mark>ber<\/mark> • ↵<\/span><span class=\"z neben\"><span class=\"vnr\">32<\/span>hin zu giengen die fursten ↵<\/span><\/div>"}, {"id": "WZB_218rb_8_0", "gruppe": "B", "kopfText": "ber  ·  Blatt 218rb, Zeile 8", "frage": "Gehört ber mit dem Nachbarteil etcetera zu einem Wort (etceteraber)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">7<\/span>als im was gepoten. •‹etcetera› ↵<\/span><span class=\"z\"><span class=\"vnr\">8<\/span><mark>ber<\/mark> •• ↵<\/span><span class=\"z neben\"><span class=\"vnr\">9<\/span>was vorslossen ↵<\/span><\/div>"}, {"id": "WZB_76vb_37_8", "gruppe": "B", "kopfText": "be  ·  Blatt 76vb, Zeile 37", "frage": "Gehört be mit dem Nachbarteil morgengaben zu einem Wort (bemorgengaben)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">36<\/span>die noch nicht ist vortrew̆et ↵<\/span><span class=\"z\"><span class=\"vnr\">37<\/span>vnd slefet bei ir, der sol sie <mark>be<\/mark> ↵ ‖ Blatt 77r, Spalte a<\/span><span class=\"z neben\"><span class=\"vnr\">77ra 1<\/span>EXO ↵<\/span><span class=\"z neben\"><span class=\"vnr\">77ra 2<\/span>‹morgengaben›| vnd im habn ↵<\/span><\/div>"}, {"id": "WZB_8vb_3_0", "gruppe": "B", "kopfText": "nen  ·  Blatt 8vb, Zeile 3", "frage": "Gehört nen mit dem Nachbarteil ei¬ zu einem Wort (einen)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">2<\/span>czu im an dem abent tragende ‹ei¬› ↵<\/span><span class=\"z\"><span class=\"vnr\">3<\/span><mark>nen<\/mark> holczweig mit grunen bletern ↵<\/span><span class=\"z neben\"><span class=\"vnr\">4<\/span>in dem mvnde. •Do von vorname ↵<\/span><\/div>"}, {"id": "WZB_57rb_2_0", "gruppe": "B", "kopfText": "nen  ·  Blatt 57rb, Zeile 2", "frage": "Gehört nen mit dem Nachbarteil abbil zu einem Wort (abbilnen)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">57ra 20<\/span>჻ hec •dicit •‹abbil› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>DUS ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>nen<\/mark> esil| vnd czoch wider gegen ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>| vnd trug die rute gotis ↵<\/span><\/div>"}, {"id": "WZB_20ra_2_0", "gruppe": "B", "kopfText": "ner  ·  Blatt 20ra, Zeile 2", "frage": "Gehört ner mit dem Nachbarteil e zu einem Wort (ener)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">19vb 24<\/span>‹e› ↵ ‖ Blatt 20r, Spalte a<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>GENE ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>ner<\/mark> stymme. •Und karte ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>wider zu seinen kinden| vnd ↵<\/span><\/div>"}, {"id": "WZB_75va_2_0", "gruppe": "B", "kopfText": "ner  ·  Blatt 75va, Zeile 2", "frage": "Gehört ner mit dem Nachbarteil W zu einem Wort (Wner)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">75rb 38<\/span>‹W› ↵ ‖ Blatt 75v, Spalte a<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>EXO ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>ner<\/mark> alen| vnd wirt im ein ewiger ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>knecht. •Ist, das yemant ↵<\/span><\/div>"}, {"id": "WZB_204rb_7_0", "gruppe": "B", "kopfText": "st  ·  Blatt 204rb, Zeile 7", "frage": "Gehört st mit dem Nachbarteil etcetera zu einem Wort (etceterast)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">6<\/span>wirt alles volk: amen. •‹etcetera› ↵<\/span><span class=\"z\"><span class=\"vnr\">7<\/span><mark>st<\/mark> aber, • ↵<\/span><span class=\"z neben\"><span class=\"vnr\">8<\/span>das du horest die stimme deines ↵<\/span><\/div>"}, {"id": "WZB_158ra_2_0", "gruppe": "B", "kopfText": "te  ·  Blatt 158ra, Zeile 2", "frage": "Gehört te mit dem Nachbarteil musch zu einem Wort (muschte)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">157vb 20<\/span>sich zu der want vnd ‹musch›- ↵ ‖ Blatt 158r, Spalte a<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>NUM ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>te<\/mark> den fus irs ouf siczenden vnd ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>her slug sie aber. •Und ein wenig ↵<\/span><\/div>"}, {"id": "WZB_226rb_2_0", "gruppe": "B", "kopfText": "te  ·  Blatt 226rb, Zeile 2", "frage": "Gehört te mit dem Nachbarteil entedir zu einem Wort (entedirte)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">226ra 18<\/span>hette gepoten. •Ire ros ‹entedir› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>IOSUE ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>te<\/mark> her vnd ire wegen vorbrante ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>her. •Und karte wider czu ↵<\/span><\/div>"}, {"id": "WZB_230rb_2_0", "gruppe": "B", "kopfText": "te  ·  Blatt 230rb, Zeile 2", "frage": "Gehört te mit dem Nachbarteil veuch zu einem Wort (veuchte)?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">230ra 21<\/span>gib mir dorczu ouch ein ‹veuch› ↵ ‖ Spalte b<\/span><span class=\"z neben\"><span class=\"vnr\">1<\/span>IOSUE ↵<\/span><span class=\"z\"><span class=\"vnr\">2<\/span><mark>te<\/mark> . •Und also gab ir die ↵<\/span><span class=\"z neben\"><span class=\"vnr\">3<\/span>veuchte oben vnd niden. •Das ↵<\/span><\/div>"}, {"id": "WZB_203rb_29_0", "gruppe": "C", "kopfText": "ber  ·  Blatt 203rb, Zeile 29", "frage": "Mit welchem Nachbarn gehört ber zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">28<\/span>hat. •etcetera ‹•› ↵<\/span><span class=\"z\"><span class=\"vnr\">29<\/span><mark>ber<\/mark> ‹•› ↵<\/span><span class=\"z neben\"><span class=\"vnr\">30<\/span>gepot vnd die ↵<\/span><\/div>"}, {"id": "WZB_219va_20_0", "gruppe": "C", "kopfText": "ber  ·  Blatt 219va, Zeile 20", "frage": "Mit welchem Nachbarn gehört ber zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">19<\/span>geoffenbart. •etcetera ‹•› ↵<\/span><span class=\"z\"><span class=\"vnr\">20<\/span><mark>ber<\/mark> ‹•› ↵<\/span><span class=\"z neben\"><span class=\"vnr\">21<\/span>vberkarten ↵<\/span><\/div>"}, {"id": "WZB_57va_11_5", "gruppe": "C", "kopfText": "be  ·  Blatt 57va, Zeile 11", "frage": "Mit welchem Nachbarn gehört be zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">10<\/span>vnd das volke geloubte| vnd ↵<\/span><span class=\"z\"><span class=\"vnr\">11<\/span>horten, das vnser ‹herre› <mark>be<\/mark> ‹suchet› ↵<\/span><span class=\"z neben\"><span class=\"vnr\">12<\/span>hette vnd hette an gesehen ire ↵<\/span><\/div>"}, {"id": "WZB_65ra_30_7", "gruppe": "C", "kopfText": "be  ·  Blatt 65ra, Zeile 30", "frage": "Mit welchem Nachbarn gehört be zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">29<\/span>an dem selben tage| wil ich ous ↵<\/span><span class=\"z\"><span class=\"vnr\">30<\/span>furen ewer her ous. •‹Und› <mark>be<\/mark> ‹huten› ↵<\/span><span class=\"z neben\"><span class=\"vnr\">31<\/span>vnd halten sult ir den tag| yn ↵<\/span><\/div>"}, {"id": "WZB_66rb_28_1", "gruppe": "C", "kopfText": "be  ·  Blatt 66rb, Zeile 28", "frage": "Mit welchem Nachbarn gehört be zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">27<\/span>knechtelin •Und denne ↵<\/span><span class=\"z\"><span class=\"vnr\">28<\/span>‹rechtlich› <mark>be<\/mark> ‹geet› her sie| vnd ↵<\/span><span class=\"z neben\"><span class=\"vnr\">29<\/span>wirt sam ein lantman der ↵<\/span><\/div>"}, {"id": "WZB_90ra_32_1", "gruppe": "C", "kopfText": "dei  ·  Blatt 90ra, Zeile 32", "frage": "Mit welchem Nachbarn gehört dei zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">31<\/span>vortilgen. •Nu alrerst leg von ↵<\/span><span class=\"z\"><span class=\"vnr\">32<\/span>‹dir› <mark>dei<\/mark> ‹czirheit›,| das ich wisse, ↵<\/span><span class=\"z neben\"><span class=\"vnr\">33<\/span>was ich dir sulle tvn. •Nu legten ↵<\/span><\/div>"}, {"id": "WZB_196va_8_0", "gruppe": "C", "kopfText": "st  ·  Blatt 196va, Zeile 8", "frage": "Mit welchem Nachbarn gehört st zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">7<\/span>fuz vmme fuz soltu nemen‹.› ↵<\/span><span class=\"z\"><span class=\"vnr\">8<\/span><mark>st<\/mark> ‹,› •• ↵<\/span><span class=\"z neben\"><span class=\"vnr\">9<\/span>das du ous czeuhest zu streiten ↵<\/span><\/div>"}, {"id": "WZB_200va_26_0", "gruppe": "C", "kopfText": "st  ·  Blatt 200va, Zeile 26", "frage": "Mit welchem Nachbarn gehört st zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">25<\/span>nicht sneiden. •etcetera ‹•› ↵<\/span><span class=\"z\"><span class=\"vnr\">26<\/span><mark>st<\/mark> ‹,› das ein •• ↵<\/span><span class=\"z neben\"><span class=\"vnr\">27<\/span>mensch nymet ein housvrow ↵<\/span><\/div>"}, {"id": "WZB_201va_17_0", "gruppe": "C", "kopfText": "st  ·  Blatt 201va, Zeile 17", "frage": "Mit welchem Nachbarn gehört st zu einem Wort?", "vorschlagText": null, "belegHtml": "<div class=\"zitat\"><span class=\"z neben\"><span class=\"vnr\">16<\/span>dink tust. •etcetera ‹•› ↵<\/span><span class=\"z\"><span class=\"vnr\">17<\/span><mark>st<\/mark> ‹,› das • ↵<\/span><span class=\"z neben\"><span class=\"vnr\">18<\/span>kein sache wirt czwischen ↵<\/span><\/div>"}]};</script>
+<script>
+(function () {
+  "use strict";
+  var DATEN = window.__PRUEFDATEN__;
+  var SCHLUESSEL = "pruefseite:" + DATEN.kennung;
+  var STAENDE = ["unbearbeitet", "entschieden", "offen"];
+
+  var zustand = { name: "", faelle: {}, gespeichert: null };
+
+  function leer(fallId) { return { antwort: null, frei: "", kommentar: "", stand: "unbearbeitet" }; }
+  function fall(id) {
+    if (!zustand.faelle[id]) { zustand.faelle[id] = leer(id); }
+    return zustand.faelle[id];
+  }
+
+  /* Speichern: der Browser ist der Ablageort, der Export der Weitergabeweg.
+     Jeder Zugriff in try/catch, weil localStorage im privaten Fenster wirft. */
+  function laden() {
+    try {
+      var roh = window.localStorage.getItem(SCHLUESSEL);
+      if (!roh) { return; }
+      var d = JSON.parse(roh);
+      if (d && typeof d === "object") {
+        zustand.name = typeof d.name === "string" ? d.name : "";
+        zustand.faelle = (d.faelle && typeof d.faelle === "object") ? d.faelle : {};
+        zustand.gespeichert = d.gespeichert || null;
+      }
+    } catch (e) { /* kein Speicher: die Seite funktioniert trotzdem */ }
+  }
+  var speicherTimer = null;
+  function speichern() {
+    zustand.gespeichert = new Date().toISOString();
+    try {
+      window.localStorage.setItem(SCHLUESSEL, JSON.stringify({
+        name: zustand.name, faelle: zustand.faelle, gespeichert: zustand.gespeichert
+      }));
+      flagge("ok");
+    } catch (e) { flagge("fehlt"); }
+  }
+  function speichernGleich() {
+    if (speicherTimer) { window.clearTimeout(speicherTimer); }
+    speicherTimer = window.setTimeout(speichern, 350);
+  }
+  /* Drei Zustaende, nicht zwei. "noch nichts gespeichert" ist der normale
+     Anfang und darf nicht aussehen wie "der Browser speichert nicht": die
+     zweite Meldung ist eine Warnung und wuerde beim ersten Oeffnen jedem
+     Nutzer erscheinen, der noch nichts getan hat. */
+  function flagge(stand) {
+    var el = document.getElementById("saveflag");
+    if (!el) { return; }
+    el.className = "saveflag" + (stand === "ok" ? " on" : "");
+    el.querySelector("span").textContent =
+        stand === "ok"    ? "im Browser gespeichert " + uhrzeit(zustand.gespeichert)
+      : stand === "fehlt" ? "Browser speichert nicht, bitte exportieren"
+      :                     "noch nichts eingetragen";
+  }
+  /* Kann der Browser ueberhaupt speichern? Unter file:// gibt es Chrome-
+     Einstellungen, in denen das fehlschlaegt, und dann muss die Seite es
+     sagen, statt es beim ersten Klick zu merken. */
+  function speicherProbe() {
+    try {
+      window.localStorage.setItem(SCHLUESSEL + ":probe", "1");
+      window.localStorage.removeItem(SCHLUESSEL + ":probe");
+      return true;
+    } catch (e) { return false; }
+  }
+  function uhrzeit(iso) {
+    if (!iso) { return ""; }
+    var d = new Date(iso);
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+
+  function zaehle() {
+    var n = { unbearbeitet: 0, entschieden: 0, offen: 0 };
+    DATEN.faelle.forEach(function (f) {
+      var s = (zustand.faelle[f.id] && zustand.faelle[f.id].stand) || "unbearbeitet";
+      if (STAENDE.indexOf(s) < 0) { s = "unbearbeitet"; }
+      n[s] += 1;
+    });
+    return n;
+  }
+  function fortschritt() {
+    var n = zaehle(), g = DATEN.faelle.length;
+    var t = document.getElementById("fortschritt-text");
+    document.getElementById("seg-done").style.width = (100 * n.entschieden / g) + "%";
+    document.getElementById("seg-open").style.width = (100 * n.offen / g) + "%";
+    t.textContent = n.entschieden + " entschieden, " + n.offen + " geprüft und offen, "
+                  + n.unbearbeitet + " unbearbeitet, von " + g;
+  }
+
+  var filter = "alle";
+  function anwenden() {
+    var sichtbar = 0;
+    DATEN.faelle.forEach(function (f) {
+      var el = document.getElementById("fall-" + f.id);
+      if (!el) { return; }
+      var s = (zustand.faelle[f.id] && zustand.faelle[f.id].stand) || "unbearbeitet";
+      var zeig = (filter === "alle") || (filter === s);
+      el.hidden = !zeig;
+      if (zeig) { sichtbar += 1; }
+    });
+    document.querySelectorAll("section.gruppe").forEach(function (sec) {
+      var offen = sec.querySelectorAll(".fall:not([hidden])").length;
+      sec.hidden = offen === 0;
+    });
+    document.getElementById("nichts").hidden = sichtbar !== 0;
+  }
+
+  function markiere(id) {
+    var z = fall(id);
+    var el = document.getElementById("fall-" + id);
+    if (!el) { return; }
+    el.setAttribute("data-status", z.stand);
+    var m = el.querySelector(".statusmark");
+    m.className = "statusmark " + (z.stand === "entschieden" ? "st-ent" : z.stand === "offen" ? "st-off" : "st-neu");
+    m.textContent = z.stand === "entschieden" ? "entschieden"
+                  : z.stand === "offen" ? "geprüft, bleibt offen" : "unbearbeitet";
+    el.querySelectorAll(".stand-wahl button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-stand") === z.stand));
+    });
+    el.querySelectorAll(".opt").forEach(function (o) {
+      var inp = o.querySelector("input");
+      o.classList.toggle("gewaehlt", inp.checked);
+    });
+  }
+
+  function verdrahte(f) {
+    var el = document.getElementById("fall-" + f.id);
+    if (!el) { return; }
+    var z = fall(f.id);
+
+    el.querySelectorAll('input[type="radio"]').forEach(function (inp) {
+      if (z.antwort !== null && inp.value === z.antwort) { inp.checked = true; }
+      inp.addEventListener("change", function () {
+        z.antwort = inp.value;
+        /* Die Antwort setzt den Stand auf "entschieden", wenn er noch
+           unbearbeitet war. Einen bereits gesetzten Stand ueberschreibt sie
+           nicht: wer "geprueft, bleibt offen" gewaehlt und dazu eine Tendenz
+           angekreuzt hat, meint beides. */
+        if (z.stand === "unbearbeitet") { z.stand = "entschieden"; }
+        markiere(f.id); fortschritt(); anwenden(); speichernGleich();
+      });
+    });
+
+    var frei = el.querySelector(".freitext input");
+    if (frei) {
+      frei.value = z.frei || "";
+      frei.addEventListener("input", function () { z.frei = frei.value; speichernGleich(); });
+    }
+
+    var komm = el.querySelector("textarea.komm");
+    komm.value = z.kommentar || "";
+    komm.addEventListener("input", function () { z.kommentar = komm.value; speichernGleich(); });
+
+    el.querySelectorAll(".stand-wahl button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        z.stand = b.getAttribute("data-stand");
+        markiere(f.id); fortschritt(); anwenden(); speichernGleich();
+      });
+    });
+
+    markiere(f.id);
+  }
+
+  /* Weitergeben. Der Export traegt Name, Antworten, Kommentare und Staende,
+     dazu die Kennung der Seite: ein Import in eine andere Seite waere ein
+     stiller Datenverlust und wird abgelehnt. */
+  function exportDaten() {
+    return {
+      format: "mhdbdb-pruefseite",
+      formatVersion: DATEN.formatVersion,
+      kennung: DATEN.kennung,
+      vorgang: DATEN.vorgang,
+      datenstand: DATEN.datenstand,
+      bearbeiterin: zustand.name,
+      exportiert: new Date().toISOString(),
+      antworten: DATEN.faelle.map(function (f) {
+        var z = zustand.faelle[f.id] || leer(f.id);
+        return {
+          id: f.id, gruppe: f.gruppe, kopf: f.kopfText, frage: f.frage,
+          vorschlag: f.vorschlagText || null,
+          stand: z.stand, antwort: z.antwort, freieAntwort: z.frei || "", kommentar: z.kommentar || ""
+        };
+      })
+    };
+  }
+  function hole(name, typ, text) {
+    var b = new Blob([text], { type: typ + ";charset=utf-8" });
+    var u = URL.createObjectURL(b);
+    var a = document.createElement("a");
+    a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+  }
+  function dateiname(endung) {
+    var n = (zustand.name || "ohne-namen").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return DATEN.kennung + "_" + (n || "ohne-namen") + "." + endung;
+  }
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function bericht() {
+    var d = exportDaten(), n = zaehle();
+    var zeilen = d.antworten.map(function (a) {
+      var f = DATEN.faelle.filter(function (x) { return x.id === a.id; })[0] || {};
+      return "<article><h3>" + esc(a.kopf) + " <em>" + esc(a.stand) + "</em></h3>"
+        + "<p class='q'>" + esc(a.frage) + "</p>"
+        + (f.belegHtml ? "<div class='b'>" + f.belegHtml + "</div>" : "")
+        + "<p><b>Maschinenvorschlag:</b> " + esc(a.vorschlag || "keiner") + "</p>"
+        + "<p><b>Antwort:</b> " + esc(a.antwort || "keine")
+        + (a.freieAntwort ? " <i>(" + esc(a.freieAntwort) + ")</i>" : "") + "</p>"
+        + "<p><b>Kommentar:</b> " + (a.kommentar ? esc(a.kommentar) : "<i>keiner</i>") + "</p></article>";
+    }).join("\n");
+    return "<!DOCTYPE html>\n<html lang=\"de\"><head><meta charset=\"utf-8\">"
+      + "<title>Ergebnisbericht " + esc(DATEN.titel) + "</title><style>"
+      + "body{font-family:ui-sans-serif,system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1.5rem;color:#1f2937;line-height:1.55}"
+      + "h1{font-size:1.6rem}article{border:1px solid #e2e8f0;border-radius:14px;padding:1rem 1.2rem;margin:0 0 1rem}"
+      + "h3{margin:0 0 .3rem;font-size:1.05rem}h3 em{font-weight:500;font-style:normal;color:#64748b;font-size:.85rem}"
+      + ".q{font-weight:600;margin:.2rem 0 .6rem}.b{font-family:Georgia,serif;background:#f8fafc;border-radius:10px;padding:.6rem .8rem;margin:0 0 .7rem;font-size:.95rem}"
+      + ".b mark{background:#fbbf24;color:#78350f}p{margin:.3rem 0}"
+      + "</style></head><body><h1>Ergebnisbericht: " + esc(DATEN.titel) + "</h1>"
+      + "<p>Vorgang " + esc(DATEN.vorgang) + ". Bearbeiterin oder Bearbeiter: <b>"
+      + esc(d.bearbeiterin || "nicht angegeben") + "</b>. Erzeugt am "
+      + esc(new Date().toLocaleString("de-AT")) + ".</p>"
+      + "<p>" + n.entschieden + " entschieden, " + n.offen + " geprüft und offen, "
+      + n.unbearbeitet + " unbearbeitet, von " + DATEN.faelle.length + ".</p>"
+      + "<p>Datenstand: " + esc(DATEN.datenstand.map(function (p) { return p[0] + ": " + p[1]; }).join(" &middot; ")) + "</p>"
+      + zeilen + "</body></html>";
+  }
+
+  function importieren(datei) {
+    var leser = new FileReader();
+    leser.onload = function () {
+      var d;
+      try { d = JSON.parse(String(leser.result)); }
+      catch (e) { window.alert("Die Datei ist kein gültiges JSON."); return; }
+      if (!d || d.format !== "mhdbdb-pruefseite") {
+        window.alert("Das ist kein Export einer Prüfseite."); return;
+      }
+      if (d.kennung !== DATEN.kennung) {
+        window.alert("Dieser Export gehört zu einer anderen Prüfseite (" + d.kennung
+          + "). Er wird nicht eingelesen, damit nichts still verlorengeht.");
+        return;
+      }
+      var neu = {};
+      (d.antworten || []).forEach(function (a) {
+        if (!a || !a.id) { return; }
+        neu[a.id] = {
+          antwort: a.antwort || null, frei: a.freieAntwort || "",
+          kommentar: a.kommentar || "",
+          stand: STAENDE.indexOf(a.stand) >= 0 ? a.stand : "unbearbeitet"
+        };
+      });
+      /* Gezaehlt wird, was BEARBEITET ist, auf beiden Seiten. Die Zahl der
+         Eintraege sagt nichts: der Export schreibt jeden Fall der Seite, auch
+         den unberuehrten, also waeren es immer alle 45, und eine Meldung, die
+         immer dasselbe sagt, ist keine. Und was hier stand, wird ersetzt: das
+         gehoert in die Meldung, sonst merkt niemand, dass eine halbe Stunde
+         Arbeit weg ist. */
+      function bearbeitet(z) {
+        return !!(z && (z.antwort || z.kommentar || z.frei
+                        || (z.stand && z.stand !== "unbearbeitet")));
+      }
+      var ausDatei = 0;
+      Object.keys(neu).forEach(function (k) { if (bearbeitet(neu[k])) { ausDatei += 1; } });
+      var vorher = 0;
+      Object.keys(zustand.faelle).forEach(function (k) {
+        if (bearbeitet(zustand.faelle[k])) { vorher += 1; }
+      });
+      zustand.faelle = neu;
+      zustand.name = d.bearbeiterin || zustand.name;
+      document.getElementById("name").value = zustand.name;
+      DATEN.faelle.forEach(function (f) {
+        var el = document.getElementById("fall-" + f.id);
+        if (!el) { return; }
+        var z = fall(f.id);
+        el.querySelectorAll('input[type="radio"]').forEach(function (i) { i.checked = (i.value === z.antwort); });
+        var fr = el.querySelector(".freitext input"); if (fr) { fr.value = z.frei || ""; }
+        el.querySelector("textarea.komm").value = z.kommentar || "";
+        markiere(f.id);
+      });
+      fortschritt(); anwenden(); speichern();
+      window.alert("Eingelesen: " + ausDatei
+        + (ausDatei === 1 ? " bearbeiteter Fall" : " bearbeitete Fälle") + " aus der Datei."
+        + (vorher > 0
+            ? "\n\nDamit ist ersetzt, was vorher in diesem Browser stand ("
+              + vorher + (vorher === 1 ? " bearbeiteter Fall" : " bearbeitete Fälle") + ")."
+            : ""));
+    };
+    leser.readAsText(datei, "utf-8");
+  }
+
+  function thema(wert) {
+    document.documentElement.setAttribute("data-theme", wert);
+    try { window.localStorage.setItem(SCHLUESSEL + ":thema", wert); } catch (e) { /* egal */ }
+    document.getElementById("thema").setAttribute("aria-pressed", String(wert === "dark"));
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    laden();
+    var t = "light";
+    try { t = window.localStorage.getItem(SCHLUESSEL + ":thema") || "light"; } catch (e) { /* egal */ }
+    thema(t === "dark" ? "dark" : "light");
+
+    var nameFeld = document.getElementById("name");
+    nameFeld.value = zustand.name;
+    nameFeld.addEventListener("input", function () { zustand.name = nameFeld.value; speichernGleich(); });
+
+    DATEN.faelle.forEach(verdrahte);
+    fortschritt();
+    flagge(!speicherProbe() ? "fehlt" : (zustand.gespeichert ? "ok" : "leer"));
+
+    document.querySelectorAll(".chip[data-filter]").forEach(function (c) {
+      c.addEventListener("click", function () {
+        filter = c.getAttribute("data-filter");
+        document.querySelectorAll(".chip[data-filter]").forEach(function (o) {
+          o.setAttribute("aria-pressed", String(o === c));
+        });
+        anwenden();
+      });
+    });
+    anwenden();
+
+    document.getElementById("export-json").addEventListener("click", function () {
+      hole(dateiname("json"), "application/json", JSON.stringify(exportDaten(), null, 2));
+    });
+    document.getElementById("export-html").addEventListener("click", function () {
+      hole(dateiname("bericht.html"), "text/html", bericht());
+    });
+    document.getElementById("import").addEventListener("change", function (e) {
+      if (e.target.files && e.target.files[0]) { importieren(e.target.files[0]); }
+      e.target.value = "";
+    });
+    document.getElementById("thema").addEventListener("click", function () {
+      thema(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  });
+})();
+</script>
+</body>
+</html>

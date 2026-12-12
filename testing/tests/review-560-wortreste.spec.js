@@ -1,0 +1,97 @@
+import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+
+// Prüfseite #560 für die Wortreste am Lemma abc (ingest/wzb/560-wortreste/pruefseite-560-wortreste.html):
+// eine Karte je Token, die Fallzahl kommt aus faelle.csv neben der Seite, nicht aus einer Zahl im Test.
+const ordner = resolve(import.meta.dirname, '../../ingest/wzb/560-wortreste');
+const url = pathToFileURL(resolve(ordner, 'pruefseite-560-wortreste.html')).href;
+
+async function csvFaelle() {
+  const roh = (await readFile(resolve(ordner, 'faelle.csv'), 'utf8')).replace(/^﻿/, '');
+  const zeilen = roh.split('\n').filter(z => z.length > 0);
+  const kopf = zeilen[0].split(';');
+  // id, form und gruppe stehen vorn und tragen kein Semikolon
+  expect(kopf.slice(0, 3)).toEqual(['id', 'form', 'gruppe']);
+  return zeilen.slice(1).map(z => { const [id, form, gruppe] = z.split(';'); return { id, form, gruppe }; });
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(url);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+});
+
+async function exported(page) {
+  const wait = page.waitForEvent('download');
+  await page.locator('#export-json').click();
+  const d = await wait;
+  return JSON.parse(await readFile(await d.path(), 'utf8'));
+}
+
+test('Fallzahl und Gruppen stimmen mit faelle.csv, alle unbearbeitet, kein Rückwärtsstrich', async ({ page }) => {
+  const faelle = await csvFaelle();
+  expect(faelle.length).toBeGreaterThan(0);
+  await expect(page.locator('article.fall')).toHaveCount(faelle.length);
+  const start = await exported(page);
+  expect(start.format).toBe('mhdbdb-pruefseite');
+  expect(start.kennung).toBe('mhdbdb-560-wzb-wortreste');
+  expect(start.antworten.map(a => a.id).sort()).toEqual(faelle.map(f => f.id).sort());
+  expect(start.antworten.every(a => a.stand === 'unbearbeitet' && !a.antwort)).toBe(true);
+  // ein KI-Vorschlag steht genau an den Karten der Gruppe A, und er ist keine Antwort
+  const mitVorschlag = start.antworten.filter(a => a.vorschlag).map(a => a.id).sort();
+  expect(mitVorschlag).toEqual(faelle.filter(f => f.gruppe === 'A').map(f => f.id).sort());
+  expect(start.antworten.filter(a => a.vorschlag).every(a => a.vorschlag.startsWith('KI-Vorschlag (Regel E, '))).toBe(true);
+  // jede Karte zeigt einen Beleg mit sichtbarem Zeilenwechsel
+  await expect(page.locator('article.fall .beleg')).toHaveCount(faelle.length);
+  expect((await page.locator('article.fall .zitat').allInnerTexts()).every(t => t.includes('↵'))).toBe(true);
+  // die Seite trägt je Form so viele Karten wie die CSV
+  for (const form of new Set(faelle.map(f => f.form))) {
+    const soll = faelle.filter(f => f.form === form).length;
+    const ist = await page.locator('article.fall .fall-kopf h3 .form', { hasText: new RegExp('^' + form + '\\s') }).count();
+    expect(ist, 'Karten für ' + form).toBe(soll);
+  }
+  expect(await page.locator('body').innerText()).not.toContain('`');
+});
+
+test('Antwort, Kommentar und Stand überleben Neuladen; Export und Import laufen rund', async ({ page }) => {
+  await page.locator('#name').fill('Testperson');
+  const karte = page.locator('article.fall').first();
+  await karte.locator('input[type=radio]').nth(2).check();
+  await karte.locator('textarea.komm').fill('Kommentar mit äöü');
+  await karte.locator('.stand-wahl button[data-stand="offen"]').click();
+  const gespeichert = await exported(page);
+  const a0 = gespeichert.antworten[0];
+  expect(a0.stand).toBe('offen');
+  expect(a0.antwort).toBeTruthy();
+  expect(a0.kommentar).toBe('Kommentar mit äöü');
+  expect(gespeichert.bearbeiterin).toBe('Testperson');
+
+  // Speichern ist entprellt (350 ms): erst neu laden, wenn der Browser es hat
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage)
+    .some(k => (localStorage.getItem(k) || '').includes('Kommentar mit')))).toBe(true);
+  await page.reload();
+  expect((await exported(page)).antworten).toEqual(gespeichert.antworten);
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  page.on('dialog', d => d.accept());
+  await page.locator('#import').setInputFiles({
+    name: 'export.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(gespeichert)),
+  });
+  const zurueck = await exported(page);
+  expect(zurueck.antworten[0]).toMatchObject({ stand: 'offen', kommentar: 'Kommentar mit äöü', antwort: a0.antwort });
+});
+
+test('Import einer fremden Prüfseite wird abgelehnt', async ({ page }) => {
+  let meldung = '';
+  page.on('dialog', async d => { meldung = d.message(); await d.accept(); });
+  await page.locator('#import').setInputFiles({
+    name: 'fremd.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ format: 'mhdbdb-pruefseite', kennung: 'anderes', antworten: [] })),
+  });
+  await expect.poll(() => meldung).toContain('anderen Prüfseite');
+  expect((await exported(page)).antworten.every(a => a.stand === 'unbearbeitet')).toBe(true);
+});
