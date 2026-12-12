@@ -60,7 +60,9 @@ test('Keine Antwortoption nennt als Partner ein Token ohne Buchstaben', async ({
     els => els.map(e => e.value));
   const verbinden = werte.filter(w => w.startsWith('Verbinden'));
   expect(verbinden.length).toBeGreaterThan(0);
-  for (const w of verbinden) {
+  // einzige Verbinden-Option ohne Partner: die Gruppe A bietet ein anderes Lemma für denselben Nachbarn an
+  const OHNE_PARTNER = 'Verbinden, aber anderes Lemma (in die freie Antwort)';
+  for (const w of verbinden.filter(w => w !== OHNE_PARTNER)) {
     // Form "Verbinden mit dem Token davor (x), ..." oder "... nächsten Wort danach (x, hinter y), ...":
     // der Partner steht als erstes in der Klammer, vor einem Komma
     const m = w.match(/\(([^,)]*)/);
@@ -68,9 +70,22 @@ test('Keine Antwortoption nennt als Partner ein Token ohne Buchstaben', async ({
     // Form "Verbinden mit x zu y, ...": der Partner steht zwischen "mit" und "zu"
     const z = w.match(/^Verbinden mit (.+?) zu /);
     if (z) expect(z[1], 'Partner in: ' + w).toMatch(/\p{L}/u);
-    // jede Verbinden-Option nennt überhaupt einen Partner
+    // jede andere Verbinden-Option nennt einen Partner in einer dieser beiden Formen
     expect(m || z, 'kein Partner erkennbar in: ' + w).toBeTruthy();
   }
+  // Option und Hinweiszeile der Karte nennen dasselbe Wort ("Wort davor: x," im Hinweis)
+  let geprueft = 0;
+  for (const karte of await page.locator('article.fall').all()) {
+    const hinweis = await karte.locator('.beleg-mehr').innerText();
+    const optionen = await karte.locator('input[type=radio]').evaluateAll(els => els.map(e => e.value));
+    for (const o of optionen) {
+      const p = o.match(/^Verbinden mit dem (?:Token|nächsten Wort) (davor|danach) \(([^,)]+)/);
+      if (!p) continue;
+      geprueft += 1;
+      expect(hinweis, 'Hinweis nennt nicht das Wort der Option: ' + o).toContain('Wort ' + p[1] + ': ' + p[2] + ',');
+    }
+  }
+  expect(geprueft).toBeGreaterThan(0);
   // Was die Karte in Winkelklammern als Nachbarteil markiert, trägt einen Buchstaben
   const zitate = await page.locator('article.fall .zitat').allInnerTexts();
   const markiert = zitate.flatMap(t => [...t.matchAll(/‹([^›]*)›/g)].map(x => x[1]));

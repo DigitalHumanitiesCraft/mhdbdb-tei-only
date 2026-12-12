@@ -25,8 +25,9 @@ Der Nachbarteil ergibt sich aus der Lage zum Zeilenumbruch:
   nicht eindeutig   alles andere (Rest mitten in der Zeile, Satzzeichen als
            Nachbar, Zeilenanfang und Zeilenende zugleich). Es wird nichts
            vorgeschlagen. Die Karte bietet je Seite als Partner das naechste
-           Wortteil in den gezeigten Zeilen an, nie ein Satzzeichen; steht eines
-           dazwischen, sagt die Option und der Hinweis es.
+           Wortteil in den gezeigten Zeilen an, nie ein Satzzeichen; stehen
+           Satzzeichen dazwischen (eines oder mehrere), nennen Option und
+           Hinweis sie.
 
 Regel E: Steht die verbundene Form sonst als eigenes Token in der WZB und
 tragen alle diese Belege dasselbe Lemma mit derselben Wortart, wird es als
@@ -395,7 +396,9 @@ def bau_fall(tokens, zeilen, i, formen, orth, fall_ids):
             hinweis.append('Wort %s: %s, %s. Heutige Annotation: %s.'
                            % (name, mono(x['text']), mono(x['id']), e(annotation_text(x, orth))))
             if zwischen:
-                hinweis.append('Zwischen Rest und diesem Wort steht ein Satzzeichen (%s).' % mono(' '.join(zwischen)))
+                hinweis.append('Zwischen Rest und diesem Wort %s (%s).'
+                               % ('steht ein Satzzeichen' if len(zwischen) == 1 else 'stehen %d Satzzeichen' % len(zwischen),
+                                  mono(' '.join(zwischen))))
     if gruppe == 'B':
         hinweis.append('Warum kein Vorschlag: %s' % e(grund))
     if gruppe == 'C':
@@ -516,7 +519,7 @@ def main():
             'Mit <b>Import</b> lesen Sie einen früheren Export wieder ein.',
             '<b>Eine Karte gilt für ein Token.</b> Unter jeder Karte steht der Vers mit der Zeile davor und danach. Das Token '
             'selbst ist hervorgehoben, der vermutliche Nachbarteil steht in Winkelklammern (in Gruppe C die beiden Wörter, '
-            'zwischen denen die Antwort wählt, ein Satzzeichen dazwischen wird übersprungen), jeder Zeilenwechsel ist mit '
+            'zwischen denen die Antwort wählt, Satzzeichen dazwischen werden übersprungen), jeder Zeilenwechsel ist mit '
             '↵ gesetzt. Ihre Entscheidung zur Gruppe, <i>Tokenkorrektur: mit dem Nachbarteil verbinden</i>, ist der '
             'Ausgangspunkt. Gefragt ist nur, ob es in diesem Fall stimmt und welches Lemma das verbundene Wort bekommt.',
             'Jeder Fall hat drei Stände: <b>unbearbeitet</b>, <b>entschieden</b> und <b>geprüft, bleibt offen</b>. '
