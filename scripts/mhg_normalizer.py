@@ -100,7 +100,7 @@ def normalize_mhg(text):
     normalized = normalized.replace('n\u0306', 'n')
 
     # Uebergeschriebenes e (U+0364) nach a/o/u ist das Umlautzeichen der
-    # fruehneuhochdeutschen Drucke (#780, Weingruesse #147): a+U+0364 = ae,
+    # Weingruesse-Drucke und -Handschriften (#780, #147): a+U+0364 = ae,
     # o+U+0364 = oe, u+U+0364 = ue, wie ae/oe/ue (Umlaute) und die Breve-Umlaute oben.
     # Es gibt keine praekomponierte Form, Schritt 0 laesst die Folge stehen,
     # darum greift die Regel auf der Folge selbst. Im Bestand steht U+0364

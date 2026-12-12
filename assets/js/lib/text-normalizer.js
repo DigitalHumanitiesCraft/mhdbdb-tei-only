@@ -73,7 +73,7 @@ export class TextNormalizer {
             .replace(/w\u0306/g, 'w')
             .replace(/n\u0306/g, 'n')
             // Übergeschriebenes e (U+0364) nach a/o/u ist das Umlautzeichen
-            // der frühneuhochdeutschen Drucke (#780, Weingrüße #147): a/o/u
+            // der Weingrüße-Drucke und -Handschriften (#780, #147): a/o/u
             // + U+0364 = ae/oe/ue, wie ä/ö/ü und die Breve-Umlaute oben. Es
             // gibt keine präkomponierte Form, NFC lässt die Folge stehen,
             // darum greift die Regel auf der Folge selbst. U+0366 (übergeschr.
