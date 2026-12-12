@@ -158,7 +158,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
     <orgName ref="contributors.xml#mhdbdb-team">...</orgName>
   </respStmt>
   <respStmt>
-    <resp>Haupt-Editor dieser Ausgabe</resp>
+    <resp>Hauptbearbeitung</resp>
     <name role="lead-editor" ref="contributors.xml#contrib_004">Vlastimil Brom</name>
   </respStmt>
 </titleStmt>
@@ -167,6 +167,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
 **Rules:**
 - `<orgName>`/`<persName>`/`<name>` ALWAYS carry the attribution information through `@ref`, never through inline text alone. The visible text is frozen, the canonical source is `contributors.xml`.
 - `@ref` on `<orgName>` is meant for organization records in `contributors.xml` (MHDBDB team, Digital Humanities Craft). For the homepage of an organization, `contributors.xml` uses the TEI-P5-idiomatic pattern `<org><idno type="URL">https://...</idno></org>` instead of `@ref`.
+- The `<resp>` of the lead-editor `<respStmt>` reads `Hauptbearbeitung` in all five headers that carry one (JT, PUC, TKA, TKR, VTC). It means the preparation of the digital text, whether it was made from a manuscript, a facsimile or a printed edition. The editor of the printed source is recorded separately, as `<editor>` in the edition record of the `sourceDesc` (#237).
 - `<persName role>` inside the `<authority>` block may only carry the fixed roles from the authority schema: `"founder" | "coordinator" | "lead-editor" | "editor"`.
 - 50+ further editors who worked on the existing texts are listed only in `contributors.xml`, NOT inline in the respective corpus header, to keep the header lean.
 
@@ -1039,7 +1040,7 @@ These building blocks were set by the migration script `scripts/_archived/migrat
 
    ```xml
    <respStmt>
-     <resp>Haupt-Editor dieser Ausgabe</resp>
+     <resp>Hauptbearbeitung</resp>
      <name role="lead-editor" ref="contributors.xml#contrib_NNN">Vorname Nachname</name>
    </respStmt>
    ```
