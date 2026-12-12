@@ -277,7 +277,8 @@ ohne Anfrage erreichbar. Konto **office@dhcraft.org**, Ordner `Projekte/mhdbdb/e
 2026-09-22, die APK-Zeile 2026-11-19, die Weingrüße-Zeile 2026-11-26, die Dump-Zeile 2026-12-12. Die ersten beiden stammen
 nicht aus dem Archiv, der dritte ist eine Kopie daraus. Der vierte ist eine Kopie von
 `sources/weingruesse/` aus dem Main Worktree auf Christians Rechner. PDF und Zip hat Silvan Wagner
-am 23.10.2026 geschickt, `docling/` ist deren Umwandlung (`sources/README.md`).
+am 23.10.2026 geschickt, `docling/` ist deren Umwandlung (`sources/README.md`). Der fünfte sind
+zwei Dateien der MHDBDB old, im Drive aus einem geteilten Ordner kopiert.
 
 | Bestand | Umfang | Lizenz | gebraucht von |
 |---|---|---|---|
