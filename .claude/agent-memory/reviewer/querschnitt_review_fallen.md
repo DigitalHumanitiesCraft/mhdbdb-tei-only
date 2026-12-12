@@ -34,6 +34,7 @@ metadata:
 - **Textvorschlag eines Menschen „wörtlich übernehmen":** Wortlaut UND Absatzfolge prüfen (Kommentar per `gh api repos/<o>/<r>/issues/comments/<id> --jq .body`, an Leerzeilen splitten, Whitespace normalisieren, `find()`-Reihenfolge im Seitentext). `meta description`/`og:description` behalten oft den alten Wortlaut.
 - **Lizenz- oder Freigabesatz mit Belegzeile „zitiert X wörtlich"**: Thread per `--json comments` ziehen und nach `freigeg|Nachnutz|Lizenz` über ALLE Kommentare suchen (Python mit `PYTHONIOENCODING=utf-8`). Am 19.11.2026 (#262) stand im genannten Kommentar kein Zitat mehr: KZW hatte es am Vorabend selbst herausgelöscht. Fehlt ein Zitat, die Edit-History lesen (`gh api graphql`, `userContentEdits { editedAt editor { login } diff }` auf die `node_id` des Kommentars): ein vom Menschen entferntes Zitat ist kein Beleg mehr und wird nicht zurückgeholt.
 - **Ball-Rückgabe:** jede Bedingungsverzweigung im Plan gegen den Thread halten (hat KZW X schon bestätigt?). Eine ihr zur Wahl gestellte Option ist nach einer Gegenfrage nicht gewählt.
+- **Rundenzählung im Commit/PR-Body:** Runde 1 ist voll, Runde 2 die ERSTE schmale. „Nach der zweiten schmalen Runde ohne weitere Runde gepusht" nach Runde 2 ist falsch (PR #785, 12.12.2026): schmale Runden im Body zählen, `grep -n -i schmal` über `git log --format=%B <basis>..<ziel>`.
 - „Seit <Entscheidungsdatum> ist X" in einem Fix-PR datiert den Zustand auf die Entscheidung, nicht auf den Merge: gegen `git show origin/main:<datei>` halten.
 
 **Prüfmaterial für KZW**
