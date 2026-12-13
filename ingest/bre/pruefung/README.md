@@ -87,7 +87,7 @@ Nr 15 und 16 (`denest`) und nr 70 und 71 (`reucht`) waren am 27.11.2026 noch off
 - Wörter, für die das Lexikon gar kein Lemma kennt. Sie stehen nach Häufigkeit sortiert in `../phase1/lemma-unmatched.tsv` und sind eine Liste für das Lexikonteam, keine Prüfaufgabe.
 - Entscheidungen, bei denen das Modell keine der Möglichkeiten für richtig hielt (`abstain`). Diese Wörter haben die Angabe nicht bekommen, sie stehen in den Tabellen unter `../phase1/` bis `../phase3/`.
 - Formen mit mehreren Möglichkeiten, die nur einmal vorkommen (Hapaxe): sie wurden bewusst nicht entschieden und haben die Angabe nicht.
-- Wortarten, die das Lexikon für ein Lemma nicht vorsieht. Häufigster Fall: „zu“ als Gradwort („zu vil“) oder Verbteil („zu lauffen“) wäre ein Adverb, das Lemma *zuo* kennt aber nur Konjunktion und Präposition. Solche Wörter haben keine Wortart bekommen.
+- Wortarten, die das Lexikon für ein Lemma nicht vorsieht. Häufigster Fall: „zu“ als Gradwort („zu vil“) oder Verbteil („zu lauffen“) wäre ein Adverb, das Lemma *zuo* kannte aber nur Konjunktion und Präposition. Solche Wörter haben keine Wortart bekommen. Nachtrag 13.12.2026 (#789): *zuo* führt jetzt auch `ADV`, 120 der 150 Wörter haben es bekommen, 30 unsichere stehen ohne Wortart als Liste in #789.
 
 Die Paralleltexte der anderen Zeugen stehen auf den Einzeltextseiten des [Brevitas-Wikis](https://wiki.brevitas.org/wiki/Dokumentation_Edition_Weingr%C3%BC%C3%9Fe). Die Druckfassung wurde für die maschinellen Entscheidungen nicht verwendet.
 
