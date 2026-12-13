@@ -19,12 +19,14 @@ Zwei Dateien, zwei Zustaendigkeiten:
 
 Die Seite zeigt nur, was unter "freigegeben" steht. Ein Issue ohne Eintrag
 erscheint nicht und wird im Build-Log als "nicht freigegeben: #N" genannt.
-Die Schlusszeile gibt zwei Zahlen: "freigegeben" (Freigabeliste und offene
-Issues) und "sichtbar" (davon ohne wait:extern).
-Ausgeschlossen bleibt jedes Issue mit dem Label `wait:extern`, auch wenn es
-freigegeben ist. Texte mit offener Rechtefrage nennt die Seite erst nach der
-Freigabe (KZW, #537, 08.10.2026). Der Grund ist nur fuer die Pflege, die Seite
-zeigt ihn nicht.
+Die Schlusszeile nennt, wie viele offene ingest-Issues freigegeben und damit
+sichtbar sind. Texte mit offener Rechtefrage nennt die Seite erst nach der
+Freigabe (KZW, #537, 08.10.2026): Bis dahin stehen sie unter
+"nicht_freigegeben", mit Grund nur fuer die Pflege, die Seite zeigt ihn nicht.
+Die Freigabe entscheidet allein, auch ueber das Label `wait:extern`: Bis
+13.12.2026 blieb ein freigegebenes Issue mit diesem Label unsichtbar, seither
+erscheint es (chsteiner, 13.12.2026, fuer die Greisenklage #651, die Marco
+Heiles zur Nennung freigegeben hat und die trotzdem auf ihn wartet).
 
 Ein Ausfall der GitHub-API (Netz, HTTP, Zeitlimit) bricht nichts: das Skript
 meldet es, behaelt den alten Stand und endet mit Exit 0. Ein unerwartetes
@@ -61,7 +63,6 @@ MARKE_AUS = "<!-- DEMNAECHST:END -->"
 
 REPO = "DigitalHumanitiesCraft/mhdbdb-tei-only"
 LABEL = "ingest"
-AUSSCHLUSS_LABEL = "wait:extern"
 ZEITLIMIT = 30
 QUARTAL = re.compile(r"^(\d{4})-Q([1-4])(?:/(\d{4})-Q([1-4]))?$")
 
@@ -182,10 +183,6 @@ def zeilen(stand, zeitplan, melden=True):
     rang = {n: k for k, n in enumerate(frei)}
     for i in stand.get("issues", []):
         n = str(i["nummer"])
-        if AUSSCHLUSS_LABEL in i["labels"] and n in frei:
-            if melden:
-                print(f"::warning::#{n} trägt {AUSSCHLUSS_LABEL} und ist freigegeben: wird nicht gezeigt, Eintrag prüfen")
-            continue
         if n not in frei:
             if melden:
                 print(f"nicht freigegeben: #{n}")
@@ -199,11 +196,9 @@ def zeilen(stand, zeitplan, melden=True):
 
 
 def zaehlzeile(stand, zeitplan, offene):
-    """Zwei Zahlen: freigegeben (Freigabeliste mal offene Issues) und sichtbar (ohne wait:extern)."""
-    nummern = {str(i["nummer"]) for i in stand.get("issues", [])}
-    frei = len(set(zeitplan.get("freigegeben", {})) & nummern)
+    """Freigegeben und sichtbar (Freigabeliste mal offene Issues), von allen offenen."""
     sichtbar = len(zeilen(stand, zeitplan, melden=False))
-    return f"freigegeben: {frei} von {offene} offenen ingest-Issues, sichtbar: {sichtbar}"
+    return f"freigegeben und sichtbar: {sichtbar} von {offene} offenen ingest-Issues"
 
 
 def region_bauen(stand, zeitplan, melden=True):
@@ -246,8 +241,10 @@ def selftest():
     plan = {"freigegeben": {"1": {"quartal": "2027-Q1"}, "4": {}},
             "nicht_freigegeben": {"2": {"grund": "Rechtefrage"}}}
     sichtbar = zeilen(stand, plan, melden=False)
-    assert [t for _, t, _ in sichtbar] == ["Freigegebener Text"], sichtbar
+    # Die Freigabe entscheidet, auch bei wait:extern (#651); ohne Quartal steht es hinten
+    assert [t for _, t, _ in sichtbar] == ["Freigegebener Text", "Freigegeben, aber wartet extern"], sichtbar
     assert sichtbar[0][2] == "1. Quartal 2027", sichtbar
+    assert sichtbar[1][2] == "Zeitpunkt offen", sichtbar
     # Zeitraum: Text und Sortierung nach dem Anfang (vor dem Folgequartal, nach dem Anfangsquartal)
     assert quartal_text("2026-Q4/2027-Q1") == "4. Quartal 2026 bis 1. Quartal 2027"
     drei = {"issues": [{"nummer": n, "titel": f"Ingest: T{n}", "labels": ["ingest"]} for n in (5, 6, 7)]}
@@ -269,11 +266,11 @@ def selftest():
     # melden=False: die Fixture-Nummern sind keine echten Issues, und "::warning::" auf stdout
     # waere in der CI eine Annotation (#537)
     region = region_bauen(stand, plan, melden=False)
-    for t in ("gesperrter Text", "Neuer Text ohne jeden Eintrag", "wartet extern"):
+    for t in ("gesperrter Text", "Neuer Text ohne jeden Eintrag"):
         assert t not in region, t
-    assert "Freigegebener Text" in region
+    assert "Freigegebener Text" in region and "wartet extern" in region
     zl = zaehlzeile(stand, plan, len(stand["issues"]))
-    assert zl == "freigegeben: 2 von 4 offenen ingest-Issues, sichtbar: 1", zl
+    assert zl == "freigegeben und sichtbar: 2 von 4 offenen ingest-Issues", zl
     assert "pub-leer" in region_bauen(stand, {"freigegeben": {}, "nicht_freigegeben": {}}, melden=False)
     # Antwortformat: fehlendes Feld und falscher Typ sind harte Fehler, eine leere Liste ist gueltig
     assert normalisieren([]) == []
