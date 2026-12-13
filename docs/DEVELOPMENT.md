@@ -495,6 +495,13 @@ The rules a session has to follow are in [CLAUDE.md → Git Rules](../CLAUDE.md#
 
 **Since then the workflow has stopped going red, and that is an observation rather than a fix.** Measured on 2026-09-18 over the last 200 runs (`gh run list --workflow claude-code-review.yml --limit 200 --status failure`): the last red run of any kind was `chore/naming-index-update` on 2026-09-07, and the last one on a data PR was #382 on 2026-08-31. Nobody changed anything that would explain it, and no PR of #368's size has run since, so the table above still describes what to expect from a large data PR.
 
+**Two later states, measured on 2026-12-13** with `gh run list --workflow claude-code-review.yml --limit 1000 --json createdAt,conclusion,headBranch`:
+
+- **2026-09-28 to 2026-09-30: seven red runs on `claude/*` branches with a different failure.** The data PR #494 (`claude/aufraeumen-nachtlauf`, 684 files) was one of them, #496 and #501 two more. None of them is a turn overrun like #377 and #382: the job log reads `"num_turns": 1`, `"is_error": true` and „Claude result reported subtype success with is_error:true“ (opened in run `36404272979`; the reviewer of #795 found the same in all seven). What caused it is not established.
+- **Since 2026-10-13 no red run on a branch a session of ours opened.** Of the 407 runs from 2026-10-13 to 2026-12-12, 6 were red, all on `chore/*` branches of the monthly and weekly workflows and on `fyndling/*`. Large data PRs ran green before and after the cut: #556 (632 files) on 2026-10-09, #599 on 2026-10-14, #792 and #793 on 2026-12-12.
+
+The rule in CLAUDE.md does not depend on either state: a red run is opened, never counted as a finding.
+
 **Two reading rules from the same measurements.** A merge marks the then-running bot `skipped` and two rapid pushes produce `cancelled`; **neither is a statement about the review**. And `gh pr checks` shows only the last run (on #386 it says `SKIPPED` although two complete reviews exist), so use `gh run list --workflow claude-code-review.yml` for the history.
 
 ### Audit Scripts Reference
