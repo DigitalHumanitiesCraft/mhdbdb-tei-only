@@ -61,8 +61,8 @@ for in #730. They do not explain every unassigned number: 10 of the 49 lie in gr
 have a row in `ron_partial.tsv` or `ron_print_skips.tsv` (1323 to 1330, 348, 2596), the other
 39 lie in six groups without such a row (175 to 190, 1135 to 1153, 1670, 1930, 2142, 2576),
 and the 7 sub-numbers (`ron-0961a` and so on) appear in none of the five files. The reason
-for each unassigned number is in the transcriber's e-mail of 2026-12-07 (comment of that day
-in #730), not in this repository.
+for each unassigned number is in the transcriber's e-mail of 2026-12-07 (comment of 2026-12-07,
+12:55 UTC, in #730), not in this repository.
 
 - **Source:** the five code blocks of the comment by `neongrau` in #730 of 2026-12-07,
   15:13 UTC, taken from the comment text as `gh issue view 730 --json comments` returns it.
