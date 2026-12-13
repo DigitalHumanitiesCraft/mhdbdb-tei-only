@@ -57,15 +57,20 @@ has four recipes there, and gave each of the two "Wie man Obſt …" entries a 1
 
 Five tab-separated files in which the transcriber recorded how the recipe text was cut into
 recipes and numbered, in the state the TEI was generated from. They are the protocol asked
-for in #730 and explain every unassigned number and every deviation from the printed
-register.
+for in #730. They do not explain every unassigned number: 10 of the 49 lie in groups that
+have a row in `ron_partial.tsv` or `ron_print_skips.tsv` (1323 to 1330, 348, 2596), the other
+39 lie in six groups without such a row (175 to 190, 1135 to 1153, 1670, 1930, 2142, 2576),
+and the 7 sub-numbers (`ron-0961a` and so on) appear in none of the five files. The reason
+for each unassigned number is in the transcriber's e-mail of 2026-12-07 (comment of that day
+in #730), not in this repository.
 
 - **Source:** the five code blocks of the comment by `neongrau` in #730 of 2026-12-07,
   15:13 UTC, taken from the comment text as `gh issue view 730 --json comments` returns it.
   Each block is saved as one file with LF line endings and a final newline. The comment is the
   original here, there is no separate attachment.
-- **Licence:** released by the transcriber for this project under any licence it needs (his
-  e-mail of 2026-11-23, recorded in the body of #730).
+- **Licence:** the transcriber's release covers the transcription, under any licence the
+  project needs (e-mail of 2026-11-23, recorded in the body of #730). The protocol is not
+  named in it. He posted it publicly in #730 for this project.
 
 | File | Lines | Bytes | SHA-256 | What it records |
 |---|--:|--:|---|---|
