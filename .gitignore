@@ -87,6 +87,10 @@ __pycache__/
 # Zotero API cache
 scripts/sync/.zotero_cache.json
 
+# Dry-Run-Ergebnis von scripts/sync/extract-variants.py ohne --apply
+# (docs/DATA-MODEL.md: "must not be committed")
+authority-files/variants.regen.xml
+
 # Audit script outputs (regenerated on each run)
 scripts/audit/*.json
 # CSV-Reports von quantify-unannotated-tokens.py (#189) — disposable Diagnose,
