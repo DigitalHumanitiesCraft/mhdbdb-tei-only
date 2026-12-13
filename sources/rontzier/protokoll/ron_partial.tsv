@@ -1,0 +1,15 @@
+# Rontzier: Gruppen mit korrigierter Rezeptzahl bzw. fehlenden Scanseiten.
+# Die im ÖNB-Digitalisat fehlenden Blätter 531, 532, 535, 536 sind seit 2026-10-16 aus dem Lemmer-Faksimile 1979
+# transkribiert (../.recipes-cache/sources/ron_lemmer_nachtrag.txt) und werden von scripts/ron_segment.rb in den
+# Zeilenstrom eingefügt; die Gruppen 439-442 und 445-448 brauchen deshalb keine Zeile mehr.
+# Blatt 505 gibt es nicht: Zählsprung im Druck (Scan 518 = Bl. 504, Scan 519 = Bl. 506), im Faksimile genauso.
+# Spalten: Gruppe<TAB>Modus<TAB>Anzahl<TAB>erste gedruckte Nr.<TAB>Hinweis
+# Modus: missing = ganze Gruppe nicht im Scan; partial = nur Anzahl Rezepte im Scan; count = Registerzahl wird ueberschrieben
+455	count	1	1	Register nennt keine Zahl; ein Eintrag mit Fliesstext und angehaengter Liste
+159	count	2	1	Registerziffer 10 = Zahl der aufgezaehlten Tiergestalten (Hirsch, Loewen, Rehe, Hasen, Gembse, Eichhorn, Schweinkopf, Greiffen, Pelican, Ochsen), im Text 2 Rezepte
+422	count	1	1	Register nennt keine Zahl; ein Eintrag
+68	count	11	1	Zaehlziffern verlesen, Anzahl stimmt mit Register (geprueft am Text)
+312	count	6	1	Zaehlziffern verlesen, Anzahl stimmt mit Register (geprueft am Text)
+12	count	4	1	Zaehlziffern verlesen, Anzahl stimmt (1 + 3 Rezepte)
+439	count	15	1	Zaehlziffern verlesen, Anzahl stimmt mit Register; Nr. 14-15 aus dem Nachtrag Bl. 531 (Lemmer-Faksimile, 2026-10-16)
+432	recipe_anchor	1	1	Ueberschrift ohne Schlusspunkt, Anker auf die Rezeptzeile gesetzt (2026-10-28)
