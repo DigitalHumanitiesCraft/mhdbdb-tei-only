@@ -4,6 +4,20 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-13: Reste ohne Fable, Vorbereitung der Pair-Tickets
+
+**Was:** Gemergt sind #794 (Demnächst-Seite: Freigabe schlägt Label, Greisenklage aufgenommen), #795 (drei Nachträge aus dem Advisor), #796 (#789, *zuo* als `ADV` an 120 Weingrüße-Belegen, Authority Index 1.10.5), #798 (Bot-Messung nach DEVELOPMENT.md), #799 (Rontzier-Segmentierungsprotokoll unter `sources/rontzier/protokoll/`) und #800 (#139, Stufe 0 auf corema `04835312` gehoben, Zeitebene verlustfrei in `annotationen.tsv`). Neu angelegt ist #797 (*zuo* im übrigen Korpus). Vorbereitet und in die Tickets geschrieben: Datierung, Editionen und Korpusabgleich für #264, #266 und #710, ein Vollinventar der unbekannten Attribute für #139, die Stichprobe für #797.
+
+**Was über den Einzelfall hinausgilt:**
+- `corema` bewegt sich täglich. Zwischen dem Kommentar vom 12.12. und dem Lauf am 13.12. lagen drei Commits auf den Pilotdateien. Stufe 0 nennt deshalb den corema-Commit, nicht nur sha256 (README von `scripts/ingest/cor/`).
+- Bei *zuo* nach „da“, „dar“ oder „hin“ trägt das Folgewort die Wortart nicht („dâ ze slage“), und eine Zählung über die Wortfolge greift über Versgrenzen. Deshalb geht erst die Stichprobe an Katharina (#797), bevor eine Regel greift.
+- Der Body von #266 hatte zwei falsche Korpusangaben (`ROT` und `WGM` als Rothe, `JKN` und `JUK` als Knab), am 13.12. korrigiert. Siglen in Ticket-Bodys sind vor dem Weiterverwenden an `works.xml` zu prüfen.
+- Die Webrecherche zu #264, #266 und #710 lief über zusammenfassende Abrufe. Datierungen und Editionen sind deshalb Vorschläge, am Rohtext geprüft sind nur drei Zitate und die Spalte „im Korpus“.
+
+**Offen:** #789 und #797 warten auf Katharina, ebenso die Frage zu `resp` im TEI-Header in #139 (Kommentar vom 13.12.) und die Schließfrage in #537. Ralf hat in #730 die Bestätigung seiner Erklärung bekommen, die Aufnahme bleibt hinter #139 und #147.
+
+---
+
 ## 2026-10-19 (Koordination): Suchlinks in der Begriffshilfe (#498)
 
 Anlass ist ein externer Praxistest. Ein Fachkollege hat die Begriffshilfe in ChatGPT hochgeladen, die Antwort fand er brauchbar. Seine Kritik: das Modell sucht nicht selbst. Es schlug Lemma-Paare mit Abständen vor, die man dann von Hand eintippen musste.
