@@ -116,7 +116,7 @@ bs1.5	instruction	COR_BS1_018r_123	COR_BS1_018r_127	5
 bs1.5	instruction	COR_BS1_018r_128	COR_BS1_018v_6	12		
 bs1.5	tool	COR_BS1_018v_5	COR_BS1_018v_5	1	commodity=Q2621157 | en=cheesecloth	tuoch
 bs1.5	instruction	COR_BS1_018v_7	COR_BS1_018v_21	15		
-bs1.5	time	COR_BS1_018v_7	COR_BS1_018v_11	5		Wann es dann kalt ist
+bs1.5	time	COR_BS1_018v_7	COR_BS1_018v_11	5	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	Wann es dann kalt ist
 bs1.5	tool	COR_BS1_018v_17	COR_BS1_018v_17	1	commodity=Q153988 | en=bowl	schuessel
 bs1.5	instruction	COR_BS1_018v_23	COR_BS1_018v_27	5		
 bs1.5	ingredient	COR_BS1_018v_26	COR_BS1_018v_26	1	commodity=Q184357 | en=almond	keren
@@ -140,7 +140,7 @@ bs1.6	ingredient	COR_BS1_018v_76	COR_BS1_018v_76	1	commodity=Q18012503 | en=cane
 bs1.6	instruction	COR_BS1_018v_79	COR_BS1_018v_81	3		
 bs1.6	instruction	COR_BS1_018v_83	COR_BS1_018v_87	5		
 bs1.6	instruction	COR_BS1_018v_88	COR_BS1_018v_97	10		
-bs1.6	time	COR_BS1_018v_88	COR_BS1_018v_92	5		wann er nun hert ist
+bs1.6	time	COR_BS1_018v_88	COR_BS1_018v_92	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wann er nun hert ist
 bs1.6	ingredient	COR_BS1_018v_96	COR_BS1_018v_97	2	commodity=Q184357 | en=almond	mandel keren
 bs1.6	instruction	COR_BS1_018v_98	COR_BS1_018v_100	3		
 bs1.6	instruction	COR_BS1_018v_102	COR_BS1_018v_110	9		
@@ -178,7 +178,7 @@ bs1.8	name	COR_BS1_019r_98	COR_BS1_019r_98	1		Igel
 bs1.8	instruction	COR_BS1_019r_99	COR_BS1_019r_105	7		
 bs1.8	ingredient	COR_BS1_019r_105	COR_BS1_019r_105	1	commodity=Q2746643 | en=fig	veigen
 bs1.8	instruction	COR_BS1_019r_107	COR_BS1_019r_110	4		
-bs1.8	ingredient	COR_BS1_019r_109	COR_BS1_019r_109	1	ana=exclusion | commodity=Q555882 | en=dirt	mel
+bs1.8	ingredient	COR_BS1_019r_109	COR_BS1_019r_109	1	ana=exclusion | commodity=Q2908004 | en=powder	mel
 bs1.8	instruction	COR_BS1_019r_112	COR_BS1_019r_115	4		
 bs1.8	instruction	COR_BS1_019r_117	COR_BS1_019r_120	4		
 bs1.8	instruction	COR_BS1_019r_122	COR_BS1_019r_127	6		
@@ -480,7 +480,7 @@ bs1.18	instruction	COR_BS1_022v_107	COR_BS1_022v_109	3
 bs1.18	ingredient	COR_BS1_022v_109	COR_BS1_022v_109	1	commodity=Q427457 | en=cooking oil	oell
 bs1.18	instruction	COR_BS1_022v_111	COR_BS1_022v_115	5		
 bs1.19	ab	COR_BS1_022v_116	COR_BS1_023r_24	54	n=19 | type=recipe | xml:id=bs1.19 | xml:lang=de-x-enh	
-bs1.19	title	COR_BS1_022v_116	COR_BS1_022v_120	5	key=Pancake with calf's lung	Ain kalbs lungen ze machen
+bs1.19	title	COR_BS1_022v_116	COR_BS1_022v_120	5	cert=unknown | key=Pancake with calf's lung | resp=#agent-claude-fable-5-1-2026-09-14	Ain kalbs lungen ze machen
 bs1.19	ingredient	COR_BS1_022v_117	COR_BS1_022v_118	2	commodity=Q68497339 | en=calf's lung	kalbs lungen
 bs1.19	opener	COR_BS1_022v_121	COR_BS1_022v_121	1		
 bs1.19	instruction	COR_BS1_022v_122	COR_BS1_022v_131	9		
@@ -814,10 +814,10 @@ bs1.34	ingredient	COR_BS1_026r_52	COR_BS1_026r_52	1	commodity=Q8495 | en=milk	mi
 bs1.34	ingredient	COR_BS1_026r_55	COR_BS1_026r_55	1	commodity=Q15260613 | en=chicken egg	ayer
 bs1.34	ingredient	COR_BS1_026r_57	COR_BS1_026r_57	1	commodity=Q8495 | en=milk	milich
 bs1.34	instruction	COR_BS1_026r_59	COR_BS1_026r_71	13		
-bs1.34	time	COR_BS1_026r_59	COR_BS1_026r_63	5		wenn sy dick wil werden
+bs1.34	time	COR_BS1_026r_59	COR_BS1_026r_63	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wenn sy dick wil werden
 bs1.34	tool	COR_BS1_026r_68	COR_BS1_026r_68	1	commodity=Q2621157 | en=cheesecloth	tuoch
 bs1.34	instruction	COR_BS1_026r_72	COR_BS1_026r_86	15		
-bs1.34	time	COR_BS1_026r_72	COR_BS1_026r_80	9		wenn sy wallennd das die ayer zue samen wallen
+bs1.34	time	COR_BS1_026r_72	COR_BS1_026r_80	9	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wenn sy wallennd das die ayer zue samen wallen
 bs1.34	ingredient	COR_BS1_026r_77	COR_BS1_026r_77	1	commodity=Q15260613 | en=chicken egg	ayer
 bs1.34	tool	COR_BS1_026r_86	COR_BS1_026r_86	1	commodity=Q2621157 | en=cheesecloth	tuoch
 bs1.34	kitchenTip	COR_BS1_026r_87	COR_BS1_026r_92	6		
@@ -956,7 +956,7 @@ bs1.37	instruction	COR_BS1_028r_4	COR_BS1_028r_6	3
 bs1.37	instruction	COR_BS1_028r_8	COR_BS1_028r_12	5		
 bs1.37	ingredient	COR_BS1_028r_12	COR_BS1_028r_12	1	commodity=Q89 | en=apple	appfel
 bs1.38	ab	COR_BS1_028r_14	COR_BS1_028v_47	173	n=38 | type=recipe | xml:id=bs1.38 | xml:lang=de-x-enh	
-bs1.38	title	COR_BS1_028r_14	COR_BS1_028r_19	6	key=Fish as headcheese	Aber von vischen die mach also
+bs1.38	title	COR_BS1_028r_14	COR_BS1_028r_19	6	cert=unknown | key=Fish as headcheese | resp=#agent-claude-fable-5-1-2026-09-14	Aber von vischen die mach also
 bs1.38	ingredient	COR_BS1_028r_16	COR_BS1_028r_16	1	commodity=Q600396 | en=fish	vischen
 bs1.38	opener	COR_BS1_028r_20	COR_BS1_028r_26	7		
 bs1.38	ingredient	COR_BS1_028r_26	COR_BS1_028r_26	1	commodity=Q600396 | en=fish	visch
@@ -1057,7 +1057,7 @@ bs1.39	instruction	COR_BS1_029r_86	COR_BS1_029r_94	9
 bs1.39	tool	COR_BS1_029r_89	COR_BS1_029r_90	2	commodity=Q40089 | en=brick	ziegel stain
 bs1.39	dish	COR_BS1_029r_94	COR_BS1_029r_94	1	commodity=Q44541 | en=pancake	pleter
 bs1.39	instruction	COR_BS1_029r_96	COR_BS1_029r_107	12		
-bs1.39	time	COR_BS1_029r_97	COR_BS1_029r_98	2		ain nacht
+bs1.39	time	COR_BS1_029r_97	COR_BS1_029r_98	2	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	ain nacht
 bs1.39	instruction	COR_BS1_029r_108	COR_BS1_029r_113	6		
 bs1.39	ingredient	COR_BS1_029r_111	COR_BS1_029r_111	1	commodity=Q18012503 | en=cane sugar	zucker
 bs1.39	servingTip	COR_BS1_029r_115	COR_BS1_029r_124	9		
@@ -1104,12 +1104,12 @@ bs1.41	dish	COR_BS1_029v_108	COR_BS1_029v_108	1	commodity=Q636056 | en=puree	gem
 bs1.42	ab	COR_BS1_029v_118	COR_BS1_030r_136	155	n=42 | type=household | xml:id=bs1.42 | xml:lang=de-x-enh	
 bs1.42	title	COR_BS1_029v_118	COR_BS1_029v_128	11	key=Raw meat, to preserve from winter until summer	wiltu gruen fleisch behalten von dem winter piss In den sumer
 bs1.42	ingredient	COR_BS1_029v_120	COR_BS1_029v_120	1	commodity=Q10990 | en=meat	fleisch
-bs1.42	time	COR_BS1_029v_122	COR_BS1_029v_128	7		von dem winter piss In den sumer
+bs1.42	time	COR_BS1_029v_122	COR_BS1_029v_128	7	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	von dem winter piss In den sumer
 bs1.42	date	COR_BS1_029v_122	COR_BS1_029v_124	3		von dem winter
 bs1.42	date	COR_BS1_029v_126	COR_BS1_029v_128	3		In den sumer
 bs1.42	opener	COR_BS1_029v_129	COR_BS1_030r_8	20		
 bs1.42	ingredient	COR_BS1_029v_132	COR_BS1_029v_132	1	commodity=Q10990 | en=meat	flaisch
-bs1.42	time	COR_BS1_029v_134	COR_BS1_030r_1	8		von Sand Marteins tag piss In den sumer
+bs1.42	time	COR_BS1_029v_134	COR_BS1_030r_1	8	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	von Sand Marteins tag piss In den sumer
 bs1.42	date	COR_BS1_029v_135	COR_BS1_029v_137	3		Sand Marteins tag
 bs1.42	date	COR_BS1_029v_139	COR_BS1_030r_1	3		In den sumer
 bs1.42	alternative	COR_BS1_030r_4	COR_BS1_030r_8	5	reason=ingredient	
@@ -1127,7 +1127,7 @@ bs1.42	ingredient	COR_BS1_030r_40	COR_BS1_030r_40	1	commodity=Q2255814 | en=pig'
 bs1.42	instruction	COR_BS1_030r_42	COR_BS1_030r_50	9		
 bs1.42	instruction	COR_BS1_030r_52	COR_BS1_030r_58	7		
 bs1.42	ingredient	COR_BS1_030r_55	COR_BS1_030r_55	1	commodity=Q11254 | en=table salt	salcz
-bs1.42	time	COR_BS1_030r_57	COR_BS1_030r_58	2		drej wochen
+bs1.42	time	COR_BS1_030r_57	COR_BS1_030r_58	2	cert=high | quantity=3 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=week	drej wochen
 bs1.42	instruction	COR_BS1_030r_60	COR_BS1_030r_68	9		
 bs1.42	instruction	COR_BS1_030r_70	COR_BS1_030r_80	11		
 bs1.42	dish	COR_BS1_030r_71	COR_BS1_030r_71	1	commodity=Q837480 | en=aspic	sulcz
@@ -1158,7 +1158,7 @@ bs1.43	ingredient	COR_BS1_030v_5	COR_BS1_030v_5	1	commodity=Q0 | en=	mutschel
 bs1.43	instruction	COR_BS1_030v_13	COR_BS1_030v_15	3		
 bs1.43	ingredient	COR_BS1_030v_13	COR_BS1_030v_13	1	commodity=Q11254 | en=table salt	salcz
 bs1.43	instruction	COR_BS1_030v_17	COR_BS1_030v_21	5		
-bs1.43	time	COR_BS1_030v_20	COR_BS1_030v_21	2		vierczigk tag
+bs1.43	time	COR_BS1_030v_20	COR_BS1_030v_21	2	cert=high | quantity=40 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	vierczigk tag
 bs1.43	instruction	COR_BS1_030v_23	COR_BS1_030v_26	4		
 bs1.43	dish	COR_BS1_030v_25	COR_BS1_030v_25	1	commodity=Q837480 | en=aspic	sulcz
 bs1.43	instruction	COR_BS1_030v_28	COR_BS1_030v_34	7		
@@ -1213,7 +1213,7 @@ bs1.45	kitchenTip	COR_BS1_031r_84	COR_BS1_031r_91	8
 bs1.45	ingredient	COR_BS1_031r_85	COR_BS1_031r_85	1	commodity=Q26106 | en=partridge	hoener
 bs1.45	instruction	COR_BS1_031r_92	COR_BS1_031r_96	5		
 bs1.45	instruction	COR_BS1_031r_97	COR_BS1_031r_113	17		
-bs1.45	time	COR_BS1_031r_97	COR_BS1_031r_101	5		wann sy halbe gepraten sind
+bs1.45	time	COR_BS1_031r_97	COR_BS1_031r_101	5	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wann sy halbe gepraten sind
 bs1.45	ingredient	COR_BS1_031r_110	COR_BS1_031r_113	4	commodity=Q107246462 | en=cattle bone marrow	marck von ainem Rind
 bs1.45	instruction	COR_BS1_031r_115	COR_BS1_031r_118	4		
 bs1.45	ingredient	COR_BS1_031r_118	COR_BS1_031r_118	1	commodity=Q36465 | en=flour	mel
@@ -1266,7 +1266,7 @@ bs1.46	instruction	COR_BS1_032r_17	COR_BS1_032r_19	3
 bs1.46	instruction	COR_BS1_032r_21	COR_BS1_032r_29	9		
 bs1.46	ingredient	COR_BS1_032r_28	COR_BS1_032r_29	2	commodity=Q96362076 | en=chicken stock	huener pruee
 bs1.46	instruction	COR_BS1_032r_31	COR_BS1_032r_38	8		
-bs1.46	time	COR_BS1_032r_33	COR_BS1_032r_38	6		als lanng als die huener pruee
+bs1.46	time	COR_BS1_032r_33	COR_BS1_032r_38	6	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=comparison	als lanng als die huener pruee
 bs1.46	ingredient	COR_BS1_032r_37	COR_BS1_032r_38	2	ana=comparison | commodity=Q96362076 | en=chicken stock	huener pruee
 bs1.46	instruction	COR_BS1_032r_40	COR_BS1_032r_43	4		
 bs1.46	instruction	COR_BS1_032r_44	COR_BS1_032r_49	6		
@@ -1348,7 +1348,7 @@ bs1.50	ingredient	COR_BS1_033r_22	COR_BS1_033r_22	1	commodity=Q96756023 | en=par
 bs1.50	instruction	COR_BS1_033r_26	COR_BS1_033r_32	7		
 bs1.50	ingredient	COR_BS1_033r_32	COR_BS1_033r_32	1	commodity=Q282 | en=wine	wein
 bs1.50	instruction	COR_BS1_033r_33	COR_BS1_033r_38	6		
-bs1.50	time	COR_BS1_033r_36	COR_BS1_033r_37	2		vierczehen tag
+bs1.50	time	COR_BS1_033r_36	COR_BS1_033r_37	2	cert=high | quantity=14 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	vierczehen tag
 bs1.50	instruction	COR_BS1_033r_40	COR_BS1_033r_47	8		
 bs1.50	ingredient	COR_BS1_033r_42	COR_BS1_033r_42	1	commodity=Q36133 | en=soil	erd
 bs1.50	instruction	COR_BS1_033r_48	COR_BS1_033r_49	2		
@@ -1455,7 +1455,7 @@ bs1.53	tool	COR_BS1_034r_109	COR_BS1_034r_109	1	commodity=Q153988 | en=bowl	schu
 bs1.53	instruction	COR_BS1_034r_111	COR_BS1_034r_114	4		
 bs1.53	ingredient	COR_BS1_034r_112	COR_BS1_034r_112	1	commodity=Q41354 | en=vinegar	essigk
 bs1.53	instruction	COR_BS1_034r_116	COR_BS1_034r_125	10		
-bs1.53	time	COR_BS1_034r_116	COR_BS1_034r_119	4		wann sy hert sey
+bs1.53	time	COR_BS1_034r_116	COR_BS1_034r_119	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wann sy hert sey
 bs1.53	instruction	COR_BS1_034r_126	COR_BS1_034r_133	8		
 bs1.53	instruction	COR_BS1_034r_135	COR_BS1_034r_136	2		
 bs1.53	ingredient	COR_BS1_034r_136	COR_BS1_034r_136	1	commodity=Q25284 | en=parsley	petersill
@@ -1502,7 +1502,7 @@ bs1.54	ingredient	COR_BS1_034v_120	COR_BS1_034v_120	1	commodity=Q1432535 | en=ch
 bs1.54	instruction	COR_BS1_034v_123	COR_BS1_034v_127	5		
 bs1.54	ingredient	COR_BS1_034v_123	COR_BS1_034v_124	2	commodity=Q1255331 | en=isinglass	hausen plater
 bs1.54	instruction	COR_BS1_034v_128	COR_BS1_034v_138	11		
-bs1.54	time	COR_BS1_034v_128	COR_BS1_034v_133	6		wenn die sulcz nun hert ist
+bs1.54	time	COR_BS1_034v_128	COR_BS1_034v_133	6	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wenn die sulcz nun hert ist
 bs1.54	dish	COR_BS1_034v_130	COR_BS1_034v_130	1	commodity=Q837480 | en=aspic	sulcz
 bs1.54	ingredient	COR_BS1_034v_137	COR_BS1_034v_137	1	commodity=Q210959 | en=crayfish	krewcz
 bs1.54	instruction	COR_BS1_034v_140	COR_BS1_034v_143	4		
@@ -1603,7 +1603,7 @@ bs1.59	ingredient	COR_BS1_036r_10	COR_BS1_036r_10	1	commodity=Q213725 | en=stock
 bs1.59	instruction	COR_BS1_036r_12	COR_BS1_036r_14	3		
 bs1.59	ingredient	COR_BS1_036r_13	COR_BS1_036r_13	1	commodity=Q107304884 | en=fish skin	haut
 bs1.59	instruction	COR_BS1_036r_16	COR_BS1_036r_22	7		
-bs1.59	time	COR_BS1_036r_18	COR_BS1_036r_19	2		ain nacht
+bs1.59	time	COR_BS1_036r_18	COR_BS1_036r_19	2	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	ain nacht
 bs1.59	ingredient	COR_BS1_036r_22	COR_BS1_036r_22	1	commodity=Q283 | en=water	wasser
 bs1.59	instruction	COR_BS1_036r_23	COR_BS1_036r_27	5		
 bs1.59	ingredient	COR_BS1_036r_27	COR_BS1_036r_27	1	commodity=Q41354 | en=vinegar	essigk
@@ -1683,7 +1683,7 @@ bs1.61	kitchenTip	COR_BS1_036v_60	COR_BS1_036v_68	9
 bs1.61	ingredient	COR_BS1_036v_63	COR_BS1_036v_63	1	commodity=Q55557452 | en=hare meat	hasen
 bs1.61	ingredient	COR_BS1_036v_68	COR_BS1_036v_68	1	ana=exclusion | commodity=Q3143131 | en=pepper	pfefferen
 bs1.62	ab	COR_BS1_036v_70	COR_BS1_036v_101	29	n=62 | type=recipe | xml:id=bs1.62 | xml:lang=de-x-enh	
-bs1.62	title	COR_BS1_036v_70	COR_BS1_036v_76	6	key=Chicken, roasted, with quinces	Gebratne huener mit kuetten gemacht also .
+bs1.62	title	COR_BS1_036v_70	COR_BS1_036v_76	6	cert=unknown | key=Chicken, roasted, with quinces | resp=#agent-claude-fable-5-1-2026-09-14	Gebratne huener mit kuetten gemacht also .
 bs1.62	ingredient	COR_BS1_036v_71	COR_BS1_036v_71	1	commodity=Q864693 | en=chicken	huener
 bs1.62	ingredient	COR_BS1_036v_73	COR_BS1_036v_73	1	commodity=Q2751465 | en=quince	kuetten
 bs1.62	opener	COR_BS1_036v_77	COR_BS1_036v_88	12		
@@ -1842,7 +1842,7 @@ bs1.69	instruction	COR_BS1_038r_59	COR_BS1_038r_73	15
 bs1.69	alternative	COR_BS1_038r_68	COR_BS1_038r_71	4	reason=ingredient	
 bs1.69	ingredient	COR_BS1_038r_68	COR_BS1_038r_68	1	commodity=Q3075310 | en=stock	pruee
 bs1.69	ingredient	COR_BS1_038r_71	COR_BS1_038r_71	1	commodity=Q283 | en=water	wasser
-bs1.69	time	COR_BS1_038r_72	COR_BS1_038r_73	2		drey stund
+bs1.69	time	COR_BS1_038r_72	COR_BS1_038r_73	2	cert=high | resp=#agent-claude-fable-5-2-2026-12-12 | type=frequency	drey stund
 bs1.69	instruction	COR_BS1_038r_75	COR_BS1_038r_78	4		
 bs1.69	instruction	COR_BS1_038r_79	COR_BS1_038r_82	4		
 bs1.69	instruction	COR_BS1_038r_83	COR_BS1_038r_86	4		
@@ -2123,7 +2123,7 @@ bs1.80	ingredient	COR_BS1_040v_127	COR_BS1_040v_127	1	commodity=Q19862498 | en=g
 bs1.80	instruction	COR_BS1_041r_2	COR_BS1_041r_4	3		
 bs1.80	ingredient	COR_BS1_041r_4	COR_BS1_041r_4	1	commodity=Q11254 | en=table salt	salcz
 bs1.80	instruction	COR_BS1_041r_6	COR_BS1_041r_11	6		
-bs1.80	time	COR_BS1_041r_9	COR_BS1_041r_11	3		ainen halben tag
+bs1.80	time	COR_BS1_041r_9	COR_BS1_041r_11	3	cert=high | quantity=0.5 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	ainen halben tag
 bs1.80	instruction	COR_BS1_041r_13	COR_BS1_041r_24	12		
 bs1.80	ingredient	COR_BS1_041r_17	COR_BS1_041r_17	1	commodity=Q11254 | en=table salt	gesalczen
 bs1.80	ingredient	COR_BS1_041r_18	COR_BS1_041r_18	1	commodity=Q283 | en=water	wasser
@@ -2183,7 +2183,7 @@ bs1.83	name	COR_BS1_041v_44	COR_BS1_041v_44	1		dewericz
 bs1.83	opener	COR_BS1_041v_45	COR_BS1_041v_45	1		
 bs1.83	instruction	COR_BS1_041v_46	COR_BS1_041v_53	8		
 bs1.83	ingredient	COR_BS1_041v_48	COR_BS1_041v_49	2	commodity=Q89 | en=apple	sauren Appfel
-bs1.83	time	COR_BS1_041v_50	COR_BS1_041v_53	4		nach sand Marteins tag
+bs1.83	time	COR_BS1_041v_50	COR_BS1_041v_53	4	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	nach sand Marteins tag
 bs1.83	instruction	COR_BS1_041v_55	COR_BS1_041v_56	2		
 bs1.83	instruction	COR_BS1_041v_57	COR_BS1_041v_58	2		
 bs1.83	instruction	COR_BS1_041v_59	COR_BS1_041v_65	7		
@@ -2191,7 +2191,7 @@ bs1.83	ingredient	COR_BS1_041v_64	COR_BS1_041v_64	1	commodity=Q10987 | en=honey	
 bs1.83	dish	COR_BS1_041v_65	COR_BS1_041v_65	1	commodity=Q40050 | en=drink	tranck
 bs1.83	instruction	COR_BS1_041v_66	COR_BS1_041v_73	8		
 bs1.83	householdTip	COR_BS1_041v_74	COR_BS1_041v_78	5		
-bs1.83	time	COR_BS1_041v_76	COR_BS1_041v_77	2		ain Iare
+bs1.83	time	COR_BS1_041v_76	COR_BS1_041v_77	2	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=year	ain Iare
 bs1.83	closer	COR_BS1_041v_79	COR_BS1_041v_82	4		
 bs1.83	dish	COR_BS1_041v_80	COR_BS1_041v_80	1	commodity=Q178359 | en=sauce	condiment
 bs1.83	name	COR_BS1_041v_82	COR_BS1_041v_82	1		dewericz
@@ -2290,7 +2290,7 @@ bs1.86	dish	COR_BS1_042v_27	COR_BS1_042v_27	1	commodity=Q44541 | en=pancake	plat
 bs1.86	tool	COR_BS1_042v_33	COR_BS1_042v_33	1	commodity=Q177257 | en=ember	feur
 bs1.86	instruction	COR_BS1_042v_35	COR_BS1_042v_46	12		
 bs1.86	ingredient	COR_BS1_042v_41	COR_BS1_042v_41	1	commodity=Q72827 | en=lard	schmalcz
-bs1.86	time	COR_BS1_042v_42	COR_BS1_042v_46	5		piss es vnden rot wirt
+bs1.86	time	COR_BS1_042v_42	COR_BS1_042v_46	5	ana=#colour | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss es vnden rot wirt
 bs1.86	instruction	COR_BS1_042v_48	COR_BS1_042v_51	4		
 bs1.86	ingredient	COR_BS1_042v_51	COR_BS1_042v_51	1	commodity=Q15260613 | en=chicken egg	ayren
 bs1.86	instruction	COR_BS1_042v_52	COR_BS1_042v_57	6		
@@ -2525,7 +2525,6 @@ bs1.98	instruction	COR_BS1_044v_29	COR_BS1_044v_36	8
 bs1.98	ingredient	COR_BS1_044v_31	COR_BS1_044v_31	1	commodity=Q61672189 | en=broad bean	ponnen
 bs1.98	ingredient	COR_BS1_044v_34	COR_BS1_044v_34	1	commodity=Q7802 | en=bread	prot
 bs1.98	ingredient	COR_BS1_044v_35	COR_BS1_044v_35	1	commodity=Q3143131 | en=pepper	pfeffer
-bs1.98	time	COR_BS1_044v_36	COR_BS1_044v_36	1		dreystund
 bs1.98	instruction	COR_BS1_044v_37	COR_BS1_044v_48	11		
 bs1.98	ingredient	COR_BS1_044v_39	COR_BS1_044v_39	1	commodity=Q21155816 | en=caraway	kuemich
 bs1.98	ingredient	COR_BS1_044v_40	COR_BS1_044v_40	1	commodity=Q25434 | en=saffron	Saffran
@@ -2545,7 +2544,7 @@ bs1.99	opener	COR_BS1_044v_69	COR_BS1_044v_76	7
 bs1.99	ingredient	COR_BS1_044v_72	COR_BS1_044v_72	1	commodity=Q61672189 | en=broad bean	ponnen
 bs1.99	instruction	COR_BS1_044v_77	COR_BS1_044v_88	12		
 bs1.99	tool	COR_BS1_044v_81	COR_BS1_044v_81	1	commodity=Q2122650 | en=lye	laug
-bs1.99	time	COR_BS1_044v_82	COR_BS1_044v_88	7		vncz das Im die paelg ab geen
+bs1.99	time	COR_BS1_044v_82	COR_BS1_044v_88	7	ana=#yield | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vncz das Im die paelg ab geen
 bs1.99	ingredient	COR_BS1_044v_86	COR_BS1_044v_86	1	ana=exclusion | commodity=Q107263052 | en=pea skin	paelg
 bs1.99	instruction	COR_BS1_044v_90	COR_BS1_044v_94	5		
 bs1.99	tool	COR_BS1_044v_94	COR_BS1_044v_94	1	commodity=Q381155 | en=sieve	sib
@@ -2602,7 +2601,7 @@ bs1.101	tool	COR_BS1_045r_68	COR_BS1_045r_68	1	commodity=Q15711817 | en=pot	hafe
 bs1.101	tool	COR_BS1_045r_72	COR_BS1_045r_72	1	commodity=Q1317634 | en=cauldron	kessel
 bs1.101	ingredient	COR_BS1_045r_74	COR_BS1_045r_74	1	commodity=Q283 | en=water	wasser
 bs1.101	instruction	COR_BS1_045r_75	COR_BS1_045r_81	7		
-bs1.101	time	COR_BS1_045r_78	COR_BS1_045r_81	4		als lanng als Rindflaisch
+bs1.101	time	COR_BS1_045r_78	COR_BS1_045r_81	4	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=comparison	als lanng als Rindflaisch
 bs1.101	ingredient	COR_BS1_045r_81	COR_BS1_045r_81	1	ana=comparison | commodity=Q192628 | en=beef	Rindflaisch
 bs1.101	servingTip	COR_BS1_045r_82	COR_BS1_045r_93	12		
 bs1.101	servingTip	COR_BS1_045r_95	COR_BS1_045r_97	3		
@@ -2611,7 +2610,7 @@ bs1.101	instruction	COR_BS1_045r_98	COR_BS1_045r_111	14
 bs1.101	tool	COR_BS1_045r_106	COR_BS1_045r_106	1	commodity=Q1323314 | en=bag	pawtel
 bs1.101	instruction	COR_BS1_045r_113	COR_BS1_045r_121	9		
 bs1.101	tool	COR_BS1_045r_117	COR_BS1_045r_117	1	commodity=Q22731 | en=stone	stain
-bs1.101	time	COR_BS1_045r_118	COR_BS1_045r_121	4		ain nacht vnd morgen
+bs1.101	time	COR_BS1_045r_118	COR_BS1_045r_121	4	cert=medium | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	ain nacht vnd morgen
 bs1.101	instruction	COR_BS1_045r_123	COR_BS1_045r_128	6		
 bs1.101	date	COR_BS1_045r_123	COR_BS1_045r_125	3		an dem abennt
 bs1.101	instruction	COR_BS1_045r_130	COR_BS1_045r_134	5		
@@ -2653,7 +2652,7 @@ bs1.103	instruction	COR_BS1_045v_54	COR_BS1_045v_64	11
 bs1.103	ingredient	COR_BS1_045v_59	COR_BS1_045v_59	1	commodity=Q283 | en=water	wasser
 bs1.103	instruction	COR_BS1_045v_67	COR_BS1_045v_76	10		
 bs1.103	tool	COR_BS1_045v_72	COR_BS1_045v_72	1	commodity=Q45778 | en=mortar	moerser
-bs1.103	time	COR_BS1_045v_73	COR_BS1_045v_76	4		als sy weissen begynnen
+bs1.103	time	COR_BS1_045v_73	COR_BS1_045v_76	4	ana=#colour | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als sy weissen begynnen
 bs1.103	alternative	COR_BS1_045v_79	COR_BS1_045v_86	8	reason=instruction	
 bs1.103	ingredient	COR_BS1_045v_82	COR_BS1_045v_82	1	commodity=Q283 | en=water	wasser
 bs1.103	instruction	COR_BS1_045v_87	COR_BS1_045v_94	8		
@@ -2664,7 +2663,7 @@ bs1.103	ingredient	COR_BS1_045v_101	COR_BS1_045v_101	1	commodity=Q282 | en=wine	
 bs1.103	instruction	COR_BS1_045v_103	COR_BS1_045v_107	5		
 bs1.103	tool	COR_BS1_045v_107	COR_BS1_045v_107	1	commodity=Q177257 | en=ember	feur
 bs1.103	instruction	COR_BS1_045v_108	COR_BS1_045v_116	9		
-bs1.103	time	COR_BS1_045v_111	COR_BS1_045v_116	6		vnncz das es begynne zue sieden
+bs1.103	time	COR_BS1_045v_111	COR_BS1_045v_116	6	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vnncz das es begynne zue sieden
 bs1.103	instruction	COR_BS1_045v_118	COR_BS1_045v_122	5		
 bs1.103	tool	COR_BS1_045v_122	COR_BS1_045v_122	1	commodity=Q1323314 | en=bag	peuetel
 bs1.103	instruction	COR_BS1_045v_123	COR_BS1_045v_125	3		
@@ -2770,7 +2769,7 @@ bs1.109	ingredient	COR_BS1_047r_1	COR_BS1_047r_1	1	commodity=Q107262038 | en=oat
 bs1.109	instruction	COR_BS1_047r_4	COR_BS1_047r_7	4		
 bs1.109	instruction	COR_BS1_047r_9	COR_BS1_047r_12	4		
 bs1.109	instruction	COR_BS1_047r_15	COR_BS1_047r_27	13		
-bs1.109	time	COR_BS1_047r_20	COR_BS1_047r_27	8		als lanng vnncz das die keren werden lautter
+bs1.109	time	COR_BS1_047r_20	COR_BS1_047r_27	8	cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	als lanng vnncz das die keren werden lautter
 bs1.109	ingredient	COR_BS1_047r_25	COR_BS1_047r_25	1	commodity=Q107262038 | en=oat kernel	keren
 bs1.110	ab	COR_BS1_047r_29	COR_BS1_047r_122	89	n=110 | type=household | xml:id=bs1.110 | xml:lang=de-x-enh	
 bs1.110	title	COR_BS1_047r_29	COR_BS1_047r_33	4	key=Cabbage worms, against	Fuer die krautt wuermm .
@@ -2957,7 +2956,7 @@ bs1.116	instruction	COR_BS1_049r_41	COR_BS1_049r_44	4
 bs1.116	tool	COR_BS1_049r_44	COR_BS1_049r_44	1	commodity=Q96279691 | en=grate	rost
 bs1.116	instruction	COR_BS1_049r_46	COR_BS1_049r_48	3		
 bs1.117	ab	COR_BS1_049r_50	COR_BS1_049v_16	100	n=117 | type=household | xml:id=bs1.117 | xml:lang=de-x-enh	
-bs1.117	title	COR_BS1_049r_50	COR_BS1_049r_54	5	key=Fig sauce	von veigen ein ze machen
+bs1.117	title	COR_BS1_049r_50	COR_BS1_049r_54	5	cert=unknown | key=Fig sauce | resp=#agent-claude-fable-5-1-2026-09-14	von veigen ein ze machen
 bs1.117	ingredient	COR_BS1_049r_51	COR_BS1_049r_51	1	commodity=Q2746643 | en=fig	veigen
 bs1.117	opener	COR_BS1_049r_55	COR_BS1_049r_55	1		
 bs1.117	instruction	COR_BS1_049r_56	COR_BS1_049r_68	13		
@@ -3116,13 +3115,13 @@ bs1.123	servingTip	COR_BS1_050v_67	COR_BS1_050v_69	3
 bs1.123	closer	COR_BS1_050v_70	COR_BS1_050v_73	4		
 bs1.123	dish	COR_BS1_050v_73	COR_BS1_050v_73	1	commodity=Q178359 | en=sauce	gabraid
 bs1.124	ab	COR_BS1_050v_75	COR_BS1_050v_123	49	n=124 | type=recipe | xml:id=bs1.124 | xml:lang=de-x-enh	
-bs1.124	title	COR_BS1_050v_75	COR_BS1_050v_78	4	key=Rabbit sausage	wuerst von hasen mach
+bs1.124	title	COR_BS1_050v_75	COR_BS1_050v_78	4	cert=high | key=Hare sausage | resp=#agent-claude-fable-5-2-2026-12-08	wuerst von hasen mach
 bs1.124	dish	COR_BS1_050v_75	COR_BS1_050v_75	1	commodity=Q131419 | en=sausage	wuerst
 bs1.124	ingredient	COR_BS1_050v_77	COR_BS1_050v_77	1	commodity=Q55557452 | en=hare meat	hasen
 bs1.124	opener	COR_BS1_050v_79	COR_BS1_050v_79	1		
 bs1.124	instruction	COR_BS1_050v_80	COR_BS1_050v_91	12		
 bs1.124	ingredient	COR_BS1_050v_82	COR_BS1_050v_82	1	commodity=Q107246725 | en=hare lung	lungel
-bs1.124	ingredient	COR_BS1_050v_85	COR_BS1_050v_85	1	commodity=Q67883965 | en=rabbit liver	leberen
+bs1.124	ingredient	COR_BS1_050v_85	COR_BS1_050v_85	1	commodity=Q142402904 | en=hare liver	leberen
 bs1.124	dish	COR_BS1_050v_88	COR_BS1_050v_88	1	commodity=Q131419 | en=sausage	wuerst
 bs1.124	ingredient	COR_BS1_050v_91	COR_BS1_050v_91	1	commodity=Q55557452 | en=hare meat	hasen
 bs1.124	instruction	COR_BS1_050v_93	COR_BS1_050v_95	3		
@@ -3138,7 +3137,7 @@ bs1.124	dish	COR_BS1_050v_117	COR_BS1_050v_117	1	commodity=Q131419 | en=sausage	
 bs1.124	instruction	COR_BS1_050v_119	COR_BS1_050v_120	2		
 bs1.124	servingTip	COR_BS1_050v_121	COR_BS1_050v_123	3		
 bs1.125	ab	COR_BS1_050v_124	COR_BS1_051r_42	55	n=125 | type=recipe | xml:id=bs1.125 | xml:lang=de-x-enh	
-bs1.125	title	COR_BS1_050v_124	COR_BS1_050v_129	6	key=Fake eggs in lard, almond	Ayremschmalcz In der vasten mach also
+bs1.125	title	COR_BS1_050v_124	COR_BS1_050v_129	6	cert=unknown | key=Fake eggs in lard, almond | resp=#agent-claude-fable-5-1-2026-09-06	Ayremschmalcz In der vasten mach also
 bs1.125	name	COR_BS1_050v_124	COR_BS1_050v_124	1		Ayremschmalcz
 bs1.125	religion	COR_BS1_050v_125	COR_BS1_050v_127	3		In der vasten
 bs1.125	opener	COR_BS1_050v_130	COR_BS1_050v_134	5		
@@ -3160,7 +3159,7 @@ bs1.125	ingredient	COR_BS1_051r_35	COR_BS1_051r_35	1	commodity=Q427457 | en=cook
 bs1.125	instruction	COR_BS1_051r_38	COR_BS1_051r_41	4		
 bs1.125	tool	COR_BS1_051r_41	COR_BS1_051r_41	1	commodity=Q127666 | en=pan	pfannen
 bs1.126	ab	COR_BS1_051r_43	COR_BS1_051r_88	44	n=126 | type=recipe | xml:id=bs1.126 | xml:lang=de-x-enh	
-bs1.126	title	COR_BS1_051r_43	COR_BS1_051r_48	5	key=Fake eggs halved, almond	Gehalbierte ayer In der vasten .
+bs1.126	title	COR_BS1_051r_43	COR_BS1_051r_48	5	cert=unknown | key=Fake eggs halved, almond | resp=#agent-claude-fable-5-1-2026-09-06	Gehalbierte ayer In der vasten .
 bs1.126	ingredient	COR_BS1_051r_44	COR_BS1_051r_44	1	ana=analogy | commodity=Q15260613 | en=chicken egg	ayer
 bs1.126	religion	COR_BS1_051r_45	COR_BS1_051r_47	3		In der vasten
 bs1.126	opener	COR_BS1_051r_49	COR_BS1_051r_54	6		
@@ -3178,13 +3177,13 @@ bs1.126	instruction	COR_BS1_051r_85	COR_BS1_051r_87	3
 bs1.126	ingredient	COR_BS1_051r_86	COR_BS1_051r_86	1	commodity=Q41354 | en=vinegar	essich
 bs1.127	ab	COR_BS1_051r_89	COR_BS1_051v_7	61	n=127 | type=recipe | xml:id=bs1.127 | xml:lang=de-x-enh	
 bs1.127	title	COR_BS1_051r_89	COR_BS1_051r_94	5	key=Elder flower puree	Ain holer muosz mach also .
-bs1.127	ingredient	COR_BS1_051r_90	COR_BS1_051r_90	1	commodity=Q22701 | en=elder flower	holer
+bs1.127	ingredient	COR_BS1_051r_90	COR_BS1_051r_90	1	commodity=Q67778134 | en=elder flower	holer
 bs1.127	dish	COR_BS1_051r_91	COR_BS1_051r_91	1	commodity=Q636056 | en=puree	muosz
 bs1.127	opener	COR_BS1_051r_95	COR_BS1_051r_98	4		
-bs1.127	ingredient	COR_BS1_051r_97	COR_BS1_051r_97	1	commodity=Q22701 | en=elder flower	holer
+bs1.127	ingredient	COR_BS1_051r_97	COR_BS1_051r_97	1	commodity=Q67778134 | en=elder flower	holer
 bs1.127	dish	COR_BS1_051r_98	COR_BS1_051r_98	1	commodity=Q636056 | en=puree	muosz
 bs1.127	instruction	COR_BS1_051r_99	COR_BS1_051r_101	3		
-bs1.127	ingredient	COR_BS1_051r_100	COR_BS1_051r_101	2	commodity=Q22701 | en=elder flower	holer pluee
+bs1.127	ingredient	COR_BS1_051r_100	COR_BS1_051r_101	2	commodity=Q67778134 | en=elder flower	holer pluee
 bs1.127	instruction	COR_BS1_051r_103	COR_BS1_051r_107	5		
 bs1.127	ingredient	COR_BS1_051r_107	COR_BS1_051r_107	1	commodity=Q8495 | en=milk	milich
 bs1.127	instruction	COR_BS1_051r_109	COR_BS1_051r_116	8		
@@ -3213,7 +3212,7 @@ bs1.128	instruction	COR_BS1_051v_25	COR_BS1_051v_37	13
 bs1.128	alternative	COR_BS1_051v_31	COR_BS1_051v_37	7	reason=tool	
 bs1.128	tool	COR_BS1_051v_33	COR_BS1_051v_33	1	commodity=Q127666 | en=pan	pfannen
 bs1.128	instruction	COR_BS1_051v_38	COR_BS1_051v_49	11		
-bs1.128	time	COR_BS1_051v_38	COR_BS1_051v_41	4		Wann er duerr werd
+bs1.128	time	COR_BS1_051v_38	COR_BS1_051v_41	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	Wann er duerr werd
 bs1.128	tool	COR_BS1_051v_48	COR_BS1_051v_48	1	commodity=Q45778 | en=mortar	moerser
 bs1.128	instruction	COR_BS1_051v_51	COR_BS1_051v_59	9		
 bs1.128	alternative	COR_BS1_051v_53	COR_BS1_051v_59	7	reason=tool	
@@ -3224,7 +3223,7 @@ bs1.128	ingredient	COR_BS1_051v_65	COR_BS1_051v_66	2	commodity=Q975953 | en=almo
 bs1.128	instruction	COR_BS1_051v_68	COR_BS1_051v_72	5		
 bs1.128	tool	COR_BS1_051v_72	COR_BS1_051v_72	1	commodity=Q177257 | en=ember	feur
 bs1.128	instruction	COR_BS1_051v_74	COR_BS1_051v_81	8		
-bs1.128	dish	COR_BS1_051v_76	COR_BS1_051v_76	1	commodity=Q690633 | en=rice	gestossens
+bs1.128	dish	COR_BS1_051v_76	COR_BS1_051v_76	1	commodity=Q5090 | en=rice	gestossens
 bs1.128	tool	COR_BS1_051v_79	COR_BS1_051v_79	1	commodity=Q81895 | en=spoon	loeffel
 bs1.128	ingredient	COR_BS1_051v_83	COR_BS1_051v_83	1	commodity=Q18012503 | en=cane sugar	zucker
 bs1.128	instruction	COR_BS1_051v_83	COR_BS1_051v_83	1		
@@ -3395,7 +3394,7 @@ bs1.136	tool	COR_BS1_053v_46	COR_BS1_053v_46	1	commodity=Q153988 | en=bowl	schue
 bs1.136	ingredient	COR_BS1_053v_52	COR_BS1_053v_52	1	commodity=Q283 | en=water	wasser
 bs1.136	dish	COR_BS1_053v_60	COR_BS1_053v_60	1	commodity=Q178359 | en=sauce	gabraid
 bs1.137	ab	COR_BS1_053v_63	COR_BS1_053v_97	33	n=137 | type=recipe | xml:id=bs1.137 | xml:lang=de-x-enh	
-bs1.137	title	COR_BS1_053v_63	COR_BS1_053v_64	2	key=Partridge, boiled, with mustard	Enigemachte Repphoenner
+bs1.137	title	COR_BS1_053v_63	COR_BS1_053v_64	2	cert=unknown | key=Partridge, boiled, with mustard | resp=#agent-claude-fable-5-1-2026-09-06	Enigemachte Repphoenner
 bs1.137	ingredient	COR_BS1_053v_64	COR_BS1_053v_64	1	commodity=Q26106 | en=partridge	Repphoenner
 bs1.137	opener	COR_BS1_053v_65	COR_BS1_053v_65	1		
 bs1.137	instruction	COR_BS1_053v_67	COR_BS1_053v_68	2		
@@ -3566,10 +3565,10 @@ bs1.146	ingredient	COR_BS1_055r_83	COR_BS1_055r_83	1	commodity=Q283 | en=water	w
 bs1.146	instruction	COR_BS1_055r_86	COR_BS1_055r_90	5		
 bs1.146	ingredient	COR_BS1_055r_90	COR_BS1_055r_90	1	ana=comparison | commodity=Q178024 | en=dough	taig
 bs1.146	instruction	COR_BS1_055r_92	COR_BS1_055r_96	5		
-bs1.146	time	COR_BS1_055r_94	COR_BS1_055r_96	3		drej tag nacheinannder
+bs1.146	time	COR_BS1_055r_94	COR_BS1_055r_96	3	cert=high | quantity=3 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	drej tag nacheinannder
 bs1.146	instruction	COR_BS1_055r_98	COR_BS1_055r_103	6		
 bs1.146	ingredient	COR_BS1_055r_100	COR_BS1_055r_100	1	commodity=Q283 | en=water	wasser
-bs1.146	time	COR_BS1_055r_102	COR_BS1_055r_103	2		des morgens
+bs1.146	time	COR_BS1_055r_102	COR_BS1_055r_103	2	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	des morgens
 bs1.146	instruction	COR_BS1_055r_105	COR_BS1_055r_111	7		
 bs1.146	ingredient	COR_BS1_055r_110	COR_BS1_055r_110	1	commodity=Q283 | en=water	wasser
 bs1.146	instruction	COR_BS1_055r_113	COR_BS1_055r_122	10		
@@ -3716,7 +3715,7 @@ bs1.151	ingredient	COR_BS1_056v_98	COR_BS1_056v_99	2	commodity=Q181409 | en=egg 
 bs1.151	instruction	COR_BS1_056v_101	COR_BS1_056v_104	4		
 bs1.151	instruction	COR_BS1_056v_105	COR_BS1_056v_114	10		
 bs1.151	tool	COR_BS1_056v_109	COR_BS1_056v_109	1	commodity=Q36539 | en=baking oven	ofen
-bs1.151	time	COR_BS1_056v_110	COR_BS1_056v_114	5		als lanng als rogkeins prot
+bs1.151	time	COR_BS1_056v_110	COR_BS1_056v_114	5	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=comparison	als lanng als rogkeins prot
 bs1.151	ingredient	COR_BS1_056v_113	COR_BS1_056v_114	2	ana=comparison | commodity=Q3893120 | en=rye bread	rogkeins prot
 bs1.151	closer	COR_BS1_056v_116	COR_BS1_056v_119	4		
 bs1.151	kitchenTip	COR_BS1_056v_121	COR_BS1_056v_130	10		
@@ -3772,10 +3771,10 @@ bs1.154	instruction	COR_BS1_058v_42	COR_BS1_058v_47	6
 bs1.154	ingredient	COR_BS1_058v_44	COR_BS1_058v_44	1	commodity=Q15046077 | en=ginger	ymber
 bs1.154	instruction	COR_BS1_058v_49	COR_BS1_058v_68	20		
 bs1.154	ingredient	COR_BS1_058v_52	COR_BS1_058v_52	1	commodity=Q283 | en=water	wasser
-bs1.154	time	COR_BS1_058v_54	COR_BS1_058v_55	2		ueber nacht
+bs1.154	time	COR_BS1_058v_54	COR_BS1_058v_55	2	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	ueber nacht
 bs1.154	tool	COR_BS1_058v_59	COR_BS1_058v_59	1	commodity=Q177257 | en=ember	gluetlein
-bs1.154	time	COR_BS1_058v_63	COR_BS1_058v_65	3		ymber des nachtes
 bs1.154	ingredient	COR_BS1_058v_63	COR_BS1_058v_63	1	commodity=Q15046077 | en=ginger	ymber
+bs1.154	time	COR_BS1_058v_64	COR_BS1_058v_65	2	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	des nachtes
 bs1.154	instruction	COR_BS1_058v_69	COR_BS1_058v_79	11		
 bs1.154	ingredient	COR_BS1_058v_75	COR_BS1_058v_75	1	commodity=Q107263042 | en=ginger skin	haut
 bs1.154	tool	COR_BS1_058v_79	COR_BS1_058v_79	1	commodity=Q32489 | en=knife	messer
@@ -3873,7 +3872,7 @@ bs1.158	instruction	COR_BS1_060r_20	COR_BS1_060r_36	17
 bs1.158	ingredient	COR_BS1_060r_23	COR_BS1_060r_23	1	commodity=Q197204 | en=fur	vell
 bs1.158	tool	COR_BS1_060r_36	COR_BS1_060r_36	1	commodity=Q187607 | en=tannin	paisse
 bs1.158	instruction	COR_BS1_060r_38	COR_BS1_060r_45	8		
-bs1.158	time	COR_BS1_060r_39	COR_BS1_060r_43	5		zwen tag oder zwo naecht
+bs1.158	time	COR_BS1_060r_39	COR_BS1_060r_43	5	cert=medium | quantity=2 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	zwen tag oder zwo naecht
 bs1.158	instruction	COR_BS1_060r_47	COR_BS1_060r_49	3		
 bs1.158	ingredient	COR_BS1_060r_49	COR_BS1_060r_49	1	commodity=Q197204 | en=fur	fell
 bs1.158	instruction	COR_BS1_060r_51	COR_BS1_060r_56	6		
@@ -3897,9 +3896,9 @@ bs1.160	ingredient	COR_BS1_060r_118	COR_BS1_060r_118	1	commodity=Q41354 | en=vin
 bs1.160	opener	COR_BS1_060r_125	COR_BS1_060r_125	1		
 bs1.160	instruction	COR_BS1_060r_126	COR_BS1_060v_6	11		
 bs1.160	ingredient	COR_BS1_060r_127	COR_BS1_060r_127	1	commodity=Q10978 | en=grape	weinper
-bs1.160	time	COR_BS1_060r_128	COR_BS1_060v_1	4		vmb sand michels tag
+bs1.160	time	COR_BS1_060r_128	COR_BS1_060v_1	4	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	vmb sand michels tag
 bs1.160	date	COR_BS1_060r_129	COR_BS1_060v_1	3		sand michels tag
-bs1.160	time	COR_BS1_060v_2	COR_BS1_060v_6	5		ee sy recht czeittig werden
+bs1.160	time	COR_BS1_060v_2	COR_BS1_060v_6	5	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=before | type=condition	ee sy recht czeittig werden
 bs1.160	instruction	COR_BS1_060v_8	COR_BS1_060v_16	9		
 bs1.160	instruction	COR_BS1_060v_18	COR_BS1_060v_22	5		
 bs1.160	tool	COR_BS1_060v_22	COR_BS1_060v_22	1	commodity=Q2383211 | en=basin	peck
@@ -3967,7 +3966,7 @@ bs1.162	instruction	COR_BS1_061v_19	COR_BS1_061v_20	2
 bs1.162	ingredient	COR_BS1_061v_20	COR_BS1_061v_20	1	commodity=Q2751465 | en=quince	kuetten
 bs1.162	instruction	COR_BS1_061v_22	COR_BS1_061v_30	9		
 bs1.162	tool	COR_BS1_061v_25	COR_BS1_061v_25	1	commodity=Q15711817 | en=pot	hafen
-bs1.162	time	COR_BS1_061v_26	COR_BS1_061v_30	5		piß sie etwas waich werden
+bs1.162	time	COR_BS1_061v_26	COR_BS1_061v_30	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piß sie etwas waich werden
 bs1.162	instruction	COR_BS1_061v_33	COR_BS1_061v_35	3		
 bs1.162	instruction	COR_BS1_061v_37	COR_BS1_061v_40	4		
 bs1.162	instruction	COR_BS1_061v_42	COR_BS1_061v_46	5		
@@ -3992,7 +3991,7 @@ bs1.162	ingredient	COR_BS1_061v_103	COR_BS1_061v_103	1	commodity=Q10987 | en=hon
 bs1.162	ingredient	COR_BS1_061v_107	COR_BS1_061v_107	1	commodity=Q282 | en=wine	weins
 bs1.162	ingredient	COR_BS1_061v_116	COR_BS1_061v_116	1	commodity=Q2751465 | en=quince	kuetten
 bs1.162	instruction	COR_BS1_061v_119	COR_BS1_061v_125	7		
-bs1.162	time	COR_BS1_061v_121	COR_BS1_061v_125	5		piss das du das geschaimpst
+bs1.162	time	COR_BS1_061v_121	COR_BS1_061v_125	5	ana=#action | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss das du das geschaimpst
 bs1.162	instruction	COR_BS1_061v_127	COR_BS1_062r_2	5		
 bs1.162	instruction	COR_BS1_062r_4	COR_BS1_062r_10	7		
 bs1.162	instruction	COR_BS1_062r_12	COR_BS1_062r_15	4		
@@ -4012,7 +4011,7 @@ bs1.163	alternative	COR_BS1_062r_65	COR_BS1_062r_67	3	reason=phrasing
 bs1.163	ingredient	COR_BS1_062r_65	COR_BS1_062r_65	1	commodity=Q3251025 | en=juniper berry	wechallteren
 bs1.163	ingredient	COR_BS1_062r_67	COR_BS1_062r_67	1	commodity=Q3251025 | en=juniper berry	krannbatper
 bs1.163	instruction	COR_BS1_062r_69	COR_BS1_062r_75	7		
-bs1.163	time	COR_BS1_062r_71	COR_BS1_062r_75	5		pisz das drittail ein gesied
+bs1.163	time	COR_BS1_062r_71	COR_BS1_062r_75	5	ana=#reduction | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	pisz das drittail ein gesied
 bs1.163	instruction	COR_BS1_062r_77	COR_BS1_062r_85	9		
 bs1.163	ingredient	COR_BS1_062r_81	COR_BS1_062r_81	1	commodity=Q107246633 | en=juniper berry broth	wasser
 bs1.163	ingredient	COR_BS1_062r_84	COR_BS1_062r_84	1	commodity=Q3251025 | en=juniper berry	krannbatperen
@@ -4034,7 +4033,7 @@ bs1.163	tool	COR_BS1_062v_10	COR_BS1_062v_10	1	commodity=Q10289 | en=barrel	vass
 bs1.163	instruction	COR_BS1_062v_12	COR_BS1_062v_16	5		
 bs1.163	ingredient	COR_BS1_062v_14	COR_BS1_062v_14	1	commodity=Q107246633 | en=juniper berry broth	wassers
 bs1.163	instruction	COR_BS1_062v_18	COR_BS1_062v_27	9		
-bs1.163	time	COR_BS1_062v_18	COR_BS1_062v_21	4		wann es vergaeren habe
+bs1.163	time	COR_BS1_062v_18	COR_BS1_062v_21	4	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wann es vergaeren habe
 bs1.163	instruction	COR_BS1_062v_29	COR_BS1_062v_31	3		
 bs1.163	instruction	COR_BS1_062v_33	COR_BS1_062v_37	5		
 bs1.163	closer	COR_BS1_062v_38	COR_BS1_062v_46	9		
@@ -4042,12 +4041,12 @@ bs1.163	dietetics	COR_BS1_062v_43	COR_BS1_062v_46	4		guots gesunts wasser tranck
 bs1.163	ingredient	COR_BS1_062v_45	COR_BS1_062v_45	1	commodity=Q107246633 | en=juniper berry broth	wasser
 bs1.163	dish	COR_BS1_062v_46	COR_BS1_062v_46	1	commodity=Q40050 | en=drink	tranck
 bs1.164	ab	COR_BS1_062v_48	COR_BS1_063r_23	113	n=164 | type=recipe | xml:id=bs1.164 | xml:lang=de-x-enh	
-bs1.164	title	COR_BS1_062v_48	COR_BS1_062v_56	9	key=Instant sauce, May	Ain salsen ueber Iar ze machen die mach also
+bs1.164	title	COR_BS1_062v_48	COR_BS1_062v_56	9	cert=unknown | key=Instant sauce, May | resp=#agent-claude-fable-5-1-2026-09-14	Ain salsen ueber Iar ze machen die mach also
 bs1.164	dish	COR_BS1_062v_49	COR_BS1_062v_49	1	commodity=Q178359 | en=sauce	salsen
-bs1.164	time	COR_BS1_062v_50	COR_BS1_062v_51	2		ueber Iar
+bs1.164	time	COR_BS1_062v_50	COR_BS1_062v_51	2	cert=medium | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=year	ueber Iar
 bs1.164	opener	COR_BS1_062v_57	COR_BS1_062v_66	10		
 bs1.164	dish	COR_BS1_062v_60	COR_BS1_062v_60	1	commodity=Q178359 | en=sauce	sallsen
-bs1.164	time	COR_BS1_062v_64	COR_BS1_062v_65	2		ueber Iar
+bs1.164	time	COR_BS1_062v_64	COR_BS1_062v_65	2	cert=medium | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=year	ueber Iar
 bs1.164	instruction	COR_BS1_062v_69	COR_BS1_062v_86	18		
 bs1.164	date	COR_BS1_062v_70	COR_BS1_062v_72	3		In dem mayen
 bs1.164	alternative	COR_BS1_062v_73	COR_BS1_062v_75	3	reason=phrasing	
@@ -4125,7 +4124,7 @@ bs1.166	tool	COR_BS1_063v_25	COR_BS1_063v_25	1	commodity=Q2621157 | en=cheeseclo
 bs1.166	instruction	COR_BS1_063v_27	COR_BS1_063v_30	4		
 bs1.166	tool	COR_BS1_063v_29	COR_BS1_063v_29	1	commodity=Q189211 | en=straw	stroelein
 bs1.166	instruction	COR_BS1_063v_32	COR_BS1_063v_38	7		
-bs1.166	time	COR_BS1_063v_35	COR_BS1_063v_38	4		piss es dick werde
+bs1.166	time	COR_BS1_063v_35	COR_BS1_063v_38	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss es dick werde
 bs1.166	instruction	COR_BS1_063v_40	COR_BS1_063v_43	4		
 bs1.166	instruction	COR_BS1_063v_45	COR_BS1_063v_49	5		
 bs1.166	tool	COR_BS1_063v_48	COR_BS1_063v_49	2	commodity=Q107272832 | en=cheese mold	kaesz kar
@@ -4134,7 +4133,7 @@ bs1.166	ingredient	COR_BS1_063v_56	COR_BS1_063v_56	1	commodity=Q18012503 | en=ca
 bs1.166	ingredient	COR_BS1_063v_59	COR_BS1_063v_59	1	commodity=Q42527 | en=spice	gewuercz
 bs1.166	instruction	COR_BS1_063v_61	COR_BS1_063v_65	5		
 bs1.167	ab	COR_BS1_063v_67	COR_BS1_064r_30	95	n=167 | type=recipe | xml:id=bs1.167 | xml:lang=de-x-enh	
-bs1.167	title	COR_BS1_063v_67	COR_BS1_063v_76	9	key=Almond hedgehog	Wiltu machen ainen Igel von mandel dem thue also .
+bs1.167	title	COR_BS1_063v_67	COR_BS1_063v_76	9	cert=unknown | key=Almond hedgehog | resp=#agent-claude-fable-5-1-2026-09-14	Wiltu machen ainen Igel von mandel dem thue also .
 bs1.167	name	COR_BS1_063v_70	COR_BS1_063v_70	1		Igel
 bs1.167	ingredient	COR_BS1_063v_72	COR_BS1_063v_72	1	commodity=Q184357 | en=almond	mandel
 bs1.167	opener	COR_BS1_063v_77	COR_BS1_063v_83	7		
@@ -4149,7 +4148,7 @@ bs1.167	tool	COR_BS1_063v_104	COR_BS1_063v_104	1	commodity=Q1323569 | en=skewer	
 bs1.167	instruction	COR_BS1_063v_106	COR_BS1_063v_113	8		
 bs1.167	tool	COR_BS1_063v_110	COR_BS1_063v_110	1	commodity=Q2621157 | en=cheesecloth	tuoch
 bs1.167	instruction	COR_BS1_063v_115	COR_BS1_063v_120	6		
-bs1.167	time	COR_BS1_063v_117	COR_BS1_063v_120	4		piss er trucken werde
+bs1.167	time	COR_BS1_063v_117	COR_BS1_063v_120	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss er trucken werde
 bs1.167	instruction	COR_BS1_063v_123	COR_BS1_063v_127	5		
 bs1.167	ingredient	COR_BS1_063v_127	COR_BS1_063v_127	1	commodity=Q18012503 | en=cane sugar	zucker
 bs1.167	instruction	COR_BS1_063v_129	COR_BS1_064r_2	10		
@@ -4183,7 +4182,7 @@ bs1.168	ingredient	COR_BS1_064r_81	COR_BS1_064r_81	1	commodity=Q10987 | en=honey
 bs1.168	instruction	COR_BS1_064r_86	COR_BS1_064r_90	5		
 bs1.168	tool	COR_BS1_064r_90	COR_BS1_064r_90	1	commodity=Q1317634 | en=cauldron	kessel
 bs1.168	instruction	COR_BS1_064r_93	COR_BS1_064r_105	13		
-bs1.168	time	COR_BS1_064r_96	COR_BS1_064r_99	4		piss es ein siede
+bs1.168	time	COR_BS1_064r_96	COR_BS1_064r_99	4	ana=#reduction | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss es ein siede
 bs1.168	ingredient	COR_BS1_064r_103	COR_BS1_064r_103	1	ana=comparison | commodity=Q10987 | en=honey	hoenigs
 bs1.168	instruction	COR_BS1_064r_107	COR_BS1_064r_110	4		
 bs1.168	instruction	COR_BS1_064r_112	COR_BS1_064r_119	7		
@@ -4224,7 +4223,7 @@ bs1.169	opener	COR_BS1_064v_107	COR_BS1_064v_115	9
 bs1.169	ingredient	COR_BS1_064v_112	COR_BS1_064v_112	1	commodity=Q7802 | en=bread	prot
 bs1.169	instruction	COR_BS1_065r_2	COR_BS1_065r_15	14		
 bs1.169	ingredient	COR_BS1_065r_3	COR_BS1_065r_4	2	commodity=Q865564 | en=birch seed	pirckein samen
-bs1.169	time	COR_BS1_065r_6	COR_BS1_065r_12	7		zwischen der czwaier vnnser lieben frauen tag
+bs1.169	time	COR_BS1_065r_6	COR_BS1_065r_12	7	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	zwischen der czwaier vnnser lieben frauen tag
 bs1.169	date	COR_BS1_065r_8	COR_BS1_065r_12	5		czwaier vnnser lieben frauen tag
 bs1.169	instruction	COR_BS1_065r_17	COR_BS1_065r_23	7		
 bs1.169	instruction	COR_BS1_065r_25	COR_BS1_065r_26	2		
@@ -4259,13 +4258,13 @@ bs1.171	instruction	COR_BS1_065v_21	COR_BS1_065v_27	7
 bs1.171	tool	COR_BS1_065v_25	COR_BS1_065v_25	1	commodity=Q15711817 | en=pot	hafen
 bs1.171	instruction	COR_BS1_065v_29	COR_BS1_065v_43	15		
 bs1.171	ingredient	COR_BS1_065v_31	COR_BS1_065v_32	2	commodity=Q57655865 | en=mustard powder	Seniff mel
-bs1.171	time	COR_BS1_065v_35	COR_BS1_065v_43	9		piss es dick werde das der loeffel darInne gestee
+bs1.171	time	COR_BS1_065v_35	COR_BS1_065v_43	9	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss es dick werde das der loeffel darInne gestee
 bs1.171	tool	COR_BS1_065v_41	COR_BS1_065v_41	1	commodity=Q81895 | en=spoon	loeffel
 bs1.171	instruction	COR_BS1_065v_45	COR_BS1_065v_51	7		
 bs1.171	tool	COR_BS1_065v_50	COR_BS1_065v_51	2	commodity=Q990859 | en=bread crust	prots Rinden
 bs1.171	instruction	COR_BS1_065v_53	COR_BS1_065v_56	4		
 bs1.171	instruction	COR_BS1_065v_58	COR_BS1_065v_76	19		
-bs1.171	time	COR_BS1_065v_59	COR_BS1_065v_60	2		die nacht
+bs1.171	time	COR_BS1_065v_59	COR_BS1_065v_60	2	cert=medium | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	die nacht
 bs1.171	tool	COR_BS1_065v_64	COR_BS1_065v_64	1	commodity=Q36539 | en=baking oven	ofen
 bs1.171	tool	COR_BS1_065v_70	COR_BS1_065v_70	1	commodity=Q0 | en=	helle
 bs1.171	ingredient	COR_BS1_065v_76	COR_BS1_065v_76	1	ana=comparison | commodity=Q178024 | en=dough	taig
@@ -4298,7 +4297,7 @@ bs1.172	instruction	COR_BS1_066r_59	COR_BS1_066r_63	5
 bs1.172	tool	COR_BS1_066r_62	COR_BS1_066r_63	2	commodity=Q1543947 | en=quern-stone	reib stain
 bs1.172	instruction	COR_BS1_066r_65	COR_BS1_066r_78	14		
 bs1.172	ingredient	COR_BS1_066r_68	COR_BS1_066r_68	1	commodity=Q897 | en=gold	golt
-bs1.172	time	COR_BS1_066r_70	COR_BS1_066r_78	9		als lanng als du des goldes nit gepruefen magst
+bs1.172	time	COR_BS1_066r_70	COR_BS1_066r_78	9	cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	als lanng als du des goldes nit gepruefen magst
 bs1.172	ingredient	COR_BS1_066r_75	COR_BS1_066r_75	1	commodity=Q897 | en=gold	goldes
 bs1.172	instruction	COR_BS1_066r_80	COR_BS1_066r_85	6		
 bs1.172	tool	COR_BS1_066r_85	COR_BS1_066r_85	1	commodity=Q22731 | en=stone	stain
@@ -4315,7 +4314,7 @@ bs1.172	instruction	COR_BS1_066r_121	COR_BS1_066v_6	18
 bs1.172	ingredient	COR_BS1_066r_126	COR_BS1_066r_126	1	commodity=Q897 | en=gold	gold
 bs1.172	ingredient	COR_BS1_066r_131	COR_BS1_066r_131	1	commodity=Q283 | en=water	wasser
 bs1.172	instruction	COR_BS1_066v_8	COR_BS1_066v_30	23		
-bs1.172	time	COR_BS1_066v_14	COR_BS1_066v_19	6		piss das lautter wasser darab geet
+bs1.172	time	COR_BS1_066v_14	COR_BS1_066v_19	6	ana=#clarity | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss das lautter wasser darab geet
 bs1.172	ingredient	COR_BS1_066v_17	COR_BS1_066v_17	1	commodity=Q283 | en=water	wasser
 bs1.172	ingredient	COR_BS1_066v_23	COR_BS1_066v_23	1	commodity=Q897 | en=gold	gold
 bs1.172	instruction	COR_BS1_066v_32	COR_BS1_066v_37	6		
@@ -4361,7 +4360,7 @@ bs1.174	instruction	COR_BS1_067r_56	COR_BS1_067r_60	5
 bs1.174	tool	COR_BS1_067r_60	COR_BS1_067r_60	1	commodity=Q2383211 | en=basin	pecke
 bs1.174	instruction	COR_BS1_067r_62	COR_BS1_067r_76	15		
 bs1.174	tool	COR_BS1_067r_66	COR_BS1_067r_66	1	commodity=Q2383211 | en=basin	pecke
-bs1.174	time	COR_BS1_067r_68	COR_BS1_067r_76	9		als lanng pis es an dem podem heffen gewynne
+bs1.174	time	COR_BS1_067r_68	COR_BS1_067r_76	9	ana=#yield | cert=medium | resp=#agent-claude-fable-5-2-2026-12-08 | subtype=end | type=condition	als lanng pis es an dem podem heffen gewynne
 bs1.174	ingredient	COR_BS1_067r_75	COR_BS1_067r_75	1	commodity=Q911712 | en=brewer's yeast	heffen
 bs1.174	instruction	COR_BS1_067r_78	COR_BS1_067r_85	8		
 bs1.174	ingredient	COR_BS1_067r_82	COR_BS1_067r_82	1	commodity=Q911712 | en=brewer's yeast	heffen
@@ -4492,7 +4491,7 @@ bs1.182	alternative	COR_BS1_068v_99	COR_BS1_069r_21	46	reason=ingredient
 bs1.182	instruction	COR_BS1_068v_99	COR_BS1_068v_100	2		
 bs1.182	ingredient	COR_BS1_068v_100	COR_BS1_068v_100	1	commodity=Q1468150 | en=gingerbread for sauce	leczellten
 bs1.182	instruction	COR_BS1_068v_102	COR_BS1_068v_108	7		
-bs1.182	time	COR_BS1_068v_104	COR_BS1_068v_108	5		vncz das er schwarcz werde
+bs1.182	time	COR_BS1_068v_104	COR_BS1_068v_108	5	ana=#colour | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vncz das er schwarcz werde
 bs1.182	instruction	COR_BS1_068v_111	COR_BS1_068v_116	6		
 bs1.182	tool	COR_BS1_068v_115	COR_BS1_068v_115	1	commodity=Q45778 | en=mortar	moerser
 bs1.182	instruction	COR_BS1_068v_118	COR_BS1_068v_126	8		
@@ -4500,7 +4499,7 @@ bs1.182	ingredient	COR_BS1_068v_123	COR_BS1_068v_123	1	commodity=Q10987 | en=hon
 bs1.182	ingredient	COR_BS1_068v_125	COR_BS1_068v_126	2	commodity=Q36465 | en=flour	semlein mel
 bs1.182	instruction	COR_BS1_069r_2	COR_BS1_069r_11	10		
 bs1.182	tool	COR_BS1_069r_6	COR_BS1_069r_6	1	commodity=Q127666 | en=pan	pfannen
-bs1.182	time	COR_BS1_069r_7	COR_BS1_069r_11	5		vncz das es schwarcz werde
+bs1.182	time	COR_BS1_069r_7	COR_BS1_069r_11	5	ana=#colour | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vncz das es schwarcz werde
 bs1.182	instruction	COR_BS1_069r_13	COR_BS1_069r_14	2		
 bs1.182	instruction	COR_BS1_069r_16	COR_BS1_069r_21	6		
 bs1.182	tool	COR_BS1_069r_19	COR_BS1_069r_19	1	commodity=Q2621157 | en=cheesecloth	tuoch
@@ -4600,14 +4599,14 @@ bs1.187	ingredient	COR_BS1_070r_33	COR_BS1_070r_36	4	commodity=Q2607161 | en=chi
 bs1.187	instruction	COR_BS1_070r_40	COR_BS1_070r_42	3		
 bs1.187	instruction	COR_BS1_070r_44	COR_BS1_070r_54	11		
 bs1.187	ingredient	COR_BS1_070r_47	COR_BS1_070r_48	2	commodity=Q975953 | en=almond milk	mandel milich
-bs1.187	time	COR_BS1_070r_50	COR_BS1_070r_54	5		vncz das es czeittig werde
+bs1.187	time	COR_BS1_070r_50	COR_BS1_070r_54	5	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vncz das es czeittig werde
 bs1.187	instruction	COR_BS1_070r_56	COR_BS1_070r_66	11		
 bs1.187	ingredient	COR_BS1_070r_60	COR_BS1_070r_60	1	commodity=Q72827 | en=lard	schmalz
 bs1.187	instruction	COR_BS1_070r_69	COR_BS1_070r_74	6		
 bs1.187	ingredient	COR_BS1_070r_73	COR_BS1_070r_73	1	commodity=Q72827 | en=lard	schmalcz
 bs1.187	instruction	COR_BS1_070r_76	COR_BS1_070r_85	10		
 bs1.187	instruction	COR_BS1_070r_87	COR_BS1_070r_102	16		
-bs1.187	time	COR_BS1_070r_89	COR_BS1_070r_97	9		als lanng vnncz das es das schmalcz wider geb
+bs1.187	time	COR_BS1_070r_89	COR_BS1_070r_97	9	ana=#yield | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	als lanng vnncz das es das schmalcz wider geb
 bs1.187	ingredient	COR_BS1_070r_95	COR_BS1_070r_95	1	commodity=Q72827 | en=lard	schmalcz
 bs1.187	servingTip	COR_BS1_070r_104	COR_BS1_070r_126	23		
 bs1.187	ingredient	COR_BS1_070r_109	COR_BS1_070r_109	1	commodity=Q72827 | en=lard	vaisten
@@ -4618,7 +4617,7 @@ bs1.187	closer	COR_BS1_070r_129	COR_BS1_070r_132	4
 bs1.187	dish	COR_BS1_070r_130	COR_BS1_070r_130	1	commodity=Q636056 | en=puree	gemuess
 bs1.187	name	COR_BS1_070r_132	COR_BS1_070r_132	1		plactiaster
 bs1.188	ab	COR_BS1_070v_1	COR_BS1_070v_91	87	n=188 | type=recipe | xml:id=bs1.188 | xml:lang=de-x-enh	
-bs1.188	title	COR_BS1_070v_1	COR_BS1_070v_6	5	key=Calf's blood puree, black	Mach ain swarcz gemuess also .
+bs1.188	title	COR_BS1_070v_1	COR_BS1_070v_6	5	cert=unknown | key=Calf's blood puree, black | resp=#agent-claude-fable-5-1-2026-09-14	Mach ain swarcz gemuess also .
 bs1.188	dish	COR_BS1_070v_4	COR_BS1_070v_4	1	commodity=Q636056 | en=puree	gemuess
 bs1.188	opener	COR_BS1_070v_7	COR_BS1_070v_10	4		
 bs1.188	dish	COR_BS1_070v_10	COR_BS1_070v_10	1	commodity=Q636056 | en=puree	gemuesz
@@ -4647,7 +4646,7 @@ bs1.188	ingredient	COR_BS1_070v_86	COR_BS1_070v_86	1	commodity=Q15622897 | en=cl
 bs1.188	ingredient	COR_BS1_070v_87	COR_BS1_070v_87	1	commodity=Q15046077 | en=ginger	ymber
 bs1.188	ingredient	COR_BS1_070v_90	COR_BS1_070v_90	1	commodity=Q18012503 | en=cane sugar	zucker
 bs1.189	ab	COR_BS1_070v_92	COR_BS1_071v_21	199	n=189 | type=recipe | xml:id=bs1.189 | xml:lang=de-x-enh	
-bs1.189	title	COR_BS1_070v_92	COR_BS1_070v_98	6	key=Meatballs in chicken feet	Aber etwas von huenern ze machen .
+bs1.189	title	COR_BS1_070v_92	COR_BS1_070v_98	6	cert=high | key=Meatballs in chicken feet | resp=#agent-claude-fable-5-1-2026-10-18	Aber etwas von huenern ze machen .
 bs1.189	ingredient	COR_BS1_070v_95	COR_BS1_070v_95	1	commodity=Q864693 | en=chicken	huenern
 bs1.189	opener	COR_BS1_070v_99	COR_BS1_070v_99	1		
 bs1.189	instruction	COR_BS1_070v_100	COR_BS1_070v_104	5		
@@ -4682,7 +4681,7 @@ bs1.189	instruction	COR_BS1_071r_63	COR_BS1_071r_68	6
 bs1.189	ingredient	COR_BS1_071r_68	COR_BS1_071r_68	1	commodity=Q41384 | en=chicken feet	fuessen
 bs1.189	instruction	COR_BS1_071r_70	COR_BS1_071r_79	10		
 bs1.189	tool	COR_BS1_071r_74	COR_BS1_071r_74	1	commodity=Q127666 | en=pan	pfannen
-bs1.189	time	COR_BS1_071r_75	COR_BS1_071r_79	5		vncz das es sich entschleust
+bs1.189	time	COR_BS1_071r_75	COR_BS1_071r_79	5	cert=medium | resp=#agent-claude-fable-5-2-2026-12-08 | subtype=end | type=condition	vncz das es sich entschleust
 bs1.189	instruction	COR_BS1_071r_81	COR_BS1_071r_93	13		
 bs1.189	ingredient	COR_BS1_071r_83	COR_BS1_071r_83	1	commodity=Q41384 | en=chicken feet	fuesz
 bs1.189	instruction	COR_BS1_071r_95	COR_BS1_071r_109	15		
@@ -4751,7 +4750,7 @@ bs1.191.sub.2	instruction	COR_BS1_072r_85	COR_BS1_072r_88	4
 bs1.191.sub.2	ingredient	COR_BS1_072r_88	COR_BS1_072r_88	1	commodity=Q1722084 | en=calf's trotters	fuess
 bs1.191.sub.2	instruction	COR_BS1_072r_90	COR_BS1_072r_94	5		
 bs1.191.sub.2	instruction	COR_BS1_072r_96	COR_BS1_072r_99	4		
-bs1.191.sub.2	title	COR_BS1_072r_97	COR_BS1_072r_98	2	key=Calf's trotters aspic	ein sullcz
+bs1.191.sub.2	title	COR_BS1_072r_97	COR_BS1_072r_98	2	cert=unknown | key=Calf's trotters aspic | resp=#agent-claude-fable-5-1-2026-09-14	ein sullcz
 bs1.191.sub.2	dish	COR_BS1_072r_98	COR_BS1_072r_98	1	commodity=Q837480 | en=aspic	sullcz
 bs1.191.sub.3	ab	COR_BS1_072r_100	COR_BS1_072v_65	98	n=3 | subtype=subrecipe | type=recipe | xml:id=bs1.191.sub.3 | xml:lang=de-x-enh	
 bs1.191.sub.3	instruction	COR_BS1_072r_100	COR_BS1_072r_105	6		
@@ -4811,7 +4810,7 @@ bs1.191.sub.4	ingredient	COR_BS1_073r_17	COR_BS1_073r_17	1	commodity=Q662490 | e
 bs1.191.sub.4	instruction	COR_BS1_073r_19	COR_BS1_073r_22	4		
 bs1.191.sub.4	tool	COR_BS1_073r_22	COR_BS1_073r_22	1	commodity=Q1762308 | en=sideboard	AnRicht
 bs1.191.sub.4	instruction	COR_BS1_073r_24	COR_BS1_073r_34	11		
-bs1.191.sub.4	time	COR_BS1_073r_24	COR_BS1_073r_27	4		wann es hert werde
+bs1.191.sub.4	time	COR_BS1_073r_24	COR_BS1_073r_27	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wann es hert werde
 bs1.191.sub.4	ingredient	COR_BS1_073r_32	COR_BS1_073r_32	1	commodity=Q662490 | en=caul fat	necz
 bs1.191.sub.4	instruction	COR_BS1_073r_36	COR_BS1_073r_39	4		
 bs1.191.sub.4	tool	COR_BS1_073r_39	COR_BS1_073r_39	1	commodity=Q96279691 | en=grate	rost
@@ -5089,7 +5088,7 @@ bs1.194	instruction	COR_BS1_076r_7	COR_BS1_076r_14	8
 bs1.194	ingredient	COR_BS1_076r_13	COR_BS1_076r_13	1	ana=comparison | commodity=Q83363026 | en=northern pike	hecht
 bs1.194	instruction	COR_BS1_076r_16	COR_BS1_076r_18	3		
 bs1.194	instruction	COR_BS1_076r_20	COR_BS1_076r_50	30		
-bs1.194	time	COR_BS1_076r_20	COR_BS1_076r_32	13		wenn du In geraumpt hast vnd nun gar ledig zwischen der haut ist
+bs1.194	time	COR_BS1_076r_20	COR_BS1_076r_32	13	ana=#action | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wenn du In geraumpt hast vnd nun gar ledig zwischen der haut ist
 bs1.194	ingredient	COR_BS1_076r_31	COR_BS1_076r_31	1	commodity=Q107246656 | en=northern pike skin	haut
 bs1.194	ingredient	COR_BS1_076r_37	COR_BS1_076r_37	1	commodity=Q107262389 | en=northern pike saddle	rugken
 bs1.194	tool	COR_BS1_076r_41	COR_BS1_076r_41	1	commodity=Q32489 | en=knife	messerlein
@@ -5290,7 +5289,7 @@ bs1.198	ingredient	COR_BS1_079r_52	COR_BS1_079r_52	1	commodity=Q72827 | en=lard	
 bs1.198	instruction	COR_BS1_079r_54	COR_BS1_079r_59	6		
 bs1.198	tool	COR_BS1_079r_59	COR_BS1_079r_59	1	commodity=Q153988 | en=bowl	schuessel
 bs1.198	kitchenTip	COR_BS1_079r_60	COR_BS1_079r_68	9		
-bs1.198	time	COR_BS1_079r_60	COR_BS1_079r_64	5		wann sy kalt worden ist
+bs1.198	time	COR_BS1_079r_60	COR_BS1_079r_64	5	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wann sy kalt worden ist
 bs1.198	instruction	COR_BS1_079r_70	COR_BS1_079r_88	19		
 bs1.198	ingredient	COR_BS1_079r_74	COR_BS1_079r_74	1	commodity=Q1568226 | en=cheese analogue	kaesz
 bs1.198	tool	COR_BS1_079r_79	COR_BS1_079r_79	1	commodity=Q153988 | en=bowl	schuessel
@@ -5312,7 +5311,7 @@ bs1.199	opener	COR_BS1_079r_132	COR_BS1_079v_3	6
 bs1.199	ingredient	COR_BS1_079r_134	COR_BS1_079r_134	1	commodity=Q27595243 | en=hemp	haniff
 bs1.199	instruction	COR_BS1_079v_4	COR_BS1_079v_15	12		
 bs1.199	alternative	COR_BS1_079v_6	COR_BS1_079v_9	4	reason=amount	
-bs1.199	time	COR_BS1_079v_6	COR_BS1_079v_9	4		zwirund oder drej stund
+bs1.199	time	COR_BS1_079v_6	COR_BS1_079v_9	4	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=frequency	zwirund oder drej stund
 bs1.199	ingredient	COR_BS1_079v_15	COR_BS1_079v_15	1	commodity=Q283 | en=water	wasser
 bs1.199	instruction	COR_BS1_079v_17	COR_BS1_079v_29	13		
 bs1.199	ingredient	COR_BS1_079v_20	COR_BS1_079v_21	2	commodity=Q1255331 | en=isinglass	hausen plater
@@ -5377,7 +5376,7 @@ bs1.201	instruction	COR_BS1_080r_81	COR_BS1_080r_83	3
 bs1.201	instruction	COR_BS1_080r_85	COR_BS1_080r_89	5		
 bs1.201	tool	COR_BS1_080r_89	COR_BS1_080r_89	1	commodity=Q45778 | en=mortar	moerser
 bs1.201	instruction	COR_BS1_080r_91	COR_BS1_080r_95	5		
-bs1.201	time	COR_BS1_080r_94	COR_BS1_080r_95	2		drej stund
+bs1.201	time	COR_BS1_080r_94	COR_BS1_080r_95	2	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=frequency	drej stund
 bs1.201	instruction	COR_BS1_080r_96	COR_BS1_080r_98	3		
 bs1.201	tool	COR_BS1_080r_98	COR_BS1_080r_98	1	commodity=Q1317634 | en=cauldron	kessel
 bs1.201	instruction	COR_BS1_080r_100	COR_BS1_080r_102	3		
@@ -5788,7 +5787,7 @@ bs1.216	ingredient	COR_BS1_085v_9	COR_BS1_085v_9	1	commodity=Q427457 | en=cookin
 bs1.216	instruction	COR_BS1_085v_11	COR_BS1_085v_14	4		
 bs1.216	dish	COR_BS1_085v_14	COR_BS1_085v_14	1	commodity=Q178359 | en=sauce	pfeffer
 bs1.217	ab	COR_BS1_085v_15	COR_BS1_085v_53	39	n=217 | type=recipe | xml:id=bs1.217 | xml:lang=de-x-enh	
-bs1.217	title	COR_BS1_085v_15	COR_BS1_085v_19	5	key=Pike, roasted, in onion sauce	Aber ain condiment zue vischen
+bs1.217	title	COR_BS1_085v_15	COR_BS1_085v_19	5	cert=unknown | key=Pike, roasted, in onion sauce | resp=#agent-claude-fable-5-1-2026-09-14	Aber ain condiment zue vischen
 bs1.217	dish	COR_BS1_085v_17	COR_BS1_085v_17	1	commodity=Q178359 | en=sauce	condiment
 bs1.217	ingredient	COR_BS1_085v_19	COR_BS1_085v_19	1	commodity=Q600396 | en=fish	vischen
 bs1.217	opener	COR_BS1_085v_20	COR_BS1_085v_20	1		
@@ -5870,7 +5869,7 @@ bs1.220	closer	COR_BS1_086r_100	COR_BS1_086r_103	4
 bs1.220	ingredient	COR_BS1_086r_102	COR_BS1_086r_102	1	commodity=Q21155816 | en=caraway	kuemich
 bs1.220	ingredient	COR_BS1_086r_103	COR_BS1_086r_103	1	commodity=Q864693 | en=chicken	huener
 bs1.221	ab	COR_BS1_086r_105	COR_BS1_086v_47	67	n=221 | type=recipe | xml:id=bs1.221 | xml:lang=de-x-enh	
-bs1.221	title	COR_BS1_086r_105	COR_BS1_086r_110	6	key=Chicken in liver sauce	Aber etwas von huenern ze machen
+bs1.221	title	COR_BS1_086r_105	COR_BS1_086r_110	6	cert=unknown | key=Chicken in liver sauce | resp=#agent-claude-fable-5-1-2026-09-14	Aber etwas von huenern ze machen
 bs1.221	ingredient	COR_BS1_086r_108	COR_BS1_086r_108	1	commodity=Q864693 | en=chicken	huenern
 bs1.221	opener	COR_BS1_086r_111	COR_BS1_086r_111	1		
 bs1.221	instruction	COR_BS1_086r_112	COR_BS1_086r_114	3		
@@ -5913,7 +5912,7 @@ bs1.222	ingredient	COR_BS1_086v_87	COR_BS1_086v_87	1	commodity=Q107246470 | en=c
 bs1.222	ingredient	COR_BS1_086v_90	COR_BS1_086v_90	1	ana=analogy | commodity=Q1129282 | en=morel	Morachen
 bs1.222	instruction	COR_BS1_086v_92	COR_BS1_086v_100	9		
 bs1.222	ingredient	COR_BS1_086v_96	COR_BS1_086v_96	1	commodity=Q3075310 | en=stock	suppen
-bs1.222	time	COR_BS1_086v_97	COR_BS1_086v_100	4		Die weil das seudet
+bs1.222	time	COR_BS1_086v_97	COR_BS1_086v_100	4	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=during | type=condition	Die weil das seudet
 bs1.222	instruction	COR_BS1_086v_102	COR_BS1_086v_107	6		
 bs1.222	tool	COR_BS1_086v_107	COR_BS1_086v_107	1	commodity=Q20181361 | en=spit	spiss
 bs1.222	instruction	COR_BS1_086v_109	COR_BS1_086v_121	13		
@@ -5958,7 +5957,7 @@ bs1.224	tool	COR_BS1_087r_82	COR_BS1_087r_82	1	commodity=Q15711817 | en=pot	hafe
 bs1.224	instruction	COR_BS1_087r_90	COR_BS1_087r_95	6		
 bs1.224	tool	COR_BS1_087r_93	COR_BS1_087r_93	1	commodity=Q177257 | en=ember	feur
 bs1.224	instruction	COR_BS1_087r_97	COR_BS1_087r_104	8		
-bs1.224	time	COR_BS1_087r_100	COR_BS1_087r_104	5		vnncz das sy schnattern werden
+bs1.224	time	COR_BS1_087r_100	COR_BS1_087r_104	5	cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vnncz das sy schnattern werden
 bs1.224	instruction	COR_BS1_087r_106	COR_BS1_087r_110	5		
 bs1.224	ingredient	COR_BS1_087r_109	COR_BS1_087r_110	2	commodity=Q21546392 | en=garlic	knofflachs haubt
 bs1.224	instruction	COR_BS1_087r_111	COR_BS1_087r_114	4		
@@ -6228,7 +6227,7 @@ bs1.233	tool	COR_BS1_090v_19	COR_BS1_090v_19	1	commodity=Q987767 | en=container	
 bs1.233	instruction	COR_BS1_090v_21	COR_BS1_090v_24	4		
 bs1.233	tool	COR_BS1_090v_24	COR_BS1_090v_24	1	commodity=Q36539 | en=baking oven	ofen
 bs1.233	instruction	COR_BS1_090v_26	COR_BS1_090v_36	11		
-bs1.233	time	COR_BS1_090v_28	COR_BS1_090v_32	5		ain tag vnd ain nacht
+bs1.233	time	COR_BS1_090v_28	COR_BS1_090v_32	5	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	ain tag vnd ain nacht
 bs1.233	tool	COR_BS1_090v_35	COR_BS1_090v_35	1	commodity=Q36539 | en=baking oven	ofen
 bs1.233	instruction	COR_BS1_090v_38	COR_BS1_090v_43	6		
 bs1.233	instruction	COR_BS1_090v_45	COR_BS1_090v_48	4		
@@ -6377,7 +6376,7 @@ bs1.240	ingredient	COR_BS1_092r_136	COR_BS1_092r_136	1	commodity=Q18012503 | en=
 bs1.240	ingredient	COR_BS1_092r_137	COR_BS1_092r_137	1	commodity=Q25434 | en=saffron	Saffran
 bs1.240	closer	COR_BS1_092v_7	COR_BS1_092v_10	4		
 bs1.241	ab	COR_BS1_092v_12	COR_BS1_092v_35	23	n=241 | type=recipe | xml:id=bs1.241 | xml:lang=de-x-enh	
-bs1.241	title	COR_BS1_092v_12	COR_BS1_092v_15	4	key=Almond and raisin puree	Aber von einem gemuess
+bs1.241	title	COR_BS1_092v_12	COR_BS1_092v_15	4	cert=unknown | key=Almond and raisin puree | resp=#agent-claude-fable-5-1-2026-09-14	Aber von einem gemuess
 bs1.241	dish	COR_BS1_092v_15	COR_BS1_092v_15	1	commodity=Q636056 | en=puree	gemuess
 bs1.241	opener	COR_BS1_092v_16	COR_BS1_092v_16	1		
 bs1.241	instruction	COR_BS1_092v_17	COR_BS1_092v_21	5		
@@ -6391,7 +6390,7 @@ bs1.241	ingredient	COR_BS1_092v_27	COR_BS1_092v_27	1	commodity=Q11254 | en=table
 bs1.241	closer	COR_BS1_092v_30	COR_BS1_092v_34	5		
 bs1.241	dish	COR_BS1_092v_33	COR_BS1_092v_33	1	commodity=Q636056 | en=puree	muosz
 bs1.242	ab	COR_BS1_092v_36	COR_BS1_092v_80	44	n=242 | type=kitchenTip | xml:id=bs1.242 | xml:lang=de-x-enh	
-bs1.242	title	COR_BS1_092v_36	COR_BS1_092v_40	5	key=Puree, black	Ain praune farbe zue gemuesz
+bs1.242	title	COR_BS1_092v_36	COR_BS1_092v_40	5	cert=unknown | key=Puree, black | resp=#agent-claude-fable-5-1-2026-09-14	Ain praune farbe zue gemuesz
 bs1.242	ingredient	COR_BS1_092v_38	COR_BS1_092v_38	1	commodity=Q753009 | en=food coloring	farbe
 bs1.242	dish	COR_BS1_092v_40	COR_BS1_092v_40	1	commodity=Q636056 | en=puree	gemuesz
 bs1.242	opener	COR_BS1_092v_41	COR_BS1_092v_41	1		
@@ -6412,7 +6411,7 @@ bs1.242	ingredient	COR_BS1_092v_65	COR_BS1_092v_65	1	commodity=Q11254 | en=table
 bs1.242	instruction	COR_BS1_092v_69	COR_BS1_092v_79	11		
 bs1.242	dish	COR_BS1_092v_72	COR_BS1_092v_72	1	commodity=Q636056 | en=puree	muoss
 bs1.243	ab	COR_BS1_092v_81	COR_BS1_093r_20	68	n=243 | type=recipe | xml:id=bs1.243 | xml:lang=de-x-enh	
-bs1.243	title	COR_BS1_092v_81	COR_BS1_092v_83	3	key=Almond cheese	Ain mandel gemuess
+bs1.243	title	COR_BS1_092v_81	COR_BS1_092v_83	3	cert=unknown | key=Almond cheese | resp=#agent-claude-fable-5-1-2026-09-14	Ain mandel gemuess
 bs1.243	ingredient	COR_BS1_092v_82	COR_BS1_092v_82	1	commodity=Q184357 | en=almond	mandel
 bs1.243	dish	COR_BS1_092v_83	COR_BS1_092v_83	1	commodity=Q636056 | en=puree	gemuess
 bs1.243	opener	COR_BS1_092v_84	COR_BS1_092v_87	4		
@@ -6484,7 +6483,7 @@ bs1.245	ref	COR_BS1_093r_138	COR_BS1_093r_141	4	target=#bs1.191.sub.6	Als vor ge
 bs1.245	ingredient	COR_BS1_093v_2	COR_BS1_093v_2	1	commodity=Q18012503 | en=cane sugar	zuckers
 bs1.245	ingredient	COR_BS1_093v_6	COR_BS1_093v_6	1	commodity=Q10987 | en=honey	hoenig
 bs1.246	ab	COR_BS1_093v_11	COR_BS1_093v_73	62	n=246 | type=recipe | xml:id=bs1.246 | xml:lang=de-x-enh	
-bs1.246	title	COR_BS1_093v_11	COR_BS1_093v_15	5	key=Fish and almond milk puree	Ain mandel muoss von vischen
+bs1.246	title	COR_BS1_093v_11	COR_BS1_093v_15	5	cert=unknown | key=Fish and almond milk puree | resp=#agent-claude-fable-5-1-2026-09-14	Ain mandel muoss von vischen
 bs1.246	ingredient	COR_BS1_093v_12	COR_BS1_093v_12	1	commodity=Q184357 | en=almond	mandel
 bs1.246	dish	COR_BS1_093v_13	COR_BS1_093v_13	1	commodity=Q636056 | en=puree	muoss
 bs1.246	ingredient	COR_BS1_093v_15	COR_BS1_093v_15	1	commodity=Q600396 | en=fish	vischen
@@ -6508,7 +6507,7 @@ bs1.246	ingredient	COR_BS1_093v_60	COR_BS1_093v_63	4	commodity=Q67731470 | en=cu
 bs1.246	ingredient	COR_BS1_093v_70	COR_BS1_093v_70	1	commodity=Q5090 | en=rice	reis
 bs1.246	ingredient	COR_BS1_093v_72	COR_BS1_093v_72	1	commodity=Q18012503 | en=cane sugar	zucker
 bs1.247	ab	COR_BS1_093v_74	COR_BS1_094r_55	121	n=247 | type=recipe | xml:id=bs1.247 | xml:lang=de-x-enh	
-bs1.247	title	COR_BS1_093v_74	COR_BS1_093v_80	7	key=Meatballs in chicken feet	Ain condiment zue huenern ein ze machen
+bs1.247	title	COR_BS1_093v_74	COR_BS1_093v_80	7	cert=high | key=Meatballs in chicken feet | resp=#agent-claude-fable-5-1-2026-10-18	Ain condiment zue huenern ein ze machen
 bs1.247	dish	COR_BS1_093v_75	COR_BS1_093v_75	1	commodity=Q178359 | en=sauce	condiment
 bs1.247	ingredient	COR_BS1_093v_77	COR_BS1_093v_77	1	commodity=Q864693 | en=chicken	huenern
 bs1.247	opener	COR_BS1_093v_81	COR_BS1_093v_81	1		
@@ -6532,7 +6531,7 @@ bs1.247	ingredient	COR_BS1_093v_137	COR_BS1_093v_137	1	commodity=Q41384 | en=chi
 bs1.247	instruction	COR_BS1_093v_139	COR_BS1_094r_1	4		
 bs1.247	ingredient	COR_BS1_093v_141	COR_BS1_094r_1	2	commodity=Q67860017 | en=meat stock	fleisch pruee
 bs1.247	instruction	COR_BS1_094r_3	COR_BS1_094r_12	10		
-bs1.247	time	COR_BS1_094r_7	COR_BS1_094r_12	6		vncz pisz sich die kloe streckt
+bs1.247	time	COR_BS1_094r_7	COR_BS1_094r_12	6	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vncz pisz sich die kloe streckt
 bs1.247	ingredient	COR_BS1_094r_11	COR_BS1_094r_11	1	commodity=Q41384 | en=chicken feet	kloe
 bs1.247	instruction	COR_BS1_094r_14	COR_BS1_094r_19	6		
 bs1.247	tool	COR_BS1_094r_19	COR_BS1_094r_19	1	commodity=Q1317634 | en=cauldron	kessel
@@ -6726,7 +6725,7 @@ bs1.256	ab	COR_BS1_096v_31	COR_BS1_097r_122	224	n=256 | type=recipe | xml:id=bs1
 bs1.256	title	COR_BS1_096v_31	COR_BS1_096v_36	6	key=Puree, unfamiliar	Von einem froemdem gemuess ze machen
 bs1.256	dish	COR_BS1_096v_34	COR_BS1_096v_34	1	commodity=Q636056 | en=puree	gemuess
 bs1.256	opener	COR_BS1_096v_37	COR_BS1_096v_98	62		
-bs1.256	time	COR_BS1_096v_38	COR_BS1_096v_50	13		In dem Sumer heb ich an vnd lass dann In dem winter dauon
+bs1.256	time	COR_BS1_096v_38	COR_BS1_096v_50	13	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	In dem Sumer heb ich an vnd lass dann In dem winter dauon
 bs1.256	date	COR_BS1_096v_38	COR_BS1_096v_40	3		In dem Sumer
 bs1.256	date	COR_BS1_096v_47	COR_BS1_096v_49	3		In dem winter
 bs1.256	dish	COR_BS1_096v_58	COR_BS1_096v_58	1	commodity=Q636056 | en=puree	gemuesz
@@ -6750,14 +6749,14 @@ bs1.256	ingredient	COR_BS1_097r_18	COR_BS1_097r_18	1	commodity=Q25434 | en=saffr
 bs1.256	ingredient	COR_BS1_097r_22	COR_BS1_097r_22	1	commodity=Q25434 | en=saffron	gell
 bs1.256	kitchenTip	COR_BS1_097r_24	COR_BS1_097r_35	12		
 bs1.256	ingredient	COR_BS1_097r_27	COR_BS1_097r_27	1	commodity=Q753009 | en=food coloring	varb
-bs1.256	ingredient	COR_BS1_097r_30	COR_BS1_097r_30	1	commodity=Q68438267 | en=sour cherry	weichseln
-bs1.256	time	COR_BS1_097r_32	COR_BS1_097r_35	4		wann die zeittig werden
+bs1.256	ingredient	COR_BS1_097r_30	COR_BS1_097r_30	1	commodity=Q25506558 | en=sour cherry	weichseln
+bs1.256	time	COR_BS1_097r_32	COR_BS1_097r_35	4	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wann die zeittig werden
 bs1.256	instruction	COR_BS1_097r_36	COR_BS1_097r_41	6		
 bs1.256	ingredient	COR_BS1_097r_40	COR_BS1_097r_40	1	ana=exclusion | commodity=Q134267 | en=plant stem	stinglein
 bs1.256	instruction	COR_BS1_097r_42	COR_BS1_097r_46	5		
 bs1.256	tool	COR_BS1_097r_46	COR_BS1_097r_46	1	commodity=Q381155 | en=sieve	sib
 bs1.256	instruction	COR_BS1_097r_48	COR_BS1_097r_57	10		
-bs1.256	time	COR_BS1_097r_52	COR_BS1_097r_57	6		vnncz das sy die keren lassen
+bs1.256	time	COR_BS1_097r_52	COR_BS1_097r_57	6	ana=#yield | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vnncz das sy die keren lassen
 bs1.256	ingredient	COR_BS1_097r_56	COR_BS1_097r_56	1	ana=exclusion | commodity=Q40763 | en=seed	keren
 bs1.256	instruction	COR_BS1_097r_59	COR_BS1_097r_64	6		
 bs1.256	ingredient	COR_BS1_097r_63	COR_BS1_097r_63	1	commodity=Q10987 | en=honey	hoenig
@@ -6768,7 +6767,7 @@ bs1.256	tool	COR_BS1_097r_89	COR_BS1_097r_89	1	commodity=Q15711817 | en=pot	hafe
 bs1.256	closer	COR_BS1_097r_94	COR_BS1_097r_98	5		
 bs1.256	ingredient	COR_BS1_097r_97	COR_BS1_097r_97	1	commodity=Q753009 | en=food coloring	farbe
 bs1.256	householdTip	COR_BS1_097r_99	COR_BS1_097r_121	23		
-bs1.256	time	COR_BS1_097r_103	COR_BS1_097r_105	3		ain ganncz Iar
+bs1.256	time	COR_BS1_097r_103	COR_BS1_097r_105	3	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=year	ain ganncz Iar
 bs1.257	ab	COR_BS1_097r_123	COR_BS1_098r_26	166	n=257 | type=recipe | xml:id=bs1.257 | xml:lang=de-x-enh	
 bs1.257	title	COR_BS1_097r_123	COR_BS1_097r_133	10	key=Fish, prepared in three ways	von ainem visch gepraten gesoten vnd gepachen dem thue also .
 bs1.257	ingredient	COR_BS1_097r_125	COR_BS1_097r_125	1	commodity=Q600396 | en=fish	visch
@@ -6864,7 +6863,7 @@ bs1.258	instruction	COR_BS1_098v_41	COR_BS1_098v_46	6
 bs1.258	ingredient	COR_BS1_098v_43	COR_BS1_098v_43	1	commodity=Q975953 | en=almond milk	milich
 bs1.258	dish	COR_BS1_098v_46	COR_BS1_098v_46	1	commodity=Q899561 | en=roast	praten
 bs1.258	instruction	COR_BS1_098v_48	COR_BS1_098v_54	7		
-bs1.258	time	COR_BS1_098v_51	COR_BS1_098v_54	4		piss es hert werde
+bs1.258	time	COR_BS1_098v_51	COR_BS1_098v_54	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	piss es hert werde
 bs1.258	instruction	COR_BS1_098v_56	COR_BS1_098v_61	6		
 bs1.258	closer	COR_BS1_098v_63	COR_BS1_098v_65	3		
 bs1.259	ab	COR_BS1_098v_67	COR_BS1_099r_28	102	n=259 | type=recipe | xml:id=bs1.259 | xml:lang=de-x-enh	
@@ -6944,7 +6943,7 @@ bs1.260	instruction	COR_BS1_099v_49	COR_BS1_099v_52	4
 bs1.260	closer	COR_BS1_099v_53	COR_BS1_099v_63	11		
 bs1.260	ingredient	COR_BS1_099v_56	COR_BS1_099v_56	1	commodity=Q15260613 | en=chicken egg	ay
 bs1.261	ab	COR_BS1_099v_65	COR_BS1_100r_107	172	n=261 | type=recipe | xml:id=bs1.261 | xml:lang=de-x-enh	
-bs1.261	title	COR_BS1_099v_65	COR_BS1_099v_72	8	key=Almond aspic in three colours	von ainem essen von dreyerlay farben ze machen
+bs1.261	title	COR_BS1_099v_65	COR_BS1_099v_72	8	cert=unknown | key=Almond aspic in three colours | resp=#agent-claude-fable-5-1-2026-09-14	von ainem essen von dreyerlay farben ze machen
 bs1.261	ingredient	COR_BS1_099v_70	COR_BS1_099v_70	1	commodity=Q753009 | en=food coloring	farben
 bs1.261	opener	COR_BS1_099v_73	COR_BS1_099v_76	4		
 bs1.261	ingredient	COR_BS1_099v_76	COR_BS1_099v_76	1	commodity=Q753009 | en=food coloring	farbe
@@ -6978,7 +6977,7 @@ bs1.261	instruction	COR_BS1_100r_32	COR_BS1_100r_32	1
 bs1.261	instruction	COR_BS1_100r_34	COR_BS1_100r_39	6		
 bs1.261	tool	COR_BS1_100r_38	COR_BS1_100r_38	1	commodity=Q127666 | en=pan	pfenndlein
 bs1.261	instruction	COR_BS1_100r_40	COR_BS1_100r_46	7		
-bs1.261	time	COR_BS1_100r_43	COR_BS1_100r_46	4		biss es hert werde
+bs1.261	time	COR_BS1_100r_43	COR_BS1_100r_46	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biss es hert werde
 bs1.261	kitchenTip	COR_BS1_100r_47	COR_BS1_100r_66	20		
 bs1.261	ingredient	COR_BS1_100r_51	COR_BS1_100r_51	1	commodity=Q753009 | en=food coloring	farbe
 bs1.261	tool	COR_BS1_100r_62	COR_BS1_100r_62	1	commodity=Q177257 | en=ember	feur
@@ -7187,7 +7186,7 @@ bs1.270	opener	COR_BS1_102v_31	COR_BS1_102v_31	1
 bs1.270	instruction	COR_BS1_102v_32	COR_BS1_102v_42	11		
 bs1.270	alternative	COR_BS1_102v_33	COR_BS1_102v_37	5	reason=ingredient	
 bs1.270	ingredient	COR_BS1_102v_33	COR_BS1_102v_33	1	commodity=Q149195 | en=damson	kriechen
-bs1.270	ingredient	COR_BS1_102v_35	COR_BS1_102v_35	1	commodity=Q68438267 | en=sour cherry	weichseln
+bs1.270	ingredient	COR_BS1_102v_35	COR_BS1_102v_35	1	commodity=Q25506558 | en=sour cherry	weichseln
 bs1.270	ingredient	COR_BS1_102v_37	COR_BS1_102v_37	1	commodity=Q3092517 | en=medlar	nespel
 bs1.270	ingredient	COR_BS1_102v_40	COR_BS1_102v_41	2	commodity=Q14712 | en=stone fruit	stain obs
 bs1.270	instruction	COR_BS1_102v_44	COR_BS1_102v_47	4		
@@ -7203,11 +7202,11 @@ bs1.270	instruction	COR_BS1_102v_71	COR_BS1_102v_78	8
 bs1.270	ingredient	COR_BS1_102v_71	COR_BS1_102v_71	1	commodity=Q42527 | en=spice	gewuercz
 bs1.271	ab	COR_BS1_102v_79	COR_BS1_102v_109	30	n=271 | type=recipe | xml:id=bs1.271 | xml:lang=de-x-enh	
 bs1.271	title	COR_BS1_102v_79	COR_BS1_102v_84	6	key=Strawberry puree	Von ainem Erper muoss ze machen
-bs1.271	ingredient	COR_BS1_102v_81	COR_BS1_102v_81	1	commodity=Q146684 | en=strawberry	Erper
+bs1.271	ingredient	COR_BS1_102v_81	COR_BS1_102v_81	1	commodity=Q107262469 | en=wild strawberry	Erper
 bs1.271	dish	COR_BS1_102v_82	COR_BS1_102v_82	1	commodity=Q636056 | en=puree	muoss
 bs1.271	opener	COR_BS1_102v_85	COR_BS1_102v_85	1		
 bs1.271	instruction	COR_BS1_102v_86	COR_BS1_102v_94	9		
-bs1.271	ingredient	COR_BS1_102v_87	COR_BS1_102v_87	1	commodity=Q146684 | en=strawberry	Erper
+bs1.271	ingredient	COR_BS1_102v_87	COR_BS1_102v_87	1	commodity=Q107262469 | en=wild strawberry	Erper
 bs1.271	ingredient	COR_BS1_102v_90	COR_BS1_102v_91	2	commodity=Q1501889 | en=white bread	weissem prot
 bs1.271	ingredient	COR_BS1_102v_94	COR_BS1_102v_94	1	commodity=Q10987 | en=honey	hoenigk
 bs1.271	instruction	COR_BS1_102v_96	COR_BS1_102v_103	8		
@@ -7215,7 +7214,7 @@ bs1.271	ingredient	COR_BS1_102v_97	COR_BS1_102v_97	1	commodity=Q41354 | en=vineg
 bs1.271	ingredient	COR_BS1_102v_99	COR_BS1_102v_99	1	commodity=Q282 | en=wine	wein
 bs1.271	ingredient	COR_BS1_102v_103	COR_BS1_102v_103	1	commodity=Q42527 | en=spice	gewuercz
 bs1.271	closer	COR_BS1_102v_104	COR_BS1_102v_108	5		
-bs1.271	ingredient	COR_BS1_102v_107	COR_BS1_102v_107	1	commodity=Q146684 | en=strawberry	Erper
+bs1.271	ingredient	COR_BS1_102v_107	COR_BS1_102v_107	1	commodity=Q107262469 | en=wild strawberry	Erper
 bs1.271	dish	COR_BS1_102v_108	COR_BS1_102v_108	1	commodity=Q636056 | en=puree	muosz
 bs1.272	ab	COR_BS1_102v_110	COR_BS1_103r_10	29	n=272 | type=recipe | xml:id=bs1.272 | xml:lang=de-x-enh	
 bs1.272	title	COR_BS1_102v_110	COR_BS1_102v_114	5	key=Pear puree	Von ainem pieren muoss also
@@ -7258,7 +7257,7 @@ bs1.274	tool	COR_BS1_103r_64	COR_BS1_103r_64	1	commodity=Q127666 | en=pan	pfanne
 bs1.274	instruction	COR_BS1_103r_66	COR_BS1_103r_68	3		
 bs1.274	instruction	COR_BS1_103r_70	COR_BS1_103r_79	10		
 bs1.274	tool	COR_BS1_103r_74	COR_BS1_103r_74	1	commodity=Q177257 | en=ember	feur
-bs1.274	time	COR_BS1_103r_75	COR_BS1_103r_79	5		vncz das sy dick werden
+bs1.274	time	COR_BS1_103r_75	COR_BS1_103r_79	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vncz das sy dick werden
 bs1.274	instruction	COR_BS1_103r_82	COR_BS1_103r_87	6		
 bs1.274	ingredient	COR_BS1_103r_84	COR_BS1_103r_84	1	commodity=Q42527 | en=spice	gewuercz
 bs1.274	ingredient	COR_BS1_103r_86	COR_BS1_103r_86	1	commodity=Q10987 | en=honey	hoenigk
@@ -7330,7 +7329,7 @@ bs1.277	instruction	COR_BS1_104r_42	COR_BS1_104r_45	4
 bs1.277	tool	COR_BS1_104r_45	COR_BS1_104r_45	1	commodity=Q36539 | en=baking oven	ofen
 bs1.277	instruction	COR_BS1_104r_47	COR_BS1_104r_49	3		
 bs1.277	instruction	COR_BS1_104r_51	COR_BS1_104r_55	5		
-bs1.277	ingredient	COR_BS1_104r_52	COR_BS1_104r_55	4	commodity=Q76626 | en=tree sap	hartz von den pauemen
+bs1.277	ingredient	COR_BS1_104r_52	COR_BS1_104r_55	4	commodity=Q40034430 | en=tree resin	hartz von den pauemen
 bs1.277	instruction	COR_BS1_104r_57	COR_BS1_104r_59	3		
 bs1.277	instruction	COR_BS1_104r_61	COR_BS1_104r_62	2		
 bs1.277	instruction	COR_BS1_104r_64	COR_BS1_104r_67	4		
@@ -7456,7 +7455,7 @@ bs1.284	instruction	COR_BS1_105v_38	COR_BS1_105v_43	6
 bs1.284	tool	COR_BS1_105v_42	COR_BS1_105v_42	1	commodity=Q987767 | en=container	geschier
 bs1.284	instruction	COR_BS1_105v_44	COR_BS1_105v_51	8		
 bs1.284	ingredient	COR_BS1_105v_45	COR_BS1_105v_46	2	commodity=Q96756023 | en=parsley seed	peterling samen
-bs1.284	time	COR_BS1_105v_47	COR_BS1_105v_51	5		ain nacht oder ainen tag
+bs1.284	time	COR_BS1_105v_47	COR_BS1_105v_51	5	cert=medium | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	ain nacht oder ainen tag
 bs1.284	instruction	COR_BS1_105v_53	COR_BS1_105v_55	3		
 bs1.284	instruction	COR_BS1_105v_57	COR_BS1_105v_58	2		
 bs1.284	ingredient	COR_BS1_105v_58	COR_BS1_105v_58	1	commodity=Q61672189 | en=broad bean	ponen
@@ -7465,7 +7464,7 @@ bs1.284	instruction	COR_BS1_105v_64	COR_BS1_105v_69	6
 bs1.284	ingredient	COR_BS1_105v_66	COR_BS1_105v_66	1	commodity=Q2908004 | en=powder	pulluer
 bs1.284	instruction	COR_BS1_105v_71	COR_BS1_105v_81	11		
 bs1.284	ingredient	COR_BS1_105v_73	COR_BS1_105v_74	2	commodity=Q96756023 | en=parsley seed	petersill samen
-bs1.284	time	COR_BS1_105v_80	COR_BS1_105v_81	2		ze stunden
+bs1.284	time	COR_BS1_105v_80	COR_BS1_105v_81	2	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=vague	ze stunden
 bs1.285	ab	COR_BS1_105v_82	COR_BS1_106r_23	67	n=285 | type=kitchenTip | xml:id=bs1.285 | xml:lang=de-x-enh	
 bs1.285	title	COR_BS1_105v_82	COR_BS1_105v_90	9	key=Aspic, to congeal quickly	Von einer sulcz ze machen das sy geren gestee
 bs1.285	dish	COR_BS1_105v_84	COR_BS1_105v_84	1	commodity=Q837480 | en=aspic	sulcz
@@ -7538,7 +7537,7 @@ bs1.288	opener	COR_BS1_106v_18	COR_BS1_106v_18	1
 bs1.288	instruction	COR_BS1_106v_19	COR_BS1_106v_28	9		
 bs1.288	ingredient	COR_BS1_106v_20	COR_BS1_106v_20	1	commodity=Q29472543 | en=garden pea	arbaiss
 bs1.288	instruction	COR_BS1_106v_30	COR_BS1_106v_37	8		
-bs1.288	time	COR_BS1_106v_32	COR_BS1_106v_37	6		vncz das sy die paellg lassen
+bs1.288	time	COR_BS1_106v_32	COR_BS1_106v_37	6	ana=#yield | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vncz das sy die paellg lassen
 bs1.288	ingredient	COR_BS1_106v_36	COR_BS1_106v_36	1	commodity=Q107263052 | en=pea skin	paellg
 bs1.288	instruction	COR_BS1_106v_39	COR_BS1_106v_45	7		
 bs1.288	tool	COR_BS1_106v_45	COR_BS1_106v_45	1	commodity=Q2230042 | en=Schaff	schaefflein

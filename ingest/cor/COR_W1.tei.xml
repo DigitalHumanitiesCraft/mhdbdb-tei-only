@@ -66,7 +66,7 @@
                   <name>CoReMA-Projekt, Graz (Hg. Helmut W. Klug)</name>
                 </respStmt>
                 <ref target="https://gams.uni-graz.at/o:corema.w1.recipes"/>
-                <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei data/published/annotated/w1.recipes.xml, sha256 74d2f4a53d2773da7b748a6f1e7d4bca8d3dad7604852b416f00d0ee7528e5d7. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, 2026-11-08).</note>
+                <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei data/published/annotated/w1.recipes.xml, sha256 9a4b79bf2f57f68bd1b9caf8c634981b6073d4f5f210487ae57022a9e2745b27. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, 2026-12-13).</note>
                 <note type="fidelity">Mechanische Konversion ohne Eingriff in Wortgrenzen. Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/COR_W1.annotationen.tsv, verankert an den xml:id der Wörter.</note>
               </bibl>
             </listBibl>
@@ -105,7 +105,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-11-08" who="#mhdbdb-team">Initiale Konversion aus dem CoReMA-Datenrepository (Rezeptebene o:corema.w1.recipes) via scripts/ingest/cor/01-convert-corema-to-mhdbdb.py.</change>
+      <change when="2026-12-13" who="#mhdbdb-team">Initiale Konversion aus dem CoReMA-Datenrepository (Rezeptebene o:corema.w1.recipes) via scripts/ingest/cor/01-convert-corema-to-mhdbdb.py.</change>
     </revisionDesc>
   </teiHeader>
   <text>

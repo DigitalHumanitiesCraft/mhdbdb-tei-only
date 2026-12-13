@@ -84,7 +84,7 @@ m11.3	instruction	COR_M11_156r_397	COR_M11_156r_401	5
 m11.3	instruction	COR_M11_156r_404	COR_M11_156r_411	8		
 m11.3	ingredient	COR_M11_156r_406	COR_M11_156r_406	1	commodity=Q72827 | en=lard	smaltz
 m11.3	instruction	COR_M11_156r_414	COR_M11_156r_423	9		
-m11.3	time	COR_M11_156r_421	COR_M11_156r_423	3		gibs im genuoc
+m11.3	time	COR_M11_156r_421	COR_M11_156r_423	3	ana=#doneness | cert=medium | resp=#agent-claude-fable-5-2-2026-12-08 | subtype=end | type=condition	gibs im genuoc
 m11.3	instruction	COR_M11_156r_426	COR_M11_156r_429	4		
 m11.3	instruction	COR_M11_156r_432	COR_M11_156r_434	3		
 m11.3	ingredient	COR_M11_156r_434	COR_M11_156r_434	1	commodity=Q146095 | en=violet	violn
@@ -245,7 +245,7 @@ m11.9	tool	COR_M11_157r_18	COR_M11_157r_19	2	commodity=Q107272842 | en=wooden gr
 m11.9	instruction	COR_M11_157r_21	COR_M11_157r_23	3		
 m11.9	servingTip	COR_M11_157r_24	COR_M11_157r_78	53		
 m11.9	instruction	COR_M11_157r_24	COR_M11_157r_33	10		
-m11.9	time	COR_M11_157r_24	COR_M11_157r_29	6		Alz ez denne wol geroest si
+m11.9	time	COR_M11_157r_24	COR_M11_157r_29	6	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	Alz ez denne wol geroest si
 m11.9	tool	COR_M11_157r_33	COR_M11_157r_33	1	commodity=Q617239 | en=cutting board	bret
 m11.9	instruction	COR_M11_157r_35	COR_M11_157r_39	5		
 m11.9	tool	COR_M11_157r_39	COR_M11_157r_39	1	commodity=Q153988 | en=bowl	schuezzeln
@@ -270,7 +270,7 @@ m11.10	name	COR_M11_157r_84	COR_M11_157r_86	3		Ein kluoge spise
 m11.10	ingredient	COR_M11_157r_89	COR_M11_157r_89	1	commodity=Q149195 | en=damson	pflumen
 m11.10	instruction	COR_M11_157r_91	COR_M11_157r_101	9		
 m11.10	ingredient	COR_M11_157r_94	COR_M11_157r_94	1	commodity=Q149195 | en=damson	kriechen
-m11.10	time	COR_M11_157r_96	COR_M11_157r_101	5		also . so sie zitig sin
+m11.10	time	COR_M11_157r_96	COR_M11_157r_101	5	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	also . so sie zitig sin
 m11.10	instruction	COR_M11_157r_103	COR_M11_157r_108	6		
 m11.10	tool	COR_M11_157r_108	COR_M11_157r_108	1	commodity=Q15711817 | en=pot	hafen
 m11.10	instruction	COR_M11_157r_111	COR_M11_157r_122	11		
@@ -319,7 +319,7 @@ m11.11	instruction	COR_M11_157r_249	COR_M11_157r_254	6
 m11.11	instruction	COR_M11_157r_256	COR_M11_157r_266	11		
 m11.11	ingredient	COR_M11_157r_258	COR_M11_157r_258	1	commodity=Q34172 | en=butter	butern
 m11.11	tool	COR_M11_157r_261	COR_M11_157r_261	1	commodity=Q127666 | en=pan	pfannen
-m11.11	time	COR_M11_157r_262	COR_M11_157r_266	5		biz daz ez roet werde
+m11.11	time	COR_M11_157r_262	COR_M11_157r_266	5	ana=#colour | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz daz ez roet werde
 m11.11	closer	COR_M11_157r_268	COR_M11_157r_269	2		
 m11.12	ab	COR_M11_157r_271	COR_M11_157r_371	94	n=12 | type=recipe | xml:id=m11.12 | xml:lang=de-x-enh	
 m11.12	title	COR_M11_157r_271	COR_M11_157r_276	5	key=Mortar chicken	ein guot spise von hunneern .
@@ -374,14 +374,14 @@ m11.13	tool	COR_M11_157r_416	COR_M11_157r_416	1	commodity=Q987767 | en=container
 m11.13	instruction	COR_M11_157r_419	COR_M11_157r_423	5		
 m11.13	tool	COR_M11_157r_423	COR_M11_157r_423	1	commodity=Q177257 | en=ember	koln
 m11.13	instruction	COR_M11_157r_426	COR_M11_157r_429	4		
-m11.13	time	COR_M11_157r_428	COR_M11_157r_428	1		langsam
+m11.13	time	COR_M11_157r_428	COR_M11_157r_428	1	cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | type=vague	langsam
 m11.13	instruction	COR_M11_157r_432	COR_M11_157r_437	6		
 m11.13	ingredient	COR_M11_157r_435	COR_M11_157r_435	1	commodity=Q13099586 | en=pear	birn
 m11.13	instruction	COR_M11_157r_439	COR_M11_157r_450	11		
 m11.13	ingredient	COR_M11_157r_441	COR_M11_157r_441	1	commodity=Q10987 | en=honey	honiges
 m11.13	ingredient	COR_M11_157r_449	COR_M11_157r_449	1	commodity=Q13099586 | en=pear	birn
 m11.13	instruction	COR_M11_157r_453	COR_M11_157v_6	9		
-m11.13	time	COR_M11_157v_3	COR_M11_157v_6	4		daz ez dicke werde
+m11.13	time	COR_M11_157v_3	COR_M11_157v_6	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	daz ez dicke werde
 m11.13	closer	COR_M11_157v_9	COR_M11_157v_10	2		
 m11.13	alternative	COR_M11_157v_12	COR_M11_157v_28	16	reason=dish	
 m11.13	alternative	COR_M11_157v_16	COR_M11_157v_20	4	reason=ingredient	
@@ -421,7 +421,7 @@ m11.15	ingredient	COR_M11_157v_113	COR_M11_157v_113	1	commodity=Q10987 | en=hone
 m11.15	instruction	COR_M11_157v_114	COR_M11_157v_119	6		
 m11.15	tool	COR_M11_157v_119	COR_M11_157v_119	1	commodity=Q1323569 | en=skewer	stecken
 m11.15	instruction	COR_M11_157v_122	COR_M11_157v_126	5		
-m11.15	time	COR_M11_157v_124	COR_M11_157v_125	2		ein wile
+m11.15	time	COR_M11_157v_124	COR_M11_157v_125	2	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=vague	ein wile
 m11.15	instruction	COR_M11_157v_128	COR_M11_157v_143	15		
 m11.15	alternative	COR_M11_157v_133	COR_M11_157v_139	6	reason=tool	
 m11.15	tool	COR_M11_157v_134	COR_M11_157v_134	1	commodity=Q2621157 | en=cheesecloth	tuoch
@@ -437,7 +437,7 @@ m11.15	instruction	COR_M11_157v_177	COR_M11_157v_183	7
 m11.15	dish	COR_M11_157v_179	COR_M11_157v_179	1	commodity=Q184442 | en=mead	mete
 m11.15	tool	COR_M11_157v_183	COR_M11_157v_183	1	commodity=Q10289 | en=barrel	vaz
 m11.15	instruction	COR_M11_157v_186	COR_M11_157v_203	18		
-m11.15	time	COR_M11_157v_194	COR_M11_157v_203	10		als lange daz man die hant dor inne geliden muege
+m11.15	time	COR_M11_157v_194	COR_M11_157v_203	10	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	als lange daz man die hant dor inne geliden muege
 m11.15	instruction	COR_M11_157v_206	COR_M11_157v_211	6		
 m11.15	tool	COR_M11_157v_211	COR_M11_157v_211	1	commodity=Q15711817 | en=pot	hafen
 m11.15	instruction	COR_M11_157v_214	COR_M11_157v_223	9		
@@ -445,7 +445,7 @@ m11.15	ingredient	COR_M11_157v_218	COR_M11_157v_218	1	commodity=Q3214940 | en=ho
 m11.15	ingredient	COR_M11_157v_223	COR_M11_157v_223	1	commodity=Q1111359 | en=common sage	salbey
 m11.15	instruction	COR_M11_157v_225	COR_M11_157v_233	9		
 m11.15	ingredient	COR_M11_157v_229	COR_M11_157v_229	1	commodity=Q14404476 | en=wort	wirtz
-m11.15	time	COR_M11_157v_230	COR_M11_157v_233	4		gein einer halben mile
+m11.15	time	COR_M11_157v_230	COR_M11_157v_233	4	cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration	gein einer halben mile
 m11.15	instruction	COR_M11_157v_236	COR_M11_157v_241	6		
 m11.15	ingredient	COR_M11_157v_241	COR_M11_157v_241	1	commodity=Q14404476 | en=wort	wirtz
 m11.15	instruction	COR_M11_157v_243	COR_M11_157v_248	6		
@@ -453,7 +453,7 @@ m11.15	ingredient	COR_M11_157v_245	COR_M11_157v_245	1	commodity=Q911712 | en=bre
 m11.15	instruction	COR_M11_157v_251	COR_M11_157v_254	4		
 m11.15	instruction	COR_M11_157v_257	COR_M11_157v_264	8		
 m11.15	instruction	COR_M11_157v_266	COR_M11_157v_279	13		
-m11.15	time	COR_M11_157v_274	COR_M11_157v_279	5		einen tac . vnd ein naht
+m11.15	time	COR_M11_157v_274	COR_M11_157v_279	5	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	einen tac . vnd ein naht
 m11.15	instruction	COR_M11_157v_281	COR_M11_157v_292	12		
 m11.15	dish	COR_M11_157v_284	COR_M11_157v_284	1	commodity=Q184442 | en=mead	mete
 m11.15	alternative	COR_M11_157v_287	COR_M11_157v_292	6	reason=tool	
@@ -462,21 +462,21 @@ m11.15	tool	COR_M11_157v_292	COR_M11_157v_292	1	commodity=Q381155 | en=sieve	har
 m11.15	instruction	COR_M11_157v_295	COR_M11_157v_301	6		
 m11.15	tool	COR_M11_157v_301	COR_M11_157v_301	1	commodity=Q10289 | en=barrel	vaz
 m11.15	instruction	COR_M11_157v_304	COR_M11_157v_311	8		
-m11.15	time	COR_M11_157v_307	COR_M11_157v_311	5		drie tac vnd drie naht
+m11.15	time	COR_M11_157v_307	COR_M11_157v_311	5	cert=high | quantity=3 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	drie tac vnd drie naht
 m11.15	instruction	COR_M11_157v_313	COR_M11_157v_316	4		
-m11.15	time	COR_M11_157v_315	COR_M11_157v_316	2		alle abende
+m11.15	time	COR_M11_157v_315	COR_M11_157v_316	2	cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | type=frequency	alle abende
 m11.15	instruction	COR_M11_157v_318	COR_M11_157v_332	15		
 m11.15	kitchenTip	COR_M11_157v_326	COR_M11_157v_332	7		
 m11.15	ingredient	COR_M11_157v_329	COR_M11_157v_329	1	ana=exclusion | commodity=Q911712 | en=brewer's yeast	hefen
 m11.15	instruction	COR_M11_157v_334	COR_M11_157v_341	8		
-m11.15	time	COR_M11_157v_336	COR_M11_157v_337	2		aht tage
+m11.15	time	COR_M11_157v_336	COR_M11_157v_337	2	cert=high | quantity=8 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	aht tage
 m11.15	instruction	COR_M11_157v_344	COR_M11_157v_347	4		
 m11.15	instruction	COR_M11_157v_351	COR_M11_157v_357	7		
 m11.15	tool	COR_M11_157v_357	COR_M11_157v_357	1	commodity=Q10289 | en=barrel	vaz
 m11.15	instruction	COR_M11_157v_359	COR_M11_157v_364	6		
-m11.15	time	COR_M11_157v_362	COR_M11_157v_364	3		aht tage vol
+m11.15	time	COR_M11_157v_362	COR_M11_157v_364	3	cert=high | quantity=8 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=day	aht tage vol
 m11.15	servingTip	COR_M11_157v_367	COR_M11_157v_379	13		
-m11.15	time	COR_M11_157v_371	COR_M11_157v_374	4		sehs wuochen oder ehte
+m11.15	time	COR_M11_157v_371	COR_M11_157v_374	4	atLeast=6 | atMost=8 | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=week	sehs wuochen oder ehte
 m11.16	ab	COR_M11_157v_381	COR_M11_158r_51	113	n=16 | type=recipe | xml:id=m11.16 | xml:lang=de-x-enh	
 m11.16	title	COR_M11_157v_381	COR_M11_157v_382	2	key=Fish pie	von pasteden
 m11.16	dish	COR_M11_157v_382	COR_M11_157v_382	1	commodity=Q13360264 | en=pie	pasteden
@@ -487,7 +487,7 @@ m11.16	instruction	COR_M11_157v_390	COR_M11_157v_392	3
 m11.16	ingredient	COR_M11_157v_392	COR_M11_157v_392	1	commodity=Q600396 | en=fish	vische
 m11.16	instruction	COR_M11_157v_394	COR_M11_157v_401	8		
 m11.16	ingredient	COR_M11_157v_398	COR_M11_157v_398	1	ana=exclusion | commodity=Q107304884 | en=fish skin	hut
-m11.16	time	COR_M11_157v_399	COR_M11_157v_401	3		swenne sie erwallen
+m11.16	time	COR_M11_157v_399	COR_M11_157v_401	3	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	swenne sie erwallen
 m11.16	instruction	COR_M11_157v_403	COR_M11_157v_407	5		
 m11.16	instruction	COR_M11_157v_409	COR_M11_157v_414	6		
 m11.16	ingredient	COR_M11_157v_410	COR_M11_157v_410	1	commodity=Q25284 | en=parsley	peterlin
@@ -666,7 +666,7 @@ m11.21	instruction	COR_M11_158v_45	COR_M11_158v_49	5
 m11.21	ingredient	COR_M11_158v_48	COR_M11_158v_48	1	ana=exclusion | commodity=Q107246756 | en=stockfish skin	hut
 m11.21	instruction	COR_M11_158v_50	COR_M11_158v_56	7		
 m11.21	ingredient	COR_M11_158v_54	COR_M11_158v_54	1	commodity=Q283 | en=water	wazzer
-m11.21	time	COR_M11_158v_55	COR_M11_158v_56	2		eine naht
+m11.21	time	COR_M11_158v_55	COR_M11_158v_56	2	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	eine naht
 m11.21	instruction	COR_M11_158v_58	COR_M11_158v_60	3		
 m11.21	instruction	COR_M11_158v_62	COR_M11_158v_70	9		
 m11.21	ingredient	COR_M11_158v_65	COR_M11_158v_65	1	commodity=Q41354 | en=vinegar	ezzig
@@ -692,14 +692,14 @@ m11.21	instruction	COR_M11_158v_122	COR_M11_158v_124	3
 m11.21	ingredient	COR_M11_158v_122	COR_M11_158v_122	1	commodity=Q11254 | en=table salt	saltz
 m11.21	instruction	COR_M11_158v_125	COR_M11_158v_134	10		
 m11.21	ingredient	COR_M11_158v_128	COR_M11_158v_128	1	commodity=Q213725 | en=stockfish	visch
-m11.21	time	COR_M11_158v_129	COR_M11_158v_134	6		als der visch gar heiz si
+m11.21	time	COR_M11_158v_129	COR_M11_158v_134	6	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als der visch gar heiz si
 m11.21	ingredient	COR_M11_158v_131	COR_M11_158v_131	1	commodity=Q213725 | en=stockfish	visch
 m11.21	instruction	COR_M11_158v_136	COR_M11_158v_143	8		
 m11.21	ingredient	COR_M11_158v_138	COR_M11_158v_138	1	commodity=Q178024 | en=dough	teyg
 m11.21	instruction	COR_M11_158v_145	COR_M11_158v_153	9		
 m11.21	tool	COR_M11_158v_147	COR_M11_158v_147	1	commodity=Q177257 | en=ember	koln
 m11.21	instruction	COR_M11_158v_154	COR_M11_158v_161	8		
-m11.21	time	COR_M11_158v_157	COR_M11_158v_161	5		e du in abe nemest
+m11.21	time	COR_M11_158v_157	COR_M11_158v_161	5	ana=#action | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=before | type=condition	e du in abe nemest
 m11.21	instruction	COR_M11_158v_163	COR_M11_158v_167	5		
 m11.21	ingredient	COR_M11_158v_167	COR_M11_158v_167	1	commodity=Q34172 | en=butter	butern
 m11.21	closer	COR_M11_158v_170	COR_M11_158v_172	3		
@@ -736,7 +736,7 @@ m11.22	ingredient	COR_M11_158v_269	COR_M11_158v_269	1	commodity=Q470873 | en=tri
 m11.22	instruction	COR_M11_158v_271	COR_M11_158v_274	4		
 m11.22	ingredient	COR_M11_158v_272	COR_M11_158v_272	1	commodity=Q72827 | en=lard	smaltz
 m11.22	instruction	COR_M11_158v_275	COR_M11_158v_281	7		
-m11.22	time	COR_M11_158v_278	COR_M11_158v_281	4		vntz ez dicke werde
+m11.22	time	COR_M11_158v_278	COR_M11_158v_281	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vntz ez dicke werde
 m11.22	closer	COR_M11_158v_282	COR_M11_158v_286	5		
 m11.23	ab	COR_M11_158v_288	COR_M11_158v_399	109	n=23 | type=recipe | xml:id=m11.23 | xml:lang=de-x-enh	
 m11.23	title	COR_M11_158v_288	COR_M11_158v_291	3	key=Pig's intestine sausage	ein guot geriht .
@@ -745,7 +745,7 @@ m11.23	ingredient	COR_M11_158v_296	COR_M11_158v_297	2	commodity=Q96756805 | en=p
 m11.23	instruction	COR_M11_158v_298	COR_M11_158v_303	6		
 m11.23	ingredient	COR_M11_158v_301	COR_M11_158v_301	1	commodity=Q72827 | en=lard	smaltzes
 m11.23	kitchenTip	COR_M11_158v_304	COR_M11_158v_318	15		
-m11.23	time	COR_M11_158v_306	COR_M11_158v_310	5		die wile ez vngesoten ist
+m11.23	time	COR_M11_158v_306	COR_M11_158v_310	5	ana=#doneness | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=during | type=condition	die wile ez vngesoten ist
 m11.23	ingredient	COR_M11_158v_317	COR_M11_158v_317	1	commodity=Q96756805 | en=pig intestine	darm
 m11.23	instruction	COR_M11_158v_319	COR_M11_158v_322	4		
 m11.23	instruction	COR_M11_158v_323	COR_M11_158v_327	5		
@@ -803,13 +803,13 @@ m11.24	tool	COR_M11_159r_53	COR_M11_159r_53	1	commodity=Q127666 | en=pan	pfannen
 m11.24	instruction	COR_M11_159r_54	COR_M11_159r_59	6		
 m11.24	tool	COR_M11_159r_59	COR_M11_159r_59	1	commodity=Q1323569 | en=skewer	stecken
 m11.24	instruction	COR_M11_159r_60	COR_M11_159r_68	9		
-m11.24	time	COR_M11_159r_60	COR_M11_159r_63	4		die wile daz siede
+m11.24	time	COR_M11_159r_60	COR_M11_159r_63	4	ana=#phase | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=during | type=condition	die wile daz siede
 m11.24	tool	COR_M11_159r_68	COR_M11_159r_68	1	commodity=Q1323569 | en=skewer	stecken
 m11.24	instruction	COR_M11_159r_69	COR_M11_159r_79	11		
-m11.24	time	COR_M11_159r_69	COR_M11_159r_74	6		als du den einen vz nemest
+m11.24	time	COR_M11_159r_69	COR_M11_159r_74	6	ana=#action | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als du den einen vz nemest
 m11.24	instruction	COR_M11_159r_82	COR_M11_159r_88	7		
 m11.24	instruction	COR_M11_159r_89	COR_M11_159r_97	9		
-m11.24	time	COR_M11_159r_89	COR_M11_159r_93	5		wanne sie gar sin gesoten
+m11.24	time	COR_M11_159r_89	COR_M11_159r_93	5	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	wanne sie gar sin gesoten
 m11.24	instruction	COR_M11_159r_98	COR_M11_159r_103	6		
 m11.24	ingredient	COR_M11_159r_101	COR_M11_159r_101	1	commodity=Q636056 | en=puree	muos
 m11.24	ingredient	COR_M11_159r_103	COR_M11_159r_103	1	commodity=Q34172 | en=butter	butern
@@ -875,7 +875,7 @@ m11.26	tool	COR_M11_159r_314	COR_M11_159r_315	2	commodity=Q1323314 | en=bag	buet
 m11.26	instruction	COR_M11_159r_316	COR_M11_159r_319	4		
 m11.26	instruction	COR_M11_159r_321	COR_M11_159r_329	9		
 m11.26	instruction	COR_M11_159r_330	COR_M11_159r_339	10		
-m11.26	time	COR_M11_159r_333	COR_M11_159r_339	7		von dem morgen biz hin zvo abent
+m11.26	time	COR_M11_159r_333	COR_M11_159r_339	7	cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | type=calendar	von dem morgen biz hin zvo abent
 m11.26	instruction	COR_M11_159r_341	COR_M11_159r_343	3		
 m11.26	instruction	COR_M11_159r_345	COR_M11_159r_346	2		
 m11.26	instruction	COR_M11_159r_347	COR_M11_159r_350	4		
@@ -921,13 +921,13 @@ m11.27	alternative	COR_M11_159v_32	COR_M11_159v_34	3	reason=ingredient
 m11.27	ingredient	COR_M11_159v_32	COR_M11_159v_32	1	commodity=Q72827 | en=lard	smaltz
 m11.27	ingredient	COR_M11_159v_34	COR_M11_159v_34	1	commodity=Q283 | en=water	wazzer
 m11.27	instruction	COR_M11_159v_37	COR_M11_159v_43	7		
-m11.27	time	COR_M11_159v_40	COR_M11_159v_43	4		daz sie weich werden
+m11.27	time	COR_M11_159v_40	COR_M11_159v_43	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	daz sie weich werden
 m11.27	instruction	COR_M11_159v_46	COR_M11_159v_49	4		
 m11.27	ingredient	COR_M11_159v_49	COR_M11_159v_49	1	commodity=Q89 | en=apple	epfele
 m11.27	instruction	COR_M11_159v_50	COR_M11_159v_54	5		
 m11.27	ingredient	COR_M11_159v_52	COR_M11_159v_52	1	ana=exclusion | commodity=Q152882 | en=core	kern
 m11.27	instruction	COR_M11_159v_55	COR_M11_159v_69	15		
-m11.27	time	COR_M11_159v_55	COR_M11_159v_60	6		als die zwiboln gar sin gesoten
+m11.27	time	COR_M11_159v_55	COR_M11_159v_60	6	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als die zwiboln gar sin gesoten
 m11.27	ingredient	COR_M11_159v_57	COR_M11_159v_57	1	commodity=Q3406628 | en=onion	zwiboln
 m11.27	ingredient	COR_M11_159v_63	COR_M11_159v_63	1	commodity=Q89 | en=apple	epfele
 m11.27	instruction	COR_M11_159v_71	COR_M11_159v_84	14		
@@ -935,7 +935,7 @@ m11.27	ingredient	COR_M11_159v_77	COR_M11_159v_77	1	commodity=Q89 | en=apple	epf
 m11.27	ingredient	COR_M11_159v_80	COR_M11_159v_80	1	commodity=Q3406628 | en=onion	zwiboln
 m11.27	tool	COR_M11_159v_84	COR_M11_159v_84	1	commodity=Q127666 | en=pan	phannen
 m11.27	instruction	COR_M11_159v_86	COR_M11_159v_94	9		
-m11.27	time	COR_M11_159v_86	COR_M11_159v_90	5		als die gans gebraten ist
+m11.27	time	COR_M11_159v_86	COR_M11_159v_90	5	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als die gans gebraten ist
 m11.27	ingredient	COR_M11_159v_88	COR_M11_159v_88	1	commodity=Q83363022 | en=goose	gans
 m11.27	instruction	COR_M11_159v_95	COR_M11_159v_100	6		
 m11.27	tool	COR_M11_159v_100	COR_M11_159v_100	1	commodity=Q10289 | en=barrel	vaz
@@ -976,7 +976,7 @@ m11.28	instruction	COR_M11_159v_198	COR_M11_159v_217	20
 m11.28	ingredient	COR_M11_159v_201	COR_M11_159v_201	1	commodity=Q15260613 | en=chicken egg	eyern
 m11.28	ingredient	COR_M11_159v_205	COR_M11_159v_205	1	commodity=Q72827 | en=lard	smaltze
 m11.28	tool	COR_M11_159v_208	COR_M11_159v_208	1	commodity=Q1210980 | en=sponge	swammen
-m11.28	time	COR_M11_159v_209	COR_M11_159v_217	9		also lange biz daz ez singe vnd rot werde
+m11.28	time	COR_M11_159v_209	COR_M11_159v_217	9	ana=#colour | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	also lange biz daz ez singe vnd rot werde
 m11.28	closer	COR_M11_159v_219	COR_M11_159v_220	2		
 m11.29	ab	COR_M11_159v_222	COR_M11_159v_340	111	n=29 | type=recipe | xml:id=m11.29 | xml:lang=de-x-enh	
 m11.29	title	COR_M11_159v_222	COR_M11_159v_225	3	key=Lamprey	Ein guot fuelle .
@@ -991,7 +991,7 @@ m11.29	instruction	COR_M11_159v_250	COR_M11_159v_254	5
 m11.29	tool	COR_M11_159v_253	COR_M11_159v_254	2	commodity=Q107272842 | en=wooden grate	hultzinen rost
 m11.29	instruction	COR_M11_159v_255	COR_M11_159v_257	3		
 m11.29	instruction	COR_M11_159v_259	COR_M11_159v_268	9		
-m11.29	time	COR_M11_159v_264	COR_M11_159v_268	5		als ez gar si geroest
+m11.29	time	COR_M11_159v_264	COR_M11_159v_268	5	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als ez gar si geroest
 m11.29	instruction	COR_M11_159v_269	COR_M11_159v_273	5		
 m11.29	tool	COR_M11_159v_273	COR_M11_159v_273	1	commodity=Q45778 | en=mortar	moerser
 m11.29	instruction	COR_M11_159v_276	COR_M11_159v_282	7		
@@ -1058,7 +1058,7 @@ m11.31	instruction	COR_M11_160r_41	COR_M11_160r_45	5
 m11.31	tool	COR_M11_160r_45	COR_M11_160r_45	1	commodity=Q96279691 | en=grate	rost
 m11.31	instruction	COR_M11_160r_47	COR_M11_160r_48	2		
 m11.31	instruction	COR_M11_160r_49	COR_M11_160r_64	16		
-m11.31	time	COR_M11_160r_49	COR_M11_160r_53	5		also sie sich hat gesuebert
+m11.31	time	COR_M11_160r_49	COR_M11_160r_53	5	ana=#yield | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	also sie sich hat gesuebert
 m11.31	alternative	COR_M11_160r_58	COR_M11_160r_64	7	reason=ingredient	
 m11.31	ingredient	COR_M11_160r_59	COR_M11_160r_59	1	commodity=Q283 | en=water	wazzer
 m11.31	ingredient	COR_M11_160r_62	COR_M11_160r_62	1	commodity=Q3075310 | en=stock	sode
@@ -1081,7 +1081,7 @@ m11.31	instruction	COR_M11_160r_121	COR_M11_160r_127	7
 m11.31	ingredient	COR_M11_160r_124	COR_M11_160r_124	1	commodity=Q41354 | en=vinegar	ezzige
 m11.31	ingredient	COR_M11_160r_127	COR_M11_160r_127	1	commodity=Q171934 | en=nectar	honicsaume
 m11.31	instruction	COR_M11_160r_129	COR_M11_160r_134	6		
-m11.31	time	COR_M11_160r_131	COR_M11_160r_134	4		biz ez dicke werde
+m11.31	time	COR_M11_160r_131	COR_M11_160r_134	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz ez dicke werde
 m11.31	instruction	COR_M11_160r_136	COR_M11_160r_139	4		
 m11.31	instruction	COR_M11_160r_141	COR_M11_160r_149	9		
 m11.31	ingredient	COR_M11_160r_145	COR_M11_160r_145	1	commodity=Q67873858 | en=beef liver	lebern
@@ -1114,7 +1114,7 @@ m11.32	dish	COR_M11_160r_231	COR_M11_160r_231	1	commodity=Q178359 | en=sauce	con
 m11.32	instruction	COR_M11_160r_232	COR_M11_160r_235	4		
 m11.32	ingredient	COR_M11_160r_235	COR_M11_160r_235	1	commodity=Q864693 | en=chicken	huenren
 m11.32	instruction	COR_M11_160r_236	COR_M11_160r_246	11		
-m11.32	time	COR_M11_160r_242	COR_M11_160r_246	5		daz ez werde eben dicke
+m11.32	time	COR_M11_160r_242	COR_M11_160r_246	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	daz ez werde eben dicke
 m11.32	kitchenTip	COR_M11_160r_247	COR_M11_160r_258	12		
 m11.32	alternative	COR_M11_160r_249	COR_M11_160r_253	5	reason=ingredient	
 m11.32	ingredient	COR_M11_160r_249	COR_M11_160r_249	1	ana=exclusion | commodity=Q2751465 | en=quince	kueten
@@ -1125,7 +1125,7 @@ m11.33	title	COR_M11_160r_266	COR_M11_160r_270	4	key=Green broad beans with sauc
 m11.33	ingredient	COR_M11_160r_269	COR_M11_160r_269	1	commodity=Q61672189 | en=broad bean	bonen
 m11.33	instruction	COR_M11_160r_271	COR_M11_160r_279	8		
 m11.33	ingredient	COR_M11_160r_273	COR_M11_160r_273	1	commodity=Q61672189 | en=broad bean	bonen
-m11.33	time	COR_M11_160r_275	COR_M11_160r_279	5		biz daz sie weich werden
+m11.33	time	COR_M11_160r_275	COR_M11_160r_279	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz daz sie weich werden
 m11.33	instruction	COR_M11_160r_281	COR_M11_160r_297	17		
 m11.33	ingredient	COR_M11_160r_284	COR_M11_160r_284	1	commodity=Q7802 | en=bread	brot
 m11.33	ingredient	COR_M11_160r_288	COR_M11_160r_288	1	commodity=Q3143131 | en=pepper	pfeffers
@@ -1158,7 +1158,7 @@ m11.34	ingredient	COR_M11_160r_357	COR_M11_160r_357	1	commodity=Q41354 | en=vine
 m11.34	ingredient	COR_M11_160r_361	COR_M11_160r_361	1	commodity=Q283 | en=water	wazzers
 m11.34	kitchenTip	COR_M11_160r_364	COR_M11_160r_366	3		
 m11.34	instruction	COR_M11_160r_368	COR_M11_160r_374	7		
-m11.34	time	COR_M11_160r_371	COR_M11_160r_374	4		daz ez dicke blibe
+m11.34	time	COR_M11_160r_371	COR_M11_160r_374	4	ana=#consistency | cert=medium | resp=#agent-claude-fable-5-2-2026-12-08 | subtype=end | type=condition	daz ez dicke blibe
 m11.34	servingTip	COR_M11_160r_375	COR_M11_160r_388	14	ana=dietetics	
 m11.34	alternative	COR_M11_160r_381	COR_M11_160r_384	4	reason=ingredient	
 m11.34	ingredient	COR_M11_160r_381	COR_M11_160r_381	1	commodity=Q864693 | en=chicken	huenner
@@ -1287,7 +1287,7 @@ m11.41	instruction	COR_M11_160v_228	COR_M11_160v_232	5
 m11.41	ingredient	COR_M11_160v_231	COR_M11_160v_231	1	ana=exclusion | commodity=Q107246756 | en=stockfish skin	hut
 m11.41	instruction	COR_M11_160v_233	COR_M11_160v_239	7		
 m11.41	ingredient	COR_M11_160v_237	COR_M11_160v_237	1	commodity=Q283 | en=water	wazzere
-m11.41	time	COR_M11_160v_238	COR_M11_160v_239	2		ein naht
+m11.41	time	COR_M11_160v_238	COR_M11_160v_239	2	cert=high | quantity=1 | resp=#agent-claude-fable-5-2-2026-12-07 | type=duration | unit=night	ein naht
 m11.41	instruction	COR_M11_160v_240	COR_M11_160v_247	8		
 m11.41	ingredient	COR_M11_160v_243	COR_M11_160v_243	1	commodity=Q41354 | en=vinegar	ezzig
 m11.41	kitchenTip	COR_M11_160v_244	COR_M11_160v_247	4		
@@ -1308,7 +1308,7 @@ m11.41	ingredient	COR_M11_160v_286	COR_M11_160v_286	1	commodity=Q25434 | en=saff
 m11.41	instruction	COR_M11_160v_288	COR_M11_160v_290	3		
 m11.41	ingredient	COR_M11_160v_288	COR_M11_160v_288	1	commodity=Q11254 | en=table salt	saltz
 m11.41	instruction	COR_M11_160v_291	COR_M11_160v_306	15		
-m11.41	time	COR_M11_160v_291	COR_M11_160v_296	6		als der visch gar heiz si
+m11.41	time	COR_M11_160v_291	COR_M11_160v_296	6	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als der visch gar heiz si
 m11.41	ingredient	COR_M11_160v_293	COR_M11_160v_293	1	commodity=Q213725 | en=stockfish	visch
 m11.41	ingredient	COR_M11_160v_301	COR_M11_160v_301	1	commodity=Q178024 | en=dough	teyc
 m11.41	instruction	COR_M11_160v_307	COR_M11_160v_311	5		
@@ -1316,12 +1316,12 @@ m11.41	tool	COR_M11_160v_309	COR_M11_160v_309	1	commodity=Q177257 | en=ember	viu
 m11.41	instruction	COR_M11_160v_313	COR_M11_160v_316	4		
 m11.41	instruction	COR_M11_160v_317	COR_M11_160v_329	13		
 m11.41	sp	COR_M11_160v_317	COR_M11_160v_324	8	ana=cook	
-m11.41	time	COR_M11_160v_317	COR_M11_160v_324	8		so tuo daz e du in abe nemest
+m11.41	time	COR_M11_160v_320	COR_M11_160v_324	5	ana=#action | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=before | type=condition	e du in abe nemest
 m11.41	ingredient	COR_M11_160v_328	COR_M11_160v_328	1	commodity=Q34172 | en=butter	butern
 m11.41	closer	COR_M11_160v_331	COR_M11_160v_333	3		
 m11.42	ab	COR_M11_160v_335	COR_M11_161r_47	153	n=42 | type=recipe | xml:id=m11.42 | xml:lang=de-x-enh	
 m11.42	note/ref	COR_M11_160v_412	COR_M11_160v_412	0	target=#m11.43	laxis
-m11.42	title	COR_M11_160v_335	COR_M11_160v_338	3	key=Almond cheese	Ein guot fuelle .
+m11.42	title	COR_M11_160v_335	COR_M11_160v_338	3	cert=unknown | key=Almond cheese | resp=#agent-claude-fable-5-1-2026-09-14	Ein guot fuelle .
 m11.42	ingredient	COR_M11_160v_337	COR_M11_160v_337	1	commodity=Q745361 | en=stuffing	fuelle
 m11.42	instruction	COR_M11_160v_339	COR_M11_160v_340	2		
 m11.42	ingredient	COR_M11_160v_340	COR_M11_160v_340	1	commodity=Q184357 | en=almond	mandelkern
@@ -1333,7 +1333,7 @@ m11.42	instruction	COR_M11_160v_353	COR_M11_160v_356	4
 m11.42	instruction	COR_M11_160v_358	COR_M11_160v_363	6		
 m11.42	tool	COR_M11_160v_363	COR_M11_160v_363	1	commodity=Q45778 | en=mortar	moerser
 m11.42	instruction	COR_M11_160v_364	COR_M11_160v_374	11		
-m11.42	time	COR_M11_160v_364	COR_M11_160v_367	4		alse sie veiste beginnen
+m11.42	time	COR_M11_160v_364	COR_M11_160v_367	4	ana=#yield | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	alse sie veiste beginnen
 m11.42	ingredient	COR_M11_160v_374	COR_M11_160v_374	1	commodity=Q283 | en=water	wazzer
 m11.42	instruction	COR_M11_160v_376	COR_M11_160v_378	3		
 m11.42	instruction	COR_M11_160v_380	COR_M11_160v_386	7		
@@ -1352,14 +1352,14 @@ m11.42	instruction	COR_M11_160v_420	COR_M11_160v_427	8
 m11.42	tool	COR_M11_160v_424	COR_M11_160v_425	2	commodity=Q2731253 | en=eggshell	eyer schaln
 m11.42	ingredient	COR_M11_160v_427	COR_M11_160v_427	1	commodity=Q282 | en=wine	wines
 m11.42	instruction	COR_M11_160v_429	COR_M11_160v_434	6		
-m11.42	time	COR_M11_160v_431	COR_M11_160v_434	4		vnz daz ez gesiede
+m11.42	time	COR_M11_160v_431	COR_M11_160v_434	4	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vnz daz ez gesiede
 m11.42	instruction	COR_M11_160v_435	COR_M11_160v_438	4		
 m11.42	tool	COR_M11_160v_438	COR_M11_160v_438	1	commodity=Q1323314 | en=bag	bueteltuoch
 m11.42	instruction	COR_M11_160v_440	COR_M11_161r_2	5		
 m11.42	tool	COR_M11_161r_2	COR_M11_161r_2	1	commodity=Q160066 | en=straw	stro
 m11.42	instruction	COR_M11_161r_4	COR_M11_161r_14	11		
 m11.42	ingredient	COR_M11_161r_8	COR_M11_161r_8	1	commodity=Q975953 | en=almond milk	milich
-m11.42	time	COR_M11_161r_9	COR_M11_161r_14	6		biz daz sie wol veber sige
+m11.42	time	COR_M11_161r_9	COR_M11_161r_14	6	ana=#yield | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz daz sie wol veber sige
 m11.42	instruction	COR_M11_161r_15	COR_M11_161r_25	11		
 m11.42	tool	COR_M11_161r_19	COR_M11_161r_19	1	commodity=Q2621157 | en=cheesecloth	tuoche
 m11.42	ingredient	COR_M11_161r_25	COR_M11_161r_25	1	commodity=Q1568226 | en=cheese analogue	kese
@@ -1406,7 +1406,7 @@ m11.43	tool	COR_M11_161r_132	COR_M11_161r_132	1	commodity=Q127666 | en=pan	pfann
 m11.43	instruction	COR_M11_161r_133	COR_M11_161r_142	10		
 m11.43	instruction	COR_M11_161r_144	COR_M11_161r_146	3		
 m11.43	closer	COR_M11_161r_147	COR_M11_161r_158	12		
-m11.43	time	COR_M11_161r_147	COR_M11_161r_151	5		als ez gar si gebacken
+m11.43	time	COR_M11_161r_147	COR_M11_161r_151	5	ana=#doneness | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	als ez gar si gebacken
 m11.43	name	COR_M11_161r_158	COR_M11_161r_158	1		laxis
 m11.43	alternative	COR_M11_161r_159	COR_M11_161r_170	12	reason=dish	
 m11.43	ingredient	COR_M11_161r_164	COR_M11_161r_164	1	ana=analogy | commodity=Q864693 | en=chicken	huenre
@@ -1455,7 +1455,7 @@ m11.45	ingredient	COR_M11_161r_280	COR_M11_161r_280	1	commodity=Q83363022 | en=g
 m11.45	instruction	COR_M11_161r_283	COR_M11_161r_297	15		
 m11.45	ingredient	COR_M11_161r_285	COR_M11_161r_285	1	commodity=Q83363022 | en=goose	gans
 m11.45	ingredient	COR_M11_161r_288	COR_M11_161r_288	1	commodity=Q107307339 | en=goose broth	sode
-m11.45	time	COR_M11_161r_289	COR_M11_161r_297	9		biz sie vilnach trucken si vnd gar si gesoten
+m11.45	time	COR_M11_161r_289	COR_M11_161r_297	9	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz sie vilnach trucken si vnd gar si gesoten
 m11.45	instruction	COR_M11_161r_299	COR_M11_161r_313	14		
 m11.45	ingredient	COR_M11_161r_302	COR_M11_161r_302	1	commodity=Q8495 | en=milk	milich
 m11.45	ingredient	COR_M11_161r_305	COR_M11_161r_305	1	commodity=Q181409 | en=egg yolk	totern
@@ -1580,7 +1580,7 @@ m11.50	instruction	COR_M11_161v_189	COR_M11_161v_196	8
 m11.50	instruction	COR_M11_161v_198	COR_M11_161v_202	5		
 m11.50	tool	COR_M11_161v_202	COR_M11_161v_202	1	commodity=Q127666 | en=pan	pfannen
 m11.50	instruction	COR_M11_161v_204	COR_M11_161v_211	8		
-m11.50	time	COR_M11_161v_208	COR_M11_161v_211	4		daz ez dicke werde
+m11.50	time	COR_M11_161v_207	COR_M11_161v_211	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vntz daz ez dicke werde
 m11.50	instruction	COR_M11_161v_213	COR_M11_161v_222	8		
 m11.50	ingredient	COR_M11_161v_215	COR_M11_161v_215	1	commodity=Q25434 | en=saffron	gel
 m11.50	ingredient	COR_M11_161v_217	COR_M11_161v_217	1	commodity=Q25434 | en=saffron	saffran
@@ -1634,7 +1634,7 @@ m11.52	instruction	COR_M11_161v_334	COR_M11_161v_336	3
 m11.52	instruction	COR_M11_161v_338	COR_M11_161v_342	5		
 m11.52	tool	COR_M11_161v_342	COR_M11_161v_342	1	commodity=Q1435416 | en=rod	schinen
 m11.52	instruction	COR_M11_161v_343	COR_M11_161v_350	8		
-m11.52	time	COR_M11_161v_346	COR_M11_161v_350	5		biz daz ez brinnen beginne
+m11.52	time	COR_M11_161v_346	COR_M11_161v_350	5	cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz daz ez brinnen beginne
 m11.52	closer	COR_M11_161v_351	COR_M11_161v_361	11		
 m11.52	dietetics	COR_M11_161v_351	COR_M11_161v_357	7		Diz sal man ezzen in kaldem wetere
 m11.52	name	COR_M11_161v_360	COR_M11_161v_361	2		swallenberges salse
@@ -1732,7 +1732,7 @@ m11.54	closer	COR_M11_162r_176	COR_M11_162r_182	7
 m11.54	name	COR_M11_162r_180	COR_M11_162r_182	3		huenre von kriechen
 m11.54	ingredient	COR_M11_162r_180	COR_M11_162r_180	1	commodity=Q864693 | en=chicken	huenre
 m11.55	ab	COR_M11_162r_183	COR_M11_162r_249	65	n=55 | type=recipe | xml:id=m11.55 | xml:lang=de-x-enh	
-m11.55	title	COR_M11_162r_183	COR_M11_162r_186	3	key=Pancake, parsley and sage	Ein guot fuelle .
+m11.55	title	COR_M11_162r_183	COR_M11_162r_186	3	cert=unknown | key=Pancake, parsley and sage | resp=#agent-claude-fable-5-1-2026-09-14	Ein guot fuelle .
 m11.55	ingredient	COR_M11_162r_185	COR_M11_162r_185	1	commodity=Q745361 | en=stuffing	fuelle
 m11.55	opener	COR_M11_162r_187	COR_M11_162r_193	7		
 m11.55	instruction	COR_M11_162r_194	COR_M11_162r_199	6		
@@ -1778,7 +1778,7 @@ m11.57	instruction	COR_M11_162r_316	COR_M11_162r_328	12
 m11.57	ingredient	COR_M11_162r_317	COR_M11_162r_318	2	commodity=Q0 | en=	kiselinges smaltz
 m11.57	instruction	COR_M11_162r_331	COR_M11_162r_341	10		
 m11.57	ingredient	COR_M11_162r_332	COR_M11_162r_332	1	commodity=Q19842373 | en=bramble	bromber
-m11.57	ingredient	COR_M11_162r_334	COR_M11_162r_334	1	commodity=Q146684 | en=strawberry	bresteling
+m11.57	ingredient	COR_M11_162r_334	COR_M11_162r_334	1	commodity=Q107262469 | en=wild strawberry	bresteling
 m11.57	instruction	COR_M11_162r_343	COR_M11_162r_354	11		
 m11.57	ingredient	COR_M11_162r_353	COR_M11_162r_354	2	commodity=Q141762867 | en=grape leaf	wingart laup
 m11.57	instruction	COR_M11_162r_356	COR_M11_162r_373	15		
@@ -1798,7 +1798,7 @@ m11.58	dish	COR_M11_162v_6	COR_M11_162v_6	1	commodity=Q636056 | en=puree	muos
 m11.58	dish	COR_M11_162v_10	COR_M11_162v_10	1	commodity=Q636056 | en=puree	muos
 m11.58	ingredient	COR_M11_162v_12	COR_M11_162v_12	1	commodity=Q600396 | en=fish	vischen
 m11.58	instruction	COR_M11_162v_13	COR_M11_162v_22	10		
-m11.58	ingredient	COR_M11_162v_19	COR_M11_162v_19	1	commodity=Q746136 | en=berch	bersich
+m11.58	ingredient	COR_M11_162v_19	COR_M11_162v_19	1	commodity=Q746136 | en=perch	bersich
 m11.58	ingredient	COR_M11_162v_22	COR_M11_162v_22	1	commodity=Q41354 | en=vinegar	ezzig
 m11.58	instruction	COR_M11_162v_25	COR_M11_162v_35	11		
 m11.58	ingredient	COR_M11_162v_29	COR_M11_162v_35	7	commodity=Q975953 | en=almond milk	milich die do si von mandel gemachet
@@ -1817,7 +1817,7 @@ m11.59	ingredient	COR_M11_162v_66	COR_M11_162v_66	1	commodity=Q600396 | en=fish	
 m11.59	instruction	COR_M11_162v_73	COR_M11_162v_80	8		
 m11.59	alternative	COR_M11_162v_73	COR_M11_162v_75	3	reason=ingredient	
 m11.59	ingredient	COR_M11_162v_73	COR_M11_162v_73	1	commodity=Q83363026 | en=northern pike	hechede
-m11.59	ingredient	COR_M11_162v_75	COR_M11_162v_75	1	commodity=Q746136 | en=berch	bersige
+m11.59	ingredient	COR_M11_162v_75	COR_M11_162v_75	1	commodity=Q746136 | en=perch	bersige
 m11.59	ingredient	COR_M11_162v_80	COR_M11_162v_80	1	commodity=Q975953 | en=almond milk	mandelmilch
 m11.59	instruction	COR_M11_162v_81	COR_M11_162v_85	5		
 m11.59	ingredient	COR_M11_162v_84	COR_M11_162v_85	2	commodity=Q1269205 | en=rice flour	rys mele
@@ -1870,7 +1870,7 @@ m11.61	ingredient	COR_M11_162v_225	COR_M11_162v_226	2	commodity=Q1269205 | en=ri
 m11.61	servingTip	COR_M11_162v_228	COR_M11_162v_233	6	ana=dietetics	
 m11.61	dish	COR_M11_162v_233	COR_M11_162v_233	1	commodity=Q2282540 | en=fried dumpling	krapfen
 m11.62	ab	COR_M11_162v_235	COR_M11_162v_293	52	n=62 | type=recipe | xml:id=m11.62 | xml:lang=de-x-enh	
-m11.62	title	COR_M11_162v_235	COR_M11_162v_236	2	key=Nut and apple fried dumplings	Einen krapfen
+m11.62	title	COR_M11_162v_235	COR_M11_162v_236	2	cert=unknown | key=Nut and apple fried dumplings | resp=#agent-claude-fable-5-1-2026-09-14	Einen krapfen
 m11.62	dish	COR_M11_162v_236	COR_M11_162v_236	1	commodity=Q2282540 | en=fried dumpling	krapfen
 m11.62	opener	COR_M11_162v_237	COR_M11_162v_245	8		
 m11.62	religion	COR_M11_162v_241	COR_M11_162v_242	2		vasten krapfen
@@ -1890,7 +1890,7 @@ m11.62	instruction	COR_M11_162v_283	COR_M11_162v_287	5
 m11.62	tool	COR_M11_162v_287	COR_M11_162v_287	1	commodity=Q127666 | en=pan	pfannen
 m11.62	instruction	COR_M11_162v_290	COR_M11_162v_292	3		
 m11.63	ab	COR_M11_162v_294	COR_M11_162v_347	47	n=63 | type=recipe | xml:id=m11.63 | xml:lang=de-x-enh	
-m11.63	title	COR_M11_162v_294	COR_M11_162v_295	2	key=Raisin and apple fried dumplings	von krapfen
+m11.63	title	COR_M11_162v_294	COR_M11_162v_295	2	cert=unknown | key=Raisin and apple fried dumplings | resp=#agent-claude-fable-5-1-2026-09-14	von krapfen
 m11.63	dish	COR_M11_162v_295	COR_M11_162v_295	1	commodity=Q2282540 | en=fried dumpling	krapfen
 m11.63	opener	COR_M11_162v_297	COR_M11_162v_305	9		
 m11.63	religion	COR_M11_162v_302	COR_M11_162v_303	2		vasten krapfen
@@ -1934,7 +1934,7 @@ m11.65	opener	COR_M11_162v_417	COR_M11_162v_425	9
 m11.65	religion	COR_M11_162v_423	COR_M11_162v_424	2		vasten muos
 m11.65	dish	COR_M11_162v_424	COR_M11_162v_424	1	commodity=Q636056 | en=puree	muos
 m11.65	instruction	COR_M11_162v_426	COR_M11_162v_431	6		
-m11.65	ingredient	COR_M11_162v_427	COR_M11_162v_427	1	commodity=Q746136 | en=berch	bersige
+m11.65	ingredient	COR_M11_162v_427	COR_M11_162v_427	1	commodity=Q746136 | en=perch	bersige
 m11.65	ingredient	COR_M11_162v_430	COR_M11_162v_430	1	commodity=Q975953 | en=almond milk	mandelmilich
 m11.65	instruction	COR_M11_162v_434	COR_M11_162v_437	4		
 m11.65	ingredient	COR_M11_162v_437	COR_M11_162v_437	1	commodity=Q975953 | en=almond milk	mandelmilich
@@ -2014,7 +2014,7 @@ m11.69	instruction	COR_M11_163r_195	COR_M11_163r_200	6
 m11.69	ingredient	COR_M11_163r_196	COR_M11_163r_196	1	commodity=Q44541 | en=pancake	kuochen
 m11.69	ingredient	COR_M11_163r_200	COR_M11_163r_200	1	commodity=Q8495 | en=milk	milich
 m11.69	instruction	COR_M11_163r_203	COR_M11_163r_207	5		
-m11.69	time	COR_M11_163r_205	COR_M11_163r_207	3		biz ez gesiede
+m11.69	time	COR_M11_163r_205	COR_M11_163r_207	3	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz ez gesiede
 m11.69	instruction	COR_M11_163r_210	COR_M11_163r_214	5		
 m11.69	ingredient	COR_M11_163r_213	COR_M11_163r_214	2	commodity=Q181409 | en=egg yolk	eyger totern
 m11.69	instruction	COR_M11_163r_217	COR_M11_163r_220	4		
@@ -2119,7 +2119,7 @@ m11.74	instruction	COR_M11_163v_61	COR_M11_163v_64	4
 m11.74	ingredient	COR_M11_163v_64	COR_M11_163v_64	1	commodity=Q18012503 | en=cane sugar	zucker
 m11.74	closer	COR_M11_163v_67	COR_M11_163v_68	2		
 m11.75	ab	COR_M11_163v_70	COR_M11_163v_143	67	n=75 | type=recipe | xml:id=m11.75 | xml:lang=de-x-enh	
-m11.75	title	COR_M11_163v_70	COR_M11_163v_73	4	key=Almond cheese	Einen kese von mandel
+m11.75	title	COR_M11_163v_70	COR_M11_163v_73	4	cert=unknown | key=Almond cheese | resp=#agent-claude-fable-5-1-2026-09-14	Einen kese von mandel
 m11.75	dish	COR_M11_163v_71	COR_M11_163v_71	1	commodity=Q1568226 | en=cheese analogue	kese
 m11.75	ingredient	COR_M11_163v_73	COR_M11_163v_73	1	commodity=Q184357 | en=almond	mandel
 m11.75	opener	COR_M11_163v_74	COR_M11_163v_83	9		
@@ -2201,11 +2201,11 @@ m11.78	tool	COR_M11_163v_304	COR_M11_163v_304	1	commodity=Q15711817 | en=pot	haf
 m11.78	dietetics	COR_M11_163v_306	COR_M11_163v_310	5		saltz es niht ze vil
 m11.78	ingredient	COR_M11_163v_306	COR_M11_163v_306	1	commodity=Q11254 | en=table salt	saltz
 m11.78	instruction	COR_M11_163v_313	COR_M11_163v_317	5		
-m11.78	time	COR_M11_163v_314	COR_M11_163v_317	4		biz ez trucken werde
+m11.78	time	COR_M11_163v_314	COR_M11_163v_317	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz ez trucken werde
 m11.78	instruction	COR_M11_163v_320	COR_M11_163v_324	5		
 m11.78	ingredient	COR_M11_163v_324	COR_M11_163v_324	1	commodity=Q975953 | en=almond milk	mandelmilich
 m11.78	instruction	COR_M11_163v_327	COR_M11_163v_339	13		
-m11.78	time	COR_M11_163v_330	COR_M11_163v_339	10		biz daz ez aber siede vntz im sine dicke kumme
+m11.78	time	COR_M11_163v_330	COR_M11_163v_339	10	ana=#phase | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz daz ez aber siede vntz im sine dicke kumme
 m11.78	servingTip	COR_M11_163v_342	COR_M11_163v_346	5		
 m11.78	ingredient	COR_M11_163v_345	COR_M11_163v_345	1	commodity=Q18012503 | en=cane sugar	zucker
 m11.78	closer	COR_M11_163v_348	COR_M11_163v_351	4		
@@ -2356,7 +2356,7 @@ m11.85	ingredient	COR_M11_164r_313	COR_M11_164r_313	1	commodity=Q181409 | en=egg
 m11.85	closer	COR_M11_164r_314	COR_M11_164r_319	5		
 m11.86	ab	COR_M11_164r_321	COR_M11_164r_388	59	n=86 | type=recipe | xml:id=m11.86 | xml:lang=de-x-enh	
 m11.86	title	COR_M11_164r_321	COR_M11_164r_323	3	key=Sour cherry puree	Ein wissel muos
-m11.86	ingredient	COR_M11_164r_322	COR_M11_164r_322	1	commodity=Q68438267 | en=sour cherry	wissel
+m11.86	ingredient	COR_M11_164r_322	COR_M11_164r_322	1	commodity=Q25506558 | en=sour cherry	wissel
 m11.86	dish	COR_M11_164r_323	COR_M11_164r_323	1	commodity=Q636056 | en=puree	muos
 m11.86	opener	COR_M11_164r_325	COR_M11_164r_333	8		
 m11.86	ingredient	COR_M11_164r_330	COR_M11_164r_330	1	commodity=Q196 | en=cherry	kirsen
@@ -2375,22 +2375,22 @@ m11.86	instruction	COR_M11_164r_372	COR_M11_164r_376	5
 m11.86	ingredient	COR_M11_164r_376	COR_M11_164r_376	1	commodity=Q181409 | en=egg yolk	eyerstotern
 m11.86	servingTip	COR_M11_164r_379	COR_M11_164r_387	9		
 m11.86	ingredient	COR_M11_164r_380	COR_M11_164r_380	1	commodity=Q42527 | en=spice	wuertze
-m11.86	time	COR_M11_164r_383	COR_M11_164r_387	5		so manz an rihten wil
+m11.86	time	COR_M11_164r_383	COR_M11_164r_387	5	ana=#action | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	so manz an rihten wil
 m11.87	ab	COR_M11_164r_389	COR_M11_164v_38	80	n=87 | type=recipe | xml:id=m11.87 | xml:lang=de-x-enh	
 m11.87	title	COR_M11_164r_389	COR_M11_164r_391	3	key=Cherry and almond puree	Ein guot fuelle
 m11.87	ingredient	COR_M11_164r_391	COR_M11_164r_391	1	commodity=Q745361 | en=stuffing	fuelle
 m11.87	kitchenTip	COR_M11_164r_392	COR_M11_164r_403	12		
 m11.87	name	COR_M11_164r_392	COR_M11_164r_392	1		Conkauelit
-m11.87	ingredient	COR_M11_164r_396	COR_M11_164r_396	1	commodity=Q68438267 | en=sour cherry	kirsen
-m11.87	ingredient	COR_M11_164r_399	COR_M11_164r_400	2	commodity=Q68438267 | en=sour cherry	suren kirsen
-m11.87	ingredient	COR_M11_164r_403	COR_M11_164r_403	1	commodity=Q68438267 | en=sour cherry	wiseln
+m11.87	ingredient	COR_M11_164r_396	COR_M11_164r_396	1	commodity=Q25506558 | en=sour cherry	kirsen
+m11.87	ingredient	COR_M11_164r_399	COR_M11_164r_400	2	commodity=Q25506558 | en=sour cherry	suren kirsen
+m11.87	ingredient	COR_M11_164r_403	COR_M11_164r_403	1	commodity=Q25506558 | en=sour cherry	wiseln
 m11.87	instruction	COR_M11_164r_405	COR_M11_164r_408	4		
 m11.87	instruction	COR_M11_164r_411	COR_M11_164r_416	6		
 m11.87	ingredient	COR_M11_164r_412	COR_M11_164r_412	1	commodity=Q184357 | en=almond	mandelkern
 m11.87	ingredient	COR_M11_164r_415	COR_M11_164r_415	1	commodity=Q975953 | en=almond milk	mandelmilich
 m11.87	instruction	COR_M11_164r_419	COR_M11_164r_431	12		
 m11.87	ingredient	COR_M11_164r_421	COR_M11_164r_421	1	commodity=Q282 | en=wine	wine
-m11.87	ingredient	COR_M11_164r_423	COR_M11_164r_423	1	commodity=Q68438267 | en=sour cherry	kirsen
+m11.87	ingredient	COR_M11_164r_423	COR_M11_164r_423	1	commodity=Q25506558 | en=sour cherry	kirsen
 m11.87	ingredient	COR_M11_164r_431	COR_M11_164r_431	1	commodity=Q107246747 | en=sour cherry broth	brue
 m11.87	instruction	COR_M11_164r_434	COR_M11_164r_437	4		
 m11.87	tool	COR_M11_164r_437	COR_M11_164r_437	1	commodity=Q2621157 | en=cheesecloth	tuoch
@@ -2409,25 +2409,25 @@ m11.87	closer	COR_M11_164v_37	COR_M11_164v_38	2
 m11.88	ab	COR_M11_164v_39	COR_M11_164v_131	85	n=88 | type=recipe | xml:id=m11.88 | xml:lang=de-x-enh	
 m11.88	title	COR_M11_164v_39	COR_M11_164v_42	4	key=Sour cherry compote	Ein cumpost von wisseln
 m11.88	dish	COR_M11_164v_40	COR_M11_164v_40	1	commodity=Q1503784 | en=pickle	cumpost
-m11.88	ingredient	COR_M11_164v_42	COR_M11_164v_42	1	commodity=Q68438267 | en=sour cherry	wisseln
+m11.88	ingredient	COR_M11_164v_42	COR_M11_164v_42	1	commodity=Q25506558 | en=sour cherry	wisseln
 m11.88	opener	COR_M11_164v_43	COR_M11_164v_52	9		
 m11.88	dish	COR_M11_164v_47	COR_M11_164v_47	1	commodity=Q1503784 | en=pickle	kumpost
-m11.88	ingredient	COR_M11_164v_50	COR_M11_164v_50	1	commodity=Q68438267 | en=sour cherry	wiseln
+m11.88	ingredient	COR_M11_164v_50	COR_M11_164v_50	1	commodity=Q25506558 | en=sour cherry	wiseln
 m11.88	instruction	COR_M11_164v_53	COR_M11_164v_55	3		
-m11.88	ingredient	COR_M11_164v_55	COR_M11_164v_55	1	commodity=Q68438267 | en=sour cherry	wiseln
+m11.88	ingredient	COR_M11_164v_55	COR_M11_164v_55	1	commodity=Q25506558 | en=sour cherry	wiseln
 m11.88	instruction	COR_M11_164v_57	COR_M11_164v_61	5		
 m11.88	instruction	COR_M11_164v_64	COR_M11_164v_72	9		
 m11.88	tool	COR_M11_164v_68	COR_M11_164v_68	1	commodity=Q15711817 | en=pot	hafen
 m11.88	ingredient	COR_M11_164v_72	COR_M11_164v_72	1	commodity=Q107246747 | en=sour cherry broth	brue
 m11.88	instruction	COR_M11_164v_75	COR_M11_164v_81	7		
-m11.88	time	COR_M11_164v_75	COR_M11_164v_77	3		swenne sie gesieden
+m11.88	time	COR_M11_164v_75	COR_M11_164v_77	3	ana=#phase | cert=medium | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=start | type=condition	swenne sie gesieden
 m11.88	instruction	COR_M11_164v_83	COR_M11_164v_85	3		
 m11.88	instruction	COR_M11_164v_88	COR_M11_164v_92	5		
 m11.88	tool	COR_M11_164v_92	COR_M11_164v_92	1	commodity=Q2621157 | en=cheesecloth	tuoch
 m11.88	instruction	COR_M11_164v_95	COR_M11_164v_103	9		
 m11.88	tool	COR_M11_164v_100	COR_M11_164v_100	1	commodity=Q15711817 | en=pot	hafen
 m11.88	instruction	COR_M11_164v_105	COR_M11_164v_108	4		
-m11.88	ingredient	COR_M11_164v_107	COR_M11_164v_107	1	commodity=Q68438267 | en=sour cherry	kyrsen
+m11.88	ingredient	COR_M11_164v_107	COR_M11_164v_107	1	commodity=Q25506558 | en=sour cherry	kyrsen
 m11.88	instruction	COR_M11_164v_111	COR_M11_164v_114	4		
 m11.88	ingredient	COR_M11_164v_114	COR_M11_164v_114	1	commodity=Q10987 | en=honey	honige
 m11.88	instruction	COR_M11_164v_117	COR_M11_164v_121	5		
@@ -2437,15 +2437,15 @@ m11.88	ingredient	COR_M11_164v_130	COR_M11_164v_130	1	ana=exclusion | commodity=
 m11.89	ab	COR_M11_164v_132	COR_M11_164v_246	103	n=89 | type=recipe | xml:id=m11.89 | xml:lang=de-x-enh	
 m11.89	title	COR_M11_164v_132	COR_M11_164v_136	4	key=Sour cherry electuary	Einen fladen von wisseln .
 m11.89	dish	COR_M11_164v_133	COR_M11_164v_133	1	commodity=Q1142483 | en=flat cake	fladen
-m11.89	ingredient	COR_M11_164v_135	COR_M11_164v_135	1	commodity=Q68438267 | en=sour cherry	wisseln
+m11.89	ingredient	COR_M11_164v_135	COR_M11_164v_135	1	commodity=Q25506558 | en=sour cherry	wisseln
 m11.89	opener	COR_M11_164v_137	COR_M11_164v_145	8		
 m11.89	dish	COR_M11_164v_139	COR_M11_164v_139	1	commodity=Q1142483 | en=flat cake	fladen
-m11.89	ingredient	COR_M11_164v_143	COR_M11_164v_143	1	commodity=Q68438267 | en=sour cherry	wiseln
+m11.89	ingredient	COR_M11_164v_143	COR_M11_164v_143	1	commodity=Q25506558 | en=sour cherry	wiseln
 m11.89	instruction	COR_M11_164v_146	COR_M11_164v_147	2		
 m11.89	instruction	COR_M11_164v_149	COR_M11_164v_153	5		
 m11.89	instruction	COR_M11_164v_156	COR_M11_164v_168	13		
 m11.89	tool	COR_M11_164v_160	COR_M11_164v_160	1	commodity=Q15711817 | en=pot	hafen
-m11.89	time	COR_M11_164v_161	COR_M11_164v_164	4		biz sie trucken werden
+m11.89	time	COR_M11_164v_161	COR_M11_164v_164	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz sie trucken werden
 m11.89	ingredient	COR_M11_164v_168	COR_M11_164v_168	1	commodity=Q107246747 | en=sour cherry broth	brue
 m11.89	instruction	COR_M11_164v_171	COR_M11_164v_174	4		
 m11.89	instruction	COR_M11_164v_176	COR_M11_164v_179	4		
@@ -2455,10 +2455,10 @@ m11.89	instruction	COR_M11_164v_189	COR_M11_164v_194	6
 m11.89	tool	COR_M11_164v_191	COR_M11_164v_191	1	commodity=Q617239 | en=cutting board	taueln
 m11.89	ingredient	COR_M11_164v_194	COR_M11_164v_194	1	commodity=Q10987 | en=honey	honige
 m11.89	instruction	COR_M11_164v_197	COR_M11_164v_201	5		
-m11.89	ingredient	COR_M11_164v_199	COR_M11_164v_199	1	commodity=Q68438267 | en=sour cherry	kirsen
+m11.89	ingredient	COR_M11_164v_199	COR_M11_164v_199	1	commodity=Q25506558 | en=sour cherry	kirsen
 m11.89	instruction	COR_M11_164v_204	COR_M11_164v_216	13		
 m11.89	tool	COR_M11_164v_206	COR_M11_164v_206	1	commodity=Q617239 | en=cutting board	taueln
-m11.89	time	COR_M11_164v_212	COR_M11_164v_216	5		biz daz ez trucken si
+m11.89	time	COR_M11_164v_212	COR_M11_164v_216	5	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	biz daz ez trucken si
 m11.89	alternative	COR_M11_164v_218	COR_M11_164v_228	11	reason=instruction	
 m11.89	kitchenTip	COR_M11_164v_218	COR_M11_164v_228	11		
 m11.89	instruction	COR_M11_164v_231	COR_M11_164v_233	3		
@@ -2692,7 +2692,7 @@ m11.98	instruction	COR_M11_165v_69	COR_M11_165v_73	5
 m11.98	tool	COR_M11_165v_73	COR_M11_165v_73	1	commodity=Q2621157 | en=cheesecloth	tuoch
 m11.98	instruction	COR_M11_165v_76	COR_M11_165v_83	8		
 m11.98	tool	COR_M11_165v_79	COR_M11_165v_79	1	commodity=Q22731 | en=stone	steinen
-m11.98	time	COR_M11_165v_80	COR_M11_165v_83	4		vntz ez trucken wirt
+m11.98	time	COR_M11_165v_80	COR_M11_165v_83	4	ana=#consistency | cert=high | resp=#agent-claude-fable-5-2-2026-12-07 | subtype=end | type=condition	vntz ez trucken wirt
 m11.98	instruction	COR_M11_165v_86	COR_M11_165v_92	7		
 m11.98	instruction	COR_M11_165v_95	COR_M11_165v_98	4		
 m11.98	tool	COR_M11_165v_98	COR_M11_165v_98	1	commodity=Q1323569 | en=skewer	spizze

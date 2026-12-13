@@ -65,7 +65,8 @@ SPAN_ATTRS = {
     "kitchenTip": set(),
     "servingTip": {"ana"},
     "householdTip": set(),
-    "time": set(),
+    # Zeitebene der Quelle (corema 04835312), alle Attribute verlustfrei, #139 13.12.2026
+    "time": {"type", "subtype", "ana", "cert", "resp", "quantity", "unit", "atLeast", "atMost"},
     "dietetics": set(),
     "religion": set(),
     "name": set(),
@@ -74,7 +75,7 @@ SPAN_ATTRS = {
     "sp": {"ana"},
     "foreign": {"xml:lang"},
     "unclear": set(),
-    "title": {"key", "type", "ana", "corresp"},
+    "title": {"key", "type", "ana", "corresp", "cert", "resp"},
 }
 # Spans, deren Text in die Tabelle kommt (kurze Begriffe); bei den uebrigen
 # genuegen von/bis, der Text steht in der TEI.
