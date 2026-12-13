@@ -9,6 +9,7 @@ glossar-kochbuchforschung/** -text
 
 # Rontzier-Paratexte (#730): wie geliefert, sha256 in der README.
 rontzier/*.txt -text
+rontzier/protokoll/*.tsv -text
 
 # Word-Vorlage der Legacy-Pipeline: Binaerformat, nie diffen.
 legacy-tooling/*.dot binary
