@@ -6,8 +6,8 @@
  * die Kacheln der Hilfeseite und der Fusslink fuehren hin, jeder Eintrag des
  * Standes steht auf der Seite (mit DOI oder Link, wo es einen gibt), die Seite
  * ruft zur Laufzeit weder Zotero noch GitHub auf, und auf "Demnächst" steht
- * nur, was in data/demnaechst-zeitplan.json unter "freigegeben" steht und nicht
- * auf `wait:extern` wartet; "Zeitpunkt offen" steht hinten.
+ * nur, was in data/demnaechst-zeitplan.json unter "freigegeben" steht, auch
+ * mit `wait:extern` (#651, 13.12.2026); "Zeitpunkt offen" steht hinten.
  */
 
 import { test, expect } from '@playwright/test';
@@ -79,7 +79,7 @@ test.describe('Hilfe-Unterseite Demnächst im Korpus', () => {
     const plan = lesen('demnaechst-zeitplan.json');
 
     // Dieselbe Regel wie scripts/build-demnaechst.py, hier aus den Dateien nachgerechnet
-    const sichtbar = issues.filter((i) => String(i.nummer) in plan.freigegeben && !i.labels.includes('wait:extern'));
+    const sichtbar = issues.filter((i) => String(i.nummer) in plan.freigegeben);
 
     test('Kachel auf der Hilfeseite fuehrt hin', async ({ page }) => {
         await page.goto('/hilfe.html');
@@ -88,7 +88,7 @@ test.describe('Hilfe-Unterseite Demnächst im Korpus', () => {
         await expect(page.locator('h1')).toHaveText('Demnächst im Korpus');
     });
 
-    test('es stehen genau die Issues da, die die Regel durchlaesst, und kein wait:extern', async ({ page }) => {
+    test('es stehen genau die freigegebenen Issues da', async ({ page }) => {
         const anfragen = [];
         page.on('request', (r) => anfragen.push(r.url()));
         await page.goto('/hilfe-demnaechst.html');
@@ -99,9 +99,9 @@ test.describe('Hilfe-Unterseite Demnächst im Korpus', () => {
             await expect(page.locator('.pub-leer')).toContainText('Aktuell stehen keine neuen Aufnahmen fest');
         }
 
-        // Der Kontrollwert liegt ausserhalb der Regel: ein Issue, das wartet, darf nicht erscheinen,
-        // und keines ohne Freigabe (auch nicht ein neues ohne jeden Eintrag, #537)
-        const wartend = issues.filter((i) => i.labels.includes('wait:extern') || !(String(i.nummer) in plan.freigegeben));
+        // Der Kontrollwert liegt ausserhalb der Regel: keines ohne Freigabe darf erscheinen
+        // (auch nicht ein neues ohne jeden Eintrag, #537)
+        const wartend = issues.filter((i) => !(String(i.nummer) in plan.freigegeben));
         expect(wartend.length).toBeGreaterThan(2);
         const text = await page.locator('main').innerText();
         for (const i of wartend) {
