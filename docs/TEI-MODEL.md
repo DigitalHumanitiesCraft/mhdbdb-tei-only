@@ -991,7 +991,7 @@ Earlier errors (all fixed by migration):
 | concepts.xml | 568 categories | tei_all ✓ · mhdbdb-authority ✓ |
 | genres.xml | 615 categories | tei_all ✓ · mhdbdb-authority ✓ |
 | names.xml | 90 categories | tei_all ✓ · mhdbdb-authority ✓ |
-| contributors.xml | 52 persons + 2 orgs (project-internal MHDBDB team register since #83) | tei_all ✓ · mhdbdb-authority ✓ |
+| contributors.xml | 53 persons + 2 orgs (project-internal MHDBDB team register since #83) | tei_all ✓ · mhdbdb-authority ✓ |
 
 Migration scripts: run once in phases F-K, since the close of #32 they live in `scripts/_archived/` or in the git history.
 Schema: `schema/mhdbdb-authority.rnc` (source) → `schema/mhdbdb-authority.rng` (generated)
