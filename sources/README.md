@@ -7,7 +7,8 @@
 > Dazu kommen Exporte fremder Quellen (bisher `glossar-kochbuchforschung/`, #554), die keine
 > Ingest-Vorlagen sind, mit `mantis-textliste-2017/` ein weiterer Auszug aus dem Archiv,
 > der keine Ingest-Vorlage ist, sondern die historische Textplanung dokumentiert, und mit
-> `rontzier/` eine gelieferte Quelle für einen geplanten Ingest (#730). Alles hier wird **nicht** validiert, **nicht** indexiert, von **keinem**
+> `rontzier/` eine gelieferte Quelle für einen geplanten Ingest (#730), mit `linecode-export/`
+> ein späterer Datenbankexport mit Linecode je Token (15.12.2026). Alles hier wird **nicht** validiert, **nicht** indexiert, von **keinem**
 > Build-Skript gelesen und nie als Beleg für den aktuellen Datenstand zitiert. Wer eine Aussage
 > über das Korpus braucht, liest `tei/`. Wer wissen will, was der Ingest verloren hat, liest
 > die Linecode-Dateien.
@@ -38,6 +39,7 @@ existiert genau dafür.
 | Pfad | Inhalt |
 |---|---|
 | [`linecode/`](linecode/) | 306 codierte Ingest-Dateien, 26,0 MB. Volltext mit vorangestelltem Legacy-Linecode, byte-identische Kopien |
+| [`linecode-export/`](linecode-export/README.md) | **Nicht aus der Archivwurzel und keine Ingest-Vorlage:** der spätere Tokenexport aus `conversionTools` (txtLc), ein Linecode vor jedem Token, eine Datei je Korpustext. Von KZW am 15.12.2026 geliefert, 664 von 666 Dateien, 142.356.010 Bytes, byte-identisch. MAI und NEI zurückgehalten (von KZW vorbehalten, siehe Rechte). Manifest: [`linecode-export-manifest.csv`](linecode-export-manifest.csv) |
 | [`legacy-tooling/`](legacy-tooling/) | `linecode-generator.dot`: die Word-Vorlage, mit der die Linecodes erzeugt wurden |
 | [`linecode-manifest.csv`](linecode-manifest.csv) | Eine Zeile je Datei: Sigle, `inhaltstyp`, Originalpfad im Archiv, Zeilen, Codebreiten, `sha256`, Dubletten, Arbeitskopien. Bei `erledigt/frauenlob_bd2-codiert.rtf` sind `zeilen`, `codierte_zeilen`, `codebreiten` und `encoding_gelesen` leer: die Datei ist RTF und läuft nicht durch den Zeilenscanner |
 | [`INVENTAR-ARCHIV.md`](INVENTAR-ARCHIV.md) | Was das Archiv sonst noch enthält (Scans, OCR-Projekte, Volltextexport 2017, Ingest-Kandidaten) und wie man lokal darauf zugreift |
@@ -119,7 +121,9 @@ identischer Trefferzahl und entscheidet nichts. Betroffen sind `crone`/`crone1`/
 
 Ein Join über Schlüssel, die trivial klein sind, matcht überall und beweist nichts. Deshalb
 ist „199 von 667" eine belastbare Untergrenze und keine Obergrenze: einige der 33 gehören
-sicher zu einem Korpustext, nur eben nicht nachweisbar über den Code. Für `waltherhaupttext*`
+sicher zu einem Korpustext, nur eben nicht nachweisbar über den Code. Die Zahl gilt für die
+Ingest-Vorlagen hier. Einen späteren Export mit Linecode gibt es seit dem 15.12.2026 für 664
+Korpustexte in [`linecode-export/`](linecode-export/README.md). Für `waltherhaupttext*`
 ist die Nicht-Zuordnung nachprüfbar richtig: das Archiv trägt dort Template `201012`,
 `tei/WVV.tei.xml` aber `1102010001`, es gibt also gar keinen direkten Join.
 
@@ -205,6 +209,10 @@ glatten Lesefassung näher als annotiertes TEI. Wenn das anders bewertet wird, s
 `msb1.txt`, `erledigt/der-marner/mml.txt`, `mrl.txt`, `mrs.txt` und
 `erledigt/rumelant-von-sachsen/rls.txt`. `erledigt/fr3.txt` gehört seit #267 nicht mehr dazu:
 FR3 ist von der Beschränkung befreit, weil die Schutzfrist seiner Edition abgelaufen ist.
+Seit dem 15.12.2026 liegt von denselben sieben Siglen auch der spätere Export in
+[`linecode-export/`](linecode-export/README.md) (`HUB1.txt`, `HUB2.txt`, `MML.txt`, `MRL.txt`,
+`MRS.txt`, `MSB1.txt`, `RLS.txt`). Eine Neubewertung träfe dann 14 Dateien. MAI und NEI sind
+dort nicht aufgenommen, weil KZW sie im Paket einer eigenen Entscheidung vorbehalten hat.
 
 Nicht aufgenommen sind Seitenscans der Drucke. Das wäre ein neuer Veröffentlichungsakt und ist
 in #248 ausdrücklich abgelehnt. Ebenfalls nicht aufgenommen und **lizenzrechtlich gesperrt**: das

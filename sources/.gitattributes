@@ -4,6 +4,10 @@
 linecode/** -text
 *.csv -text
 
+# conversionTools-Tokenexport (txtLc), am 15.12.2026 von KZW geliefert:
+# byte-identisch zum Paket, sha256 in linecode-export-manifest.csv.
+linecode-export/** -text
+
 # Glossar-Export (#554): bereinigte Fassung, deren sha256 in der README steht.
 glossar-kochbuchforschung/** -text
 
