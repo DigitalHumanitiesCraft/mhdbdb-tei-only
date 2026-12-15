@@ -278,7 +278,7 @@ ohne Anfrage erreichbar. Konto **office@dhcraft.org**, Ordner `Projekte/mhdbdb/e
 nicht aus dem Archiv, der dritte ist eine Kopie daraus. Der vierte ist eine Kopie von
 `sources/weingruesse/` aus dem Main Worktree auf Christians Rechner. PDF und Zip hat Silvan Wagner
 am 23.10.2026 geschickt, `docling/` ist deren Umwandlung (`sources/README.md`). Der fünfte sind
-zwei Dateien der MHDBDB old, im Drive aus einem geteilten Ordner kopiert. Der sechste ist ein Paket, das KZW selbst hochgeladen hat. Es stammt aus ihrem OneDrive (`Softwareentwicklung/`), nicht aus der Archivwurzel `MHDBDB_Inhaltliches/Texte/`.
+zwei Dateien der MHDBDB old, im Drive aus einem geteilten Ordner kopiert. Der sechste ist ein Paket, das KZW selbst hochgeladen hat. Es stammt aus ihrem OneDrive (`Softwareentwicklung/`), nicht aus der Archivwurzel `MHDBDB_Inhaltliches/Texte/`. Anders als die übrigen fünf liegt es nicht nur außerhalb des Repositoriums: 664 seiner 666 Dateien stehen auch in `sources/linecode-export/`. Im Drive liegt es als vollständiges Paket mit MAI und NEI.
 
 | Bestand | Umfang | Lizenz | gebraucht von |
 |---|---|---|---|

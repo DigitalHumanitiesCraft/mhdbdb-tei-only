@@ -9,15 +9,19 @@ EXPORT.zip ist das Paket, das KZW am 15.12.2026 geschickt hat
 Abgleichszahlen gegen das TEI stammen.
 
 Harte Fehler statt stillem Ueberspringen:
+- ein Eintrag ausserhalb von `txtLc/` ausser `manifest-sha256.csv` und `README.txt`,
+  ein Unterordner oder eine Nicht-`.txt` in `txtLc/`,
 - eine Datei im Export ohne Zeile im Paket-Manifest, oder umgekehrt,
 - Groesse oder sha256 weicht vom Paket-Manifest oder vom Inventar ab,
 - eine Sigle ohne `tei/<SIGLE>.tei.xml`,
 - eine zurueckgehaltene Sigle, die im Export gar nicht vorkommt,
 - eine Datei in `sources/linecode-export/`, die nicht aus diesem Lauf stammt.
 
-Zurueckgehalten werden MAI und NEI: beide tragen im TEI-Header
-`<ab type="display" n="no-print"/>`, und ob ihre Quelldatei ins oeffentliche
-Repo darf, hat KZW noch nicht entschieden (README.txt im Paket).
+Zurueckgehalten werden MAI und NEI, weil KZW sie im README.txt des Pakets
+ausdruecklich einer eigenen Entscheidung vorbehaelt. Von den neun Texten mit
+`<ab type="display" n="no-print"/>` im TEI-Header sind es die beiden, die noch
+keine Quelldatei in `sources/linecode/` haben; die anderen sieben liegen dort
+seit #248 und sind hier mit aufgenommen.
 
 Kopiert wird byte-identisch, Zeilenenden inklusive (`sources/.gitattributes`
 setzt `linecode-export/** -text`). Nur Python-Standardbibliothek.
@@ -30,10 +34,12 @@ import zipfile
 from pathlib import Path
 
 ZURUECKGEHALTEN = {
-    "MAI": "no-print im TEI-Header, Entscheidung KZW offen",
-    "NEI": "no-print im TEI-Header, Entscheidung KZW offen",
+    "MAI": "von KZW im Paket-README vorbehalten (no-print, ohne Quelldatei in linecode/)",
+    "NEI": "von KZW im Paket-README vorbehalten (no-print, ohne Quelldatei in linecode/)",
 }
 PRAEFIX = "txtLc/"
+# Die einzigen Eintraege ausserhalb von txtLc/, die das Paket tragen darf.
+BEIGABEN = {"manifest-sha256.csv", "README.txt"}
 INVENTAR_CSV = "linecode-inventory-2026-12-15/source-files.csv"
 
 
@@ -55,7 +61,11 @@ def main(export_zip, inventar_zip, repo):
 
     dateien = {}
     for info in ex.infolist():
-        if info.is_dir() or not info.filename.startswith(PRAEFIX):
+        if info.is_dir():
+            continue
+        if not info.filename.startswith(PRAEFIX):
+            if info.filename not in BEIGABEN:
+                fehler(f"unerwarteter Eintrag im Export: {info.filename}")
             continue
         name = info.filename[len(PRAEFIX):]
         if "/" in name or not name.endswith(".txt"):
@@ -109,7 +119,8 @@ def main(export_zip, inventar_zip, repo):
             "sigle": sigle,
             "bytes": len(daten),
             "sha256": sha,
-            "crlf": "ja" if b"\r\n" in daten else "nein",
+            # "ja" nur, wenn jedes Zeilenende CRLF ist (kein nacktes LF)
+            "crlf": "ja" if b"\r\n" in daten and daten.count(b"\r\n") == daten.count(b"\n") else "nein",
             "auch_in_linecode_manifest": "ja" if iv["in_github_manifest"] == "True" else "nein",
             "codes_quelle": iv["distinct_codes"],
             "codes_tei": iv["tei_distinct_codes"],

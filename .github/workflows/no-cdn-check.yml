@@ -137,6 +137,9 @@ jobs:
         # nur *.md. Ausgeschlossen seit 01.12.2026 (#564): der Checkout lag
         # in den push-Laeufen auf main an dem Tag bei 17 bis 25 s, auf
         # einem PR bei 30 s, gegen eine Grenze von 20,8 s. Sie sind 146 der 150 MiB unter ingest/ (main, 01.12.2026).
+        # Ebenso seit 15.12.2026 die 664 *.txt unter sources/linecode-export/
+        # (135,8 MiB, haetten das Sparse-Set verdoppelt); die README daneben
+        # bleibt drin. Kein Schritt liest *.txt.
         uses: actions/checkout@v6
         with:
           fetch-depth: 2
@@ -148,6 +151,7 @@ jobs:
             !/ingest/**/*.csv
             !/ingest/**/*.xml
             !/ingest/**/*.json
+            !/sources/linecode-export/*.txt
           sparse-checkout-cone-mode: false
 
       # Kontrollwert fuer den sparse-Checkout (#564): jede getrackte Datei
@@ -161,7 +165,7 @@ jobs:
           # und die Ausschlussmuster treffen "tei/\303\204.tei.xml" nicht mehr.
           # Heute gibt es keinen solchen Pfad im Baum.
           git ls-tree -r -z --name-only HEAD \
-            | grep -z -v -E '^(tei/[^/]+\.tei\.xml|data/[^/]+\.json\.gz|ingest/.+\.(tsv|csv|xml|json))$' > "$RUNNER_TEMP/soll.bin" || true
+            | grep -z -v -E '^(tei/[^/]+\.tei\.xml|data/[^/]+\.json\.gz|ingest/.+\.(tsv|csv|xml|json)|sources/linecode-export/[^/]+\.txt)$' > "$RUNNER_TEMP/soll.bin" || true
           soll=$(tr -cd '\0' < "$RUNNER_TEMP/soll.bin" | wc -c)
           fehlt=0
           while IFS= read -r -d '' f; do

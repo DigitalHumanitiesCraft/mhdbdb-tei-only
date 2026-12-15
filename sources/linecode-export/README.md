@@ -14,8 +14,8 @@ die Linecode-nach-TEI-Konversion verloren hat, liest zuerst die Vorlage, wo es e
 | | |
 |---|---|
 | Dateien | 664 von 666 im Paket, 142.356.010 Bytes |
-| Zurückgehalten | `MAI`, `NEI`: beide tragen im TEI-Header `<ab type="display" n="no-print"/>`, ob ihre Quelldatei ins öffentliche Repo darf, ist nicht entschieden (KZW, 15.12.2026) |
-| Zeilenenden | CRLF in allen 664, gehalten durch `linecode-export/** -text` in [`../.gitattributes`](../.gitattributes) |
+| Zurückgehalten | `MAI`, `NEI`: KZW behält sie im README des Pakets einer eigenen Entscheidung vor. Von den neun `no-print`-Texten sind es die beiden ohne Quelldatei in `../linecode/` |
+| Zeilenenden | jedes Zeilenende CRLF in allen 664 (Manifest-Spalte `crlf`), gehalten durch `linecode-export/** -text` in [`../.gitattributes`](../.gitattributes) |
 | Siglen auch in `../linecode/` | 199 von 664, neu sind 465 |
 | Manifest | [`../linecode-export-manifest.csv`](../linecode-export-manifest.csv): Datei, Sigle, Bytes, `sha256`, CRLF, ob die Sigle auch in `linecode-manifest.csv` steht, und drei Zahlen aus KZWs Abgleich: verschiedene Codes in der Quelle, im TEI und gemeinsam |
 
@@ -34,7 +34,8 @@ leer, weil die Nummernformate sich unterscheiden. Das ist ein Prüfhinweis, kein
 ## Rechte
 
 Wie bei [`../linecode/`](../README.md#rechte): Transkripte teils geschützter Editionen, deren
-Volltext als annotiertes TEI ohnehin im öffentlichen Repo steht. MAI und NEI sind deshalb
-zurückgehalten.
+Volltext als annotiertes TEI ohnehin im öffentlichen Repo steht. Die sieben `no-print`-Texte,
+deren Ingest-Vorlage seit #248 in `../linecode/` liegt (HUB1, HUB2, MML, MRL, MRS, MSB1, RLS),
+sind hier mit aufgenommen. MAI und NEI, die beiden übrigen, warten auf KZWs Entscheidung.
 
 **Nie bearbeiten.** Auch defekte Codes bleiben stehen.

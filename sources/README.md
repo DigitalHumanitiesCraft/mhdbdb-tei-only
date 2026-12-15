@@ -39,7 +39,7 @@ existiert genau dafür.
 | Pfad | Inhalt |
 |---|---|
 | [`linecode/`](linecode/) | 306 codierte Ingest-Dateien, 26,0 MB. Volltext mit vorangestelltem Legacy-Linecode, byte-identische Kopien |
-| [`linecode-export/`](linecode-export/README.md) | **Nicht aus der Archivwurzel und keine Ingest-Vorlage:** der spätere Tokenexport aus `conversionTools` (txtLc), ein Linecode vor jedem Token, eine Datei je Korpustext. Von KZW am 15.12.2026 geliefert, 664 von 666 Dateien, 142.356.010 Bytes, byte-identisch. MAI und NEI zurückgehalten (no-print, nicht entschieden). Manifest: [`linecode-export-manifest.csv`](linecode-export-manifest.csv) |
+| [`linecode-export/`](linecode-export/README.md) | **Nicht aus der Archivwurzel und keine Ingest-Vorlage:** der spätere Tokenexport aus `conversionTools` (txtLc), ein Linecode vor jedem Token, eine Datei je Korpustext. Von KZW am 15.12.2026 geliefert, 664 von 666 Dateien, 142.356.010 Bytes, byte-identisch. MAI und NEI zurückgehalten (von KZW vorbehalten, siehe Rechte). Manifest: [`linecode-export-manifest.csv`](linecode-export-manifest.csv) |
 | [`legacy-tooling/`](legacy-tooling/) | `linecode-generator.dot`: die Word-Vorlage, mit der die Linecodes erzeugt wurden |
 | [`linecode-manifest.csv`](linecode-manifest.csv) | Eine Zeile je Datei: Sigle, `inhaltstyp`, Originalpfad im Archiv, Zeilen, Codebreiten, `sha256`, Dubletten, Arbeitskopien. Bei `erledigt/frauenlob_bd2-codiert.rtf` sind `zeilen`, `codierte_zeilen`, `codebreiten` und `encoding_gelesen` leer: die Datei ist RTF und läuft nicht durch den Zeilenscanner |
 | [`INVENTAR-ARCHIV.md`](INVENTAR-ARCHIV.md) | Was das Archiv sonst noch enthält (Scans, OCR-Projekte, Volltextexport 2017, Ingest-Kandidaten) und wie man lokal darauf zugreift |
@@ -209,6 +209,10 @@ glatten Lesefassung näher als annotiertes TEI. Wenn das anders bewertet wird, s
 `msb1.txt`, `erledigt/der-marner/mml.txt`, `mrl.txt`, `mrs.txt` und
 `erledigt/rumelant-von-sachsen/rls.txt`. `erledigt/fr3.txt` gehört seit #267 nicht mehr dazu:
 FR3 ist von der Beschränkung befreit, weil die Schutzfrist seiner Edition abgelaufen ist.
+Seit dem 15.12.2026 liegt von denselben sieben Siglen auch der spätere Export in
+[`linecode-export/`](linecode-export/README.md) (`HUB1.txt`, `HUB2.txt`, `MML.txt`, `MRL.txt`,
+`MRS.txt`, `MSB1.txt`, `RLS.txt`). Eine Neubewertung träfe dann 14 Dateien. MAI und NEI sind
+dort nicht aufgenommen, weil KZW sie im Paket einer eigenen Entscheidung vorbehalten hat.
 
 Nicht aufgenommen sind Seitenscans der Drucke. Das wäre ein neuer Veröffentlichungsakt und ist
 in #248 ausdrücklich abgelehnt. Ebenfalls nicht aufgenommen und **lizenzrechtlich gesperrt**: das
