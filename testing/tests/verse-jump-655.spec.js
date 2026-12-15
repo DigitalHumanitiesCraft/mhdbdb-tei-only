@@ -2,10 +2,11 @@
  * Sprung zu Vers in der Leseansicht (#655)
  *
  * Eine bloße Zahl springt in Texten mit eindeutiger Versnummer (ROL), "Abschnitt.Vers"
- * in Texten, deren Nummern sich wiederholen (PZ, NBB). In allen übrigen Texten
+ * in Texten, deren Nummern sich wiederholen (PZ, NBB, WUT). In allen übrigen Texten
  * (mehrdeutig: AXR, CHH; ohne numerische Verse: ABG) ist das Feld ausgeblendet.
  * Die erwarteten Modi stammen aus der Messung über die 667 TEI-Dateien
- * (Klassen plain/div/section/keine, Stand 2026-11-04).
+ * (Klassen plain/div/section/keine, Stand 2026-11-04). WUT kam danach dazu: vor den
+ * Abschnittsnummern (#358) war es mehrdeutig (keine), seither section.
  */
 
 import { test, expect } from '../warm-page.js';
@@ -104,6 +105,24 @@ test.describe('Sprung zu Vers (#655)', () => {
         await expect(ziel).toBeInViewport();
     });
 
+    test('WUT: Abschnittsnummern (#358) als "Strophe N", Sprung 345.13 trifft den Vers nach der Lückennotiz', async ({ page }) => {
+        await openText(page, 'WUT');
+        const input = page.locator('#verseJumpInput');
+        await expect(page.locator('#verseJumpForm')).toBeVisible();
+
+        await expect(page.locator('#readingBody .verse-group[data-n="1"] .stanza-label')).toHaveText('Strophe 1');
+        // Abschnitt 345 ist ein einziges lg (Verse 5-8 und 13-30)
+        await expect(page.locator('#readingBody .verse-group[data-n="345"]')).toHaveCount(1);
+        await expect(page.locator('#readingBody .verse-group[data-n="346"]')).toHaveCount(0);
+
+        await input.fill('345.13');
+        await input.press('Enter');
+        const ziel = page.locator('#readingBody .verse-group[data-n="345"] .verse-line[data-n="13"]');
+        await expect(ziel).toHaveCount(1);
+        await expect(ziel).toBeInViewport();
+        await expect(page.locator('#verseJumpMessage')).toHaveText('');
+    });
+
     test('mehrdeutige Texte (AXR, CHH) und Prosa ohne Versnummern (ABG): Feld ausgeblendet', async ({ page }) => {
         for (const sigle of ['AXR', 'CHH', 'ABG']) {
             await openText(page, sigle);
@@ -157,10 +176,10 @@ test.describe('Sprung zu Vers (#655)', () => {
     });
 
     test('Modus der reinen Funktion stimmt mit der Messung über die TEI-Dateien überein', async ({ page }) => {
-        // Erwartung aus der Python-Klassifikation (plain/div/section/keine) je Text
+        // Erwartung je Text (plain/div/section/keine), Herkunft siehe Kopf der Datei
         const erwartet = {
             ROL: 'plain', ALX: 'plain', PZ: 'div', WH: 'div', HUG: 'div',
-            NBB: 'section', AXR: null, CHH: null, ABG: null
+            NBB: 'section', WUT: 'section', AXR: null, CHH: null, ABG: null
         };
         for (const [sigle, modus] of Object.entries(erwartet)) {
             await openText(page, sigle);
