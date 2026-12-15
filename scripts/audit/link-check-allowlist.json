@@ -1,5 +1,5 @@
 {
-  "_comment": "Allowlist fuer check-external-links.py (#653): Hosts mit bekannten Fehlalarmen, meist Sperren gegen Skripte; seit 2026-11-09 auch einzelne URLs (Feld url statt domain), fuer einen Ausfall hinter doi.org. Freigestellt wird je Eintrag nur der genannte Status; einen Status, den ein URL-Eintrag nicht nennt, prueft danach der Domain-Eintrag, und eine Antwort, die kein passender Eintrag nennt, bleibt ein toter Link. doi.org gilt fuer den Status der Weiterleitung auf den Verlag, nicht fuer doi.org selbst. Domain-Eintraege Stand 2026-11-03 (die URL-Eintraege nennen ihre eigenen Messungen), zwei Messungen: lokal (Vormessung von Hand) und der erste Lauf auf dem GitHub-Runner (Lauf 41663640241), der fuer manche Hosts anders gesperrt wird. Eintraege mit 'nur Runner' waren lokal mit demselben Skript erreichbar (200).",
+  "_comment": "Allowlist fuer check-external-links.py (#653): Hosts mit bekannten Fehlalarmen, meist Sperren gegen Skripte; seit 2026-11-09 auch einzelne URLs (Feld url statt domain), fuer einen Ausfall hinter doi.org oder eine einzelne gesperrte Seite. Freigestellt wird je Eintrag nur der genannte Status; einen Status, den ein URL-Eintrag nicht nennt, prueft danach der Domain-Eintrag, und eine Antwort, die kein passender Eintrag nennt, bleibt ein toter Link. doi.org gilt fuer den Status der Weiterleitung auf den Verlag, nicht fuer doi.org selbst. Domain-Eintraege Stand 2026-11-03, ausser hirzel.de (die URL-Eintraege und hirzel.de nennen ihre eigenen Messungen), zwei Messungen: lokal (Vormessung von Hand) und der erste Lauf auf dem GitHub-Runner (Lauf 41663640241), der fuer manche Hosts anders gesperrt wird. Eintraege mit 'nur Runner' waren lokal mit demselben Skript erreichbar (200).",
   "eintraege": [
     {
       "domain": "doi.org",
@@ -15,6 +15,26 @@
       "url": "https://doi.org/10.20378/irb-56076",
       "status": [503],
       "grund": "Viehhauser 2020, Mittelalterliche Texte als Modellierungsaufgabe, im selben Band wie irb-56075. Messung, Suche und Entscheidung wie dort"
+    },
+    {
+      "url": "https://doi.org/10.15496/publikation-118944",
+      "status": ["TIMEOUT"],
+      "grund": "Braun 2026, Dissertation Tuebingen (hilfe-publikationen.html, aus Zotero, Key 7429JD3F). doi.org leitet auf publikationen.uni-tuebingen.de/xmlui/handle/10900/177620 weiter, das Ziel antwortet nicht: TIMEOUT auf dem Runner in den Laeufen vom 18.11., 25.11., 03.12. und 09.12.2026 (Artefakte link-check-bericht), lokal mit dem Skript, mit curl und in Chrome am 15.12.2026 ebenfalls ohne Antwort. Die DOI ist der richtige Verweis, Zotero fuehrt sonst nur eine OpenAlex-Adresse. Freigestellt von der Session am 15.12.2026 in Analogie zur Bamberg-Entscheidung von chsteiner (09.11.), von ihm nicht eigens bestaetigt (#653)"
+    },
+    {
+      "url": "https://doi.org/10.37307/b.978-3-503-19487-2.12",
+      "status": [404],
+      "grund": "Runow, Bleuler, Primavesi 2022, Kapitel S. 363-398 im Erich Schmidt Verlag (hilfe-publikationen.html, aus Zotero, Key GLLIHGEZ). Die DOI ist bei Crossref registriert und das Handle zeigt auf link.springer.com/10.37307/b.978-3-503-19487-2.12, dort 404 (Runner 03.12. und 09.12.2026, lokal mit curl am 15.12.2026) und in Chrome die Seite Page not found (15.12.2026); das Skript selbst bekam lokal am 15.12. 200. Fehler beim Verlag, nicht in der DOI: fuer Leser ist der Link tot, bis der Verlag das Ziel repariert. Freigestellt von der Session am 15.12.2026 in Analogie zu Bamberg, von chsteiner nicht eigens bestaetigt; ob jemand den Verlag anschreibt, ist offen (#653)"
+    },
+    {
+      "url": "https://uni-salzburg.elsevierpure.com/de/persons/peter-f%C3%A4rberb%C3%B6ck",
+      "status": [403],
+      "grund": "Personenseite in textreihen/about.html. 403 auf dem Runner am 09.12.2026 und lokal mit dem Skript und mit curl am 15.12.2026; in Chrome zeigt die Seite eine Bot-Pruefung (Sicherheitsueberpruefung), ob die Personenseite dahinter existiert, ist nicht gemessen. Als URL-Eintrag, damit eine andere Seite desselben Hosts weiter geprueft wird (Session 15.12.2026, #653)"
+    },
+    {
+      "domain": "hirzel.de",
+      "status": [405],
+      "grund": "nur Runner: 405 bei 1 URL (www.hirzel.de/series/2749-7542, textreihen/about.html) in den Laeufen vom 25.11., 03.12. und 09.12.2026; lokal am 15.12.2026 mit dem Skript (HEAD und GET) 200, mit curl 200 nach Weiterleitung auf /brand/Ludica. Die Reihen-URL mit ISSN bleibt der Link (Session 15.12.2026, #653)"
     },
     {
       "domain": "hdl.handle.net",
