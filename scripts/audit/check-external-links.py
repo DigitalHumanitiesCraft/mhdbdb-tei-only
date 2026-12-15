@@ -39,7 +39,8 @@ oder der Netzfehlerklassen DNS, TIMEOUT, SSL, FEHLER), `grund`. Statt `domain` k
 ein Eintrag `url` tragen (genau eines von beiden): er trifft nur diese eine URL
 (ohne Fragment, zeichengleich) und wird vor den Domain-Eintraegen geprueft; einen
 Status, den er nicht nennt, prueft danach der Domain-Eintrag. Das ist fuer einen
-Ausfall hinter doi.org, den ein Domain-Eintrag fuer jede DOI freistellen wuerde. Eine
+Ausfall hinter doi.org, den ein Domain-Eintrag fuer jede DOI freistellen wuerde, oder
+fuer eine einzelne gesperrte Seite auf einem sonst geprueften Host. Eine
 Antwort, die zu einem Eintrag passt, zaehlt als freigestellt und nicht als tot. Alles
 andere nicht Erfolgreiche ist tot. Ohne diese Datei waere der Lauf dauerhaft rot.
 
