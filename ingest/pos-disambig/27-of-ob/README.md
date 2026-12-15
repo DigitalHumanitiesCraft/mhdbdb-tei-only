@@ -13,11 +13,14 @@ Treffer: 106 in 17 Dateien
 
 Am 15.12.2026 (Korpus auf `main` `a78ff3dea`) zwei Läufe, byte-identisch. Je Sigle: DJEM 37, NBU 16, ROT 10, AXK 9, EIL 8, MSV 4, TKR 4, PKP 3, PL1 3, MSG 2, MVL 2, PL2 2, VER 2, ADP 1, FR3 1, HZU2 1, VSN 1 (`zaehlung.txt` des Skripts). Das Lemma trägt mit `CNJ` noch weitere Schreibungen, die nicht in dieser Liste stehen (gezählt am selben Tag: zwölf neben `of`, am häufigsten `ob`). Als Nebeninfo zählt das Skript nur `ov` (3) und `op` (1).
 
+Daneben liegt eine zweite Liste, `ohne-lemma.tsv`: die `<w>` mit Text genau `of`, die gar kein `@lemmaRef` tragen (oder ein leeres), am 15.12.2026 139 in 2 Dateien (MR2 103, BRW 36). Sie fallen nicht unter Befund 2 vom 12.12.2026 in #27, die Liste liegt nur bereit, es gibt dazu keine Vorschläge und keine Frage. Die beiden Texte sind zu großen Teilen nicht lemmatisiert (am selben Tag ohne `@lemmaRef`: MR2 15.776 von 51.728 `<w>`, BRW 4.391 von 12.541). Ein Durchgang über diese 139 gehört deshalb eher zur Lemmatisierung dieser Texte als zu #27.
+
 ## Dateien
 
 | Datei | Inhalt | Herkunft |
 |---|---|---|
 | `belege.tsv` | 106 Belege: Sigle, xml:id, Stelle (Kette der `@n` von `div`, `lg`, `l`, `p`, `ab`, `item`, in Prosa dazu das letzte `<lb n>`), acht Wörter Kontext links und rechts, leere Spalten `entscheidung` und `anmerkung` | mechanisch, `scripts/review/collect-27-of-ob.py`, bewusst hierher kopiert |
+| `ohne-lemma.tsv` | 139 `<w>` mit Text `of` ohne `@lemmaRef`: gleiche Spalten wie `belege.tsv`, dazu `pos` nach `wort` (bei allen 139 leer), leere Spalten `entscheidung` und `anmerkung` | mechanisch, `scripts/review/collect-27-of-ob.py` im selben Lauf, bewusst hierher kopiert. Keine Vorschläge |
 | `vorschlaege.tsv` | je Beleg ein Lesungsvorschlag mit Sicherheit und Begründung | **maschinell vorbereitet (Sprachmodell, 15.12.2026), nicht geprüft. KZW entscheidet.** |
 
 `vorschlag` in `vorschlaege.tsv`:
