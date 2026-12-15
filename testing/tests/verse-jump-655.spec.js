@@ -2,10 +2,11 @@
  * Sprung zu Vers in der Leseansicht (#655)
  *
  * Eine bloße Zahl springt in Texten mit eindeutiger Versnummer (ROL), "Abschnitt.Vers"
- * in Texten, deren Nummern sich wiederholen (PZ, NBB). In allen übrigen Texten
+ * in Texten, deren Nummern sich wiederholen (PZ, NBB, WUT). In allen übrigen Texten
  * (mehrdeutig: AXR, CHH; ohne numerische Verse: ABG) ist das Feld ausgeblendet.
  * Die erwarteten Modi stammen aus der Messung über die 667 TEI-Dateien
- * (Klassen plain/div/section/keine, Stand 2026-11-04).
+ * (Klassen plain/div/section/keine, Stand 2026-11-04). WUT kam danach dazu: vor den
+ * Abschnittsnummern (#358) war es mehrdeutig (keine), seither section.
  */
 
 import { test, expect } from '../warm-page.js';
@@ -175,7 +176,7 @@ test.describe('Sprung zu Vers (#655)', () => {
     });
 
     test('Modus der reinen Funktion stimmt mit der Messung über die TEI-Dateien überein', async ({ page }) => {
-        // Erwartung aus der Python-Klassifikation (plain/div/section/keine) je Text
+        // Erwartung je Text (plain/div/section/keine), Herkunft siehe Kopf der Datei
         const erwartet = {
             ROL: 'plain', ALX: 'plain', PZ: 'div', WH: 'div', HUG: 'div',
             NBB: 'section', WUT: 'section', AXR: null, CHH: null, ABG: null
