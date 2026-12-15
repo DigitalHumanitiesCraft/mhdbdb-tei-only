@@ -32,6 +32,7 @@ python scripts/ingest/legacy-sources/04-inventory.py     "$ARCHIV" .
 | `02-scan-binaries.py` | Diagnose: welche Word-/RTF-Dateien tragen Linecodes? Beantwortet, für welche Sigeln nur eine binäre codierte Fassung existiert. Reine stdout-Ausgabe |
 | `03-build-sources.py` | Kopiert die codierten Dateien nach `sources/linecode/` und schreibt `sources/linecode-manifest.csv` |
 | `04-inventory.py` | Schreibt `sources/archiv-inventar.csv` und gibt die Tabellen für `sources/INVENTAR-ARCHIV.md` aus |
+| `05-import-txtlc-export.py` | Nimmt KZWs Paket `txtLc-export-666-2026-12-15.zip` nach `sources/linecode-export/` auf und schreibt `sources/linecode-export-manifest.csv`. Braucht nicht das Archiv, sondern das Paket und ihre Bestandsaufnahme `linecode-inventory-2026-12-15.zip`. Das Paket liegt im DHCraft-Drive unter `Projekte/mhdbdb/extern/` (`sources/INVENTAR-ARCHIV.md`), die Bestandsaufnahme bisher nur lokal bei Christian unter `temp/linecode-inventory/`. Aufruf: `python scripts/ingest/legacy-sources/05-import-txtlc-export.py <EXPORT.zip> <INVENTAR.zip> .` |
 
 Die Archivwurzel ist `Texte/`, nicht `Texte/ERLEDIGT/`. Schritt 01 dauert einige Minuten, weil OneDrive die Dateien beim ersten Zugriff einzeln
 herunterlädt.
