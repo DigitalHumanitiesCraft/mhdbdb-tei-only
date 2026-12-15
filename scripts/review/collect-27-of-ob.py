@@ -3,8 +3,8 @@
 """Sammelt die Belege fuer #27: Woerter mit Text "of", Lemma ob (lemma_9329), pos CNJ.
 
 Aufruf (der Ausgabeordner ist Pflicht und darf nicht im Repo liegen, ausser unter
-temp/, das gitignoriert ist; die Wurzel ist optional, Standard: dieses Repositorium):
-    python scripts/review/collect-27-of-ob.py <ausgabeordner> [repo-wurzel]
+temp/, das gitignoriert ist; die Root ist optional, Standard: dieses Repo):
+    python scripts/review/collect-27-of-ob.py <ausgabeordner> [repo-root]
 
 Treffer: jedes <w> in tei/*.tei.xml, dessen Text (getrimmt) genau "of" ist, dessen
 @lemmaRef genau "lexicon.xml#lemma_9329" und dessen @pos genau "CNJ" ist.
@@ -31,7 +31,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 _HIER = os.path.dirname(os.path.abspath(__file__))
 if len(sys.argv) < 2:
-    sys.exit("FEHLER: Ausgabeordner fehlt. Aufruf: collect-27-of-ob.py <ausgabeordner> [repo-wurzel]")
+    sys.exit("FEHLER: Ausgabeordner fehlt. Aufruf: collect-27-of-ob.py <ausgabeordner> [repo-root]")
 OUT = sys.argv[1]
 REPO = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.path.dirname(_HIER))
 _o, _r = os.path.realpath(OUT), os.path.realpath(REPO)

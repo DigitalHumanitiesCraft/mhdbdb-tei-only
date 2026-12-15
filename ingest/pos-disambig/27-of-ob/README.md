@@ -11,7 +11,7 @@ python scripts/review/collect-27-of-ob.py <Ausgabeordner außerhalb des Repos>
 Treffer: 106 in 17 Dateien
 ```
 
-Am 15.12.2026 (Korpus auf `main` `a78ff3dea`) zwei Läufe, byte-identisch. Je Sigle: DJEM 37, NBU 16, ROT 10, AXK 9, EIL 8, MSV 4, TKR 4, PKP 3, PL1 3, MSG 2, MVL 2, PL2 2, VER 2, ADP 1, FR3 1, HZU2 1, VSN 1 (`zaehlung.txt` des Skripts). Außerhalb dieser Liste tragen am selben Lemma mit `CNJ` noch die Schreibungen `ov` (3) und `op` (1).
+Am 15.12.2026 (Korpus auf `main` `a78ff3dea`) zwei Läufe, byte-identisch. Je Sigle: DJEM 37, NBU 16, ROT 10, AXK 9, EIL 8, MSV 4, TKR 4, PKP 3, PL1 3, MSG 2, MVL 2, PL2 2, VER 2, ADP 1, FR3 1, HZU2 1, VSN 1 (`zaehlung.txt` des Skripts). Das Lemma trägt mit `CNJ` noch weitere Schreibungen, die nicht in dieser Liste stehen (gezählt am selben Tag: zwölf neben `of`, am häufigsten `ob`). Als Nebeninfo zählt das Skript nur die beiden Schreibungen mit Labial, `ov` (3) und `op` (1).
 
 ## Dateien
 
