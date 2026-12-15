@@ -20,7 +20,7 @@ Counterpart to `docs/TEI-MODEL.md` (corpus files).
 | `variants.xml` | Orthographic variants per lemma | 42,459 variant entries, 256,970 forms | 18 MB |
 | `persons.xml` | Authors/persons with authority data | 211 | 57 KB |
 | `works.xml` | Works with bibliography and genre | 606 | 1.2 MB |
-| `contributors.xml` | MHDBDB contributors (founders, coordination, editors) | 53 persons + 2 orgs | 9 KB |
+| `contributors.xml` | MHDBDB contributors (founders, coordination, editors) | 53 persons + 2 orgs | 10 KB |
 | `concepts.xml` | Semantic concept ontology | 568 categories | 217 KB |
 | `genres.xml` | Genre taxonomy | 615 categories | 424 KB |
 | `names.xml` | Onomastic system (proper names) | 90 categories | 35 KB |

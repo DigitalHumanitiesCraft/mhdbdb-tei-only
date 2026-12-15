@@ -127,7 +127,7 @@ Für die 8 XML-Dateien in `authority-files/`, die als kontrollierte Vokabulare d
 | `variants.xml` | 256.970 Wortformen (42.459 Lemma-Gruppen) | `<div>/<entry>/<form>` |
 | `persons.xml` | 211 Personen (Autoren, Herausgeber) | `<listPerson>/<person>` |
 | `works.xml` | 585 Werke mit bibliographischen Daten | `<listBibl>/<bibl>` |
-| `contributors.xml` | 52 MHDBDB-Mitwirkende + 2 Organisationen | `<listOrg>` + `<listPerson>` |
+| `contributors.xml` | 53 MHDBDB-Mitwirkende + 2 Organisationen | `<listOrg>` + `<listPerson>` |
 | `concepts.xml` | 568 semantische Konzepte | `<taxonomy>` in `<encodingDesc>` |
 | `genres.xml` | 615 Gattungskategorien (hierarchisch) | `<taxonomy>` in `<encodingDesc>` |
 | `names.xml` | 90 Namensformen des Mittelalters | `<taxonomy>` in `<encodingDesc>` |
