@@ -4,6 +4,21 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-15: Linecode-Export, WUT-Abschnitte, contributors
+
+**Was:** Gemergt sind #804 (Ralf Vitasek als contrib_053 aus #801, Notiz zu contrib_047 mit DHCraft als selbständiger Firma), #805 (DHCraft-Sitz Kainbach bei Graz), #806 (KZWs conversionTools-Tokenexport `txtLc`: 664 von 666 Dateien byte-identisch in `sources/linecode-export/`, Importskript `scripts/ingest/legacy-sources/05-import-txtlc-export.py`, Paket und Bestandsaufnahme im Drive `extern/`) und #808 (WUT: `@n` an allen `<lg type="stanza">`, die beiden Gruppen von Abschnitt 345 zu einer zusammengeführt, 345 statt 346, Leseansicht „Strophe 1“ bis „Strophe 345“, Sprung „Abschnitt.Vers“). #808 hat eine Background Session auf Sonnet gebaut, Chrome-Prüfung lokal und live und Merge lagen hier. Neu angelegt: #803 (Ingest Meißnisches Küchenbuch Cgm 4128 von Ralf, gereiht hinter #139) und #807 (MAI und NEI im Export, Frage an KZW).
+
+**Was über den Einzelfall hinausgilt:**
+- „Es fehlen 467 Texte“ aus KZWs Bestandsaufnahme hieß: für 467 Korpustexte gab es bisher keine Linecode-Quelle im Repo, nur im Tokenexport. Es fehlte kein Text. Gemessen an ihrer `corpus-coverage.csv` (688 Zeilen: 199 mit Quelle in `linecode/`, 467 nur im Export, 22 ohne).
+- `no-print` trennt MAI und NEI nicht von den übrigen sieben `no-print`-Texten. Zurückgehalten sind sie, weil KZWs Paket-README sie vorbehält. Die erste Fassung hatte den falschen Grund in Skript, README und Commit Message, gefunden in Review-Runde 1.
+- Ein großer Datenordner außerhalb von `ingest/` landet still im Sparse-Checkout von `no-cdn-check.yml` (hier 135,8 MiB, das Doppelte des bisherigen Sets). Jede Änderung am `run:`-Text eines Workflow-Steps braucht den neuen Hash in `KLASSEN` von `ci-lokal.py`, sonst endet es mit Exit 2 für jeden Diff.
+- Die Personenlisten in #44 lesen Kommentare, nicht den Body eines Issues: Eine Frage im Body von #807 hätte dort gefehlt, sie steht deshalb zusätzlich als Kommentar.
+- Während Runde 2 habe ich eine Zeile im Working Tree geändert. Folgenlos, weil der Reviewer über den gepinnten Commit urteilte, aber gegen das Skill `warten`.
+
+**Offen:** #807 (KZW, MAI und NEI), Abnahme von WUT in #358 bei Julia (`wait:julia` neben `wait:kzw`), dort weiter offen DIO, FB, RUD, WLE, FP und die Benennung „Strophe“ oder „Abschnitt“, die KZW mit Klaus klärt. Text und Foto für die Uni-Teamseite hat Christian an KZW geschickt.
+
+---
+
 ## 2026-12-13: Reste ohne Fable, Vorbereitung der Pair-Tickets
 
 **Was:** Gemergt sind #794 (Demnächst-Seite: Freigabe schlägt Label, Greisenklage aufgenommen), #795 (drei Nachträge aus dem Advisor), #796 (#789, *zuo* als `ADV` an 120 Weingrüße-Belegen, Authority Index 1.10.5), #798 (Bot-Messung nach DEVELOPMENT.md), #799 (Rontzier-Segmentierungsprotokoll unter `sources/rontzier/protokoll/`) und #800 (#139, Stufe 0 auf corema `04835312` gehoben, Zeitebene verlustfrei in `annotationen.tsv`). Neu angelegt ist #797 (*zuo* im übrigen Korpus). Vorbereitet und in die Tickets geschrieben: Datierung, Editionen und Korpusabgleich für #264, #266 und #710, ein Vollinventar der unbekannten Attribute für #139, die Stichprobe für #797.
