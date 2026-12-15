@@ -448,6 +448,16 @@ Decisions and things deliberately left alone:
 - **MR2's `<p>` is not optional.** A first version with the MR2 children directly in the `<div>`, as in WH, failed TEI-all (stage 1 of `validate-corpus.py`, one new failure outside the baseline): the number lines consist of `<hi>`, `<supplied>` and `<pc>`, which sit inside a `<p>` there.
 - **Indexes:** the corpus index reads `<w>` and `<l>` in document order and `<div>`, `<lg>`, `<pb>` and `<cb>` are invisible to it (routing table in DATA-MODEL.md, first row; the build scripts contain none of these names). No rebuild and no version bump follow from this change by that table. The sequence of `<w>`, `<pc>` and `<l>` was compared before and after.
 
+### 3.5c Section numbers in WUT (#358)
+
+WUT (Ulrich von dem Türlin, Willehalm) counts its verses per section as well (`<l n>` restarts at 1), and its 346 `<lg type="stanza">` carried no number; the section stood only in the word ids (`WUT_34513_0` is section 345, verse 13). `scripts/ingest/wut/wut-abschnitte.py` set `@n` on every `<lg>` from the word ids on 2026-12-15 (text patch, no re-serialisation). Measured by the script before and after: the sequence of `<w>` and `<pc>` (70,228, with id and text), `<l>` (10,604), `<note>` and `<gap>` is unchanged, and the sections of the old Linecode export `WUT.txt` are the same 345.
+
+- **Result:** 345 `<lg type="stanza" n="1…345">`, gapless and monotonic. The reading view prints "Strophe N" and the jump field takes `Abschnitt.Vers` (`345.13`).
+- **Section 345 is one `<lg>`.** The last two `<lg>` of the old file both belonged to section 345 (verses 5-8, then 13-30 behind the note `(Verse 34509 - 34512 fehlen)`). They were merged so that no section 346 arises (KZW). A gap inside a section is not a `<lg>` of its own anywhere else in WUT either; the note stays in `<l n="13">`.
+- **Late section starts are gaps, not errors:** a section that begins at verse 5 or later follows a gap note (326 begins at verse 5 because 325,31 to 326,4 are missing).
+- **Indexes:** none changes, as the routing table says for `<lg>`. Rebuilding the corpus index on the clean tree left `data/corpus-index.json.gz` byte-identical.
+- The label "Strophe" is not settled for WUT; KZW clarifies it with Klaus.
+
 ---
 
 ## 4. Word element (`<w>`)
