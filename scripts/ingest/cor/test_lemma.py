@@ -255,6 +255,12 @@ def test_korrektur_nach_dem_setzen():
         korrektur(("x_2", ""), ("x_5", "lemma_5"), ("x_6", ""))
         schritt("assign", "w1")
         assert "x_1: @lemmaRef" in fehler("apply", "w1"), "zurueckgenommene Korrektur am mehrdeutigen Wort"
+        korrektur(("x_1", "lemma_5"), ("x_2", ""), ("x_4", "lemma_1"), ("x_5", "lemma_5"), ("x_6", ""))
+        lauf()
+        assert refs(d, "COR_W1")["x_4"] == "lemma_1", "Hapax nur ueber die Korrektur"
+        korrektur(("x_1", "lemma_5"), ("x_2", ""), ("x_5", "lemma_5"), ("x_6", ""))
+        schritt("assign", "w1")
+        assert "x_4: @lemmaRef" in fehler("apply", "w1"), "zurueckgenommene Korrektur am Hapax"
 
 
 def test_autopruefung_kurze_zeile():

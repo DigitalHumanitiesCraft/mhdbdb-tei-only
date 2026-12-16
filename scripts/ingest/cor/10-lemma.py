@@ -412,6 +412,7 @@ def apply(buch, sigle, a):
             if p["stufe"] != "hapax":
                 raise HarterFehler(f"{p['xml_id']}: Stufe {p['stufe']} ohne Entscheidung")
             z["hapax offen"] += 1
+            ziel[p["xml_id"]] = None
             continue
         if e["begruendung"].startswith("SPLIT"):
             raise HarterFehler(f"{p['xml_id']}: SPLIT-Gruppe {p['norm']!r} ohne Entscheidung am Wort")
@@ -424,7 +425,7 @@ def apply(buch, sigle, a):
     for xid, ref in ziel.items():
         w = je_id[xid]
         if w.get("lemmaRef") not in (None, ref) and xid not in frei:
-            raise HarterFehler(f"{xid}: @lemmaRef {w.get('lemmaRef')} != {ref}")
+            raise HarterFehler(f"{xid}: @lemmaRef {w.get('lemmaRef')} != {ref or 'keine Entscheidung'}")
         w.attrib.pop("lemmaRef", None)
         if ref:
             w.set("lemmaRef", ref)
