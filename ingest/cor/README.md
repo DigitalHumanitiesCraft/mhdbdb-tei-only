@@ -1,15 +1,15 @@
 # CoReMA-Pilot (COR): Stufe 0 und Phase 1
 
-Artefakte der Stufe 0 und der Lemmatisierung (bisher M11, W1 und BS1) für den CoReMA-Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): Bs1, GR1, M11 und W1. Wie sie entstehen, was Platzhalter ist und was entschieden und offen ist, steht in [`scripts/ingest/cor/README.md`](../../scripts/ingest/cor/README.md).
+Artefakte der Stufe 0 und der Lemmatisierung für den CoReMA-Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): Bs1, GR1, M11 und W1. Wie sie entstehen, was Platzhalter ist und was entschieden und offen ist, steht in [`scripts/ingest/cor/README.md`](../../scripts/ingest/cor/README.md).
 
 | Datei | Inhalt | Erzeugt von |
 |---|---|---|
 | `COR_BS1.tei.xml` | Basel, UB Basel, AN V 12 (Kochbuch des Meister Hans), mit `@lemmaRef` an 22 691 von 24 031 `<w>` | `01-convert-corema-to-mhdbdb.py --buch bs1`, dann `10-lemma.py` |
-| `COR_GR1.tei.xml` | Graz, Universitätsbibliothek, Ms. 1609 (Mondseer Koch- und Haushaltsbuch), unannotiert | `--buch gr1` |
+| `COR_GR1.tei.xml` | Graz, Universitätsbibliothek, Ms. 1609 (Mondseer Koch- und Haushaltsbuch), mit `@lemmaRef` an 22 528 von 24 300 `<w>` | `--buch gr1`, dann `10-lemma.py` |
 | `COR_M11.tei.xml` | München, Universitätsbibl., Cim. 4 (Hausbuch Michaels de Leone), mit `@lemmaRef` an 7 282 von 8 048 `<w>` | `--buch m11`, dann `10-lemma.py` |
 | `COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 17 381 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py` |
 | `COR_<BUCH>.annotationen.tsv` | die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) mit Q-IDs, verankert an den `xml:id` der Wörter | dasselbe Skript |
-| `phase1/COR_<BUCH>.lemma-*.tsv` | `pending` (mehrdeutige Wörter mit Kandidaten und Entscheidung), `bulk` (Entscheidung je Form), `patch` (je Wort), `unmatched` (ohne Treffer), `auto` (Prüfung der automatischen Treffer), nur W1 und BS1: `korrektur` (Korrekturen, gehen vor) und `pruefpaket` (entschiedene Wörter ohne Lemma und unsichere Entscheidungen, für die Prüfung durch einen Menschen), nur M11: `abweichungen-GSP` (Unterschiede zu den Lemmata von GSP) | `10-lemma.py` |
+| `phase1/COR_<BUCH>.lemma-*.tsv` | `pending` (mehrdeutige Wörter mit Kandidaten und Entscheidung), `bulk` (Entscheidung je Form), `patch` (je Wort), `unmatched` (ohne Treffer), `auto` (Prüfung der automatischen Treffer), nicht M11: `korrektur` (Korrekturen, gehen vor) und `pruefpaket` (entschiedene Wörter ohne Lemma und unsichere Entscheidungen, für die Prüfung durch einen Menschen), nur M11: `abweichungen-GSP` (Unterschiede zu den Lemmata von GSP) | `10-lemma.py` |
 | `quellen.tsv` | Je Buch Signatur, Datierung, PID, Pfad, Größe und sha256 der gelesenen Quelldatei, Wort- und Satzzeichenzahl | `--buch alle` |
 
 | Buch | Dateien | `<w>` | `<pc>` | `<div>` (recipe + section) | `<pb>` | Zeilen in `annotationen.tsv` | valide gegen `schema/mhdbdb.rng` |
