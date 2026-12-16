@@ -13,6 +13,9 @@ Vorbild sind scripts/ingest/bre/10 bis 13; Normalisierung, Lexikon und TSV-Helfe
                und <SIGLE>.lemma-patch.tsv (je xml_id, geht vor)
   autopruefung Urteile ueber die Auto-Treffer mit hoechstens AUTO_MAX Korpusbelegen aus
                temp/cor-entscheidungen/ pruefen -> <SIGLE>.lemma-auto.tsv
+  batches --stufe ohne, uebernehmen --stufe ohne
+               Formen ohne Treffer, mit Vorschlaegen aus grob angeglichener Schreibung und allen
+               Belegen -> <SIGLE>.lemma-ohne.tsv (je Form, Ausnahmen je xml_id). assign setzt sie
   apply        Entscheidungen als @lemmaRef ins TEI und in die Pending-TSV, Korrekturen gehen vor
   pruefpaket   was ein Mensch ansehen soll -> <SIGLE>.lemma-pruefpaket.tsv: entschiedene Woerter ohne
                Lemma, jede Entscheidung mit low und jede Korrektur unter high, mit leerer Spalte antwort
@@ -72,6 +75,12 @@ AUTO_MAX, AUTO_BELEGE = 20, 6
 ABGLEICH, ABGLEICH_WOERTER = ("ingredient", "tool", "dish"), 4
 ANNOTATION = ["einheit", "art", "von", "bis", "n_w", "attribute", "text"]
 URTEILE = {"passt", "falsch", "gemischt", "unklar"}
+MAX_VORSCHLAEGE = 8
+# nur fuer die Vorschlaege der Stufe ohne: bairische Schreibungen auf eine grobe Form, Reihenfolge traegt
+GROB = [("sch", "s"), ("ph", "f"), ("pf", "f"), ("cz", "z"), ("tz", "z"), ("sz", "s"), ("ch", "k"), ("th", "t"), ("dt", "t"),
+        ("y", "i"), ("j", "i"), ("aw", "u"), ("ew", "u"), ("au", "u"), ("ou", "u"), ("eu", "u"), ("iu", "u"), ("uo", "u"),
+        ("ue", "u"), ("oe", "o"), ("ea", "e"), ("ae", "e"), ("ai", "i"), ("ei", "i"), ("ie", "i"), ("v", "f"), ("w", "b"),
+        ("p", "b"), ("d", "t"), ("g", "k"), ("c", "k"), ("q", "k"), ("z", "s")]
 
 PENDING = ["xml_id", "form", "norm", "kontext", "anzahl", "stufe", "kandidaten", "resolved_lemma",
            "decision_type", "confidence", "reviewer", "begruendung"]
@@ -175,35 +184,49 @@ def autopruefung(buch, sigle, a):
           + ", ".join(f"{k} {v}" for k, v in sorted(z.items())))
 
 
-def korrekturen(buch, sigle, lexikon):
-    """<SIGLE>.lemma-korrektur.tsv -> {norm oder xml_id: Zeile}. In einem Buch aus GOLD leer: an ihm
-    wird gemessen."""
-    korr = {}
-    if buch in GOLD or not tsv(sigle, "korrektur").is_file():
+def korrekturen(buch, sigle, lexikon, was="korrektur"):
+    """<SIGLE>.lemma-korrektur.tsv oder -ohne.tsv -> {norm oder xml_id: Zeile}. In einem Buch aus GOLD
+    leer: an ihm wird gemessen."""
+    korr, name = {}, "Korrektur" if was == "korrektur" else f"lemma-{was}.tsv"
+    if buch in GOLD or not tsv(sigle, was).is_file():
         return korr
-    for r in ba.lies_tsv(tsv(sigle, "korrektur"), KORREKTUR):
+    for r in ba.lies_tsv(tsv(sigle, was), KORREKTUR if was == "korrektur" else BULK):
         if r["schluessel"] in korr:
-            raise HarterFehler(f"Korrektur: {r['schluessel']!r} doppelt")
+            raise HarterFehler(f"{name}: {r['schluessel']!r} doppelt")
         if r["resolved"] and r["resolved"] not in lexikon:
-            raise HarterFehler(f"Korrektur: {r['resolved']} fehlt in lexicon.xml")
+            raise HarterFehler(f"{name}: {r['resolved']} fehlt in lexicon.xml")
         if bool(r["resolved"]) == (r["decision_type"] == "abstain"):
-            raise HarterFehler(f"Korrektur {r['schluessel']}: resolved und decision_type passen nicht")
-        ba.pruefe_entscheidung(r, f"Korrektur {r['schluessel']}")
+            raise HarterFehler(f"{name} {r['schluessel']}: resolved und decision_type passen nicht")
+        ba.pruefe_entscheidung(r, f"{name} {r['schluessel']}")
         korr[r["schluessel"]] = r
     return korr
 
 
-def pruefe_korrekturen(buch, sigle, lex, korr):
+def ohne_gruppen(sigle, lex):
+    """norm -> Woerter, fuer die das Nachschlagewerk keinen Kandidaten hat (ohne roemische Zahlen)."""
+    out = collections.defaultdict(list)
+    for t in ba.tokens(ba.lies(tei(sigle))):
+        if kandidat(t["form"], lex) == (None, {}):
+            out[ba.norm(t["form"])].append(t)
+    return dict(sorted(out.items(), key=lambda x: (-len(x[1]), x[0])))
+
+
+def pruefe_korrekturen(buch, sigle, lex, korr, nachtrag):
     """Hart, wenn die Pruefung der Auto-Treffer fehlt, Beanstandetes offen ist oder eine Korrektur ins
     Leere geht."""
     if buch in GOLD:
         return
     bekannt = set()
     for t in ba.tokens(ba.lies(tei(sigle))):
-        if kandidat(t["form"], lex)[1]:
+        eindeutig, kand = kandidat(t["form"], lex)
+        if kand or not eindeutig:
             bekannt |= {ba.norm(t["form"]), t["id"]}
     if set(korr) - bekannt:
-        raise HarterFehler(f"Korrektur ohne Wort mit Kandidaten: {sorted(set(korr) - bekannt)[:3]}")
+        raise HarterFehler(f"Korrektur ohne passendes Wort: {sorted(set(korr) - bekannt)[:3]}")
+    ohne = ohne_gruppen(sigle, lex)
+    fremd = set(nachtrag) - set(ohne) - {t["id"] for ts in ohne.values() for t in ts}
+    if fremd:
+        raise HarterFehler(f"lemma-ohne.tsv: kein Wort ohne Treffer zu {sorted(fremd)[:3]}")
     gruppen = auto_gruppen(sigle, lex)
     if not gruppen:
         return
@@ -222,9 +245,9 @@ def pruefe_korrekturen(buch, sigle, lex, korr):
 def assign(buch, sigle, a):
     lex, weg = nachschlagewerk(AUSSCHLUSS.get(buch, ()))
     lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
-    korr = korrekturen(buch, sigle, lexikon)
+    korr, nachtrag = korrekturen(buch, sigle, lexikon), korrekturen(buch, sigle, lexikon, "ohne")
     if not a.trocken:
-        pruefe_korrekturen(buch, sigle, lex, korr)
+        pruefe_korrekturen(buch, sigle, lex, korr, nachtrag)
     baum = ba.lies(tei(sigle))
     pending, ohne, z = [], collections.defaultdict(list), collections.Counter()
     for t in ba.tokens(baum):
@@ -255,10 +278,16 @@ def assign(buch, sigle, a):
                                 f"{ba.lemma_label(lid, lexikon, konzepte)} n={n}"
                                 for lid, n in sorted(kand.items(), key=lambda x: (-x[1], x[0])))})
         else:
-            if ist:
+            n = ba.norm(t["form"])
+            e = korr.get(t["id"]) or korr.get(n) or nachtrag.get(t["id"]) or nachtrag.get(n)
+            if ist and not e:
                 raise HarterFehler(f"{t['id']}: @lemmaRef {ist} ohne Kandidat")
+            t["w"].attrib.pop("lemmaRef", None)
+            if e and e["resolved"]:
+                t["w"].set("lemmaRef", f"lexicon.xml#{e['resolved']}")
             z["ohne"] += 1
-            ohne[ba.norm(t["form"])].append(t)
+            z["nachgetragen" if e and e["resolved"] else "kein Lemma" if e else "offen"] += 1
+            ohne[n].append(t)
     je_form = collections.Counter(p["norm"] for p in pending)
     for p in pending:
         p["anzahl"], p["stufe"] = je_form[p["norm"]], stufe(je_form[p["norm"]])
@@ -278,14 +307,84 @@ def assign(buch, sigle, a):
     print(f"  mehrdeutig {ba.prozent(z['mehrdeutig'], z['w'])} in {len(je_form)} Formen: " + ", ".join(
         f"{s} {sum(c for c in je_form.values() if stufe(c) == s)} Woerter/"
         f"{sum(1 for c in je_form.values() if stufe(c) == s)} Formen" for s in ("bulk", "instance", "hapax")))
-    print(f"  ohne Treffer {ba.prozent(z['ohne'], z['w'])} in {len(ohne)} Formen")
+    print(f"  ohne Treffer {ba.prozent(z['ohne'], z['w'])} in {len(ohne)} Formen: nachgetragen {z['nachgetragen']}, "
+          f"entschieden ohne Lemma {z['kein Lemma']}, offen {z['offen']} Woerter")
 
 
 def beleg(p):
     return f"{p['xml_id']}: {p['kontext']}"
 
 
+def grob(s):
+    s = ba.norm(s)
+    for alt, neu in GROB:
+        s = s.replace(alt, neu)
+    s = re.sub(r"(.)\1+", r"\1", s)
+    return s[:-1] + "n" if s.endswith("m") else s  # W1 schreibt habem, suppem
+
+
+def vorschlaege(lex, lexikon):
+    """grobe Form -> Lemmata nach Rang: erst die der Kochbuecher, dann die des Korpus, dann Stichwoerter."""
+    zahl = collections.defaultdict(collections.Counter)
+    for sigle in BUECHER.values():
+        if tei(sigle).is_file():
+            for t in ba.tokens(ba.lies(tei(sigle))):
+                for ref in (t["w"].get("lemmaRef") or "").split():
+                    zahl[grob(t["form"])][ref.split("#")[-1]] += 10 ** 6
+    for n, k in lex.items():
+        for lid, anzahl in k.items():
+            zahl[grob(n)][lid] += anzahl
+    for lid, e in lexikon.items():
+        zahl[grob(e["orth"])][lid] += 0
+    return {n: [lid for lid, _ in sorted(c.items(), key=lambda x: (-x[1], x[0]))][:MAX_VORSCHLAEGE] for n, c in zahl.items()}
+
+
+def batches_ohne(buch, sigle, a):
+    if buch in GOLD:
+        raise HarterFehler(f"{sigle}: an diesem Buch wird gemessen, die Stufe ohne gilt hier nicht")
+    lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
+    lex = nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0]
+    nach_grob = vorschlaege(lex, lexikon)
+    schreibe_batches(sigle, a.stufe, ["schluessel", "anzahl", "vorschlaege", "belege"], [
+        {"schluessel": n, "anzahl": len(ts),
+         "vorschlaege": " | ".join(ba.lemma_label(lid, lexikon, konzepte) for lid in nach_grob.get(grob(n), [])),
+         "belege": " ¶ ".join(f"{t['id']}: {t['kontext']}" for t in ts)} for n, ts in ohne_gruppen(sigle, lex).items()])
+    ba.schreibe_tsv(BATCHES / "lexikon.tsv", ["lemma", "grob"], [
+        {"lemma": ba.lemma_label(lid, lexikon, konzepte), "grob": grob(e["orth"])} for lid, e in lexikon.items()])
+
+
+def uebernehmen_ohne(buch, sigle, a):
+    lexikon = set(ba.lade_lexikon())
+    gruppen = ohne_gruppen(sigle, nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0])
+    zeilen, einzeln = {}, {}
+    for pfad in sorted(ANTWORTEN.glob(f"{sigle}-ohne-*.tsv")):
+        for i, r in enumerate(ba.lies_tsv(pfad, ["schluessel", "resolved_lemma", "confidence", "ausnahmen", "begruendung"]), 2):
+            ort, n = f"{pfad.name}:{i}", r["schluessel"]
+            if None in r.values():
+                raise HarterFehler(f"{ort}: zu wenige Spalten")
+            if n not in gruppen or n in zeilen:
+                raise HarterFehler(f"{ort}: {n!r} ist keine Form ohne Treffer oder doppelt entschieden")
+            def e(res, typ, begr):
+                return entscheidung(res, lexikon, r["confidence"], begr, a.reviewer, lexikon, ort, typ)
+            begr = r["begruendung"].strip()
+            zeilen[n] = {"schluessel": n, "anzahl": len(gruppen[n]), **e(r["resolved_lemma"].strip(), "bulk-llm", begr)}
+            ids = {t["id"] for t in gruppen[n]}
+            for aus in filter(None, (x.strip() for x in r["ausnahmen"].split(";"))):
+                xid, _, lid = (x.strip() for x in aus.partition("="))
+                if xid not in ids or xid in einzeln:
+                    raise HarterFehler(f"{ort}: Ausnahme {xid!r} gehoert nicht zu {n!r} oder ist doppelt")
+                einzeln[xid] = {"schluessel": xid, "anzahl": 1, **e(lid, "instance-llm", f"Ausnahme zu {n}: {begr}")}
+    if set(gruppen) - set(zeilen):
+        fehlt = sorted(set(gruppen) - set(zeilen))
+        raise HarterFehler(f"ohne: {len(fehlt)} von {len(gruppen)} Formen ohne Entscheidung, z.B. {fehlt[:3]}")
+    ba.schreibe_tsv(tsv(sigle, "ohne"), BULK, [zeilen[n] for n in gruppen] + [einzeln[x] for x in sorted(einzeln)])
+    print(f"{sigle}: {len(zeilen)} Formen ohne Treffer entschieden, davon abstain "
+          f"{sum(1 for z in zeilen.values() if not z['resolved'])}; {len(einzeln)} Woerter einzeln")
+
+
 def batches(buch, sigle, a):
+    if a.stufe == "ohne":
+        return batches_ohne(buch, sigle, a)
     if a.stufe == "auto":
         lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
         rng, out = random.Random(SEED), []
@@ -340,6 +439,8 @@ def entscheidung(res, kand, conf, begr, reviewer, lexikon, ort, typ):
 def uebernehmen(buch, sigle, a):
     if not a.reviewer or not ba.RE_REVIEWER.match(a.reviewer):
         raise HarterFehler("--reviewer llm:<modell> fehlt")
+    if a.stufe == "ohne":
+        return uebernehmen_ohne(buch, sigle, a)
     lexikon = set(ba.lade_lexikon())
     pending = {p["xml_id"]: p for p in ba.lies_tsv(tsv(sigle, "pending"), PENDING)}
     gruppen = collections.defaultdict(list)
@@ -444,14 +545,19 @@ def apply(buch, sigle, a):
 
 def pruefpaket(buch, sigle, a):
     lexikon = ba.lade_lexikon()
-    korr = korrekturen(buch, sigle, lexikon)
+    korr, nachtrag = korrekturen(buch, sigle, lexikon), korrekturen(buch, sigle, lexikon, "ohne")
     pending = {p["xml_id"]: p for p in ba.lies_tsv(tsv(sigle, "pending"), PENDING)}
     lex, gruppen = nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0], collections.defaultdict(list)
     for t in ba.tokens(ba.lies(tei(sigle))):
         n, p = ba.norm(t["form"]), pending.get(t["id"])
-        e = (korr.get(t["id"]) or korr.get(n)) if kandidat(t["form"], lex)[1] else None
+        eindeutig, kand = kandidat(t["form"], lex)
+        e = (korr.get(t["id"]) or korr.get(n)) if kand or not eindeutig else None
+        ne = (nachtrag.get(t["id"]) or nachtrag.get(n)) if not kand and not eindeutig else None
         if e:
             lid, conf, begr, zeigen = e["resolved"], e["confidence"], e["begruendung"], e["confidence"] != "high"
+        elif ne:
+            lid, conf, begr = ne["resolved"], ne["confidence"], ne["begruendung"]
+            zeigen = not lid or conf == "low"
         elif p and p["decision_type"]:
             lid, conf, begr = p["resolved_lemma"], p["confidence"], p["begruendung"]
             zeigen = not lid or conf == "low"
@@ -564,7 +670,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("schritt", choices=list(SCHRITTE))
     ap.add_argument("--buch", choices=list(BUECHER), required=True)
-    ap.add_argument("--stufe", choices=["auto", "bulk", "instance", "split"], default="bulk", help="nur batches")
+    ap.add_argument("--stufe", choices=["auto", "bulk", "instance", "split", "ohne"], default="bulk",
+                    help="batches, bei uebernehmen nur ohne")
     ap.add_argument("--reviewer", help="nur autopruefung, uebernehmen: llm:<modell>")
     ap.add_argument("--trocken", action="store_true", help="assign, apply: nichts schreiben (assign dann auch ohne die Pruefung auf offene Urteile)")
     a = ap.parse_args()

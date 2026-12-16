@@ -14,7 +14,7 @@ Stufe 0 und Phase 1 (Lemma) für den Pilot aus Issue [#139](https://github.com/D
 |---|---|---|
 | `01-convert-corema-to-mhdbdb.py` | Konvertiert ein Buch (`--buch bs1`) oder alle (`--buch alle`) nach MHDBDB-TEI, prüft Gegenproben und validiert gegen `schema/mhdbdb.rng`, im Speicher und nach dem Schreiben aus der Datei. `--trocken` schreibt nichts | `ingest/cor/<SIGLE>.tei.xml`, `<SIGLE>.annotationen.tsv`, bei `alle` auch `quellen.tsv` |
 | `10-lemma.py` | Phase 1, Lemmatisierung je Buch (Abschnitt unten). Nutzt die Helfer aus `scripts/ingest/bre/bre_annot.py` | `@lemmaRef` im TEI, `ingest/cor/phase1/<SIGLE>.lemma-*.tsv` |
-| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Prüfpaket, Abgleich mit der Quelle, Messung) und für die Sperre in `01` | |
+| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Wörter ohne Treffer, Prüfpaket, Abgleich mit der Quelle, Messung) und für die Sperre in `01` | |
 | `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, Worttrennung (`WORTTRENNUNG`), harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
@@ -61,7 +61,7 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 
 ## Phase 1: Lemma
 
-`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte ab W1: `batches --stufe auto`, `autopruefung`, `assign`, `batches` (bulk, instance, split), `uebernehmen`, `apply`, `quellabgleich` (nur Ausgabe), `pruefpaket`. Für M11 gab es die Prüfung der automatischen Treffer noch nicht, dafür `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
+`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte ab W1: `batches --stufe auto`, `autopruefung`, `assign`, `batches` (bulk, instance, split), `uebernehmen`, `apply`, dann für die Wörter ohne Treffer `batches --stufe ohne`, `uebernehmen --stufe ohne`, `assign`, `apply`, zuletzt `quellabgleich` (nur Ausgabe) und `pruefpaket`. Für M11 gab es die Prüfung der automatischen Treffer noch nicht, dafür `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
 
 **Ausschluss.** Für M11 sind die Belege aus `GSP` und `DES2` vom Nachschlagewerk abgezogen (`AUSSCHLUSS` im Skript). 497 Paare aus Form und Lemma fallen dadurch weg. Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor.
 
@@ -116,7 +116,7 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 | automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
 |---|---:|---:|---:|---:|
 | W1, höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 120 | 287 |
-| W1, mehr als 20, als Liste und am Kontext durchgesehen | 556 | 9 001 | 75 | 223 |
+| W1, mehr als 20, als Liste und am Kontext durchgesehen | 556 | 9 001 | 76 | 224 |
 | BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 114 | 278 |
 | BS1, mehr als 20, als Liste und am Kontext durchgesehen | 681 | 13 073 | 56 | 297 |
 | GR1, höchstens 20 Korpusbelege, einzeln geprüft | 825 | 2 587 | 178 | 422 |
@@ -130,11 +130,17 @@ Die Auszeichnung ist ein Hinweis, keine Vorgabe: `aller` in „aller gestalt“ 
 
 | | Auszeichnungen aus einem Wort | davon mit Lemma | aus zwei bis vier Wörtern | daraufhin korrigierte Wörter |
 |---|---:|---:|---:|---:|
-| W1 | 2 770 | 2 244 | 301 | 58 (50 + 8) |
+| W1 | 2 770 | 2 706 | 301 | 58 (50 + 8) |
 | BS1 | 3 332 | 2 780 | 350 | 17 (9 + 8) |
 | GR1 | 3 189 | 2 508 | 344 | nicht gezählt |
 
-In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). Für M11 ist der Abgleich nicht gemacht, M11 bleibt Messlatte. Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl.
+In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). Für M11 ist der Abgleich noch nicht gemacht. Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl.
+
+### Wörter ohne Treffer
+
+Was im übrigen Korpus in dieser Schreibung nicht vorkommt, hat keinen Kandidaten (`czuker`, `trukchen`, `weachlisch`). `batches --stufe ohne` stellt je Form alle Belege zusammen, dazu höchstens acht Stichwörter mit grob ähnlicher Schreibung (gleichgesetzt sind etwa k, c und ch, b und p, d und t, und Vokale mit ihren Umlauten und Diphthongen), und legt das ganze Lexikon als `lexikon.tsv` daneben. Sonnet-Agenten entscheiden, `uebernehmen --stufe ohne` prüft Vollständigkeit und Lemma-IDs und schreibt `<SIGLE>.lemma-ohne.tsv`, `assign` setzt. Eine Zeile der Korrekturdatei geht vor. Erledigt ist der Schritt für W1.
+
+**Jede Antwort ist nachzulesen.** In W1 hat die Session (Claude Fable 5.2) alle 695 Formen am Text gelesen, neben der Parallelstelle in B4, wo es eine gibt. 69 Formen sind danach geändert, 43 davon waren als fehlend gemeldet und stehen doch im Lexikon: *blâmensier*, *klobelouch*, *schirbe*, *egedehse*, *krûs*. Gefunden hat sie eine zweite Suche mit anderer Schreibung oder ein Blick, unter welchem Lemma die anderen Bücher das Wort führen. Sechs Formen haben umgekehrt ihr Lemma verloren (`twierel` ist ein Quirl, nicht *twehel*, das Handtuch). Zuletzt hat der Abgleich mit der Quelle noch `hundlen leberr` gezeigt, dort als Hühnerleber ausgezeichnet, nicht als Leber eines Hündchens.
 
 ### W1
 
@@ -143,16 +149,17 @@ In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*
 | | Wörter |
 |---|---:|
 | ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 962 |
-| mehrdeutig, am Kontext entschieden | 6 421 |
-| **mit `@lemmaRef`** | **17 383 (92,8 %)** |
-| mehrdeutig, Hapax, zurückgestellt | 105 |
+| mehrdeutig, am Kontext entschieden | 6 422 |
+| ohne Treffer, nachgetragen | 1 116 |
+| **mit `@lemmaRef`** | **18 500 (98,8 %)** |
+| mehrdeutig, Hapax, zurückgestellt | 104 |
 | mehrdeutig, abstain | 4 |
 | ein Kandidat, nach der Prüfung ohne Lemma | 21 |
-| ohne Treffer (`COR_W1.lemma-unmatched.tsv`) | 1 216 |
+| ohne Treffer, als fehlend oder unklar entschieden | 100 |
 
-**Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen. Zusammen mit dem Review kamen dabei 10 Ausreißer heraus (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Getrennt geschriebene Wörter (`peter sil`, `stokch visch`) tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt. Bei `chreph lein` hat es nur der zweite Teil, der erste hat keinen Treffer im Nachschlagewerk. Verderbte Stellen klärt zum Teil die Berliner Handschrift B4 (Ms. germ. qu. 1187, im CoReMA-Bestand ohne Lemmata), die viele der Rezepte auch hat: `hosen` ist dort der Hosennestel, `west` die Wurst.
+**Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen. Zusammen mit dem Review kamen dabei 10 Ausreißer heraus (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Getrennt geschriebene Wörter (`peter sil`, `stokch visch`) tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt. Verderbte Stellen klärt zum Teil die Berliner Handschrift B4 (Ms. germ. qu. 1187, im CoReMA-Bestand ohne Lemmata), die viele der Rezepte auch hat: `hosen` ist dort der Hosennestel, `west` die Wurst.
 
-**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 75 Zeilen mit Belegen und leerer Spalte `antwort`: 21 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Kaneel) und 54 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 214 Zeilen mit Belegen und leerer Spalte `antwort`: 103 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Kaneel und *talentum* für das Pfund) und 111 unsichere Entscheidungen. Die 104 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
 
 ### BS1
 
@@ -201,7 +208,7 @@ Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen 
 Stand nach der Sitzung vom 16.12.2026 (chsteiner, Kommentar in #139). Wo kein Entscheid steht, ist der Punkt mechanisch gelöst, damit Stufe 0 durchläuft, und nicht inhaltlich beurteilt.
 
 - **Welche Ebene.** Gewählt ist die Rezeptebene (normalisiert, annotiert). Die hyperdiplomatische Ebene (`data/published/glyph/<buch>.xml`, Abkürzungsauflösung, Zeilenumbrüche) ist nicht verwendet. Für Bs1, GR1 und W1 liegt zusätzlich `data/unpublished/normalized/` vor, für M11 nicht.
-- **M11 ist dieselbe Handschrift wie GSP.** Das „Buoch von guoter spise“ steht nach der Ausgabe Hajek schon als `GSP` im Korpus (`work_205`, dort auch `DES2`, eine verwandte Überlieferung). M11 bleibt im Pilot als Messlatte für die Lemmatisierung (entschieden 16.12.2026). Ob `COR_M11` nach `tei/` kommt, ist danach eine Frage an KZW. Für die Messung müssen `GSP` und `DES2` aus dem Nachschlagewerk: `variants.xml` ist aus dem Korpus abgeleitet und enthält ihre Formen mit den Lemmata, an denen gemessen wird.
+- **M11 ist dieselbe Handschrift wie GSP.** Das „Buoch von guoter spise“ steht nach der Ausgabe Hajek schon als `GSP` im Korpus (`work_205`, dort auch `DES2`, eine verwandte Überlieferung). M11 war im Pilot die Messlatte für die Lemmatisierung und ist deshalb noch unkorrigiert. **Entschieden (KZW, 16.12.2026):** `COR_M11` kommt nach `tei/`, GSP bleibt vorerst daneben und wird in einem späteren Schritt als veraltet gekennzeichnet. Vorher wird M11 fertig bearbeitet wie die anderen drei. Für die Messung müssen `GSP` und `DES2` aus dem Nachschlagewerk: `variants.xml` ist aus dem Korpus abgeleitet und enthält ihre Formen mit den Lemmata, an denen gemessen wird.
 - **Segmentierung: entschieden (16.12.2026).** Eine Quell-`<ab>` ist ein `<div>`, die Rezeptzählung der Edition und die verschachtelten Unterrezepte bleiben. GR1 bekommt keine synthetischen `<head>`. In GR1 steht der Titel im Satz (`Item wildw machen ein guet air von mandel`), deshalb gibt es dort fast keine `<head>` (9 gegen 289, 101 und 278 in den anderen). Die Titelspannen stehen als `art=title` in der Tabelle.
 - **Wortgrenzen.** An drei Stellen setzt die Quelle eine Elementgrenze ohne Leerraum zwischen zwei Buchstaben. Zwei sind fehlende Leerzeichen und seit dem 16.12.2026 getrennt (`WORTTRENNUNG`): `konkavelite Zvo` (m11.1) und `caleus vnd` (m11.25), GSP schreibt beide als zwei Wörter. Passt ein Eintrag der Liste nicht mehr genau einmal auf die Quelle, bricht das Skript ab. Jede andere Stelle meldet es nur. Die dritte, `Iungen|huner` (w1.164, `huner` steht im `<ingredient>`), ist ein Wort mit Elementgrenze mittendrin und richtig als ein `<w>`. Acht `<pb>` stehen in der Quelle mitten im Wort (Bs1 1, GR1 7) und sind hinter das Wort gestellt, damit das Wort ganz bleibt.
 - **Interpunktion.** `. , : ; ! ? " /` wird `<pc>`. Apostroph und Binnenzeichen (`1/2`, `vah'n`) bleiben im Wort. In GR1 und W1 gibt es kaum Interpunktion (111 und 24 `<pc>`).

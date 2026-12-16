@@ -48,6 +48,22 @@ TSV, UTF-8, Kopfzeile genau: `schluessel	urteil	vorschlag	ausnahmen	begruendung`
 - `ausnahmen`: nur bei `gemischt` die `xml_id` der Belege, an denen das Lemma nicht stimmt, getrennt durch Leerzeichen.
 - `begruendung`: bei `passt` leer.
 
+## Aufgabe ohne: Formen, die das Nachschlagewerk nicht kennt
+
+Hier steht je Wortform (Spalte `schluessel`) kein gesicherter Kandidat, weil die Schreibung im übrigen Korpus nicht vorkommt. `vorschlaege` sind Lemmata mit grob ähnlicher Schreibung, das beste zuerst. Sie können alle falsch sein. `belege` zeigt **alle** Stellen.
+
+- Bestimme erst aus den Belegen, welches Wort gemeint ist, dann das Lemma. Passt kein Vorschlag, suche im Lexikon: `lexikon.tsv` liegt neben den Batches (Spalte `lemma`: ID, Stichwort, Wortart, Konzepte). Suche mit Grep nach dem mittelhochdeutschen Stichwort, etwa `lemma_[0-9]+ zwibolle `, auch mit Varianten (û/ou/au, î/ei, æ/e, k/c/ch, b/p, mit und ohne `ge-`).
+- **Wortart beachten:** Imperativ, Infinitiv und Partizip gehören zum Verb, nicht zum gleich geschriebenen Substantiv (`trukch es aus` ist *drücken*, `vuell es` ist *vüllen*, `die vuell` ist *vülle*).
+- **Getrennt geschriebene Wörter:** Ein Wortteil bekommt das Lemma des ganzen Worts (`mandel` + `kchernn`), wenn der Teil allein nichts bedeutet.
+- **Verb mit angehängtem Pronomen** (`schneids`, `zertreibs`): erst das zusammengezogene Stichwort suchen (`strîchez`), gibt es keines, das Verb mit `medium`.
+- **Zusammensetzungen:** nur ein Stichwort, das die ganze Zusammensetzung meint (`rintvleisch`). Gibt es keines, `abstain`, nicht das Lemma eines Teils. Ableitungen mit `-lîn`/`-el` bekommen das Grundwort, wenn die Verkleinerung kein eigenes Stichwort hat.
+- **Zahlen:** arabische Ziffern und Brüche `lemma_53328` mit `medium`, römische `lemma_13826`.
+- `abstain`, wenn das Lexikon das Wort nicht kennt oder der Kontext nicht reicht. Dann steht in `begruendung` das gemeinte Wort in mittelhochdeutscher Form mit Bedeutung („fehlt im Lexikon: talentum, Pfund“) oder „unklar“. Ein richtiges `abstain` ist besser als ein ähnlich klingendes falsches Lemma.
+- **Vor „fehlt im Lexikon“ mindestens dreimal suchen**, denn in W1 waren 43 von 119 solchen Formen doch da, nur unter anderer Schreibung: Knoblauch als *klobelouch*, Scherben als *schirbe*, Eidechse als *egedehse*, Blanc-manger als *blâmensier*, Barsch als *persich*, Kessel als *keʒʒel*. Suche auch nach einem Wortteil ohne Anfang (`[a-zâêîôûæœüöä]*louch`) und nach dem ʒ statt z und s. Ein Stichwort kann mehr Bedeutungen haben, als die gekürzte Konzeptspalte zeigt (*nuʒ* ist Nutzen und Nuss, *nagel* auch die Gewürznelke).
+- `confidence` ist `high` nur, wenn Bedeutung **und** Wortart an allen Belegen passen.
+
+Ausgabe: TSV mit der Kopfzeile von bulk. `SPLIT` gibt es hier nicht: `resolved_lemma` gilt für die Form, jede abweichende Stelle steht in `ausnahmen`. Alle fünf Spalten müssen da sein, auch leere.
+
 ## Ausgabe instance und split (eine Zeile je Wort)
 
 TSV, UTF-8, Kopfzeile genau: `xml_id	resolved_lemma	confidence	begruendung`
