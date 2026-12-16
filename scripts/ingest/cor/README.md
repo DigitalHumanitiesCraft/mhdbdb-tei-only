@@ -1,6 +1,6 @@
 # COR: CoReMA-Pilot (Kochrezepte des Mittelalters)
 
-Stufe 0 und Phase 1 (Lemma, bisher nur M11) für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): vier Kochbücher, Bs1, GR1, M11 und W1 (Entscheidung chsteiner, 05.11.2026), Siglen `COR_BS1`, `COR_GR1`, `COR_M11`, `COR_W1`. Das Ergebnis liegt in [`ingest/cor/`](../../../ingest/cor/README.md), nicht in `tei/`, und es gibt noch keine Eintragung in `authority-files/` (Entscheidung chsteiner, 08.11.2026). Die gemeinsame Sitzung war am 16.12.2026, ihre Entscheidungen stehen unten.
+Stufe 0 und Phase 1 (Lemma, bisher M11 und W1) für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): vier Kochbücher, Bs1, GR1, M11 und W1 (Entscheidung chsteiner, 05.11.2026), Siglen `COR_BS1`, `COR_GR1`, `COR_M11`, `COR_W1`. Das Ergebnis liegt in [`ingest/cor/`](../../../ingest/cor/README.md), nicht in `tei/`, und es gibt noch keine Eintragung in `authority-files/` (Entscheidung chsteiner, 08.11.2026). Die gemeinsame Sitzung war am 16.12.2026, ihre Entscheidungen stehen unten.
 
 ## Quelle und Rechte
 
@@ -14,7 +14,7 @@ Stufe 0 und Phase 1 (Lemma, bisher nur M11) für den Pilot aus Issue [#139](http
 |---|---|---|
 | `01-convert-corema-to-mhdbdb.py` | Konvertiert ein Buch (`--buch bs1`) oder alle (`--buch alle`) nach MHDBDB-TEI, prüft Gegenproben und validiert gegen `schema/mhdbdb.rng`, im Speicher und nach dem Schreiben aus der Datei. `--trocken` schreibt nichts | `ingest/cor/<SIGLE>.tei.xml`, `<SIGLE>.annotationen.tsv`, bei `alle` auch `quellen.tsv` |
 | `10-lemma.py` | Phase 1, Lemmatisierung je Buch (Abschnitt unten). Nutzt die Helfer aus `scripts/ingest/bre/bre_annot.py` | `@lemmaRef` im TEI, `ingest/cor/phase1/<SIGLE>.lemma-*.tsv` |
-| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Messung) und für die Sperre in `01` | |
+| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Prüfpaket, Messung) und für die Sperre in `01` | |
 | `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, Worttrennung (`WORTTRENNUNG`), harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
@@ -24,7 +24,7 @@ python -P -E scripts/ingest/cor/test_cor.py
 python -P -E scripts/ingest/cor/test_lemma.py
 ```
 
-**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11 annotiert ist, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11 und W1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -61,7 +61,7 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 
 ## Phase 1: Lemma
 
-`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte: `assign`, `batches`, `uebernehmen`, `apply`, für M11 dazu `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
+`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte ab W1: `batches --stufe auto`, `autopruefung`, `assign`, `batches` (bulk, instance, split), `uebernehmen`, `apply`, `pruefpaket`. Für M11 gab es die Prüfung der automatischen Treffer noch nicht, dafür `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
 
 **Ausschluss.** Für M11 sind die Belege aus `GSP` und `DES2` vom Nachschlagewerk abgezogen (`AUSSCHLUSS` im Skript). 497 Paare aus Form und Lemma fallen dadurch weg. Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor.
 
@@ -88,16 +88,56 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 **Nicht jede Abweichung ist ein Fehler hier.** Am Kontext und an den Bedeutungen in `lexicon.xml` gelesen (Claude Fable 5.2, gegengelesen vom `reviewer`, 16.12.2026, nicht von KZW geprüft) teilen sich die 68 Wörter so auf, die Liste steht in `COR_M11.lemma-abweichungen-GSP.tsv`:
 
 - **35 falsch in GSP:** `wine` 12 (*wine* „Geliebte“ statt *wîn*), `brat` 8 und `brate` 2 (Substantiv statt Imperativ von *brâten*), `rost` 5 (Metallrost statt Bratrost *rôst*), `brue` 3 (*briuwen* statt *brüeje*), `wizzen` 2 (*wiʒʒen* statt *wîʒ*), `im` 1, `in` 1 („wirf in denne in milich“), `male` 1 („alzvo male“ als *maln*, im Korpus sonst *mâl* [ADV]).
-- **28 falsch hier:** `ribe` 7, `mal` 6 und `male` 1 (*maln*), `schele` 5, `wiseln` 4 (Weichseln), `nuezze` 3, `lauch` 1, `stuertze` 1. 21 davon kommen aus dem automatischen Abgleich: die Form ist im übrigen Korpus nur unter einem anderen Lemma belegt und hat es ohne Kontextprüfung bekommen.
+- **28 falsch hier:** `ribe` 7, `mal` 6 und `male` 1 (*maln*), `schele` 5, `wiseln` 4 (Weichseln), `nuezze` 3, `lauch` 1, `stuertze` 1. 21 davon kommen aus dem automatischen Abgleich: die Form ist im übrigen Korpus nur unter einem anderen Lemma belegt und hat es ohne Kontextprüfung bekommen (ab W1 gibt es diese Prüfung, siehe unten).
 - **5 offen:** `gefuelten` 3 (*gevültez* oder *vüllen*), `in` 1, `wisze` 1.
 
 Die 28 sind nicht korrigiert, damit die Messung nachvollziehbar bleibt.
 
-**Für W1, BS1 und GR1** (`assign --trocken`, 16.12.2026) bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit.
+**Die 98,8 % messen die Übereinstimmung mit GSP, nicht die Richtigkeit.** Wo beide Texte denselben Fehler haben, zählt er als gleich: `saltz` steht in beiden durchgehend als Substantiv *salz*, an vier Stellen in M11 ist es sicher der Imperativ von *salzen* („vnd saltz die gans“), `rindes` ist *rinde* statt *rint*. Die nachträgliche Prüfung der automatischen Treffer (unten) beanstandet 52 Wörter, die hier und in GSP dasselbe Lemma haben.
+
+### Prüfung der automatischen Treffer (ab W1)
+
+Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen Lemma steht. In M11 hatten alle falschen automatischen Treffer, die der Vergleich mit GSP zeigt, höchstens 11 Korpusbelege. Deshalb prüft Sonnet jede solche Form mit höchstens 20 Belegen (`AUTO_MAX`) am Kontext, bevor `assign` sie setzt. An M11 nachträglich gemessen (321 Formen, 913 Wörter, `COR_M11.lemma-auto.tsv`, im TEI von M11 nicht angewendet):
+
+| gegen GSP | beanstandet | nicht beanstandet |
+|---|---:|---:|
+| anderes Lemma | 21 | 4 (`gefuelten` 3, `wisze` 1) |
+| gleiches Lemma | 52 | 708 |
+| in GSP ohne Lemma oder nicht formgleich | 43 | 85 |
+
+**Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg, auch ein schon gesetztes. Antworten aus dem Prüfpaket kommen als weitere Zeilen hierher, danach laufen `assign`, `apply` und `pruefpaket` noch einmal. Wird eine Korrektur zurückgenommen, brechen `assign` oder `apply` am alten Lemma ab: dann das TEI ohne Annotation aus Git zurückholen und neu setzen. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
+
+**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 48 davon brauchten eine Korrektur. BS1 und GR1 brauchen dieselbe Durchsicht.
+
+| W1, automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
+|---|---:|---:|---:|---:|
+| höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 115 | 281 |
+| mehr als 20, als Liste durchgesehen | 556 | 9 001 | 48 | 158 |
+
+### W1
+
+**Abdeckung** (18 729 `<w>`, Ausgabe von `assign` und `apply`, 16.12.2026):
+
+| | Wörter |
+|---|---:|
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 958 |
+| mehrdeutig, am Kontext entschieden | 6 417 |
+| **mit `@lemmaRef`** | **17 375 (92,8 %)** |
+| mehrdeutig, Hapax, zurückgestellt | 105 |
+| mehrdeutig, abstain | 8 |
+| ein Kandidat, nach der Prüfung ohne Lemma | 25 |
+| ohne Treffer (`COR_W1.lemma-unmatched.tsv`) | 1 216 |
+
+**Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen. Zusammen mit dem Review kamen dabei 10 Ausreißer heraus (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Getrennt geschriebene Wörter (`peter sil`, `stokch visch`) tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt. Bei `chreph lein` hat es nur der zweite Teil, der erste hat keinen Treffer im Nachschlagewerk.
+
+**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 71 Zeilen mit Belegen und leerer Spalte `antwort`: 27 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Blüte als Gewürz, Kaneel) und 44 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
+
+### BS1 und GR1
+
+Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit. Stand der beiden offenen Bücher vor jeder Prüfung (`assign --trocken`, 16.12.2026):
 
 | Buch | `<w>` | eindeutig | mehrdeutig | ohne Treffer |
 |---|---:|---:|---:|---:|
-| COR_W1 | 18 729 | 10 983 (58,6 %) | 6 530 (34,9 %) | 1 216 (6,5 %) |
 | COR_BS1 | 24 031 | 15 168 (63,1 %) | 7 655 (31,9 %) | 1 208 (5,0 %) |
 | COR_GR1 | 24 300 | 14 311 (58,9 %) | 8 352 (34,4 %) | 1 637 (6,7 %) |
 
