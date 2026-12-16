@@ -274,7 +274,8 @@ def test_autopruefung_kurze_zeile():
 def test_korrektur_schlecht():
     for zeilen, erwartet in [((("nim", "lemma_99"),), "Korrektur: lemma_99 fehlt"),
                              ((("nim", "lemma_5"), ("nim", "lemma_6")), "doppelt"),
-                             ((("nim", "lemma_5"), ("x_9", "lemma_5")), "ohne Wort mit Kandidaten")]:
+                             ((("nim", "lemma_5"), ("x_9", "lemma_5")), "ohne passendes Wort"),
+                             ((('x', 'lemma_5'),), "ohne passendes Wort")]:
         with umgebung("nim nim") as d:
             antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "unklar", "", "", "a"))
             schritt("autopruefung", "w1")
@@ -340,6 +341,78 @@ def test_quellabgleich():
         assert vorher == {p: p.read_bytes() for p in (d / "cor").rglob("*") if p.is_file()}, "schreibt nichts"
         annotationen(d, ("ingredient", 99, 99, q))
         assert "x_99 bis x_99 nicht im TEI" in fehler("quellabgleich", "w1")
+
+
+def test_grob():
+    for a, b in (("habem", "haben"), ("keas", "kæs"), ("stoesz", "stôz"), ("czuker", "zucker"), ("praun", "brûn"),
+                 ("gwurcz", "gwurz"), ("chernn", "kern"), ("schussl", "schüssl")):
+        assert lem.grob(a) == lem.grob(b), (a, lem.grob(a), b, lem.grob(b))
+    assert lem.grob("salz") != lem.grob("smalz")
+
+
+def test_ohne_batches():
+    with umgebung("nim muoz muoz hechd XL zzz in") as d:
+        schritt("batches", "w1", stufe="ohne")
+        b = {r["schluessel"]: r for r in ba.lies_tsv(d / "batches" / "COR_W1-ohne-01.tsv",
+                                                     ["schluessel", "anzahl", "vorschlaege", "belege"])}
+        assert list(b) == ["muoz", "hechd", "zzz"], list(b)
+        assert b["muoz"]["anzahl"] == "2" and "x_2: " in b["muoz"]["belege"] and "x_3: " in b["muoz"]["belege"]
+        assert [x.split(" ")[0] for x in b["muoz"]["vorschlaege"].split(" | ")] == ["lemma_1", "lemma_2"], b["muoz"]
+        assert b["hechd"]["vorschlaege"].startswith("lemma_4 ") and b["zzz"]["vorschlaege"] == ""
+        assert len(ba.lies_tsv(d / "batches" / "lexikon.tsv", ["lemma", "grob"])) == 10
+        assert "gilt hier nicht" in fehler("batches", "m11", stufe="ohne")
+
+
+def test_ohne_bis_ins_tei():
+    with umgebung("nim foo foo foo bar baz peter") as d:
+        antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "passt"))
+        schritt("autopruefung", "w1")
+        antwort(d, "COR_W1-ohne-01.tsv", K_BULK, ("foo", "lemma_1", "high", "x_3=lemma_2; x_4=abstain", "a"),
+                ("bar", "abstain", "", "", "fehlt"))
+        assert "1 von 3 Formen ohne Entscheidung" in fehler("uebernehmen", "w1", stufe="ohne")
+        antwort(d, "COR_W1-ohne-02.tsv", K_BULK, ("baz", "lemma_7", "low", "", "unsicher"))
+        aus = schritt("uebernehmen", "w1", stufe="ohne")
+        assert "3 Formen ohne Treffer entschieden, davon abstain 1; 2 Woerter einzeln" in aus, aus
+        aus = schritt("assign", "w1")
+        soll = {"x_1": "lemma_3", "x_2": "lemma_1", "x_3": "lemma_2", "x_4": "", "x_5": "", "x_6": "lemma_7", "x_7": "lemma_9"}
+        assert refs(d, "COR_W1") == soll, refs(d, "COR_W1")
+        assert "5/7" in aus and "nachgetragen 3, entschieden ohne Lemma 2, offen 0" in aus, aus
+        schritt("assign", "w1")
+        assert refs(d, "COR_W1") == soll, "zweiter Lauf aendert nichts"
+        antwort(d, "COR_W1-bulk-01.tsv", K_BULK)
+        schritt("uebernehmen", "w1")
+        schritt("pruefpaket", "w1")
+        p = [(r["form"], r["anzahl"], r["lemma"].split(" ")[0], r["confidence"])
+             for r in ba.lies_tsv(lem.tsv("COR_W1", "pruefpaket"), lem.PAKET)]
+        assert p == [("bar", "1", "", ""), ("foo", "1", "", ""), ("baz", "1", "lemma_7", "low")], p
+        korrektur(("foo", "lemma_5"), ("x_4", "lemma_6"), ("x_6", ""))
+        assert "erst assign und apply" in fehler("pruefpaket", "w1")
+        schritt("assign", "w1")
+        assert refs(d, "COR_W1") == {**soll, "x_2": "lemma_5", "x_3": "lemma_5", "x_4": "lemma_6", "x_6": ""}, \
+            "die Korrektur geht vor, auch vor einer Ausnahme"
+        schritt("pruefpaket", "w1")
+        lem.tsv("COR_W1", "korrektur").unlink()
+        lem.tsv("COR_W1", "ohne").unlink()
+        assert "x_2: @lemmaRef" in fehler("assign", "w1"), "zurueckgenommene Entscheidung"
+
+
+def test_ohne_schlecht():
+    for zeilen, erwartet in [((("nim", "lemma_1", "high", "", "a"),), "keine Form ohne Treffer"),
+                             ((("foo", "lemma_1", "high", "", "a"),) * 2, "doppelt"),
+                             ((("foo", "lemma_99", "high", "", "a"),), "lexicon.xml"),
+                             ((("foo", "lemma_1", "sicher", "", "a"),), "confidence"),
+                             ((("foo", "lemma_1", "high", "x_1=lemma_2", "a"),), "Ausnahme 'x_1'"),
+                             ((("foo", "SPLIT", "high", "", "a"),), "lexicon.xml"),
+                             ((("foo", "lemma_1", "high"),), "zu wenige Spalten")]:
+        with umgebung("nim foo foo") as d:
+            antwort(d, "COR_W1-ohne-01.tsv", K_BULK, *zeilen)
+            assert erwartet in fehler("uebernehmen", "w1", stufe="ohne"), erwartet
+    with umgebung("nim foo") as d:
+        antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "passt"))
+        schritt("autopruefung", "w1")
+        ba.schreibe_tsv(lem.tsv("COR_W1", "ohne"), lem.BULK, [
+            dict(zip(lem.BULK, ("nim", "1", "lemma_1", "bulk-llm", "high", "llm:test", "a")))])
+        assert "kein Wort ohne Treffer zu ['nim']" in fehler("assign", "w1")
 
 
 def test_messen():
