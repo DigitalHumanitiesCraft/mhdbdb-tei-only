@@ -1478,6 +1478,6 @@ Auto-Mode-Classifier abgelehnt, und die Blockade ging an Christian.
 
 **Was es getragen hat:** Christian bekam die Gattung als „aus dem Bestand entschieden“ vorgelegt und deshalb nicht als Frage, und der Kommentar stand damit in #139. Gefunden hat es die Session selbst beim Lesen des Konverters vor dem Bau, der Kommentar ist berichtigt, in den Daten kam nichts an.
 
-**Modell:** Claude Opus 5.5 (Aussagen), gefunden und berichtigt von Claude Fable 5.2 nach einem Modellwechsel in derselben Session.
-
 **Kein neuer Mechanismus:** Die begründete Aussetzung für diese Gruppe (#64) gilt.
+
+**Modell:** Claude Opus 5.5 (Aussagen), gefunden und berichtigt von Claude Fable 5.2 nach einem Modellwechsel in derselben Session.
