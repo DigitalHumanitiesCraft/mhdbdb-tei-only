@@ -6,7 +6,7 @@ semantischer Annotation) von Bs1, GR1, M11 und W1 aus dem lokalen
 CoReMA-Datenrepository in das MHDBDB-Schema: ingest/cor/<SIGLE>.tei.xml.
 Die Quelle wird nicht veraendert und nicht ins Repository kopiert.
 
-Mechanisch, ohne Eingriff in Wortgrenzen:
+Mechanisch; in Wortgrenzen greift nur die Liste WORTTRENNUNG ein (zwei Stellen in M11):
   Leerraum trennt <w>; allein stehende oder angehaengte . , : ; ! ? " / werden
   <pc> (join="left", am Einheitsanfang und bei fuehrendem " join="right");
   <ab> = <div type="recipe"> (ab/@type == recipe) bzw. <div type="section">
@@ -91,6 +91,15 @@ NOTE_KINDER = {"ref": {"target"}}
 DIV_KINDER = {"pb", "note", "title", "seg", "dateline", "ab"}
 SEG_ATTRS = {"ana"}
 SEG_TYPEN = {"intro", "close"}
+
+# Fehlende Leerzeichen der Quelle an einer Elementgrenze: quell-xml:id -> (links, rechts).
+# GSP, dieselbe Handschrift nach Hajek, schreibt an beiden Stellen zwei Woerter (#139,
+# 16.12.2026). Trifft ein Eintrag nicht genau einmal auf eine Elementgrenze, ist das ein
+# harter Fehler: die Quelle hat sich dann geaendert.
+WORTTRENNUNG = {
+    "m11.1": ("konkavelite", "Zvo"),
+    "m11.25": ("caleus", "vnd"),
+}
 
 PUNKT_ALLEIN = set('.,:;!?"/')
 PUNKT_ENDE = '.,:;!?"'
@@ -293,8 +302,13 @@ def baue_einheiten(body, zaehler):
 # ------------------------------------------------------------------ Tokens
 
 
-def zerlege(s):
-    """Text -> [(art, text, start, ende)], art in {"w", "pc"}; Zerlegung nach Leerraum."""
+def zerlege(s, schnitt=None):
+    """Text -> [(art, text, start, ende)], art in {"w", "pc"}; Zerlegung nach Leerraum.
+
+    schnitt: Offset, an dem ein Wort zusaetzlich getrennt wird (WORTTRENNUNG)."""
+    if schnitt is not None:
+        return zerlege(s[:schnitt]) + [(art, t, b + schnitt, e + schnitt)
+                                       for art, t, b, e in zerlege(s[schnitt:])]
     out = []
     for m in re.finditer(r"\S+", s):
         t, b = m.group(), m.start()
@@ -321,6 +335,7 @@ class Zustand:
         self.stat = collections.Counter()
         self.zeilen = []  # Zeilen der annotationen.tsv
         self.verklebt = []  # (Einheit, Kontext) an Elementgrenzen ohne Leerraum
+        self.getrennt = []  # (Einheit, links, rechts) aus WORTTRENNUNG
         self.pb_im_wort = []  # (Blatt, Kontext) fuer <pb> mitten im Wort
         self.letzte_id = ""  # xml:id des zuletzt geschriebenen w/pc (Anker fuer note/ref)
 
@@ -337,18 +352,35 @@ def E(parent, tag, **attrs):
     return el
 
 
+def trennstelle(run, s, einheit_id):
+    """Offset der Worttrennung dieser Einheit oder None."""
+    if einheit_id not in WORTTRENNUNG:
+        return None
+    links, rechts = WORTTRENNUNG[einheit_id]
+    grenzen = {off for sp in run.spans for off in (sp["start"], sp["ende"])}
+    treffer = [m.start() + len(links) for m in re.finditer(re.escape(links + rechts), s)
+               if m.start() + len(links) in grenzen]
+    if len(treffer) != 1:
+        raise HarterFehler(f"WORTTRENNUNG {einheit_id} {links}|{rechts}: {len(treffer)} Treffer statt 1")
+    return treffer[0]
+
+
 def emittiere_lauf(run, einheit_id, wurzel_div, kopf_erlaubt, z, ab_zeile):
     """Schreibt den Lauf in wurzel_div. kopf_erlaubt: fuehrender Titel -> <head>."""
     s = run.text()
-    units = zerlege(s)
+    schnitt = trennstelle(run, s, einheit_id)
+    units = zerlege(s, schnitt)
     starts = [u[2] for u in units]
     ends = [u[3] for u in units]
     n = len(units)
     foreign = [sp for sp in run.spans if sp["art"] == "foreign"]
 
     # Elementgrenze ohne Leerraum zwischen zwei Zeichen: kein Eingriff in
-    # Wortgrenzen, die Stelle wird nur gemeldet.
+    # Wortgrenzen ausser WORTTRENNUNG, die Stelle wird nur gemeldet.
     gesehen = set()
+    if schnitt is not None:
+        gesehen.add(schnitt)
+        z.getrennt.append((einheit_id, *WORTTRENNUNG[einheit_id]))
     for sp in run.spans:
         for off in (sp["start"], sp["ende"]):
             if 0 < off < len(s) and off not in gesehen and s[off - 1].isalnum() and s[off].isalnum():
@@ -589,7 +621,7 @@ HEADER_TEMPLATE = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
                 </respStmt>
                 <ref target="{source_url}"/>
                 <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei {quelldatei}, sha256 {sha256}. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, {heute}).</note>
-                <note type="fidelity">Mechanische Konversion ohne Eingriff in Wortgrenzen. Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/{sigle}.annotationen.tsv, verankert an den xml:id der Wörter.</note>
+                <note type="fidelity">Mechanische Konversion{eingriff}. Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/{sigle}.annotationen.tsv, verankert an den xml:id der Wörter.</note>
               </bibl>
             </listBibl>
           </additional>
@@ -607,15 +639,24 @@ HEADER_TEMPLATE = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
       <classDecl>
         <taxonomy xml:id="genres">
           <bibl>Genreklassifikation gemäß der Textreihentypologie <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/></bibl>
-          <category xml:id="genre_TBD" corresp="genres.xml#genre_TBD">
-            <gloss xml:lang="de">Kochbuch (TBD: konkrete Genre-ID)</gloss>
+          <category xml:id="genre_1d40ec18" ana="parent" corresp="genres.xml#genre_1d40ec18">
+            <gloss xml:lang="de">Kochkunst</gloss>
+            <gloss xml:lang="de">Esskultur</gloss>
+            <gloss xml:lang="en">Cookery</gloss>
+            <gloss xml:lang="en">Food Culture</gloss>
+            <gloss xml:lang="la">Coquinaria</gloss>
+          </category>
+          <category xml:id="genre_dd3d7dd7" corresp="genres.xml#genre_dd3d7dd7">
+            <gloss xml:lang="de">Kochbuch</gloss>
+            <gloss xml:lang="en">Cookbook</gloss>
+            <gloss xml:lang="en">Cookery Book</gloss>
           </category>
         </taxonomy>
       </classDecl>
     </encodingDesc>
     <profileDesc>
       <langUsage>
-        <language ident="TBD">TBD (Sprachstufe offen; Quelle: {sprache})</language>
+        <language ident="gmh">Mittelhochdeutsch</language>
       </langUsage>
       <particDesc>
         <listPerson>
@@ -667,7 +708,7 @@ def quell_meta(root):
     return meta
 
 
-def baue_kopf(sigle, meta, quelldatei, sha, heute):
+def baue_kopf(sigle, meta, quelldatei, sha, heute, getrennt=()):
     titel = ", ".join(x for x in (meta["ort"], meta["institution"], meta["signatur"]) if x)
     resp = ""
     if meta["editor"]:
@@ -676,13 +717,17 @@ def baue_kopf(sigle, meta, quelldatei, sha, heute):
     if meta["principal"]:
         resp += (f"        <respStmt>\n          <resp>Projektleitung der Quelle (CoReMA)</resp>\n"
                  f"          <name>{escape(meta['principal'])}</name>\n        </respStmt>\n")
+    eingriff = " ohne Eingriff in Wortgrenzen"
+    if getrennt:
+        stellen = ", ".join(f"{li}{re_} als {li} {re_} ({e})" for e, li, re_ in getrennt)
+        eingriff = f", in Wortgrenzen eingegriffen nur an {len(getrennt)} Stellen: {stellen}"
     attr = lambda s: escape(s, {'"': "&quot;"})  # noqa: E731
     return etree.fromstring(HEADER_TEMPLATE.format(
         sigle=sigle, title_de=escape(titel), resp_extra=resp,
         funder=escape(meta["funder"] or "nicht angegeben"),
         source_url=attr(f"https://gams.uni-graz.at/{meta['pid']}"),
         quelldatei=escape(quelldatei), sha256=sha, heute=heute,
-        sprache=escape(meta["sprache"] or "nicht angegeben"), pid=escape(meta["pid"]))), titel
+        eingriff=escape(eingriff), pid=escape(meta["pid"]))), titel
 
 
 # ------------------------------------------------------------------ Pruefung
@@ -732,7 +777,10 @@ def konvertiere(buch, corema_dir, ausgabe_dir, trocken, heute, rng):
     z = Zustand(sigle)
     body = baue_body(einheiten, z)
 
-    header, titel = baue_kopf(sigle, meta, rel, sha, heute)
+    soll = {k for k in WORTTRENNUNG if k.split(".")[0] == buch}
+    if soll != {e for e, _, _ in z.getrennt}:
+        raise HarterFehler(f"WORTTRENNUNG: {sorted(soll)} erwartet, angewendet {z.getrennt}")
+    header, titel = baue_kopf(sigle, meta, rel, sha, heute, z.getrennt)
     tei = etree.Element(q("TEI"), nsmap={None: TEI_NS})
     tei.set(f"{{{XML_NS}}}id", sigle)
     tei.append(header)
@@ -823,6 +871,8 @@ def konvertiere(buch, corema_dir, ausgabe_dir, trocken, heute, rng):
           f"Kommentare/PI uebersprungen: {zaehler['kommentar_oder_pi']}")
     print(f"Elementgrenzen ohne Leerraum zwischen zwei Zeichen (kein Trenner eingefuegt): {len(z.verklebt)}"
           + "".join(f"\n  {e}: {k!r}" for e, k in z.verklebt))
+    print(f"Getrennt nach WORTTRENNUNG: {len(z.getrennt)}"
+          + "".join(f"\n  {e}: {li}|{re_}" for e, li, re_ in z.getrennt))
     print(f"Tabelle: {len(z.zeilen)} Zeilen: " + ", ".join(f"{k}={v}" for k, v in sorted(je_art.items())))
     print(f"Schema (im Speicher): {'valide' if ok else 'NICHT valide'}"
           + (f"; Datei nach dem Schreiben: {'valide' if ok_datei else 'NICHT valide'}"
