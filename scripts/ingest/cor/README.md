@@ -131,16 +131,18 @@ Die Auszeichnung ist ein Hinweis, keine Vorgabe: `aller` in „aller gestalt“ 
 | | Auszeichnungen aus einem Wort | davon mit Lemma | aus zwei bis vier Wörtern | daraufhin korrigierte Wörter |
 |---|---:|---:|---:|---:|
 | W1 | 2 770 | 2 706 | 301 | 58 (50 + 8) |
-| BS1 | 3 332 | 2 780 | 350 | 17 (9 + 8) |
+| BS1 | 3 332 | 3 270 | 350 | 17 (9 + 8) |
 | GR1 | 3 189 | 2 508 | 344 | nicht gezählt |
 
-In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). Für M11 ist der Abgleich noch nicht gemacht. Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl.
+In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). Für M11 ist der Abgleich noch nicht gemacht. Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl. Die letzte Spalte zählt nur, was vor dem Schritt für die Wörter ohne Treffer (nächster Abschnitt) korrigiert wurde, „davon mit Lemma“ ist für W1 und BS1 der Stand danach.
 
 ### Wörter ohne Treffer
 
-Was im übrigen Korpus in dieser Schreibung nicht vorkommt, hat keinen Kandidaten (`czuker`, `trukchen`, `weachlisch`). `batches --stufe ohne` stellt je Form alle Belege zusammen, dazu höchstens acht Stichwörter mit grob ähnlicher Schreibung (gleichgesetzt sind etwa k, c und ch, b und p, d und t, o und u mit ihren Umlauten, u und i mit ihren Diphthongen), und legt das ganze Lexikon als `lexikon.tsv` daneben. Sonnet-Agenten entscheiden, `uebernehmen --stufe ohne` prüft Vollständigkeit und Lemma-IDs und schreibt `<SIGLE>.lemma-ohne.tsv`, `assign` setzt. Eine Zeile der Korrekturdatei geht vor. Erledigt ist der Schritt für W1.
+Was im übrigen Korpus in dieser Schreibung nicht vorkommt, hat keinen Kandidaten (`czuker`, `trukchen`, `weachlisch`). `batches --stufe ohne` stellt je Form alle Belege zusammen, dazu höchstens acht Stichwörter mit grob ähnlicher Schreibung (gleichgesetzt sind etwa k, c und ch, b und p, d und t, o und u mit ihren Umlauten, u und i mit ihren Diphthongen), und legt das ganze Lexikon als `lexikon.tsv` daneben. Sonnet-Agenten entscheiden, `uebernehmen --stufe ohne` prüft Vollständigkeit und Lemma-IDs und schreibt `<SIGLE>.lemma-ohne.tsv`, `assign` setzt. Eine Zeile der Korrekturdatei geht vor. Erledigt ist der Schritt für W1 und BS1.
 
-**Jede Antwort ist nachzulesen.** In W1 hat die Session (Claude Fable 5.2) alle 695 Formen am Text gelesen, neben der Parallelstelle in B4, wo es eine gibt. 69 Formen sind danach geändert. Von den 57, die als fehlend gemeldet waren, stehen 21 doch im Lexikon, etwa *blâmensier*, *klobelouch* und *schirbe*. Von den 62, die als unklar gemeldet waren, ließen sich 22 bestimmen, etwa `edechsen` (*egedehse*) und `chrews` (*krûs*). Gefunden hat sie eine zweite Suche mit anderer Schreibung oder ein Blick, unter welchem Lemma die anderen Bücher das Wort führen. Sechs Formen haben umgekehrt ihr Lemma verloren (`twierel` ist ein Quirl, nicht *twehel*, das Handtuch). Zuletzt hat der Abgleich mit der Quelle noch `hundlen leberr` gezeigt, dort als Hühnerleber ausgezeichnet, nicht als Leber eines Hündchens.
+**Jede Antwort ist nachzulesen.** In W1 hat die Session (Claude Fable 5.2) alle 695 Formen am Text gelesen, neben der Parallelstelle in B4, wo es eine gibt. 69 Formen sind danach geändert. Von den 57, die als fehlend gemeldet waren, stehen 21 doch im Lexikon, etwa *blâmensier*, *klobelouch* und *schirbe*. Von den 62, die als unklar gemeldet waren, ließen sich 22 bestimmen, etwa `edechsen` (*egedehse*) und `chrews` (*krûs*). Gefunden hat sie eine zweite Suche mit anderer Schreibung, die Parallelstelle in B4 oder ein Blick, unter welchem Lemma die anderen Bücher das Wort führen. Sechs Formen haben umgekehrt ihr Lemma verloren (`twierel` ist ein Quirl, nicht *twehel*, das Handtuch). Zuletzt hat der Abgleich mit der Quelle noch `hundlen leberr` gezeigt, dort als Hühnerleber ausgezeichnet, nicht als Leber eines Hündchens.
+
+In BS1 hat die Session ebenso alle 683 Formen gelesen. 39 davon sind danach geändert: 25 der 49 unklaren, 3 der 36 als fehlend gemeldeten und 2 sonst offene bekamen ein Lemma (`schaffczaglat` ist *schâchzabeleht*), 7 ein anderes, und 2 verloren es (`prentlein` ist ein Holzgefäß mit Reifen, kein Brettlein). Dass `gabraid` die *galreide* ist, hat erst das Review gefunden, an den Parallelstellen in W1. Der Abgleich mit der Quelle zeigte, dass `knofflach` an vier Stellen Knöpflein aus Fleisch meint und nicht Knoblauch.
 
 ### W1
 
@@ -168,18 +170,19 @@ Was im übrigen Korpus in dieser Schreibung nicht vorkommt, hat keinen Kandidate
 | | Wörter |
 |---|---:|
 | ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 15 131 |
-| mehrdeutig, am Kontext entschieden | 7 558 |
-| **mit `@lemmaRef`** | **22 689 (94,4 %)** |
+| mehrdeutig, am Kontext entschieden | 7 559 |
+| ohne Treffer, nachgetragen | 1 119 |
+| **mit `@lemmaRef`** | **23 809 (99,1 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 95 |
-| mehrdeutig, abstain | 2 |
+| mehrdeutig, abstain | 1 |
 | ein Kandidat, nach der Prüfung ohne Lemma | 37 |
-| ohne Treffer (`COR_BS1.lemma-unmatched.tsv`) | 1 208 |
+| ohne Treffer, als fehlend oder unklar entschieden | 89 |
 
-**Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `hoenig samen`, `hausen plater`, `wein per`, `stock vischen`) tragen an beiden Teilen das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`zer czaiss`). `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
+**Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `zer czaiss`, `hoenig samen`, `hausen plater`, `wein per`, `stock vischen`) tragen an beiden Teilen das Lemma des ganzen Worts. `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
 
-**Zwei Stellen, die der Abgleich nicht klärt** (beide im Prüfpaket): `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` (043v_55) heißt im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse.
+**Was der Abgleich nicht klärt** (alles im Prüfpaket): `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` und `hirsz` (043v_55, 043v_61, 043v_66) heißen im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse. `als ain hirsz praten` beim Hohlbraten aus Fisch (098r_80) steht als Hirschbraten, kann aber auch auf dieses Hirse-Rezept verweisen.
 
-**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 78 Zeilen: 27 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 51 unsichere Entscheidungen. Die 95 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 207 Zeilen: 98 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 109 unsichere Entscheidungen. Die 95 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
 
 ### GR1
 
