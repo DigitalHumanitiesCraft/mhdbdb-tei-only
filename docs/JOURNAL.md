@@ -12,13 +12,14 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 **Was über den Einzelfall hinausgilt:**
 - Ein Text, der als Messlatte dient, verliert diese Rolle mit der ersten Korrektur. `10-lemma.py messen` bricht für M11 deshalb ab, sobald eine Korrekturdatei da ist.
-- Wer Lemmata aus einer Parallele übernimmt, übernimmt ihre Fehler, und keine Messung zeigt sie: `bastel` (Pastete) stand in GSP als Weißbrot *wastël* und kam so nach M11.
+- `bastel` galt einen Abend lang als Fehler in GSP (Pastete statt *wastël*), mit Review. Erst der Blick in Lexer zeigte, dass das Wörterbuch genau diese Stellen unter *wastël* führt. Ein Lemma ist erst dann eindeutig falsch, wenn auch das Wörterbuch nicht widerspricht.
+- Danach sind in GSP 143 eindeutige Fehler korrigiert, nach der neuen Regel in `CLAUDE.md` ohne Rückfrage (Christian, 16.12.2026).
 - „Fehlt im Lexikon“ stimmte in W1 bei 21 von 57 gemeldeten Formen nicht, in M11 übersah die Session selbst *hopfen*. Gesucht wird mit der mittelhochdeutschen Normalform und den Nachbarformen, nicht mit der Schreibung des Textes.
 - Die README schrieb dem `reviewer` eine Lesung zu, die er so nicht gemacht hatte. Die nachgeholte Lesung der 37 häufigsten mehrdeutigen Formen fand sieben falsch zugeordnete `in`.
 
 **Link-Check (#653):** Der Zeitplanlauf vom 16.12. meldet 1 von 403 Links tot, `d-nb.info/1008286524/34`, am selben Abend lokal wieder 200. `boris.unibe.ch` ist nicht mehr dabei.
 
-**Offen:** Umzug der vier Bücher nach `tei/` mit vollem Data-Change-Lifecycle. In #139 liegen bei Katharina die Korrekturen in GSP und der Vermerk zur maschinellen Annotation im Header, dazu die Prüfpakete, die nicht eilen.
+**Offen:** Umzug der vier Bücher nach `tei/` mit vollem Data-Change-Lifecycle. In #139 liegen bei Katharina die nicht eindeutigen Stellen in GSP und der Vermerk zur maschinellen Annotation im Header, dazu die Prüfpakete, die nicht eilen.
 
 ---
 

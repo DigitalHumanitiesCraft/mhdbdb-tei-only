@@ -1,6 +1,6 @@
 {
-  "from": "1.10.2",
-  "to": "1.10.3",
-  "flips": 2,
-  "reason": "#768 @corresp nach genauer Form: Das Skript hat in BRE 12043 @corresp neu gesetzt und 191 umgeschrieben, in WZB 1035 umgeschrieben; die Belegzahlen von 606 Typen wachsen oder wandern, und bei zwei Formen dreht das die knappe Rangfolge nach Vorschrift B: mach (lemma_4240 mügen 56, lemma_3917 machen vorher 43, nachher 75) und machst (lemma_4240 mügen 18, lemma_3917 machen vorher 2, nachher 193). Gemessen aus variants.xml gegen origin/main. Die Zunahme bei machst sind 191 BRE-Tokens mit @corresp auf type_265882 (machen), vorher trug keines der BRE-Tokens diesen Typ. Die zweite Möglichkeit bleibt in variantCandidates. Keine Typnummer wurde umgehängt."
+  "from": "1.10.5",
+  "to": "1.10.6",
+  "flips": 3,
+  "reason": "#139 GSP: 143 eindeutig falsche Lemmata korrigiert (Liste in ingest/cor/GSP-korrekturen-2026-12-16.tsv). Drei Formen kippen. wine: lemma_7633 wine (die Geliebte) vorher 81, nachher 69, lemma_7532 wîn vorher 59 (Form wîne), nachher 71, also knapp vorn nach Vorschrift B. brue (lemma_876 briuwen vorher 7, nachher 4, lemma_26715 brüeje vorher 4, nachher 7) und hopphen (lemma_18076 hupfen vorher 1, nachher 0, lemma_13822 hopfen neu 1) folgen ihr ebenso. Gemessen aus variants.xml gegen origin/main."
 }
