@@ -33,7 +33,9 @@ autopruefung), bevor assign sie setzt. Fuer W1 reicht das nicht: weisz oder pach
 und sind doch falsch. Formen ueber der Schwelle sieht die Session selbst durch (README). Eine beanstandete Form braucht eine Zeile in der Korrektur: je Form oder je
 xml_id (geht vor), leeres resolved nimmt das Lemma weg. Korrigiert werden darf jeder Auto-Treffer,
 auch einer mit mehr Belegen, und jedes mehrdeutige Wort: dessen richtiges Lemma kann unter den
-Kandidaten fehlen (mues als Speise), dann ist die Antwort der LLM-Stufe ein abstain.
+Kandidaten fehlen (mues als Speise), dann ist die Antwort der LLM-Stufe ein abstain. Eine Korrektur
+ersetzt oder entfernt auch ein schon gesetztes @lemmaRef. Jeder andere Widerspruch zum TEI ist ein
+harter Fehler, auch eine zurueckgenommene Korrektur: dann das TEI aus Git zurueckholen und neu setzen.
 
 Aufruf: python -P -E scripts/ingest/cor/10-lemma.py <schritt> --buch m11
 """
@@ -216,7 +218,7 @@ def pruefe_korrekturen(buch, sigle, lex, korr):
 def assign(buch, sigle, a):
     lex, weg = nachschlagewerk(AUSSCHLUSS.get(buch, ()))
     lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
-    korr = {} if a.trocken else korrekturen(buch, sigle, lexikon)
+    korr = korrekturen(buch, sigle, lexikon)
     if not a.trocken:
         pruefe_korrekturen(buch, sigle, lex, korr)
     baum = ba.lies(tei(sigle))
@@ -224,14 +226,13 @@ def assign(buch, sigle, a):
     for t in ba.tokens(baum):
         z["w"] += 1
         eindeutig, kand = kandidat(t["form"], lex)
-        ist = t["w"].get("lemmaRef")
+        ist, e = t["w"].get("lemmaRef"), None
         if eindeutig and kand:
             e = korr.get(t["id"]) or korr.get(ba.norm(t["form"]))
             neu = e["resolved"] if e else eindeutig
             z["korrigiert"] += neu != eindeutig
             if not neu:
-                if ist:
-                    raise HarterFehler(f"{t['id']}: @lemmaRef {ist}, nach der Korrektur keines")
+                t["w"].attrib.pop("lemmaRef", None)
                 z["verworfen"] += 1
                 continue
             eindeutig = neu
@@ -239,7 +240,7 @@ def assign(buch, sigle, a):
             if eindeutig not in lexikon:
                 raise HarterFehler(f"{t['id']}: {eindeutig} fehlt in lexicon.xml")
             ziel = f"lexicon.xml#{eindeutig}"
-            if ist and ist != ziel:
+            if ist and ist != ziel and not e:
                 raise HarterFehler(f"{t['id']}: @lemmaRef {ist} != {ziel}")
             t["w"].set("lemmaRef", ziel)
             z["eindeutig"] += 1
@@ -401,10 +402,11 @@ def apply(buch, sigle, a):
     if set(patch) - {p["xml_id"] for p in pending}:
         raise HarterFehler("Patch-Zeilen ohne Wort in der Pending-TSV")
     korr = korrekturen(buch, sigle, ba.lade_lexikon())
-    ziel, z = {}, collections.Counter()
+    ziel, z, frei = {}, collections.Counter(), set()
     for p in pending:
         e = korr.get(p["xml_id"]) or korr.get(p["norm"])
         z["davon korrigiert"] += e is not None
+        frei |= {p["xml_id"]} if e else set()
         e = e or patch.get(p["xml_id"]) or (bulk.get(p["norm"]) if p["stufe"] == "bulk" else None)
         if e is None:
             if p["stufe"] != "hapax":
@@ -416,20 +418,21 @@ def apply(buch, sigle, a):
         ba.pruefe_entscheidung(e, p["xml_id"])
         p.update(resolved_lemma=e["resolved"], **{k: e[k] for k in PENDING[8:]})
         z[e["decision_type"]] += 1
-        if e["resolved"]:
-            ziel[p["xml_id"]] = f"lexicon.xml#{e['resolved']}"
+        ziel[p["xml_id"]] = f"lexicon.xml#{e['resolved']}" if e["resolved"] else None
     baum = ba.lies(tei(sigle))
     je_id = {w.get(ba.XML_ID): w for w in baum.getroot().iter(ba.T + "w")}
     for xid, ref in ziel.items():
         w = je_id[xid]
-        if w.get("lemmaRef") not in (None, ref):
+        if w.get("lemmaRef") not in (None, ref) and xid not in frei:
             raise HarterFehler(f"{xid}: @lemmaRef {w.get('lemmaRef')} != {ref}")
-        w.set("lemmaRef", ref)
+        w.attrib.pop("lemmaRef", None)
+        if ref:
+            w.set("lemmaRef", ref)
     if not a.trocken:
         ba.schreibe(baum, tei(sigle))
         ba.schreibe_tsv(tsv(sigle, "pending"), PENDING, pending)
     gesamt = sum(1 for w in je_id.values() if w.get("lemmaRef"))
-    print(f"{sigle}: {len(ziel)} von {len(pending)} mehrdeutigen Woertern gesetzt ("
+    print(f"{sigle}: {sum(map(bool, ziel.values()))} von {len(pending)} mehrdeutigen Woertern gesetzt ("
           + ", ".join(f"{k} {v}" for k, v in sorted(z.items())) + ")")
     print(f"  @lemmaRef gesamt: {ba.prozent(gesamt, len(je_id))}")
 
@@ -518,7 +521,7 @@ def main():
     ap.add_argument("--buch", choices=list(BUECHER), required=True)
     ap.add_argument("--stufe", choices=["auto", "bulk", "instance", "split"], default="bulk", help="nur batches")
     ap.add_argument("--reviewer", help="nur autopruefung, uebernehmen: llm:<modell>")
-    ap.add_argument("--trocken", action="store_true", help="assign, apply: nichts schreiben (assign dann ohne Korrektur)")
+    ap.add_argument("--trocken", action="store_true", help="assign, apply: nichts schreiben (assign dann auch ohne die Pruefung auf offene Urteile)")
     a = ap.parse_args()
     SCHRITTE[a.schritt](a.buch, BUECHER[a.buch], a)
     return 0

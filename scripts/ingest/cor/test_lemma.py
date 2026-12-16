@@ -232,6 +232,31 @@ def test_korrektur_am_mehrdeutigen_wort():
         assert "davon korrigiert 5" in aus and "hapax offen 1" in aus, aus
 
 
+def test_korrektur_nach_dem_setzen():
+    with umgebung("in in in muos peter peter") as d:
+        def lauf():
+            schritt("assign", "w1")
+            schritt("uebernehmen", "w1")
+            aus = schritt("apply", "w1")
+            schritt("pruefpaket", "w1")
+            return aus
+        antwort(d, "COR_W1-bulk-01.tsv", K_BULK, ("in", "lemma_6", "high", "", "a"))
+        assert "3 von 4 mehrdeutigen" in lauf()
+        assert refs(d, "COR_W1") == {"x_1": "lemma_6", "x_2": "lemma_6", "x_3": "lemma_6", "x_4": "",
+                                     "x_5": "lemma_9", "x_6": "lemma_9"}
+        korrektur(("x_1", "lemma_5"), ("x_2", ""), ("x_5", "lemma_5"), ("x_6", ""))
+        assert "2 von 4 mehrdeutigen" in lauf()
+        soll = {"x_1": "lemma_5", "x_2": "", "x_3": "lemma_6", "x_4": "", "x_5": "lemma_5", "x_6": ""}
+        assert refs(d, "COR_W1") == soll, refs(d, "COR_W1")
+        assert "am Auto-Treffer korrigiert: 2 Woerter" in schritt("assign", "w1", trocken=True)
+        assert refs(d, "COR_W1") == soll, "trocken schreibt nichts"
+        korrektur(("x_2", ""), ("x_6", ""))
+        assert "x_5: @lemmaRef" in fehler("assign", "w1"), "zurueckgenommene Korrektur am Auto-Treffer"
+        korrektur(("x_2", ""), ("x_5", "lemma_5"), ("x_6", ""))
+        schritt("assign", "w1")
+        assert "x_1: @lemmaRef" in fehler("apply", "w1"), "zurueckgenommene Korrektur am mehrdeutigen Wort"
+
+
 def test_autopruefung_kurze_zeile():
     with umgebung("nim nim") as d:
         antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "passt"))

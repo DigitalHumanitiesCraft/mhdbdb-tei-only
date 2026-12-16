@@ -105,14 +105,14 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 | gleiches Lemma | 52 | 708 |
 | in GSP ohne Lemma oder nicht formgleich | 43 | 85 |
 
-**Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
+**Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg, auch ein schon gesetztes. Antworten aus dem Prüfpaket kommen als weitere Zeilen hierher, danach laufen `assign`, `apply` und `pruefpaket` noch einmal. Wird eine Korrektur zurückgenommen, brechen `assign` oder `apply` am alten Lemma ab: dann das TEI ohne Annotation aus Git zurückholen und neu setzen. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
 
-**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 47 davon brauchten eine Korrektur. BS1 und GR1 brauchen dieselbe Durchsicht.
+**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 48 davon brauchten eine Korrektur. BS1 und GR1 brauchen dieselbe Durchsicht.
 
 | W1, automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
 |---|---:|---:|---:|---:|
 | höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 115 | 281 |
-| mehr als 20, als Liste durchgesehen | 556 | 9 001 | 47 | 157 |
+| mehr als 20, als Liste durchgesehen | 556 | 9 001 | 48 | 158 |
 
 ### W1
 
@@ -120,25 +120,24 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 959 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 958 |
 | mehrdeutig, am Kontext entschieden | 6 417 |
-| **mit `@lemmaRef`** | **17 376 (92,8 %)** |
+| **mit `@lemmaRef`** | **17 375 (92,8 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 105 |
 | mehrdeutig, abstain | 8 |
-| ein Kandidat, nach der Prüfung ohne Lemma | 24 |
+| ein Kandidat, nach der Prüfung ohne Lemma | 25 |
 | ohne Treffer (`COR_W1.lemma-unmatched.tsv`) | 1 216 |
 
-**Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen, und dabei 8 Ausreißer gefunden (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Getrennt geschriebene Wörter (`peter sil`, `stokch visch`) tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt, wo die Teile keinen eigenen Treffer haben.
+**Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen. Zusammen mit dem Review kamen dabei 10 Ausreißer heraus (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Getrennt geschriebene Wörter (`peter sil`, `stokch visch`) tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt. Bei `chreph lein` hat es nur der zweite Teil, der erste hat keinen Treffer im Nachschlagewerk.
 
-**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 69 Zeilen mit Belegen und leerer Spalte `antwort`: 26 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Blüte als Gewürz, Kaneel) und 43 unsichere Entscheidungen.
+**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 71 Zeilen mit Belegen und leerer Spalte `antwort`: 27 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Blüte als Gewürz, Kaneel) und 44 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
 
 ### BS1 und GR1
 
-Für W1, BS1 und GR1 (`assign --trocken`, 16.12.2026, vor jeder Prüfung) bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit.
+Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit. Stand der beiden offenen Bücher vor jeder Prüfung (`assign --trocken`, 16.12.2026):
 
 | Buch | `<w>` | eindeutig | mehrdeutig | ohne Treffer |
 |---|---:|---:|---:|---:|
-| COR_W1 | 18 729 | 10 983 (58,6 %) | 6 530 (34,9 %) | 1 216 (6,5 %) |
 | COR_BS1 | 24 031 | 15 168 (63,1 %) | 7 655 (31,9 %) | 1 208 (5,0 %) |
 | COR_GR1 | 24 300 | 14 311 (58,9 %) | 8 352 (34,4 %) | 1 637 (6,7 %) |
 
