@@ -30,7 +30,7 @@ NS = 'xmlns="http://www.tei-c.org/ns/1.0"'
 # form -> {lemma: Belege im ganzen Korpus}, darin GSP: muos/lemma_2 3x, hecht/lemma_4 1x
 VARIANTEN = {"muos": {"lemma_1": 5, "lemma_2": 3}, "hecht": {"lemma_4": 1}, "nim": {"lemma_3": 9},
              "in": {"lemma_5": 4, "lemma_6": 2}, "snit": {"lemma_7": 1, "lemma_8": 1},
-             "lauch": {"lemma_7": 1, "lemma_8": 1}}
+             "lauch": {"lemma_7": 1, "lemma_8": 1}, "peter": {"lemma_9": 21}}
 
 
 def text(worte, refs=None):
@@ -49,7 +49,8 @@ def umgebung(worte, gsp="muos muos muos hecht", gsp_refs=None):
         (d / "tei" / "GSP.tei.xml").write_text(
             text(gsp, gsp_refs or {1: "lemma_2", 2: "lemma_2", 3: "lemma_2", 4: "lemma_4"}), encoding="utf-8")
         (d / "tei" / "DES2.tei.xml").write_text(text("nim"), encoding="utf-8")
-        (d / "cor" / "COR_M11.tei.xml").write_text(text(worte), encoding="utf-8")
+        for sigle in ("COR_M11", "COR_W1"):
+            (d / "cor" / f"{sigle}.tei.xml").write_text(text(worte), encoding="utf-8")
         lem.REPO, lem.INGEST, lem.PHASE1 = d, d / "cor", d / "cor" / "phase1"
         lem.BATCHES, lem.ANTWORTEN = d / "batches", d / "antworten"
         lem.ANTWORTEN.mkdir()
@@ -60,25 +61,25 @@ def umgebung(worte, gsp="muos muos muos hecht", gsp_refs=None):
         yield d
 
 
-def schritt(name, **kw):
+def schritt(name, buch="m11", **kw):
     a = argparse.Namespace(**{"trocken": False, "stufe": "bulk", "reviewer": "llm:test", **kw})
     aus = io.StringIO()
     with contextlib.redirect_stdout(aus):
-        lem.SCHRITTE[name]("m11", "COR_M11", a)
+        lem.SCHRITTE[name](buch, lem.BUECHER[buch], a)
     return aus.getvalue()
 
 
-def fehler(name, **kw):
+def fehler(name, buch="m11", **kw):
     try:
-        schritt(name, **kw)
+        schritt(name, buch, **kw)
     except lem.HarterFehler as e:
         return str(e)
     raise AssertionError(f"{name}: harter Fehler erwartet")
 
 
-def refs(d):
+def refs(d, sigle="COR_M11"):
     return {w.get(ba.XML_ID): w.get("lemmaRef", "").split("#")[-1]
-            for w in ba.lies(d / "cor" / "COR_M11.tei.xml").getroot().iter(ba.T + "w")}
+            for w in ba.lies(d / "cor" / f"{sigle}.tei.xml").getroot().iter(ba.T + "w")}
 
 
 def antwort(d, datei, kopf, *zeilen):
@@ -161,6 +162,124 @@ def test_schlechte_antworten():
         schritt("assign")
         antwort(d, "COR_M11-bulk-01.tsv", K_BULK, ("in", "lemma_5", "high", "", ""))
         assert "instance: 2 ohne Entscheidung" in fehler("uebernehmen")
+
+
+K_AUTO = ("schluessel", "urteil", "vorschlag", "ausnahmen", "begruendung")
+
+
+def korrektur(*zeilen, sigle="COR_W1"):
+    ba.schreibe_tsv(lem.tsv(sigle, "korrektur"), lem.KORREKTUR, [
+        dict(zip(lem.KORREKTUR, (k, r, "instance-llm" if r else "abstain", "high" if r else "", "llm:test", "a")))
+        for k, r in zeilen])
+
+
+def test_auto_gruppen():
+    VARIANTEN["oft"] = {"lemma_9": lem.AUTO_MAX + 1}
+    VARIANTEN["rand"] = {"lemma_9": lem.AUTO_MAX}
+    try:
+        with umgebung("nim nim hecht IX in oft rand zzz") as d:
+            g = lem.auto_gruppen("COR_W1", lem.nachschlagewerk(())[0])
+            assert {n: (lid, b, len(ts)) for n, (lid, b, ts) in g.items()} == {
+                "nim": ("lemma_3", 9, 2), "hecht": ("lemma_4", 1, 1), "rand": ("lemma_9", lem.AUTO_MAX, 1)}, g
+            schritt("batches", "w1", stufe="auto")
+            b = ba.lies_tsv(d / "batches" / "COR_W1-auto-01.tsv", ["schluessel", "anzahl", "lemma", "belege"])
+            assert [(r["schluessel"], r["anzahl"]) for r in b] == [("nim", "2"), ("hecht", "1"), ("rand", "1")], b
+            assert "x_1: " in b[0]["belege"] and "x_2: " in b[0]["belege"] and b[0]["lemma"].endswith("n=9"), b[0]
+    finally:
+        del VARIANTEN["oft"], VARIANTEN["rand"]
+
+
+def test_autopruefung_bis_ins_tei():
+    with umgebung("nim nim hecht IX") as d:
+        assert "lemma-auto.tsv fehlt" in fehler("assign", "w1")
+        antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "gemischt", "x NOM y", "x_2", "a"))
+        assert "1 von 2 Formen ohne Urteil" in fehler("autopruefung", "w1")
+        antwort(d, "COR_W1-auto-02.tsv", K_AUTO, ("hecht", "falsch", "z VRB y", "", "b"))
+        schritt("autopruefung", "w1")
+        assert "'nim' ist gemischt, aber ohne Korrektur" in fehler("assign", "w1")
+        korrektur(("x_2", "lemma_5"))
+        assert "'hecht' ist falsch, aber ohne Korrektur" in fehler("assign", "w1")
+        korrektur(("x_2", "lemma_5"), ("hecht", ""))
+        aus = schritt("assign", "w1")
+        soll = {"x_1": "lemma_3", "x_2": "lemma_5", "x_3": "", "x_4": "lemma_13826"}
+        assert refs(d, "COR_W1") == soll, refs(d, "COR_W1")
+        assert "am Auto-Treffer korrigiert: 2 Woerter, davon 1 ohne Lemma" in aus, aus
+        schritt("assign", "w1")
+        assert refs(d, "COR_W1") == soll, "zweiter Lauf aendert nichts"
+        korrektur(("x_2", "lemma_5"), sigle="COR_M11")
+        schritt("assign")
+        assert refs(d)["x_2"] == "lemma_3", "M11 bleibt ohne Korrektur, an ihm wird gemessen"
+
+
+def test_korrektur_vorrang_und_ueber_der_schwelle():
+    with umgebung("nim nim peter peter") as d:
+        antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "passt"))
+        schritt("autopruefung", "w1")
+        korrektur(("nim", "lemma_6"), ("x_2", "lemma_5"), ("x_3", ""))
+        schritt("assign", "w1")
+        assert refs(d, "COR_W1") == {"x_1": "lemma_6", "x_2": "lemma_5", "x_3": "", "x_4": "lemma_9"}
+
+
+def test_korrektur_am_mehrdeutigen_wort():
+    with umgebung("in in in in muos snit") as d:
+        korrektur(("in", "lemma_9"), ("x_2", "lemma_5"), ("x_3", ""), ("snit", "lemma_1"))
+        schritt("assign", "w1")
+        antwort(d, "COR_W1-bulk-01.tsv", K_BULK, ("in", "lemma_6", "high", "x_4=lemma_5", "a"))
+        schritt("uebernehmen", "w1")
+        aus = schritt("apply", "w1")
+        soll = {"x_1": "lemma_9", "x_2": "lemma_5", "x_3": "", "x_4": "lemma_9", "x_5": "", "x_6": "lemma_1"}
+        assert refs(d, "COR_W1") == soll, refs(d, "COR_W1")
+        assert "davon korrigiert 5" in aus and "hapax offen 1" in aus, aus
+
+
+def test_autopruefung_kurze_zeile():
+    with umgebung("nim nim") as d:
+        antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "passt"))
+        schritt("autopruefung", "w1")
+        schritt("assign", "w1")
+        assert refs(d, "COR_W1") == {"x_1": "lemma_3", "x_2": "lemma_3"}
+
+
+def test_korrektur_schlecht():
+    for zeilen, erwartet in [((("nim", "lemma_99"),), "Korrektur: lemma_99 fehlt"),
+                             ((("nim", "lemma_5"), ("nim", "lemma_6")), "doppelt"),
+                             ((("nim", "lemma_5"), ("x_9", "lemma_5")), "ohne Wort mit Kandidaten")]:
+        with umgebung("nim nim") as d:
+            antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "unklar", "", "", "a"))
+            schritt("autopruefung", "w1")
+            korrektur(*zeilen)
+            assert erwartet in fehler("assign", "w1"), erwartet
+    for res, typ in (("lemma_5", "abstain"), ("", "instance-llm")):
+        with umgebung("nim nim") as d:
+            antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "passt"))
+            schritt("autopruefung", "w1")
+            ba.schreibe_tsv(lem.tsv("COR_W1", "korrektur"), lem.KORREKTUR, [
+                dict(zip(lem.KORREKTUR, ("nim", res, typ, "high", "llm:test", "a")))])
+            assert "resolved und decision_type passen nicht" in fehler("assign", "w1")
+    for zeile, erwartet in [(("nim", "richtig", "", "", ""), "urteil 'richtig'"), (("in", "passt", "", "", ""), "keine Auto-Gruppe"),
+                            (("nim", "gemischt", "x", "", ""), "ausnahmen"), (("nim", "gemischt", "x", "x_7", ""), "ausnahmen"),
+                            (("nim", "passt", "", "x_1", ""), "ausnahmen"), (("nim", "falsch"), "zu wenige Spalten")]:
+        with umgebung("nim nim in") as d:
+            antwort(d, "COR_W1-auto-01.tsv", K_AUTO, zeile)
+            assert erwartet in fehler("autopruefung", "w1"), erwartet
+
+
+def test_pruefpaket():
+    with umgebung("in in in muos peter peter snit") as d:
+        ba.schreibe_tsv(lem.tsv("COR_W1", "korrektur"), lem.KORREKTUR, [
+            dict(zip(lem.KORREKTUR, z)) for z in (
+                ("x_5", "lemma_5", "instance-llm", "medium", "llm:test", "m"), ("x_6", "", "abstain", "", "llm:test", "o"),
+                ("x_1", "lemma_9", "instance-llm", "high", "llm:test", "h"))])
+        schritt("assign", "w1")
+        antwort(d, "COR_W1-bulk-01.tsv", K_BULK, ("in", "lemma_6", "low", "", "b"))
+        schritt("uebernehmen", "w1")
+        assert "erst assign und apply" in fehler("pruefpaket", "w1")
+        schritt("apply", "w1")
+        schritt("pruefpaket", "w1")
+        p = [(r["form"], r["anzahl"], r["lemma"].split(" ")[0], r["confidence"], r["belege"].split(":")[0])
+             for r in ba.lies_tsv(lem.tsv("COR_W1", "pruefpaket"), lem.PAKET)]
+        assert p == [("peter", "1", "", "", "x_6"), ("in", "2", "lemma_6", "low", "x_2"),
+                     ("peter", "1", "lemma_5", "medium", "x_5")], p
 
 
 def test_messen():

@@ -1,6 +1,11 @@
 # Lemma-Disambiguierung CoReMA-Kochbücher (Phase 1b)
 
-Die Texte sind Kochrezepte. `COR_M11` ist eine ostfränkische Sammlung aus der Mitte des 14. Jahrhunderts, mittelhochdeutsch, fast durchgehend im Imperativ („nim eyer vnd slahe die“, „versaltz ez niht vnd gib ez hin“). Das Lexikon (MHDBDB) ist mittelhochdeutsch: Lemmata stehen in normalisierter Form.
+Die Texte sind Kochrezepte. Fast alle Sätze stehen im Imperativ („nim eyer vnd slahe die“, „versaltz ez niht vnd gib ez hin“). Das Buch steht vorn im Dateinamen:
+
+- `COR_M11`: ostfränkisch, Mitte des 14. Jahrhunderts, mittelhochdeutsch.
+- `COR_W1`: bairisch, zum größeren Teil Mitte des 15. Jahrhunderts, frühneuhochdeutsch. `p` steht oft für b (`prue`, `praten`), `ch`/`kch` für k (`chessel`, `hakch`), `ai`/`ay` für ei, `au` für û, `ei` für î, `ue` für uo und üe, dazu `sz` für ʒ und s.
+
+Das Lexikon (MHDBDB) ist mittelhochdeutsch: Lemmata stehen in normalisierter Form.
 
 ## Was du bekommst
 
@@ -28,6 +33,18 @@ TSV, UTF-8, Kopfzeile genau: `schluessel	resolved_lemma	confidence	ausnahmen	beg
 - `schluessel`: wie in der Eingabe, gleiche Reihenfolge, jede Eingabezeile genau einmal.
 - `resolved_lemma`: die Lemma-ID, die für die Form im Allgemeinen gilt. Alle nicht gezeigten Belege bekommen sie auch (gezeigt sind höchstens 12, `anzahl` nennt alle). `SPLIT`, wenn etwa ein Fünftel der gezeigten Belege oder mehr ein anderes Lemma verlangt: dann wird jedes Wort einzeln entschieden. `abstain`, wenn keiner passt.
 - `ausnahmen`: einzelne gezeigte Belege, die ein anderes Lemma verlangen: `xml_id=lemma_N`, getrennt durch `;` (auch `xml_id=abstain`). Sonst leer.
+
+## Aufgabe auto: Stimmt das einzige Lemma?
+
+Hier steht je Wortform nur ein Lemma (Spalte `lemma`), weil die Form im übrigen Korpus unter keinem anderen vorkommt. Das heißt nicht, dass es stimmt: Das Korpus ist überwiegend höfische und geistliche Literatur, und eine Form aus der Küche kann dort zufällig nur unter einem gleich geschriebenen anderen Wort belegt sein. Prüfe an den Belegen Bedeutung und Wortart.
+
+TSV, UTF-8, Kopfzeile genau: `schluessel	urteil	vorschlag	ausnahmen	begruendung`
+
+- `urteil`: `passt` (das Lemma stimmt an allen gezeigten Belegen), `falsch` (an keinem), `gemischt` (an einzelnen nicht), `unklar` (aus dem Kontext nicht zu entscheiden).
+- Ein Substantiv statt des Verbs, ein Homonym oder ein nur ähnlich geschriebenes Wort ist `falsch`. Eine andere Flexionsform oder Schreibung desselben Worts ist `passt`. Partizip und Infinitiv gehören zum Verb, wenn das Lemma als `[VRB]` oder `[NOM/VRB]` geführt ist.
+- `vorschlag`: bei `falsch` und `gemischt` das richtige Wort in mittelhochdeutscher Normalform mit Wortart und neuhochdeutscher Bedeutung, etwa `muos NOM Brei`. Keine Lemma-ID. Sonst leer.
+- `ausnahmen`: nur bei `gemischt` die `xml_id` der Belege, an denen das Lemma nicht stimmt, getrennt durch Leerzeichen.
+- `begruendung`: bei `passt` leer.
 
 ## Ausgabe instance und split (eine Zeile je Wort)
 
