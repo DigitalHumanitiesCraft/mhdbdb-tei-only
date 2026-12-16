@@ -123,14 +123,14 @@ vessel	lemma_6774	instance-llm	high	llm:claude-fable-5-2	Fässchen, Verkleinerun
 vonden	lemma_52509	instance-llm	high	llm:claude-fable-5-2	von den, verschmolzen: eigenes Lemma
 wallende	lemma_64932	instance-llm	high	llm:claude-fable-5-2	siedende Brühe: eigene Bedeutung von wallender
 zutail	lemma_7836	instance-llm	medium	llm:claude-fable-5-2	verteile die Fülle auf das Blatt
-plud		abstain		llm:claude-fable-5-2	Blüte (Muskat, Zimt): bluot führt nur Blut, kein Lemma für die Blüte
+plud	lemma_776	instance-llm	high	llm:claude-fable-5-2	Blüte (Muskat, Zimt), wie plued
 chanel		abstain		llm:claude-fable-5-2	Kaneel, Zimt: kanel führt nur Kanal
 chreussen		abstain		llm:claude-fable-5-2	Fisch neben Grundel und Rutte, nicht Krebs: kein Lemma
 gamel		abstain		llm:claude-fable-5-2	Gewürz, nicht bestimmt
 geweichten		abstain		llm:claude-fable-5-2	Überschrift, nicht verstanden
 habech		abstain		llm:claude-fable-5-2	habech mues: nicht bestimmt
 lab		abstain		llm:claude-fable-5-2	mach lab: lau oder Lab, nicht bestimmt
-lener		abstain		llm:claude-fable-5-2	nicht bestimmt
+lener		abstain		llm:claude-fable-5-2	lener ayr tekch: weich: lint (taktil) oder lin (Temperatur, Schwäche), nicht entschieden
 peil	lemma_20787	instance-llm	medium	llm:claude-fable-5-2	Spund am Fass: pîl führt in der zweiten Bedeutung Werkzeug und Gefäße, im Korpus nicht belegt
 pert		abstain		llm:claude-fable-5-2	bern lemma_542 oder lemma_17940, nicht entschieden
 prennt		abstain		llm:claude-fable-5-2	Gestell oder Gefäß auf dem Feuer, nicht bestimmt
@@ -220,7 +220,7 @@ gefuegen	lemma_2314	instance-llm	medium	llm:claude-fable-5-2	passender Hafen, Ad
 COR_W1_013v_319		abstain		llm:claude-fable-5-2	weisz in mit der milch: Verb, nicht bestimmt
 COR_W1_004r_100	lemma_27101	instance-llm	medium	llm:claude-fable-5-2	stokch visch, getrennt geschrieben; wie hausen plater im Korpus beim Ganzen
 COR_W1_023v_261	lemma_10734	instance-llm	high	llm:claude-fable-5-2	im Jahr, Präposition mit Artikel
-hosen		abstain		llm:claude-fable-5-2	hosen nesel: Hase oder Reh, nicht entschieden, nicht Hose
+hosen		abstain		llm:claude-fable-5-2	hosen nesel: Streifen aus Haut, geschnitten wie Nestel: Hosennestel oder Hase, nicht entschieden
 pint		abstain		llm:claude-fable-5-2	in das grosz pint: Gefäß oder Gebinde, nicht bestimmt, nicht binden
 COR_W1_015v_18	lemma_1517	instance-llm	high	llm:claude-fable-5-2	Pronomen sein, nicht Verb
 COR_W1_027r_289	lemma_1517	instance-llm	high	llm:claude-fable-5-2	Pronomen sein, nicht Verb
@@ -231,7 +231,7 @@ COR_W1_022v_306	lemma_5083	instance-llm	high	llm:claude-fable-5-2	Imperativ salz
 COR_W1_023r_213	lemma_5083	instance-llm	high	llm:claude-fable-5-2	Imperativ salze
 COR_W1_027v_304	lemma_5083	instance-llm	high	llm:claude-fable-5-2	Imperativ salze
 COR_W1_005r_318	lemma_5083	instance-llm	medium	llm:claude-fable-5-2	lass sie sieden und salze
-COR_W1_022v_140		abstain		llm:claude-fable-5-2	noch der wall: Aufwallen oder Wahl, nicht entschieden
+COR_W1_022v_140	lemma_51748	instance-llm	high	llm:claude-fable-5-2	nach dem Aufwallen der Suppe; BS1 053v_6 hat nach dem ersten wall der suppen
 COR_W1_004r_227	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
 COR_W1_013r_131	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
 COR_W1_014r_58	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
@@ -276,3 +276,4 @@ COR_W1_023r_78	lemma_26728	instance-llm	high	llm:claude-fable-5-2	Brachse in ein
 COR_W1_010v_403		abstain		llm:claude-fable-5-2	piessen: Mangold, pîse führt nur Hülsenfrüchte, wie in BS1
 COR_W1_020v_199	lemma_4912	instance-llm	high	llm:claude-fable-5-2	Gericht, Speise: rihte führt auch die Bedeutung Speisen
 COR_W1_026r_149	lemma_4912	instance-llm	high	llm:claude-fable-5-2	Gericht, Speise: rihte führt auch die Bedeutung Speisen
+COR_W1_023v_279	lemma_69011	instance-llm	medium	llm:claude-fable-5-2	rote Beeren, die man reif auspresst; galilan nicht bestimmt

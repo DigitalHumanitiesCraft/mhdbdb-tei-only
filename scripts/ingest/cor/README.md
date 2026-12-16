@@ -105,7 +105,7 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 | gleiches Lemma | 52 | 708 |
 | in GSP ohne Lemma oder nicht formgleich | 43 | 85 |
 
-**Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg, auch ein schon gesetztes. Vor einem leeren `resolved` sucht man zweimal in `lexicon.xml`. Zuerst liest man alle Bedeutungen des automatischen Lemmas, nicht nur die erste: *asche* führt auch den Fisch (Süßwasserfische), `aschen` als Äsche war also richtig. Dann sucht man das gemeinte Wort selbst als Stichwort, in mittelhochdeutscher Schreibung und unabhängig von der Form im Text: `schnicz` war automatisch *snitzen*, das Substantiv *sniz* steht aber auch im Lexikon. Dasselbe gilt für Wörter, die ein Agent als abstain zurückgibt, denn er sieht nur die Kandidaten (`richt` als Gericht ist *rihte*). Antworten aus dem Prüfpaket kommen als weitere Zeilen hierher, danach laufen `assign`, `apply` und `pruefpaket` noch einmal. Wird eine Korrektur zurückgenommen, brechen `assign` oder `apply` am alten Lemma ab: dann das TEI ohne Annotation aus Git zurückholen und neu setzen. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
+**Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg, auch ein schon gesetztes. Vor einem leeren `resolved` sucht man zweimal in `lexicon.xml`. Zuerst liest man alle Bedeutungen des automatischen Lemmas, nicht nur die erste: *asche* führt auch den Fisch (Süßwasserfische), `aschen` als Äsche war also richtig. Dann sucht man das gemeinte Wort selbst als Stichwort, in mittelhochdeutscher Schreibung und unabhängig von der Form im Text: `schnicz` war automatisch *snitzen*, das Substantiv *sniz* steht aber auch im Lexikon. Dasselbe gilt für Wörter, die ein Agent als abstain zurückgibt, denn er sieht nur die Kandidaten (`richt` als Gericht ist *rihte*). Von Hand blieben dabei Wörter übrig (`per` ist *bër*, `plud` ist *pluot*). Vollständiger ist der Vergleich jedes Worts ohne Lemma mit allen Stichwörtern, die dasselbe Konsonantengerüst haben (p wie b, t wie d, k wie g und ch, v wie f und w). Antworten aus dem Prüfpaket kommen als weitere Zeilen hierher, danach laufen `assign`, `apply` und `pruefpaket` noch einmal. Wird eine Korrektur zurückgenommen, brechen `assign` oder `apply` am alten Lemma ab: dann das TEI ohne Annotation aus Git zurückholen und neu setzen. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
 
 **Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 60 davon brauchten eine Korrektur, 12 fielen erst beim Abgleich mit der Quelle und im Review dazu auf, darunter `spis` (21 Spieße als *spîse*). In BS1 waren es 44 von 681, darunter wieder `pach` und `weisz`, dazu `muosz` als *müezen*, gemeint ist *muos*, und `keren` als *kêren*, gemeint ist an 28 von 29 Stellen *kerne*. GR1 braucht dieselbe Durchsicht.
 
@@ -113,7 +113,7 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 |---|---:|---:|---:|---:|
 | W1, höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 120 | 287 |
 | W1, mehr als 20, als Liste durchgesehen | 556 | 9 001 | 60 | 203 |
-| BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 110 | 268 |
+| BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 112 | 270 |
 | BS1, mehr als 20, als Liste durchgesehen | 681 | 13 073 | 44 | 276 |
 
 ### Abgleich mit der Quelle
@@ -135,17 +135,17 @@ In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 958 |
-| mehrdeutig, am Kontext entschieden | 6 419 |
-| **mit `@lemmaRef`** | **17 377 (92,8 %)** |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 961 |
+| mehrdeutig, am Kontext entschieden | 6 420 |
+| **mit `@lemmaRef`** | **17 381 (92,8 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 105 |
-| mehrdeutig, abstain | 6 |
-| ein Kandidat, nach der Prüfung ohne Lemma | 25 |
+| mehrdeutig, abstain | 5 |
+| ein Kandidat, nach der Prüfung ohne Lemma | 22 |
 | ohne Treffer (`COR_W1.lemma-unmatched.tsv`) | 1 216 |
 
 **Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen. Zusammen mit dem Review kamen dabei 10 Ausreißer heraus (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Getrennt geschriebene Wörter (`peter sil`, `stokch visch`) tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt. Bei `chreph lein` hat es nur der zweite Teil, der erste hat keinen Treffer im Nachschlagewerk.
 
-**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 75 Zeilen mit Belegen und leerer Spalte `antwort`: 26 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Blüte als Gewürz, Kaneel) und 49 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 73 Zeilen mit Belegen und leerer Spalte `antwort`: 23 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Kaneel) und 50 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
 
 ### BS1
 
@@ -154,18 +154,18 @@ In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*
 | | Wörter |
 |---|---:|
 | ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 15 134 |
-| mehrdeutig, am Kontext entschieden | 7 554 |
-| **mit `@lemmaRef`** | **22 688 (94,4 %)** |
+| mehrdeutig, am Kontext entschieden | 7 557 |
+| **mit `@lemmaRef`** | **22 691 (94,4 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 96 |
-| mehrdeutig, abstain | 5 |
+| mehrdeutig, abstain | 2 |
 | ein Kandidat, nach der Prüfung ohne Lemma | 34 |
 | ohne Treffer (`COR_BS1.lemma-unmatched.tsv`) | 1 208 |
 
-**Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `hoenig samen`, `hausen plater`, `wein per`) tragen an beiden Teilen das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`zer czaiss`). `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
+**Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `hoenig samen`, `hausen plater`, `wein per`, `stock vischen`) tragen an beiden Teilen das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`zer czaiss`). `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
 
 **Zwei Stellen, die der Abgleich nicht klärt** (beide im Prüfpaket): `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` (043v_55) heißt im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse.
 
-**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 75 Zeilen: 26 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 49 unsichere Entscheidungen. Die 96 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 74 Zeilen: 25 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 49 unsichere Entscheidungen. Die 96 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
 
 ### GR1
 
