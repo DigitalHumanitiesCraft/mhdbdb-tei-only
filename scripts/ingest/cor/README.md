@@ -109,9 +109,9 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 75 davon brauchten eine Korrektur, 12 fielen erst beim Abgleich mit der Quelle und im Review dazu auf, darunter `spis` (21 Spieße als *spîse*), 15 erst beim Lesen am Kontext (nächster Absatz). In BS1 waren es 56 von 681, darunter wieder `pach` und `weisz`, dazu `muosz` als *müezen*, gemeint ist *muos*, und `keren` als *kêren*, gemeint ist an 28 von 29 Stellen *kerne*. In GR1 waren es 95 von 662, darunter wieder `pach`, dazu `muess` für die Speise (*muos*) und `offen` für den Backofen (*oven*).
 
-**Die Liste allein reicht auch nicht.** In GR1 standen nach der Durchsicht noch `nemmen` als *nennen* und `vall` (fallen) als *val* im Text, gefunden hat sie erst das Review. Danach haben Sonnet-Agenten die Formen über der Schwelle und die mehrdeutigen Sammelformen mit mehr als 12 Belegen am Kontext gelesen, zusammen 618, ohne Funktionswörter und schon korrigierte Formen, je Form höchstens 14 Belege. Die Session hat die Meldungen am Text nachgeprüft, eine blieb dabei zunächst liegen (`prue` als Verb). Was ein Agent nicht meldet, fällt so nicht auf: `czw geleicher weiss` (*wîse*) stand weiter als *wîʒ* im Text, bis das Review es fand. Danach hat die Session bei 27 Formen mit Verwechslungsgefahr auch die Belege über die 14 hinaus gelesen, ohne weiteren Fund. Oft fällt ein Verb mit einem Substantiv zusammen (`wachs`, `windt`, `fleiss`, `salz`). Dieser Schritt gehört vor den ersten Commit eines Buchs. Für W1 (504 Formen) und BS1 (665) ist er nachgeholt.
+**Die Liste allein reicht auch nicht.** In GR1 standen nach der Durchsicht noch `nemmen` als *nennen* und `vall` (fallen) als *val* im Text, gefunden hat sie erst das Review. Danach haben Sonnet-Agenten die Formen über der Schwelle und die mehrdeutigen Sammelformen mit mehr als 12 Belegen am Kontext gelesen, zusammen 618, ohne Funktionswörter und schon korrigierte Formen, je Form höchstens 14 Belege. Die Session hat die Meldungen am Text nachgeprüft, eine blieb dabei zunächst liegen (`prue` als Verb). Was ein Agent nicht meldet, fällt so nicht auf: `czw geleicher weiss` (*wîse*) stand weiter als *wîʒ* im Text, bis das Review es fand. Danach hat die Session bei 27 Formen mit Verwechslungsgefahr auch die Belege über die 14 hinaus gelesen, ohne weiteren Fund. Oft fällt ein Verb mit einem Substantiv zusammen (`wachs`, `windt`, `fleiss`, `salz`). Dieser Schritt gehört vor den ersten Commit eines Buchs. Für W1 (504 Formen) und BS1 (665) ist er nachgeholt, zu M11 siehe dort.
 
-**Auch seltene Korpusformen können im Buch häufig sein.** `schwaiss` steht 22-mal in BS1, aber nur 10-mal im Korpus, und lag damit unter der Schwelle: An 7 Stellen ist es das Verb *sweizen* (anschwitzen), nicht der Schweiß. Die Session hat deshalb in allen drei Büchern die nicht korrigierten Formen mit höchstens 20 Korpusbelegen und mindestens drei Stellen im Buch als Liste durchgesehen (525) und die verwechselbaren an allen Stellen gelesen. In GR1 waren noch `wildt` (*wellen*, nicht *wilde*) und `wircz` („so wircz guett“, wird es) falsch. Das Nachholen in W1 und BS1, diese Durchsicht und zehn Stellen aus dem Review (W1 2, BS1 8) haben zusammen 77 Wörter in W1, 32 in BS1 und 10 in GR1 geändert. 44 davon sind `schon` in W1 (*schœne*, nicht *schône*).
+**Auch seltene Korpusformen können im Buch häufig sein.** `schwaiss` steht 22-mal in BS1, aber nur 10-mal im Korpus, und lag damit unter der Schwelle: An 7 Stellen ist es das Verb *sweizen* (anschwitzen), nicht der Schweiß. Die Session hat deshalb in W1, BS1 und GR1 die nicht korrigierten Formen mit höchstens 20 Korpusbelegen und mindestens drei Stellen im Buch als Liste durchgesehen (525) und die verwechselbaren an allen Stellen gelesen. In GR1 waren noch `wildt` (*wellen*, nicht *wilde*) und `wircz` („so wircz guett“, wird es) falsch. Das Nachholen in W1 und BS1, diese Durchsicht und zehn Stellen aus dem Review (W1 2, BS1 8) haben zusammen 77 Wörter in W1, 32 in BS1 und 10 in GR1 geändert. 44 davon sind `schon` in W1 (*schœne*, nicht *schône*).
 
 | automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
 |---|---:|---:|---:|---:|
@@ -121,7 +121,7 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 | BS1, mehr als 20, als Liste und am Kontext durchgesehen | 681 | 13 073 | 57 | 298 |
 | GR1, höchstens 20 Korpusbelege, einzeln geprüft | 825 | 2 587 | 186 | 433 |
 | GR1, mehr als 20, als Liste und am Kontext durchgesehen | 662 | 11 724 | 98 | 384 |
-| M11, höchstens 20 Korpusbelege, einzeln geprüft | 321 | 913 | 42 | 108 |
+| M11, höchstens 20 Korpusbelege, einzeln geprüft | 321 | 913 | 42 | 109 |
 | M11, mehr als 20, als Liste durchgesehen, Auffälliges am Kontext | 399 | 3 492 | 22 | 76 |
 
 ### Abgleich mit der Quelle
@@ -135,9 +135,9 @@ Die Auszeichnung ist ein Hinweis, keine Vorgabe: `aller` in „aller gestalt“ 
 | W1 | 2 770 | 2 706 | 301 | 58 (50 + 8) |
 | BS1 | 3 332 | 3 270 | 350 | 17 (9 + 8) |
 | GR1 | 3 189 | 3 156 | 344 | nicht gezählt |
-| M11 | 1 145 | 1 142 | 112 | 2 |
+| M11 | 1 145 | 1 144 | 112 | 6 (2 + 4) |
 
-In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). In M11 waren es `reigel` (als Birne ausgezeichnet, nicht der Reiher) und `bruot` (Brot, nicht *brüeje*). Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl. Die letzte Spalte zählt nur, was vor dem Schritt für die Wörter ohne Treffer (nächster Abschnitt) korrigiert wurde, „davon mit Lemma“ ist der Stand danach.
+In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). In M11 waren es `reigel` (als Birne ausgezeichnet, *regelbir* und nicht der Reiher), `bruot` (Brot, nicht *brüeje*) und, erst im Review aufgefallen, `bastel` (*pastel*, die Pastete, 4). Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl. Die letzte Spalte zählt nur, was vor dem Schritt für die Wörter ohne Treffer (nächster Abschnitt) korrigiert wurde, „davon mit Lemma“ ist der Stand danach.
 
 ### Wörter ohne Treffer
 
@@ -220,17 +220,17 @@ Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen 
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 4 398 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 4 399 |
 | mehrdeutig, am Kontext entschieden | 2 999 |
-| ohne Treffer, nachgetragen | 639 |
-| **mit `@lemmaRef`** | **8 036 (99,9 %)** |
+| ohne Treffer, nachgetragen | 640 |
+| **mit `@lemmaRef`** | **8 038 (99,9 %)** |
 | mehrdeutig, abstain | 2 |
-| ein Kandidat, nach der Prüfung ohne Lemma | 7 |
-| ohne Treffer, als fehlend oder unklar entschieden | 3 |
+| ein Kandidat, nach der Prüfung ohne Lemma | 6 |
+| ohne Treffer, als fehlend oder unklar entschieden | 2 |
 
-**Wie sicher das ist.** M11 ist höher abgedeckt als die anderen Bücher, weil GSP dieselbe Handschrift schon lemmatisiert. Damit sind die Lemmata von M11 von GSP nicht mehr unabhängig und taugen nicht mehr zum Messen. Die Session (Claude Fable 5.2) hat die 341 Formen ohne Treffer am Text neben GSP gelesen: 294 tragen das Lemma, das GSP an derselben Stelle hat. Die übrigen 47 haben eine eigene Begründung: Bei 18 gibt GSP an keiner Stelle ein Lemma, bei 25 nur an einem Teil der Stellen oder ein anderes, 4 folgen GSP trotz unsicherer Lesung oder getrennter Schreibung. Die 112 Hapaxe, die in den anderen Büchern zurückgestellt sind, hat sie hier ebenfalls entschieden. Was GSP an einer schwer lesbaren Stelle falsch deutet und hier niemandem auffiel, steht auch hier falsch.
+**Wie sicher das ist.** M11 ist höher abgedeckt als die anderen Bücher, weil GSP dieselbe Handschrift schon lemmatisiert. Damit sind die Lemmata von M11 von GSP nicht mehr unabhängig und taugen nicht mehr zum Messen. Die Session (Claude Fable 5.2) hat die 341 Formen ohne Treffer am Text neben GSP gelesen: 292 tragen das Lemma, das GSP an derselben Stelle hat. Die übrigen 49 haben eine eigene Begründung: Bei 18 gibt GSP an keiner Stelle ein Lemma, bei 27 nur an einem Teil der Stellen oder ein anderes, 4 folgen GSP trotz unsicherer Lesung oder getrennter Schreibung. Die 112 Hapaxe, die in den anderen Büchern zurückgestellt sind, hat sie hier ebenfalls entschieden. Die automatischen Formen mit mehr als 20 Korpusbelegen hat sie als Liste durchgesehen, sie und die Sammelformen mit mehr als 12 Belegen hat danach der `reviewer` am Text gelesen. Das Review fand auch einen aus GSP übernommenen Fehler (`bastel` als Weißbrot *wastël*) und ein Wort, das im Lexikon doch steht (*hopfen*). Was GSP an einer schwer lesbaren Stelle falsch deutet und hier niemandem auffiel, steht auch hier falsch.
 
-**Prüfpaket:** `COR_M11.lemma-pruefpaket.tsv`, 46 Zeilen: 10 ohne Lemma (darunter Hopfen und Mangold, die dem Lexikon fehlen) und 36 unsichere Entscheidungen.
+**Prüfpaket:** `COR_M11.lemma-pruefpaket.tsv`, 45 Zeilen: 8 ohne Lemma (darunter *bieʒe* und das Adjektiv *lecker*, die dem Lexikon fehlen) und 37 unsichere Entscheidungen.
 
 ## Entschieden und offen
 
