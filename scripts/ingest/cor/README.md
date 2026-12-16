@@ -1,6 +1,6 @@
 # COR: CoReMA-Pilot (Kochrezepte des Mittelalters)
 
-Stufe 0 für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): vier Kochbücher, Bs1, GR1, M11 und W1 (Entscheidung chsteiner, 05.11.2026), Siglen `COR_BS1`, `COR_GR1`, `COR_M11`, `COR_W1`. Das Ergebnis liegt in [`ingest/cor/`](../../../ingest/cor/README.md), nicht in `tei/`, und es gibt noch keine Eintragung in `authority-files/` (Entscheidung chsteiner, 08.11.2026). Die gemeinsame Sitzung war am 16.12.2026, ihre Entscheidungen stehen unten.
+Stufe 0 und Phase 1 (Lemma, bisher nur M11) für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): vier Kochbücher, Bs1, GR1, M11 und W1 (Entscheidung chsteiner, 05.11.2026), Siglen `COR_BS1`, `COR_GR1`, `COR_M11`, `COR_W1`. Das Ergebnis liegt in [`ingest/cor/`](../../../ingest/cor/README.md), nicht in `tei/`, und es gibt noch keine Eintragung in `authority-files/` (Entscheidung chsteiner, 08.11.2026). Die gemeinsame Sitzung war am 16.12.2026, ihre Entscheidungen stehen unten.
 
 ## Quelle und Rechte
 
@@ -13,13 +13,18 @@ Stufe 0 für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraf
 | Skript | Was es tut | Schreibt |
 |---|---|---|
 | `01-convert-corema-to-mhdbdb.py` | Konvertiert ein Buch (`--buch bs1`) oder alle (`--buch alle`) nach MHDBDB-TEI, prüft Gegenproben und validiert gegen `schema/mhdbdb.rng`, im Speicher und nach dem Schreiben aus der Datei. `--trocken` schreibt nichts | `ingest/cor/<SIGLE>.tei.xml`, `<SIGLE>.annotationen.tsv`, bei `alle` auch `quellen.tsv` |
+| `10-lemma.py` | Phase 1, Lemmatisierung je Buch (Abschnitt unten). Nutzt die Helfer aus `scripts/ingest/bre/bre_annot.py` | `@lemmaRef` im TEI, `ingest/cor/phase1/<SIGLE>.lemma-*.tsv` |
+| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Messung) und für die Sperre in `01` | |
 | `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, Worttrennung (`WORTTRENNUNG`), harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
-python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch alle --corema-dir <pfad>/corema
+python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch w1 --corema-dir <pfad>/corema
 python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch m11 --trocken --corema-dir <pfad>/corema
 python -P -E scripts/ingest/cor/test_cor.py
+python -P -E scripts/ingest/cor/test_lemma.py
 ```
+
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11 annotiert ist, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -53,6 +58,48 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 - Zeichenrundlauf: die Zeichen aller `<w>`/`<pc>` (ohne Leerraum) sind gleich dem Text der Quelle ohne `<note>`.
 - Gleiche Zahl `<ab>`, `<pb>`, `<note>` und Datumszeilen in Quelle und Ausgabe, keine doppelte `xml:id`.
 - Text, der außerhalb von `<w>`, `<pc>` und `<note>` im `<text>` landet, sieht kein Rundlauf (Hinweis des Reviewers zu #696). Die Gegenprobe `text_ausserhalb` verlangt deshalb, dass dort nur Leerraum steht, im Speicher und an der geschriebenen Datei. Ein Treffer bricht ab.
+
+## Phase 1: Lemma
+
+`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte: `assign`, `batches`, `uebernehmen`, `apply`, für M11 dazu `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
+
+**Ausschluss.** Für M11 sind die Belege aus `GSP` und `DES2` vom Nachschlagewerk abgezogen (`AUSSCHLUSS` im Skript). 497 Paare aus Form und Lemma fallen dadurch weg. Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor.
+
+**Abdeckung M11** (8 048 `<w>`, Ausgabe von `assign` und `apply`, 16.12.2026):
+
+| | Wörter |
+|---|---:|
+| eindeutig, direkt gesetzt | 4 405 |
+| mehrdeutig, am Kontext entschieden | 2 877 |
+| **mit `@lemmaRef`** | **7 282 (90,5 %)** |
+| mehrdeutig, Hapax, zurückgestellt | 112 |
+| mehrdeutig, abstain | 12 |
+| ohne Treffer (`COR_M11.lemma-unmatched.tsv`) | 642 |
+
+**Messung gegen GSP** (`messen`, 16.12.2026). Grundmenge sind die 6 043 Wörter, die in beiden Texten formgleich stehen und in GSP ein Lemma haben. 569 davon haben hier keines.
+
+| Herkunft | mit Lemma | gleich wie GSP | anders |
+|---|---:|---:|---:|
+| automatisch, ein Kandidat | 4 084 | 4 059 (99,4 %) | 25 |
+| LLM, je Form (bulk) | 1 343 | 1 312 (97,7 %) | 31 |
+| LLM, je Wort (instance) | 47 | 35 (74,5 %) | 12 |
+| zusammen | 5 474 | 5 406 (98,8 %) | 68 |
+
+**Nicht jede Abweichung ist ein Fehler hier.** Am Kontext und an den Bedeutungen in `lexicon.xml` gelesen (Claude Fable 5.2, gegengelesen vom `reviewer`, 16.12.2026, nicht von KZW geprüft) teilen sich die 68 Wörter so auf, die Liste steht in `COR_M11.lemma-abweichungen-GSP.tsv`:
+
+- **35 falsch in GSP:** `wine` 12 (*wine* „Geliebte“ statt *wîn*), `brat` 8 und `brate` 2 (Substantiv statt Imperativ von *brâten*), `rost` 5 (Metallrost statt Bratrost *rôst*), `brue` 3 (*briuwen* statt *brüeje*), `wizzen` 2 (*wiʒʒen* statt *wîʒ*), `im` 1, `in` 1 („wirf in denne in milich“), `male` 1 („alzvo male“ als *maln*, im Korpus sonst *mâl* [ADV]).
+- **28 falsch hier:** `ribe` 7, `mal` 6 und `male` 1 (*maln*), `schele` 5, `wiseln` 4 (Weichseln), `nuezze` 3, `lauch` 1, `stuertze` 1. 21 davon kommen aus dem automatischen Abgleich: die Form ist im übrigen Korpus nur unter einem anderen Lemma belegt und hat es ohne Kontextprüfung bekommen.
+- **5 offen:** `gefuelten` 3 (*gevültez* oder *vüllen*), `in` 1, `wisze` 1.
+
+Die 28 sind nicht korrigiert, damit die Messung nachvollziehbar bleibt.
+
+**Für W1, BS1 und GR1** (`assign --trocken`, 16.12.2026) bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit.
+
+| Buch | `<w>` | eindeutig | mehrdeutig | ohne Treffer |
+|---|---:|---:|---:|---:|
+| COR_W1 | 18 729 | 10 983 (58,6 %) | 6 530 (34,9 %) | 1 216 (6,5 %) |
+| COR_BS1 | 24 031 | 15 168 (63,1 %) | 7 655 (31,9 %) | 1 208 (5,0 %) |
+| COR_GR1 | 24 300 | 14 311 (58,9 %) | 8 352 (34,4 %) | 1 637 (6,7 %) |
 
 ## Entschieden und offen
 

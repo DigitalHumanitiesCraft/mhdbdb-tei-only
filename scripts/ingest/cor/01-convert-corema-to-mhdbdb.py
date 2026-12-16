@@ -26,8 +26,9 @@ Fehler, kein stilles Ueberspringen.
 Validiert wird gegen schema/mhdbdb.rng (im Speicher und nach dem Schreiben aus
 der Datei). Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder Schemafehler.
 
-Aufruf (--corema-dir: Wurzel des Repositoriums corema, Vorgabe ../corema):
-  python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch m11 --corema-dir <pfad>
+Aufruf (--corema-dir: Wurzel des Repositoriums corema, Vorgabe ../corema;
+eine schon annotierte Datei ersetzt das Skript nur mit --ueberschreiben):
+  python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch w1 --corema-dir <pfad>
   python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch alle --corema-dir <pfad> --trocken
 """
 import argparse
@@ -913,6 +914,15 @@ def schreibe_quellen(ausgabe_dir, ergebnisse):
     (ausgabe_dir / "quellen.tsv").write_text("\n".join(zeilen) + "\n", encoding="utf-8", newline="\n")
 
 
+def sperre(buecher, ausgabe_dir, ueberschreiben):
+    """Annotierte Dateien (10-lemma.py) nicht still durch die rohe Konversion ersetzen."""
+    belegt = [BUECHER[b] for b in buecher if (ausgabe_dir / f"{BUECHER[b]}.tei.xml").is_file()
+              and b" lemmaRef=" in (ausgabe_dir / f"{BUECHER[b]}.tei.xml").read_bytes()]
+    if belegt and not ueberschreiben:
+        raise HarterFehler(f"schon annotiert: {', '.join(belegt)}; --ueberschreiben verwirft die Annotation, "
+                           "10-lemma.py assign und apply setzen sie aus ingest/cor/phase1/ neu")
+
+
 def main():
     for strom in (sys.stdout, sys.stderr):
         strom.reconfigure(encoding="utf-8")
@@ -923,6 +933,7 @@ def main():
     ap.add_argument("--trocken", action="store_true", help="nichts schreiben")
     ap.add_argument("--datum", default=datetime.date.today().isoformat(),
                     help="Datum fuer revisionDesc, JJJJ-MM-TT (Vorgabe: heute)")
+    ap.add_argument("--ueberschreiben", action="store_true", help="auch annotierte Dateien ersetzen")
     a = ap.parse_args()
     try:
         datetime.date.fromisoformat(a.datum)
@@ -931,6 +942,12 @@ def main():
     if a.buch != "alle" and a.buch not in BUECHER:
         ap.error(f"--buch {a.buch!r} unbekannt")
     buecher = list(BUECHER) if a.buch == "alle" else [a.buch]
+    if not a.trocken:
+        try:
+            sperre(buecher, a.ausgabe_dir, a.ueberschreiben)
+        except HarterFehler as e:
+            print(f"FEHLER: {e}", file=sys.stderr)
+            return 1
     rng = etree.RelaxNG(etree.parse(str(SCHEMA_RNG)))
     rc, ergebnisse = 0, []
     for b in buecher:
