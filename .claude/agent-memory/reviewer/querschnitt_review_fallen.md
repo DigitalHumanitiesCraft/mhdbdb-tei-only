@@ -5,6 +5,7 @@ metadata:
   type: project
 ---
 **Was der Diff nicht zeigt**
+- **Der eigene Bericht wird README-Text.** Unter „Geprüft und in Ordnung“ nur das Verb schreiben, das die Methode trägt: „als Liste mit zwei Kontexten je Form“, „Lemmaverteilung“, nicht „am Text gelesen“. In M11 (16.12.2026) machte der Caller aus meinem überzogenen „gelesen“ den Satz „hat der `reviewer` am Text gelesen“, den Runde 2 dann als B melden musste.
 - #397-Frage: was macht der Fix wahr, woran hing etwas am Gegenteil? Schreiber und Kopien suchen. Neuer Dateityp: Endungslisten der Gates greppen und prüfen, ob der Fall den Zweig erreicht (ein `continue` davor macht ihn tot). Ein „der Konsistenz halber" mitgeänderter Nachbarzweig ist der Ort, an dem #397 trifft.
 - Das Dokument, das die Änderung motiviert, beschreibt oft das alte Verhalten: nach dem Auslöser greppen, nicht nur nach dem Bezeichner.
 - Ein Datenfix, der einen offenen Fall erledigt, lässt `docs/ROADMAP.md` und die README unter `ingest/<fall>/` stehen: die IDs über beide greppen.
