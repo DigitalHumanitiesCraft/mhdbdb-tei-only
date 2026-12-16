@@ -24,7 +24,7 @@ python -P -E scripts/ingest/cor/test_cor.py
 python -P -E scripts/ingest/cor/test_lemma.py
 ```
 
-**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1 und BS1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1, BS1 und GR1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -107,7 +107,9 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg, auch ein schon gesetztes. Vor einem leeren `resolved` sucht man zweimal in `lexicon.xml`. Zuerst liest man alle Bedeutungen des automatischen Lemmas, nicht nur die erste: *asche* führt auch den Fisch (Süßwasserfische), `aschen` als Äsche war also richtig. Dann sucht man das gemeinte Wort selbst als Stichwort, in mittelhochdeutscher Schreibung und unabhängig von der Form im Text: `schnicz` war automatisch *snitzen*, das Substantiv *sniz* steht aber auch im Lexikon. Dasselbe gilt für Wörter, die ein Agent als abstain zurückgibt, denn er sieht nur die Kandidaten (`richt` als Gericht ist *rihte*). Von Hand blieben dabei Wörter übrig (`per` ist *bër*, `plud` ist *pluot*). Vollständiger ist der Vergleich jedes Worts ohne Lemma mit allen Stichwörtern, die dasselbe Konsonantengerüst haben (p wie b, t wie d, k wie g und ch, v wie f und w). Antworten aus dem Prüfpaket kommen als weitere Zeilen hierher, danach laufen `assign`, `apply` und `pruefpaket` noch einmal. Wird eine Korrektur zurückgenommen, brechen `assign` oder `apply` am alten Lemma ab: dann das TEI ohne Annotation aus Git zurückholen und neu setzen. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
 
-**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 60 davon brauchten eine Korrektur, 12 fielen erst beim Abgleich mit der Quelle und im Review dazu auf, darunter `spis` (21 Spieße als *spîse*). In BS1 waren es 44 von 681, darunter wieder `pach` und `weisz`, dazu `muosz` als *müezen*, gemeint ist *muos*, und `keren` als *kêren*, gemeint ist an 28 von 29 Stellen *kerne*. In GR1 waren es 65 von 662, darunter wieder `pach`, dazu `muess` für die Speise (*muos*) und `offen` für den Backofen (*oven*).
+**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 60 davon brauchten eine Korrektur, 12 fielen erst beim Abgleich mit der Quelle und im Review dazu auf, darunter `spis` (21 Spieße als *spîse*). In BS1 waren es 44 von 681, darunter wieder `pach` und `weisz`, dazu `muosz` als *müezen*, gemeint ist *muos*, und `keren` als *kêren*, gemeint ist an 28 von 29 Stellen *kerne*. In GR1 waren es 93 von 662, darunter wieder `pach`, dazu `muess` für die Speise (*muos*) und `offen` für den Backofen (*oven*).
+
+**Die Liste allein reicht auch nicht.** In GR1 standen nach der Durchsicht noch `nemmen` als *nennen* und `vall` (fallen) als *val* im Text, gefunden hat sie erst das Review. Danach haben Sonnet-Agenten die Formen über der Schwelle und die mehrdeutigen Sammelformen mit mehr als 12 Belegen am Kontext gelesen, zusammen 611, ohne Funktionswörter und schon korrigierte Formen, je Form höchstens 14 Belege. Die Session hat jede Meldung am Text nachgeprüft. Meist fällt ein Verb mit einem Substantiv zusammen (`wachs`, `windt`, `sauber`, `salz`). Dieser Schritt gehört vor den ersten Commit eines Buchs.
 
 | automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
 |---|---:|---:|---:|---:|
@@ -115,8 +117,8 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 | W1, mehr als 20, als Liste durchgesehen | 556 | 9 001 | 60 | 203 |
 | BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 112 | 270 |
 | BS1, mehr als 20, als Liste durchgesehen | 681 | 13 073 | 44 | 276 |
-| GR1, höchstens 20 Korpusbelege, einzeln geprüft | 825 | 2 587 | 173 | 408 |
-| GR1, mehr als 20, als Liste durchgesehen | 662 | 11 724 | 65 | 324 |
+| GR1, höchstens 20 Korpusbelege, einzeln geprüft | 825 | 2 587 | 176 | 412 |
+| GR1, mehr als 20, als Liste und am Kontext durchgesehen | 662 | 11 724 | 93 | 374 |
 
 ### Abgleich mit der Quelle
 
@@ -176,19 +178,19 @@ In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 281 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 283 |
 | mehrdeutig, am Kontext entschieden | 8 247 |
-| **mit `@lemmaRef`** | **22 528 (92,7 %)** |
+| **mit `@lemmaRef`** | **22 530 (92,7 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 103 |
 | mehrdeutig, abstain | 2 |
-| ein Kandidat, nach der Prüfung ohne Lemma | 30 |
+| ein Kandidat, nach der Prüfung ohne Lemma | 28 |
 | ohne Treffer (`COR_GR1.lemma-unmatched.tsv`) | 1 637 |
 
-**Wie sicher das ist.** Auch hier fehlt eine lemmatisierte Parallele zum Messen. Von den 175 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (969 Wörter, davon 618 `in`). Bei den übrigen 155 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 90 davon haben nicht mehr. In den anderen 65 Formen (6 674 Wörter, meist Funktionswörter wie `ein`, `das`, `es`) können einzelne Ausreißer stehen geblieben sein.
+**Wie sicher das ist.** Auch hier fehlt eine lemmatisierte Parallele zum Messen. Von den 175 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (969 Wörter, davon 618 `in`). Bei den übrigen 155 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 90 davon haben nicht mehr. In den anderen 65 Formen (6 674 Wörter, meist Funktionswörter wie `ein`, `das`, `es`) können einzelne Ausreißer stehen geblieben sein. Bei `ein` waren es 118 Richtungsadverbien („thue dar ein“, *în*), die die Stichprobe als Artikel entschieden hatte. `an` und `her` sind danach an allen Belegen gelesen.
 
-GR1 schreibt öfter als W1 und BS1 ein Wort in zwei Teilen: `er boll` (*erwellen*), `zer gieß`, `ge sew` (gesotten), `schaff czagel` (*schâchzabel*). Wie dort tragen beide Teile das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`er faulcz`).
+GR1 schreibt etliche Wörter in zwei Teilen: `er boll` (*erwellen*), `zer gieß`, `ge sew` (gesotten), `schaff czagel` (*schâchzabel*). Wie dort tragen beide Teile das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`er faulcz`).
 
-**Prüfpaket:** `COR_GR1.lemma-pruefpaket.tsv`, 119 Zeilen: 27 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und die Rutte, ein Fisch) und 92 unsichere Entscheidungen. Die 103 Hapaxe ohne Entscheidung stehen in `COR_GR1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_GR1.lemma-pruefpaket.tsv`, 129 Zeilen: 26 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und die Rutte, ein Fisch) und 103 unsichere Entscheidungen. Die 103 Hapaxe ohne Entscheidung stehen in `COR_GR1.lemma-pending.tsv`.
 
 Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit.
 
