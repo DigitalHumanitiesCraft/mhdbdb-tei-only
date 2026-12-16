@@ -313,6 +313,35 @@ def test_pruefpaket():
                      ("peter", "1", "lemma_5", "medium", "x_5")], p
 
 
+def annotationen(d, *zeilen, sigle="COR_W1"):
+    ba.schreibe_tsv(d / "cor" / f"{sigle}.annotationen.tsv", lem.ANNOTATION, [
+        dict(zip(lem.ANNOTATION, ("-", art, f"x_{i}", f"x_{j}", str(j - i + 1), attr, ""))) for art, i, j, attr in zeilen])
+
+
+def test_quellabgleich():
+    with umgebung("nim nim hecht snit in peter nim nim nim") as d:
+        (d / "cor" / "COR_W1.tei.xml").write_text(
+            text("nim nim hecht snit in peter nim nim nim", {1: "lemma_3", 2: "lemma_3", 3: "lemma_4", 5: "lemma_5", 6: "lemma_9"}),
+            encoding="utf-8")
+        q = "commodity=Q1 | en=fish"
+        zeilen = [("ingredient", 1, 1, q), ("dish", 2, 2, q), ("tool", 3, 3, q), ("ingredient", 4, 4, q),
+                  ("instruction", 6, 6, q), ("ingredient", 6, 6, "en=ohne Q-ID"), ("ingredient", 4, 5, "commodity=Q2 | en=x"),
+                  ("ingredient", 3, 6, "commodity=Q3 | en=y"), ("ingredient", 1, 5, "commodity=Q4 | en=z")]
+        annotationen(d, *zeilen)
+        vorher = {p: p.read_bytes() for p in (d / "cor").rglob("*") if p.is_file()}
+        aus = schritt("quellabgleich", "w1")
+        assert "4 Auszeichnungen aus einem Wort, 3 davon mit Lemma, 1 Q-IDs; 2 aus 2 bis 4 Woertern, 1 laengere" in aus, aus
+        kopf, belege = [x for x in aus.splitlines() if "lemma_4" in x and not x.startswith("lemma_4")]
+        assert kopf.startswith("fish (Q1): lemma_3 l3 [NOM] 2, lemma_4 l4 [NOM] 1"), kopf
+        assert belege.startswith("    lemma_4 l4 [NOM] x_3: ") and "[hecht]" in belege, belege
+        assert "lemma_3 l3 [NOM] x_" not in aus, "das haeufigste Lemma steht ohne Belege"
+        assert "lemma_5 l5 [NOM]: hecht snit [in] peter <y> x_5 / snit [in] <x> x_5" in aus, aus
+        assert "<z>" not in aus
+        assert vorher == {p: p.read_bytes() for p in (d / "cor").rglob("*") if p.is_file()}, "schreibt nichts"
+        annotationen(d, ("ingredient", 99, 99, q))
+        assert "x_99 bis x_99 nicht im TEI" in fehler("quellabgleich", "w1")
+
+
 def test_messen():
     with umgebung("nim nim hecht in", gsp="nim nim hecht in",
                   gsp_refs={1: "lemma_3", 2: "lemma_9", 3: "lemma_4"}) as d:

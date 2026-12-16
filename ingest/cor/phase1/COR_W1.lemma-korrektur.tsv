@@ -123,15 +123,15 @@ vessel	lemma_6774	instance-llm	high	llm:claude-fable-5-2	Fässchen, Verkleinerun
 vonden	lemma_52509	instance-llm	high	llm:claude-fable-5-2	von den, verschmolzen: eigenes Lemma
 wallende	lemma_64932	instance-llm	high	llm:claude-fable-5-2	siedende Brühe: eigene Bedeutung von wallender
 zutail	lemma_7836	instance-llm	medium	llm:claude-fable-5-2	verteile die Fülle auf das Blatt
-plud		abstain		llm:claude-fable-5-2	Blüte (Muskat, Zimt): bluot führt nur Blut, kein Lemma für die Blüte
+plud	lemma_776	instance-llm	high	llm:claude-fable-5-2	Blüte (Muskat, Zimt), wie plued
 chanel		abstain		llm:claude-fable-5-2	Kaneel, Zimt: kanel führt nur Kanal
 chreussen		abstain		llm:claude-fable-5-2	Fisch neben Grundel und Rutte, nicht Krebs: kein Lemma
 gamel		abstain		llm:claude-fable-5-2	Gewürz, nicht bestimmt
 geweichten		abstain		llm:claude-fable-5-2	Überschrift, nicht verstanden
 habech		abstain		llm:claude-fable-5-2	habech mues: nicht bestimmt
 lab		abstain		llm:claude-fable-5-2	mach lab: lau oder Lab, nicht bestimmt
-lener		abstain		llm:claude-fable-5-2	nicht bestimmt
-peil		abstain		llm:claude-fable-5-2	Spund am Fass: kein Lemma
+lener		abstain		llm:claude-fable-5-2	lener ayr tekch: weich: lint (taktil) oder lin (Temperatur, Schwäche), nicht entschieden
+peil	lemma_20787	instance-llm	medium	llm:claude-fable-5-2	Spund am Fass: pîl führt in der zweiten Bedeutung Werkzeug und Gefäße, im Korpus nicht belegt
 pert		abstain		llm:claude-fable-5-2	bern lemma_542 oder lemma_17940, nicht entschieden
 prennt		abstain		llm:claude-fable-5-2	Gestell oder Gefäß auf dem Feuer, nicht bestimmt
 virdig		abstain		llm:claude-fable-5-2	vorjährig: kein Lemma, virne ist eine andere Bildung
@@ -220,7 +220,7 @@ gefuegen	lemma_2314	instance-llm	medium	llm:claude-fable-5-2	passender Hafen, Ad
 COR_W1_013v_319		abstain		llm:claude-fable-5-2	weisz in mit der milch: Verb, nicht bestimmt
 COR_W1_004r_100	lemma_27101	instance-llm	medium	llm:claude-fable-5-2	stokch visch, getrennt geschrieben; wie hausen plater im Korpus beim Ganzen
 COR_W1_023v_261	lemma_10734	instance-llm	high	llm:claude-fable-5-2	im Jahr, Präposition mit Artikel
-hosen		abstain		llm:claude-fable-5-2	hosen nesel: Hase oder Reh, nicht entschieden, nicht Hose
+hosen		abstain		llm:claude-fable-5-2	hosen nesel: Streifen aus Haut, geschnitten wie Nestel: Hosennestel oder Hase, nicht entschieden
 pint		abstain		llm:claude-fable-5-2	in das grosz pint: Gefäß oder Gebinde, nicht bestimmt, nicht binden
 COR_W1_015v_18	lemma_1517	instance-llm	high	llm:claude-fable-5-2	Pronomen sein, nicht Verb
 COR_W1_027r_289	lemma_1517	instance-llm	high	llm:claude-fable-5-2	Pronomen sein, nicht Verb
@@ -231,4 +231,50 @@ COR_W1_022v_306	lemma_5083	instance-llm	high	llm:claude-fable-5-2	Imperativ salz
 COR_W1_023r_213	lemma_5083	instance-llm	high	llm:claude-fable-5-2	Imperativ salze
 COR_W1_027v_304	lemma_5083	instance-llm	high	llm:claude-fable-5-2	Imperativ salze
 COR_W1_005r_318	lemma_5083	instance-llm	medium	llm:claude-fable-5-2	lass sie sieden und salze
-COR_W1_022v_140		abstain		llm:claude-fable-5-2	noch der wall: Aufwallen oder Wahl, nicht entschieden
+COR_W1_022v_140	lemma_51748	instance-llm	high	llm:claude-fable-5-2	nach dem Aufwallen der Suppe; BS1 053v_6 hat nach dem ersten wall der suppen
+COR_W1_004r_227	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
+COR_W1_013r_131	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
+COR_W1_014r_58	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
+COR_W1_020r_164	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
+COR_W1_023r_175	lemma_879	instance-llm	high	llm:claude-fable-5-2	schönes Brot unter den Zutaten, nicht braten
+COR_W1_007v_51	lemma_15500	instance-llm	high	llm:claude-fable-5-2	Mohn: Mohnkäse und Mohnmilch, wird gestoßen
+COR_W1_007v_55	lemma_15500	instance-llm	high	llm:claude-fable-5-2	Mohn: Mohnkäse und Mohnmilch, wird gestoßen
+COR_W1_012r_51	lemma_15500	instance-llm	high	llm:claude-fable-5-2	Mohn: Mohnkäse und Mohnmilch, wird gestoßen
+COR_W1_023r_81	lemma_22573	instance-llm	high	llm:claude-fable-5-2	der Aal, nicht all
+COR_W1_026r_153	lemma_22573	instance-llm	high	llm:claude-fable-5-2	der Aal, nicht all
+COR_W1_026r_156	lemma_22573	instance-llm	high	llm:claude-fable-5-2	der Aal, nicht all
+COR_W1_026r_182	lemma_22573	instance-llm	high	llm:claude-fable-5-2	der Aal, nicht all
+COR_W1_026r_200	lemma_22573	instance-llm	high	llm:claude-fable-5-2	der Aal, nicht all
+COR_W1_002v_188	lemma_4953	instance-llm	high	llm:claude-fable-5-2	auf einen Rost legen
+COR_W1_024r_103	lemma_21154	instance-llm	high	llm:claude-fable-5-2	eine Fülle machen
+COR_W1_027r_147	lemma_21154	instance-llm	high	llm:claude-fable-5-2	eine Fülle machen
+COR_W1_028v_13	lemma_21154	instance-llm	high	llm:claude-fable-5-2	eine Fülle machen
+COR_W1_023v_153	lemma_70172	instance-llm	high	llm:claude-fable-5-2	Gebackenes als Speise, wie die übrigen gepachens
+COR_W1_023v_156	lemma_70172	instance-llm	high	llm:claude-fable-5-2	Gebackenes als Speise, wie die übrigen gepachens
+COR_W1_025r_157	lemma_70172	instance-llm	high	llm:claude-fable-5-2	Gebackenes als Speise, wie die übrigen gepachens
+COR_W1_025r_169	lemma_70172	instance-llm	high	llm:claude-fable-5-2	Gebackenes als Speise, wie die übrigen gepachens
+COR_W1_026v_272	lemma_70172	instance-llm	high	llm:claude-fable-5-2	Gebackenes als Speise, wie die übrigen gepachens
+COR_W1_027r_138	lemma_70172	instance-llm	high	llm:claude-fable-5-2	Gebackenes als Speise, wie die übrigen gepachens
+COR_W1_028v_183	lemma_1100	instance-llm	high	llm:claude-fable-5-2	Hafendeckel
+COR_W1_001r_319	lemma_829	instance-llm	medium	llm:claude-fable-5-2	Ein broten rehen: gebratenes Reh aus Fisch, nicht Brot
+COR_W1_012v_91	lemma_16550	instance-llm	medium	llm:claude-fable-5-2	hoenig sam: Honigseim, an beiden Teilen das Ganze, wie in BS1
+COR_W1_012v_92	lemma_16550	instance-llm	medium	llm:claude-fable-5-2	hoenig sam: Honigseim, an beiden Teilen das Ganze, wie in BS1
+COR_W1_025r_38	lemma_16550	instance-llm	medium	llm:claude-fable-5-2	hoenig sam: Honigseim, an beiden Teilen das Ganze, wie in BS1
+COR_W1_025r_39	lemma_16550	instance-llm	medium	llm:claude-fable-5-2	hoenig sam: Honigseim, an beiden Teilen das Ganze, wie in BS1
+COR_W1_028v_349	lemma_16550	instance-llm	medium	llm:claude-fable-5-2	hoenig sam: Honigseim, an beiden Teilen das Ganze, wie in BS1
+COR_W1_028v_350	lemma_16550	instance-llm	medium	llm:claude-fable-5-2	hoenig sam: Honigseim, an beiden Teilen das Ganze, wie in BS1
+spis	lemma_5673	instance-llm	high	llm:claude-fable-5-2	der Spieß zum Braten, nicht die Speise
+COR_W1_004r_121	lemma_829	instance-llm	high	llm:claude-fable-5-2	prot als Imperativ: brate
+COR_W1_013r_60	lemma_829	instance-llm	high	llm:claude-fable-5-2	prot als Imperativ: brate
+COR_W1_019v_41	lemma_829	instance-llm	high	llm:claude-fable-5-2	prot als Imperativ: brate
+COR_W1_023r_140	lemma_829	instance-llm	high	llm:claude-fable-5-2	prot als Imperativ: brate
+COR_W1_004v_215	lemma_15177	instance-llm	high	llm:claude-fable-5-2	Hirse neben Grieß und Weizen, nicht Hirsch
+COR_W1_004v_223	lemma_15177	instance-llm	high	llm:claude-fable-5-2	Hirse neben Grieß und Weizen, nicht Hirsch
+COR_W1_013v_70	lemma_15177	instance-llm	high	llm:claude-fable-5-2	Hirse neben Grieß und Weizen, nicht Hirsch
+COR_W1_023r_76	lemma_50902	instance-llm	medium	llm:claude-fable-5-2	den alten zwischen Fischnamen: wohl Aland, nicht alt
+COR_W1_023r_78	lemma_26728	instance-llm	high	llm:claude-fable-5-2	Brachse in einer Reihe von Fischen, nicht Brosame
+COR_W1_010v_403		abstain		llm:claude-fable-5-2	piessen: Mangold, pîse führt nur Hülsenfrüchte, wie in BS1
+COR_W1_020v_199	lemma_4912	instance-llm	high	llm:claude-fable-5-2	Gericht, Speise: rihte führt auch die Bedeutung Speisen
+COR_W1_026r_149	lemma_4912	instance-llm	high	llm:claude-fable-5-2	Gericht, Speise: rihte führt auch die Bedeutung Speisen
+COR_W1_023v_279	lemma_69011	instance-llm	medium	llm:claude-fable-5-2	rote Beeren, die man reif auspresst; galilan nicht bestimmt
+COR_W1_028v_357		abstain		llm:claude-fable-5-2	als der wachs per: dasselbe Senfrezept wie 025r_46 (pert), bern lemma_542 oder lemma_17940, nicht entschieden
