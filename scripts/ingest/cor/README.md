@@ -14,7 +14,7 @@ Stufe 0 und Phase 1 (Lemma, bisher M11, W1 und BS1) für den Pilot aus Issue [#1
 |---|---|---|
 | `01-convert-corema-to-mhdbdb.py` | Konvertiert ein Buch (`--buch bs1`) oder alle (`--buch alle`) nach MHDBDB-TEI, prüft Gegenproben und validiert gegen `schema/mhdbdb.rng`, im Speicher und nach dem Schreiben aus der Datei. `--trocken` schreibt nichts | `ingest/cor/<SIGLE>.tei.xml`, `<SIGLE>.annotationen.tsv`, bei `alle` auch `quellen.tsv` |
 | `10-lemma.py` | Phase 1, Lemmatisierung je Buch (Abschnitt unten). Nutzt die Helfer aus `scripts/ingest/bre/bre_annot.py` | `@lemmaRef` im TEI, `ingest/cor/phase1/<SIGLE>.lemma-*.tsv` |
-| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Prüfpaket, Messung) und für die Sperre in `01` | |
+| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Prüfpaket, Abgleich mit der Quelle, Messung) und für die Sperre in `01` | |
 | `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, Worttrennung (`WORTTRENNUNG`), harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
@@ -61,7 +61,7 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 
 ## Phase 1: Lemma
 
-`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte ab W1: `batches --stufe auto`, `autopruefung`, `assign`, `batches` (bulk, instance, split), `uebernehmen`, `apply`, `pruefpaket`. Für M11 gab es die Prüfung der automatischen Treffer noch nicht, dafür `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
+`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte ab W1: `batches --stufe auto`, `autopruefung`, `assign`, `batches` (bulk, instance, split), `uebernehmen`, `apply`, `quellabgleich` (nur Ausgabe), `pruefpaket`. Für M11 gab es die Prüfung der automatischen Treffer noch nicht, dafür `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
 
 **Ausschluss.** Für M11 sind die Belege aus `GSP` und `DES2` vom Nachschlagewerk abgezogen (`AUSSCHLUSS` im Skript). 497 Paare aus Form und Lemma fallen dadurch weg. Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor.
 
@@ -107,14 +107,27 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg, auch ein schon gesetztes. Antworten aus dem Prüfpaket kommen als weitere Zeilen hierher, danach laufen `assign`, `apply` und `pruefpaket` noch einmal. Wird eine Korrektur zurückgenommen, brechen `assign` oder `apply` am alten Lemma ab: dann das TEI ohne Annotation aus Git zurückholen und neu setzen. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
 
-**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 48 davon brauchten eine Korrektur. In BS1 waren es 44 von 681, darunter wieder `pach` und `weisz`, dazu `muosz` als *müezen*, gemeint ist *muos*, und `keren` als *kêren*, gemeint ist an 28 von 29 Stellen *kerne*. GR1 braucht dieselbe Durchsicht.
+**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 57 davon brauchten eine Korrektur, 9 fielen erst beim Abgleich mit der Quelle auf. In BS1 waren es 44 von 681, darunter wieder `pach` und `weisz`, dazu `muosz` als *müezen*, gemeint ist *muos*, und `keren` als *kêren*, gemeint ist an 28 von 29 Stellen *kerne*. GR1 braucht dieselbe Durchsicht.
 
 | automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
 |---|---:|---:|---:|---:|
-| W1, höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 115 | 281 |
-| W1, mehr als 20, als Liste durchgesehen | 556 | 9 001 | 48 | 158 |
+| W1, höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 116 | 282 |
+| W1, mehr als 20, als Liste durchgesehen | 556 | 9 001 | 57 | 177 |
 | BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 111 | 269 |
 | BS1, mehr als 20, als Liste durchgesehen | 681 | 13 073 | 44 | 276 |
+
+### Abgleich mit der Quelle
+
+CoReMA zeichnet Zutaten, Geräte und Speisen mit einer Q-ID aus (`annotationen.tsv`). `quellabgleich` hält unsere Lemmata dagegen und gibt nur aus, es schreibt nichts: je Q-ID die Lemmata der Auszeichnungen aus einem Wort, ab dem zweithäufigsten Lemma mit allen Belegen, dazu die Auszeichnungen aus zwei bis vier Wörtern nach Lemma. Wer lemmatisiert, liest die Minderheiten am Text und trägt Fehler in die Korrekturdatei ein. Der Schritt findet, was die Prüfung je Form übersieht, weil eine Form in demselben Buch zwei Wörter sein kann (`magen` als Magen und Mohn). Nicht sehen kann er Fehler, die bei einer Q-ID überwiegen, und alles außerhalb dieser Auszeichnungen.
+
+Die Auszeichnung ist ein Hinweis, keine Vorgabe: `aller` in „aller gestalt“ (BS1) ist dort ein Aal. Wo der Text es nicht klärt, steht die Stelle als unsicher im Prüfpaket.
+
+| | Auszeichnungen aus einem Wort | davon mit Lemma | aus zwei bis vier Wörtern | daraufhin korrigierte Wörter |
+|---|---:|---:|---:|---:|
+| W1 | 2 770 | 2 245 | 301 | 31 (23 + 8) |
+| BS1 | 3 332 | 2 778 | 350 | 17 (9 + 8) |
+
+In W1 waren es unter anderem `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). Für M11 ist der Abgleich nicht gemacht, M11 bleibt Messlatte.
 
 ### W1
 
@@ -132,7 +145,7 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen. Zusammen mit dem Review kamen dabei 10 Ausreißer heraus (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Getrennt geschriebene Wörter (`peter sil`, `stokch visch`) tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt. Bei `chreph lein` hat es nur der zweite Teil, der erste hat keinen Treffer im Nachschlagewerk.
 
-**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 71 Zeilen mit Belegen und leerer Spalte `antwort`: 27 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Blüte als Gewürz, Kaneel) und 44 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 74 Zeilen mit Belegen und leerer Spalte `antwort`: 27 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Blüte als Gewürz, Kaneel) und 47 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
 
 ### BS1
 
@@ -150,7 +163,7 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `hoenig samen`, `hausen plater`, `wein per`) tragen an beiden Teilen das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`zer czaiss`). `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
 
-**Abgleich mit der Quelle.** CoReMA zeichnet Zutaten, Geräte und Speisen mit einer Q-ID aus. 3 332 dieser Auszeichnungen mit `commodity` umfassen genau ein Wort, 2 778 davon haben ein Lemma. Für jede Q-ID sind die Lemmata verglichen und die Minderheiten am Text gelesen, dazu die 350 Auszeichnungen aus zwei bis vier Wörtern nach Lemma durchgesehen. 17 Wörter wurden daraufhin korrigiert, 9 aus Ein-Wort- und 8 aus Zwei-Wort-Auszeichnungen, etwa `magen` (Mohn, nicht Magen), `hoener` (*huon*, nicht *hœner*) und `hausen platter` (Hausenblase). Die Auszeichnung ist ein Hinweis, keine Vorgabe (`aller` in „aller gestalt“ ist dort ein Aal). Wo der Text es nicht klärt, steht die Stelle als unsicher im Prüfpaket: `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` (043v_55) heißt im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse.
+**Zwei Stellen, die der Abgleich nicht klärt** (beide im Prüfpaket): `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` (043v_55) heißt im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse.
 
 **Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 79 Zeilen: 34 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Bertram, Äsche, Galläpfel) und 45 unsichere Entscheidungen. Die 96 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
 

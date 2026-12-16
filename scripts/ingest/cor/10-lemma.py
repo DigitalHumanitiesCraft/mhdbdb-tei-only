@@ -16,6 +16,8 @@ Vorbild sind scripts/ingest/bre/10 bis 13; Normalisierung, Lexikon und TSV-Helfe
   apply        Entscheidungen als @lemmaRef ins TEI und in die Pending-TSV, Korrekturen gehen vor
   pruefpaket   was ein Mensch ansehen soll -> <SIGLE>.lemma-pruefpaket.tsv: entschiedene Woerter ohne
                Lemma, jede Entscheidung mit low und jede Korrektur unter high, mit leerer Spalte antwort
+  quellabgleich  Lemmata gegen die Auszeichnung von Zutat, Geraet und Speise (Q-ID) in
+               <SIGLE>.annotationen.tsv halten, gibt nur aus. Ein Hinweis, kein Goldstandard
   messen       nur M11: gegen die Lemmata von GSP, derselben Handschrift nach der Ausgabe Hajek
 
 AUSSCHLUSS: variants.xml ist aus dem Korpus abgeleitet. Fuer M11 enthaelt es ueber GSP und DES2
@@ -67,6 +69,8 @@ LEMMA_ZAHL = "lemma_13826"
 AUSSERHALB = "[außerhalb der Kandidaten] "
 BATCH, MAX_BELEGE, SEED = 50, 12, 139
 AUTO_MAX, AUTO_BELEGE = 20, 6
+ABGLEICH, ABGLEICH_WOERTER = ("ingredient", "tool", "dish"), 4
+ANNOTATION = ["einheit", "art", "von", "bis", "n_w", "attribute", "text"]
 URTEILE = {"passt", "falsch", "gemischt", "unklar"}
 
 PENDING = ["xml_id", "form", "norm", "kontext", "anzahl", "stufe", "kandidaten", "resolved_lemma",
@@ -467,6 +471,45 @@ def pruefpaket(buch, sigle, a):
           f"Lemma {len(ohne)} Zeilen, {sum(map(len, ohne))} Woerter")
 
 
+def quellabgleich(buch, sigle, a):
+    """Nur lesen: unsere Lemmata gegen die Auszeichnung von Zutat, Geraet und Speise in der Quelle."""
+    lexikon, tok = ba.lade_lexikon(), ba.tokens(ba.lies(tei(sigle)))
+    ix = {t["id"]: i for i, t in enumerate(tok)}
+    name, einzeln, mehr = {}, collections.defaultdict(lambda: collections.defaultdict(list)), {}
+    z = collections.Counter()
+    for r in ba.lies_tsv(INGEST / f"{sigle}.annotationen.tsv", ANNOTATION):
+        attr = dict(x.split("=", 1) for x in r["attribute"].split(" | ") if "=" in x)
+        if r["art"] not in ABGLEICH or "commodity" not in attr:
+            continue
+        if r["von"] not in ix or r["bis"] not in ix:
+            raise HarterFehler(f"{sigle}.annotationen.tsv: {r['von']} bis {r['bis']} nicht im TEI")
+        q, i, j = attr["commodity"], ix[r["von"]], ix[r["bis"]]
+        name[q] = attr.get("en", "")
+        art = "eins" if i == j else "mehr" if j - i < ABGLEICH_WOERTER else "lang"
+        z[art] += 1
+        for t in tok[i:j + 1] if art != "lang" else []:
+            lid = (t["w"].get("lemmaRef") or "").split("#")[-1]
+            if art == "eins":
+                z["ohne"] += not lid
+                if lid:
+                    einzeln[q][lid].append(t)
+            elif lid:
+                spanne = " ".join(f"[{x['form']}]" if x is t else x["form"] for x in tok[i:j + 1])
+                mehr.setdefault(lid, {}).setdefault(f"{spanne} <{name[q]}>", t["id"])
+    print(f"{sigle}: {z['eins']} Auszeichnungen aus einem Wort, {z['eins'] - z['ohne']} davon mit Lemma, {len(einzeln)} "
+          f"Q-IDs; {z['mehr']} aus 2 bis {ABGLEICH_WOERTER} Woertern, {z['lang']} laengere nicht gezeigt")
+    print("\n== Ein Wort: Lemmata je Q-ID, ab dem zweiten mit allen Belegen")
+    for q in sorted(einzeln, key=lambda q: (name[q], q)):
+        gruppen = sorted(einzeln[q].items(), key=lambda x: (-len(x[1]), x[0]))
+        print(f"{name[q]} ({q}): " + ", ".join(f"{ba.lemma_label(lid, lexikon)} {len(ts)}" for lid, ts in gruppen))
+        for lid, ts in gruppen[1:]:
+            for t in ts:
+                print(f"    {ba.lemma_label(lid, lexikon)} {t['id']}: {t['kontext']}")
+    print("\n== Mehrere Woerter: Spannen je Lemma")
+    for lid in sorted(mehr, key=lambda x: (ba.lemma_label(x, lexikon).split(" ", 1)[-1], x)):
+        print(f"{ba.lemma_label(lid, lexikon)}: " + " / ".join(f"{s} {i}" for s, i in sorted(mehr[lid].items())))
+
+
 def messen(buch, sigle, a):
     """Vergleich mit den Lemmata der Parallele an allen formgleich ausgerichteten Woertern."""
     if buch not in GOLD:
@@ -512,7 +555,8 @@ def messen(buch, sigle, a):
 
 
 SCHRITTE = {"assign": assign, "batches": batches, "autopruefung": autopruefung, "uebernehmen": uebernehmen,
-            "apply": apply, "pruefpaket": pruefpaket, "messen": messen}
+            "apply": apply, "pruefpaket": pruefpaket, "quellabgleich": quellabgleich,
+            "messen": messen}
 
 
 def main():
