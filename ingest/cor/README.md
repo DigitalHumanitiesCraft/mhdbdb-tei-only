@@ -20,7 +20,7 @@ Artefakte der Stufe 0 und der Lemmatisierung (bisher nur M11) für den CoReMA-Pi
 | COR_W1 | 1 | 18 729 | 24 | 278 (263 + 15) | 58 | 6 493 | ja |
 | zusammen | 4 | 75 108 | 1 428 | 969 (884 + 85) | 415 | 24 635 | 4 von 4 |
 
-Stand 2026-12-16 (Quelle: corema `04835312`), gemessen mit `01-convert-corema-to-mhdbdb.py --buch alle`. Die Quelle stammt aus dem lokalen CoReMA-Datenrepository, das sich laufend ändert, `quellen.tsv` nennt die gelesenen Stände.
+Stand 2026-12-16 (Quelle: corema `04835312`), gemessen mit `01-convert-corema-to-mhdbdb.py --buch alle --trocken`. Die Quelle stammt aus dem lokalen CoReMA-Datenrepository, das sich laufend ändert, `quellen.tsv` nennt die gelesenen Stände.
 
 Die Textdaten stehen unter CC BY 4.0 (CoReMA, ZIM-ACDH Universität Graz, hg. von Helmut W. Klug, Transkription Astrid Böhm laut Quelle, der Förderhinweis steht im Header).
 

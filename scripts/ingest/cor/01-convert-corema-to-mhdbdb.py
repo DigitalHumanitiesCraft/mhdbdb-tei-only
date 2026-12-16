@@ -26,8 +26,9 @@ Fehler, kein stilles Ueberspringen.
 Validiert wird gegen schema/mhdbdb.rng (im Speicher und nach dem Schreiben aus
 der Datei). Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder Schemafehler.
 
-Aufruf (--corema-dir: Wurzel des Repositoriums corema, Vorgabe ../corema):
-  python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch m11 --corema-dir <pfad>
+Aufruf (--corema-dir: Wurzel des Repositoriums corema, Vorgabe ../corema;
+eine schon annotierte Datei ersetzt das Skript nur mit --ueberschreiben):
+  python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch w1 --corema-dir <pfad>
   python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch alle --corema-dir <pfad> --trocken
 """
 import argparse

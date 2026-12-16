@@ -18,13 +18,13 @@ Stufe 0 und Phase 1 (Lemma, bisher nur M11) für den Pilot aus Issue [#139](http
 | `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, Worttrennung (`WORTTRENNUNG`), harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
-python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch alle --corema-dir <pfad>/corema
+python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch w1 --corema-dir <pfad>/corema
 python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch m11 --trocken --corema-dir <pfad>/corema
 python -P -E scripts/ingest/cor/test_cor.py
 python -P -E scripts/ingest/cor/test_lemma.py
 ```
 
-**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Danach setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11 annotiert ist, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -61,7 +61,7 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 
 ## Phase 1: Lemma
 
-`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte: `assign`, `batches`, `uebernehmen`, `apply`, für M11 dazu `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), ohne Zugriff auf `tei/` und ohne Hinweis auf GSP. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
+`10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte: `assign`, `batches`, `uebernehmen`, `apply`, für M11 dazu `messen`. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
 
 **Ausschluss.** Für M11 sind die Belege aus `GSP` und `DES2` vom Nachschlagewerk abgezogen (`AUSSCHLUSS` im Skript). 497 Paare aus Form und Lemma fallen dadurch weg. Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor.
 
@@ -85,13 +85,13 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 | LLM, je Wort (instance) | 47 | 35 (74,5 %) | 12 |
 | zusammen | 5 474 | 5 406 (98,8 %) | 68 |
 
-**Nicht jede Abweichung ist ein Fehler hier.** Am Kontext und an den Bedeutungen in `lexicon.xml` gelesen (Claude Fable 5.2, 16.12.2026, nicht von KZW geprüft) teilen sich die 68 Wörter so auf, die Liste steht in `COR_M11.lemma-abweichungen-GSP.tsv`:
+**Nicht jede Abweichung ist ein Fehler hier.** Am Kontext und an den Bedeutungen in `lexicon.xml` gelesen (Claude Fable 5.2, gegengelesen vom `reviewer`, 16.12.2026, nicht von KZW geprüft) teilen sich die 68 Wörter so auf, die Liste steht in `COR_M11.lemma-abweichungen-GSP.tsv`:
 
-- **34 falsch in GSP:** `wine` 12 (*wine* „Geliebte“ statt *wîn*), `brat` 8 und `brate` 2 (Substantiv statt Imperativ von *brâten*), `rost` 5 (Metallrost statt Bratrost *rôst*), `brue` 3 (*briuwen* statt *brüeje*), `wizzen` 2 (*wiʒʒen* statt *wîʒ*), `im` 1, `in` 1 („wirf in denne in milich“).
-- **29 falsch hier:** `ribe` 7, `mal` 6 und `male` 2 (*maln*), `schele` 5, `wiseln` 4 (Weichseln), `nuezze` 3, `lauch` 1, `stuertze` 1. 21 davon kommen aus dem automatischen Abgleich: die Form ist im übrigen Korpus nur unter einem anderen Lemma belegt und hat es ohne Kontextprüfung bekommen.
+- **35 falsch in GSP:** `wine` 12 (*wine* „Geliebte“ statt *wîn*), `brat` 8 und `brate` 2 (Substantiv statt Imperativ von *brâten*), `rost` 5 (Metallrost statt Bratrost *rôst*), `brue` 3 (*briuwen* statt *brüeje*), `wizzen` 2 (*wiʒʒen* statt *wîʒ*), `im` 1, `in` 1 („wirf in denne in milich“), `male` 1 („alzvo male“ als *maln*, im Korpus sonst *mâl* [ADV]).
+- **28 falsch hier:** `ribe` 7, `mal` 6 und `male` 1 (*maln*), `schele` 5, `wiseln` 4 (Weichseln), `nuezze` 3, `lauch` 1, `stuertze` 1. 21 davon kommen aus dem automatischen Abgleich: die Form ist im übrigen Korpus nur unter einem anderen Lemma belegt und hat es ohne Kontextprüfung bekommen.
 - **5 offen:** `gefuelten` 3 (*gevültez* oder *vüllen*), `in` 1, `wisze` 1.
 
-Die 29 sind nicht korrigiert, damit die Messung nachvollziehbar bleibt.
+Die 28 sind nicht korrigiert, damit die Messung nachvollziehbar bleibt.
 
 **Für W1, BS1 und GR1** (`assign --trocken`, 16.12.2026) bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit.
 
