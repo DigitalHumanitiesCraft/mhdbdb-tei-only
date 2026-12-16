@@ -61,7 +61,16 @@ def umgebung(worte, gsp="muos muos muos hecht", gsp_refs=None):
         yield d
 
 
+def alle_passen(sigle):
+    """lemma-auto.tsv, die jeden Auto-Treffer gelten laesst: fuer Tests, in denen es nicht um ihn geht."""
+    ba.schreibe_tsv(lem.tsv(sigle, "auto"), lem.AUTO, [
+        {**dict.fromkeys(lem.AUTO, ""), "schluessel": n, "urteil": "passt"}
+        for n in lem.auto_gruppen(sigle, lem.nachschlagewerk(lem.AUSSCHLUSS["m11"])[0])])
+
+
 def schritt(name, buch="m11", **kw):
+    if (name, buch) == ("assign", "m11") and not lem.tsv("COR_M11", "auto").is_file():
+        alle_passen("COR_M11")
     a = argparse.Namespace(**{"trocken": False, "stufe": "bulk", "reviewer": "llm:test", **kw})
     aus = io.StringIO()
     with contextlib.redirect_stdout(aus):
@@ -208,7 +217,10 @@ def test_autopruefung_bis_ins_tei():
         assert refs(d, "COR_W1") == soll, "zweiter Lauf aendert nichts"
         korrektur(("x_2", "lemma_5"), sigle="COR_M11")
         schritt("assign")
-        assert refs(d)["x_2"] == "lemma_3", "M11 bleibt ohne Korrektur, an ihm wird gemessen"
+        assert refs(d)["x_2"] == "lemma_5", "auch M11 nimmt Korrekturen"
+        antwort(d, "COR_M11-auto-01.tsv", K_AUTO, ("nim", "falsch", "z VRB y", "", "b"))
+        schritt("autopruefung")
+        assert "'nim' ist falsch, aber ohne Korrektur" in fehler("assign"), "auch in M11 ist Beanstandetes zu klaeren"
 
 
 def test_korrektur_vorrang_und_ueber_der_schwelle():
@@ -360,7 +372,9 @@ def test_ohne_batches():
         assert [x.split(" ")[0] for x in b["muoz"]["vorschlaege"].split(" | ")] == ["lemma_1", "lemma_2"], b["muoz"]
         assert b["hechd"]["vorschlaege"].startswith("lemma_4 ") and b["zzz"]["vorschlaege"] == ""
         assert len(ba.lies_tsv(d / "batches" / "lexikon.tsv", ["lemma", "grob"])) == 10
-        assert "gilt hier nicht" in fehler("batches", "m11", stufe="ohne")
+        schritt("batches", "m11", stufe="ohne")
+        b = ba.lies_tsv(d / "batches" / "COR_M11-ohne-01.tsv", ["schluessel", "anzahl", "vorschlaege", "belege"])
+        assert {r["schluessel"] for r in b} == {"muoz", "hechd", "zzz"}, "auch M11 kennt die Stufe ohne"
 
 
 def test_ohne_bis_ins_tei():
@@ -424,6 +438,12 @@ def test_messen():
         assert "gleich 1/2 (50.0 %) der lemmatisierten, anders 1, ohne Lemma 1" in aus, aus
         abw = ba.lies_tsv(d / "cor" / "phase1" / "COR_M11.lemma-abweichungen-GSP.tsv")
         assert [(r["form"], r["art"], r["beispiel_xml_id"]) for r in abw] == [("nim", "auto", "x_2")]
+        abw = lem.tsv("COR_M11", "abweichungen-GSP").read_bytes()
+        for was in ("korrektur", "ohne"):
+            ba.schreibe_tsv(lem.tsv("COR_M11", was), lem.KORREKTUR if was == "korrektur" else lem.BULK, [])
+            assert "schon korrigiert" in fehler("messen"), was
+            lem.tsv("COR_M11", was).unlink()
+        assert lem.tsv("COR_M11", "abweichungen-GSP").read_bytes() == abw
 
 
 def test_sperre_in_01():
