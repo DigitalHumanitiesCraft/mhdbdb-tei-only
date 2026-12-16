@@ -4,7 +4,7 @@ Artefakte der Stufe 0 und der Lemmatisierung für den CoReMA-Pilot aus Issue [#1
 
 | Datei | Inhalt | Erzeugt von |
 |---|---|---|
-| `COR_BS1.tei.xml` | Basel, UB Basel, AN V 12 (Kochbuch des Meister Hans), mit `@lemmaRef` an 23 801 von 24 031 `<w>` | `01-convert-corema-to-mhdbdb.py --buch bs1`, dann `10-lemma.py` |
+| `COR_BS1.tei.xml` | Basel, UB Basel, AN V 12 (Kochbuch des Meister Hans), mit `@lemmaRef` an 23 809 von 24 031 `<w>` | `01-convert-corema-to-mhdbdb.py --buch bs1`, dann `10-lemma.py` |
 | `COR_GR1.tei.xml` | Graz, Universitätsbibliothek, Ms. 1609 (Mondseer Koch- und Haushaltsbuch), mit `@lemmaRef` an 22 528 von 24 300 `<w>` | `--buch gr1`, dann `10-lemma.py` |
 | `COR_M11.tei.xml` | München, Universitätsbibl., Cim. 4 (Hausbuch Michaels de Leone), mit `@lemmaRef` an 7 282 von 8 048 `<w>` | `--buch m11`, dann `10-lemma.py` |
 | `COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 18 500 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py` |
