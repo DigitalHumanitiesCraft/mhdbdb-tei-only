@@ -113,7 +113,7 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 |---|---:|---:|---:|---:|
 | W1, höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 115 | 281 |
 | W1, mehr als 20, als Liste durchgesehen | 556 | 9 001 | 48 | 158 |
-| BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 112 | 271 |
+| BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 111 | 269 |
 | BS1, mehr als 20, als Liste durchgesehen | 681 | 13 073 | 44 | 276 |
 
 ### W1
@@ -150,9 +150,9 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `hoenig samen`, `hausen plater`, `wein per`) tragen an beiden Teilen das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`zer czaiss`). `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
 
-**Abgleich mit der Quelle.** CoReMA zeichnet Zutaten, Geräte und Speisen mit einer Q-ID aus. 3 332 dieser Auszeichnungen mit `commodity` umfassen genau ein Wort, 2 778 davon haben ein Lemma. Für jede Q-ID sind die Lemmata verglichen und die Minderheiten am Text gelesen. 19 Wörter wurden daraufhin korrigiert, etwa `magen` (Mohn, nicht Magen), `hoener` (*huon*, nicht *hœner*) und `schlechten kumpost` (aus Schlehen). Wo die Auszeichnung dem Text widerspricht, entscheidet der Text: `hirss` (043v_55) heißt im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse (unsicher, im Prüfpaket).
+**Abgleich mit der Quelle.** CoReMA zeichnet Zutaten, Geräte und Speisen mit einer Q-ID aus. 3 332 dieser Auszeichnungen mit `commodity` umfassen genau ein Wort, 2 778 davon haben ein Lemma. Für jede Q-ID sind die Lemmata verglichen und die Minderheiten am Text gelesen, dazu die 350 Auszeichnungen aus zwei bis vier Wörtern nach Lemma durchgesehen. 17 Wörter wurden daraufhin korrigiert, 9 aus Ein-Wort- und 8 aus Zwei-Wort-Auszeichnungen, etwa `magen` (Mohn, nicht Magen), `hoener` (*huon*, nicht *hœner*) und `hausen platter` (Hausenblase). Die Auszeichnung ist ein Hinweis, keine Vorgabe (`aller` in „aller gestalt“ ist dort ein Aal). Wo der Text es nicht klärt, steht die Stelle als unsicher im Prüfpaket: `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` (043v_55) heißt im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse.
 
-**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 78 Zeilen: 34 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Bertram, Äsche, Galläpfel) und 44 unsichere Entscheidungen. Die 96 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 79 Zeilen: 34 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Bertram, Äsche, Galläpfel) und 45 unsichere Entscheidungen. Die 96 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
 
 ### GR1
 
