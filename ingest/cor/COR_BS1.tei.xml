@@ -66,7 +66,7 @@
                   <name>CoReMA-Projekt, Graz (Hg. Helmut W. Klug)</name>
                 </respStmt>
                 <ref target="https://gams.uni-graz.at/o:corema.bs1.recipes"/>
-                <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei data/published/annotated/bs1.recipes.xml, sha256 0aea91fd07de65e4f432820999e4f5af6083e5b305aa1fec61e75bc55e9d405c. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, 2026-12-13).</note>
+                <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei data/published/annotated/bs1.recipes.xml, sha256 0aea91fd07de65e4f432820999e4f5af6083e5b305aa1fec61e75bc55e9d405c. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, 2026-12-16).</note>
                 <note type="fidelity">Mechanische Konversion ohne Eingriff in Wortgrenzen. Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/COR_BS1.annotationen.tsv, verankert an den xml:id der Wörter.</note>
               </bibl>
             </listBibl>
@@ -86,15 +86,24 @@
         <taxonomy xml:id="genres">
           <bibl>Genreklassifikation gemäß der Textreihentypologie <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/>
           </bibl>
-          <category xml:id="genre_TBD" corresp="genres.xml#genre_TBD">
-            <gloss xml:lang="de">Kochbuch (TBD: konkrete Genre-ID)</gloss>
+          <category xml:id="genre_1d40ec18" ana="parent" corresp="genres.xml#genre_1d40ec18">
+            <gloss xml:lang="de">Kochkunst</gloss>
+            <gloss xml:lang="de">Esskultur</gloss>
+            <gloss xml:lang="en">Cookery</gloss>
+            <gloss xml:lang="en">Food Culture</gloss>
+            <gloss xml:lang="la">Coquinaria</gloss>
+          </category>
+          <category xml:id="genre_dd3d7dd7" corresp="genres.xml#genre_dd3d7dd7">
+            <gloss xml:lang="de">Kochbuch</gloss>
+            <gloss xml:lang="en">Cookbook</gloss>
+            <gloss xml:lang="en">Cookery Book</gloss>
           </category>
         </taxonomy>
       </classDecl>
     </encodingDesc>
     <profileDesc>
       <langUsage>
-        <language ident="TBD">TBD (Sprachstufe offen; Quelle: Bavarian-Alemannic)</language>
+        <language ident="gmh">Mittelhochdeutsch</language>
       </langUsage>
       <particDesc>
         <listPerson>
@@ -105,7 +114,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-12-13" who="#mhdbdb-team">Initiale Konversion aus dem CoReMA-Datenrepository (Rezeptebene o:corema.bs1.recipes) via scripts/ingest/cor/01-convert-corema-to-mhdbdb.py.</change>
+      <change when="2026-12-16" who="#mhdbdb-team">Initiale Konversion aus dem CoReMA-Datenrepository (Rezeptebene o:corema.bs1.recipes) via scripts/ingest/cor/01-convert-corema-to-mhdbdb.py.</change>
     </revisionDesc>
   </teiHeader>
   <text>

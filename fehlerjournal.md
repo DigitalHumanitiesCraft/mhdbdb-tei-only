@@ -1467,3 +1467,17 @@ Auto-Mode-Classifier abgelehnt, und die Blockade ging an Christian.
 **Was es getragen hat:** eine falsche Aussage über die Header von PUC, TKA und TKR in einem Issue-Kommentar, etwa eine Minute lang sichtbar und in der Benachrichtigung dauerhaft. Abgewendet hat es kein Mechanismus, deshalb gezählt.
 
 **Kein neuer Mechanismus von mir:** Die begründete Aussetzung für diese Gruppe (#64) gilt. Für mich folgt daraus: Ein Entwurf, der vor einem Gate entstanden ist, wird nach dem Gate neu gelesen, bevor er hinausgeht.
+
+### Fehler 168 (rot), 16.12.2026: vier Aussagen im Entscheidungskommentar zu #139 ohne geöffnete Quelle (16.12.2026, #139).
+
+**Rot.** Im Kommentar mit den Entscheidungen der Sitzung standen als Befund: DES2 sei „ein anderer Text“ als M11 (geschlossen aus dem Textanfang, es ist eine verwandte Überlieferung desselben Werks), eine „Signatursuche vom Juli“ (es gab sie nicht, die Suche war von derselben Session am selben Tag), und als Gattung „wie alle 19 Kochbücher“ `genre_1d40ec18` Kochkunst (gezählt waren Vorkommen der ID, sie ist dort die Oberkategorie, die Hauptkategorie ist `genre_dd3d7dd7` Kochbuch). „Nach Hajek“ stimmte, war aber auch nicht nachgesehen.
+
+**Welche Lehre nicht gegriffen hat:** `quellen-und-zahlen.md`: Wer ein Feld ausliest und daraus schließt, hat nur das Feld gemessen, und die Quelle muss genau die Aussage hergeben. Gruppe L1a.
+
+**Letzte Zeile zu derselben Lehre:** Fehler 167, Gruppe L1a.
+
+**Was es getragen hat:** Christian bekam die Gattung als „aus dem Bestand entschieden“ vorgelegt und deshalb nicht als Frage, und der Kommentar stand damit in #139. Gefunden hat es die Session selbst beim Lesen des Konverters vor dem Bau, der Kommentar ist berichtigt, in den Daten kam nichts an.
+
+**Kein neuer Mechanismus:** Die begründete Aussetzung für diese Gruppe (#64) gilt.
+
+**Modell:** Claude Opus 5.5 (Aussagen), gefunden und berichtigt von Claude Fable 5.2 nach einem Modellwechsel in derselben Session.

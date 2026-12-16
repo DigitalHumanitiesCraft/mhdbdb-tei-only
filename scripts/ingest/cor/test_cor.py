@@ -86,6 +86,20 @@ def test_verschachtelte_ab():
     assert [w.text for w in div.iter("{http://www.tei-c.org/ns/1.0}w")] == ["a", "b", "c"]
 
 
+def test_worttrennung():
+    b, z = lauf('<ab xml:id="m11.25" n="25" type="recipe">heizzet <dish>caleus</dish>vnd gibz. '
+                '<tool>ab</tool>cd</ab>')
+    W = "{http://www.tei-c.org/ns/1.0}w"
+    assert [w.text for w in b.iter(W)] == ["heizzet", "caleus", "vnd", "gibz", "abcd"]
+    assert z.getrennt == [("m11.25", "caleus", "vnd")] and len(z.verklebt) == 1
+    dish = next(r for r in z.zeilen if r["art"] == "dish")
+    assert dish["von"] == dish["bis"] == "COR_T_0_2" and dish["n_w"] == 1
+    # dieselbe Zeichenfolge ohne Elementgrenze oder gar nicht: die Quelle hat sich geaendert
+    assert "0 Treffer statt 1" in fehler('<ab xml:id="m11.25" n="25" type="recipe">caleusvnd</ab>')
+    assert "0 Treffer statt 1" in fehler(
+        '<ab xml:id="m11.25" n="25" type="recipe"><dish>caleus</dish> vnd</ab>')
+
+
 def test_harte_fehler():
     assert "unbekanntes Element <hi>" in fehler('<ab xml:id="t.1" n="1" type="recipe"><hi>x</hi></ab>')
     assert "unbekanntes Attribut 'foo'" in fehler(

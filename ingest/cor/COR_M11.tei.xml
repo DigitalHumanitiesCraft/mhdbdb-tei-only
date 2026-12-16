@@ -66,8 +66,8 @@
                   <name>CoReMA-Projekt, Graz (Hg. Helmut W. Klug)</name>
                 </respStmt>
                 <ref target="https://gams.uni-graz.at/o:corema.m11.recipes"/>
-                <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei data/published/annotated/m11.recipes.xml, sha256 066debbb68a99e0357e39c74b4902ffc5f4829121e8d1d5d9d603b761eda32f8. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, 2026-12-13).</note>
-                <note type="fidelity">Mechanische Konversion ohne Eingriff in Wortgrenzen. Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/COR_M11.annotationen.tsv, verankert an den xml:id der Wörter.</note>
+                <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei data/published/annotated/m11.recipes.xml, sha256 066debbb68a99e0357e39c74b4902ffc5f4829121e8d1d5d9d603b761eda32f8. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, 2026-12-16).</note>
+                <note type="fidelity">Mechanische Konversion, in Wortgrenzen eingegriffen nur an 2 Stellen: konkaveliteZvo als konkavelite Zvo (m11.1), caleusvnd als caleus vnd (m11.25). Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/COR_M11.annotationen.tsv, verankert an den xml:id der Wörter.</note>
               </bibl>
             </listBibl>
           </additional>
@@ -86,15 +86,24 @@
         <taxonomy xml:id="genres">
           <bibl>Genreklassifikation gemäß der Textreihentypologie <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/>
           </bibl>
-          <category xml:id="genre_TBD" corresp="genres.xml#genre_TBD">
-            <gloss xml:lang="de">Kochbuch (TBD: konkrete Genre-ID)</gloss>
+          <category xml:id="genre_1d40ec18" ana="parent" corresp="genres.xml#genre_1d40ec18">
+            <gloss xml:lang="de">Kochkunst</gloss>
+            <gloss xml:lang="de">Esskultur</gloss>
+            <gloss xml:lang="en">Cookery</gloss>
+            <gloss xml:lang="en">Food Culture</gloss>
+            <gloss xml:lang="la">Coquinaria</gloss>
+          </category>
+          <category xml:id="genre_dd3d7dd7" corresp="genres.xml#genre_dd3d7dd7">
+            <gloss xml:lang="de">Kochbuch</gloss>
+            <gloss xml:lang="en">Cookbook</gloss>
+            <gloss xml:lang="en">Cookery Book</gloss>
           </category>
         </taxonomy>
       </classDecl>
     </encodingDesc>
     <profileDesc>
       <langUsage>
-        <language ident="TBD">TBD (Sprachstufe offen; Quelle: East Franconian)</language>
+        <language ident="gmh">Mittelhochdeutsch</language>
       </langUsage>
       <particDesc>
         <listPerson>
@@ -105,7 +114,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-12-13" who="#mhdbdb-team">Initiale Konversion aus dem CoReMA-Datenrepository (Rezeptebene o:corema.m11.recipes) via scripts/ingest/cor/01-convert-corema-to-mhdbdb.py.</change>
+      <change when="2026-12-16" who="#mhdbdb-team">Initiale Konversion aus dem CoReMA-Datenrepository (Rezeptebene o:corema.m11.recipes) via scripts/ingest/cor/01-convert-corema-to-mhdbdb.py.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -257,326 +266,327 @@
         <div type="recipe" n="1">
           <head>
             <w xml:id="COR_M11_156r_139">Ein</w>
-            <w xml:id="COR_M11_156r_140">konkaveliteZvo</w>
+            <w xml:id="COR_M11_156r_140">konkavelite</w>
           </head>
           <p>
-            <w xml:id="COR_M11_156r_141">einer</w>
-            <w xml:id="COR_M11_156r_142">schuezzeln</w>
-            <w xml:id="COR_M11_156r_143">ze</w>
-            <w xml:id="COR_M11_156r_144">machen</w>
-            <pc xml:id="COR_M11_156r_145" join="left">.</pc>
-            <w xml:id="COR_M11_156r_146">man</w>
-            <w xml:id="COR_M11_156r_147">sol</w>
-            <w xml:id="COR_M11_156r_148">nemen</w>
-            <w xml:id="COR_M11_156r_149">ein</w>
-            <w xml:id="COR_M11_156r_150">phunt</w>
-            <w xml:id="COR_M11_156r_151">mandels</w>
-            <pc xml:id="COR_M11_156r_152" join="left">.</pc>
-            <w xml:id="COR_M11_156r_153">vnd</w>
-            <w xml:id="COR_M11_156r_154">sol</w>
-            <w xml:id="COR_M11_156r_155">mit</w>
-            <w xml:id="COR_M11_156r_156">wine</w>
-            <w xml:id="COR_M11_156r_157">die</w>
-            <w xml:id="COR_M11_156r_158">milich</w>
-            <w xml:id="COR_M11_156r_159">vz</w>
-            <w xml:id="COR_M11_156r_160">stoezzen</w>
-            <pc xml:id="COR_M11_156r_161" join="left">.</pc>
-            <w xml:id="COR_M11_156r_162">vnd</w>
-            <w xml:id="COR_M11_156r_163">kirsen</w>
-            <w xml:id="COR_M11_156r_164">ein</w>
-            <w xml:id="COR_M11_156r_165">phunt</w>
-            <pc xml:id="COR_M11_156r_166" join="left">.</pc>
-            <w xml:id="COR_M11_156r_167">vnd</w>
-            <w xml:id="COR_M11_156r_168">slahe</w>
-            <w xml:id="COR_M11_156r_169">die</w>
-            <w xml:id="COR_M11_156r_170">durch</w>
-            <w xml:id="COR_M11_156r_171">ein</w>
-            <w xml:id="COR_M11_156r_172">sip</w>
-            <pc xml:id="COR_M11_156r_173" join="left">.</pc>
-            <w xml:id="COR_M11_156r_174">vnd</w>
-            <w xml:id="COR_M11_156r_175">tuo</w>
-            <w xml:id="COR_M11_156r_176">die</w>
-            <w xml:id="COR_M11_156r_177">kirsen</w>
-            <w xml:id="COR_M11_156r_178">in</w>
-            <w xml:id="COR_M11_156r_179">die</w>
-            <w xml:id="COR_M11_156r_180">milich</w>
-            <pc xml:id="COR_M11_156r_181" join="left">.</pc>
-            <w xml:id="COR_M11_156r_182">vnd</w>
-            <w xml:id="COR_M11_156r_183">nim</w>
-            <w xml:id="COR_M11_156r_184">einen</w>
-            <w xml:id="COR_M11_156r_185">vierdung</w>
-            <w xml:id="COR_M11_156r_186">rises</w>
-            <w xml:id="COR_M11_156r_187">den</w>
-            <w xml:id="COR_M11_156r_188">sol</w>
-            <w xml:id="COR_M11_156r_189">man</w>
-            <w xml:id="COR_M11_156r_190">stoezzen</w>
-            <w xml:id="COR_M11_156r_191">zvo</w>
-            <w xml:id="COR_M11_156r_192">mele</w>
-            <pc xml:id="COR_M11_156r_193" join="left">.</pc>
-            <w xml:id="COR_M11_156r_194">vnd</w>
-            <w xml:id="COR_M11_156r_195">tuo</w>
-            <w xml:id="COR_M11_156r_196">daz</w>
-            <w xml:id="COR_M11_156r_197">in</w>
-            <w xml:id="COR_M11_156r_198">die</w>
-            <w xml:id="COR_M11_156r_199">milich</w>
-            <pc xml:id="COR_M11_156r_200" join="left">.</pc>
-            <w xml:id="COR_M11_156r_201">vnd</w>
-            <w xml:id="COR_M11_156r_202">nim</w>
-            <w xml:id="COR_M11_156r_203">denne</w>
-            <w xml:id="COR_M11_156r_204">ein</w>
-            <w xml:id="COR_M11_156r_205">rein</w>
-            <w xml:id="COR_M11_156r_206">smaltz</w>
-            <pc xml:id="COR_M11_156r_207" join="left">.</pc>
-            <w xml:id="COR_M11_156r_208">oder</w>
-            <w xml:id="COR_M11_156r_209">spec</w>
-            <pc xml:id="COR_M11_156r_210" join="left">.</pc>
-            <w xml:id="COR_M11_156r_211">vnde</w>
-            <w xml:id="COR_M11_156r_212">smeltze</w>
-            <w xml:id="COR_M11_156r_213">daz</w>
-            <w xml:id="COR_M11_156r_214">in</w>
-            <w xml:id="COR_M11_156r_215">einer</w>
-            <w xml:id="COR_M11_156r_216">phannen</w>
-            <pc xml:id="COR_M11_156r_217" join="left">.</pc>
-            <w xml:id="COR_M11_156r_218">vnd</w>
-            <w xml:id="COR_M11_156r_219">tuo</w>
-            <w xml:id="COR_M11_156r_220">dar</w>
-            <w xml:id="COR_M11_156r_221">zvo</w>
-            <w xml:id="COR_M11_156r_222">ein</w>
-            <w xml:id="COR_M11_156r_223">halbe</w>
-            <w xml:id="COR_M11_156r_224">mark</w>
-            <w xml:id="COR_M11_156r_225">wizzes</w>
-            <w xml:id="COR_M11_156r_226">zuckers</w>
-            <pc xml:id="COR_M11_156r_227" join="left">.</pc>
-            <w xml:id="COR_M11_156r_228">vnd</w>
-            <w xml:id="COR_M11_156r_229">versaltz</w>
-            <w xml:id="COR_M11_156r_230">niht</w>
-            <w xml:id="COR_M11_156r_231">vnd</w>
-            <w xml:id="COR_M11_156r_232">gibz</w>
-            <w xml:id="COR_M11_156r_233">hin</w>
+            <w xml:id="COR_M11_156r_141">Zvo</w>
+            <w xml:id="COR_M11_156r_142">einer</w>
+            <w xml:id="COR_M11_156r_143">schuezzeln</w>
+            <w xml:id="COR_M11_156r_144">ze</w>
+            <w xml:id="COR_M11_156r_145">machen</w>
+            <pc xml:id="COR_M11_156r_146" join="left">.</pc>
+            <w xml:id="COR_M11_156r_147">man</w>
+            <w xml:id="COR_M11_156r_148">sol</w>
+            <w xml:id="COR_M11_156r_149">nemen</w>
+            <w xml:id="COR_M11_156r_150">ein</w>
+            <w xml:id="COR_M11_156r_151">phunt</w>
+            <w xml:id="COR_M11_156r_152">mandels</w>
+            <pc xml:id="COR_M11_156r_153" join="left">.</pc>
+            <w xml:id="COR_M11_156r_154">vnd</w>
+            <w xml:id="COR_M11_156r_155">sol</w>
+            <w xml:id="COR_M11_156r_156">mit</w>
+            <w xml:id="COR_M11_156r_157">wine</w>
+            <w xml:id="COR_M11_156r_158">die</w>
+            <w xml:id="COR_M11_156r_159">milich</w>
+            <w xml:id="COR_M11_156r_160">vz</w>
+            <w xml:id="COR_M11_156r_161">stoezzen</w>
+            <pc xml:id="COR_M11_156r_162" join="left">.</pc>
+            <w xml:id="COR_M11_156r_163">vnd</w>
+            <w xml:id="COR_M11_156r_164">kirsen</w>
+            <w xml:id="COR_M11_156r_165">ein</w>
+            <w xml:id="COR_M11_156r_166">phunt</w>
+            <pc xml:id="COR_M11_156r_167" join="left">.</pc>
+            <w xml:id="COR_M11_156r_168">vnd</w>
+            <w xml:id="COR_M11_156r_169">slahe</w>
+            <w xml:id="COR_M11_156r_170">die</w>
+            <w xml:id="COR_M11_156r_171">durch</w>
+            <w xml:id="COR_M11_156r_172">ein</w>
+            <w xml:id="COR_M11_156r_173">sip</w>
+            <pc xml:id="COR_M11_156r_174" join="left">.</pc>
+            <w xml:id="COR_M11_156r_175">vnd</w>
+            <w xml:id="COR_M11_156r_176">tuo</w>
+            <w xml:id="COR_M11_156r_177">die</w>
+            <w xml:id="COR_M11_156r_178">kirsen</w>
+            <w xml:id="COR_M11_156r_179">in</w>
+            <w xml:id="COR_M11_156r_180">die</w>
+            <w xml:id="COR_M11_156r_181">milich</w>
+            <pc xml:id="COR_M11_156r_182" join="left">.</pc>
+            <w xml:id="COR_M11_156r_183">vnd</w>
+            <w xml:id="COR_M11_156r_184">nim</w>
+            <w xml:id="COR_M11_156r_185">einen</w>
+            <w xml:id="COR_M11_156r_186">vierdung</w>
+            <w xml:id="COR_M11_156r_187">rises</w>
+            <w xml:id="COR_M11_156r_188">den</w>
+            <w xml:id="COR_M11_156r_189">sol</w>
+            <w xml:id="COR_M11_156r_190">man</w>
+            <w xml:id="COR_M11_156r_191">stoezzen</w>
+            <w xml:id="COR_M11_156r_192">zvo</w>
+            <w xml:id="COR_M11_156r_193">mele</w>
+            <pc xml:id="COR_M11_156r_194" join="left">.</pc>
+            <w xml:id="COR_M11_156r_195">vnd</w>
+            <w xml:id="COR_M11_156r_196">tuo</w>
+            <w xml:id="COR_M11_156r_197">daz</w>
+            <w xml:id="COR_M11_156r_198">in</w>
+            <w xml:id="COR_M11_156r_199">die</w>
+            <w xml:id="COR_M11_156r_200">milich</w>
+            <pc xml:id="COR_M11_156r_201" join="left">.</pc>
+            <w xml:id="COR_M11_156r_202">vnd</w>
+            <w xml:id="COR_M11_156r_203">nim</w>
+            <w xml:id="COR_M11_156r_204">denne</w>
+            <w xml:id="COR_M11_156r_205">ein</w>
+            <w xml:id="COR_M11_156r_206">rein</w>
+            <w xml:id="COR_M11_156r_207">smaltz</w>
+            <pc xml:id="COR_M11_156r_208" join="left">.</pc>
+            <w xml:id="COR_M11_156r_209">oder</w>
+            <w xml:id="COR_M11_156r_210">spec</w>
+            <pc xml:id="COR_M11_156r_211" join="left">.</pc>
+            <w xml:id="COR_M11_156r_212">vnde</w>
+            <w xml:id="COR_M11_156r_213">smeltze</w>
+            <w xml:id="COR_M11_156r_214">daz</w>
+            <w xml:id="COR_M11_156r_215">in</w>
+            <w xml:id="COR_M11_156r_216">einer</w>
+            <w xml:id="COR_M11_156r_217">phannen</w>
+            <pc xml:id="COR_M11_156r_218" join="left">.</pc>
+            <w xml:id="COR_M11_156r_219">vnd</w>
+            <w xml:id="COR_M11_156r_220">tuo</w>
+            <w xml:id="COR_M11_156r_221">dar</w>
+            <w xml:id="COR_M11_156r_222">zvo</w>
+            <w xml:id="COR_M11_156r_223">ein</w>
+            <w xml:id="COR_M11_156r_224">halbe</w>
+            <w xml:id="COR_M11_156r_225">mark</w>
+            <w xml:id="COR_M11_156r_226">wizzes</w>
+            <w xml:id="COR_M11_156r_227">zuckers</w>
+            <pc xml:id="COR_M11_156r_228" join="left">.</pc>
+            <w xml:id="COR_M11_156r_229">vnd</w>
+            <w xml:id="COR_M11_156r_230">versaltz</w>
+            <w xml:id="COR_M11_156r_231">niht</w>
+            <w xml:id="COR_M11_156r_232">vnd</w>
+            <w xml:id="COR_M11_156r_233">gibz</w>
+            <w xml:id="COR_M11_156r_234">hin</w>
           </p>
         </div>
         <div type="section" n="2">
           <head>
-            <w xml:id="COR_M11_156r_234">von</w>
-            <w xml:id="COR_M11_156r_235">einer</w>
-            <w xml:id="COR_M11_156r_236">hirz</w>
-            <w xml:id="COR_M11_156r_237">lebern</w>
-            <pc xml:id="COR_M11_156r_238" join="left">.</pc>
+            <w xml:id="COR_M11_156r_235">von</w>
+            <w xml:id="COR_M11_156r_236">einer</w>
+            <w xml:id="COR_M11_156r_237">hirz</w>
+            <w xml:id="COR_M11_156r_238">lebern</w>
+            <pc xml:id="COR_M11_156r_239" join="left">.</pc>
           </head>
           <p>
-            <w xml:id="COR_M11_156r_239">Ein</w>
-            <w xml:id="COR_M11_156r_240">hirzes</w>
-            <w xml:id="COR_M11_156r_241">lebern</w>
-            <w xml:id="COR_M11_156r_242">sol</w>
-            <w xml:id="COR_M11_156r_243">man</w>
-            <w xml:id="COR_M11_156r_244">braten</w>
-            <w xml:id="COR_M11_156r_245">vf</w>
-            <w xml:id="COR_M11_156r_246">eime</w>
-            <w xml:id="COR_M11_156r_247">roeste</w>
-            <w xml:id="COR_M11_156r_248">die</w>
-            <w xml:id="COR_M11_156r_249">man</w>
-            <w xml:id="COR_M11_156r_250">lange</w>
-            <w xml:id="COR_M11_156r_251">behalten</w>
-            <w xml:id="COR_M11_156r_252">wil</w>
-            <pc xml:id="COR_M11_156r_253" join="left">.</pc>
-            <w xml:id="COR_M11_156r_254">vnd</w>
-            <w xml:id="COR_M11_156r_255">sol</w>
-            <w xml:id="COR_M11_156r_256">die</w>
-            <w xml:id="COR_M11_156r_257">duenne</w>
-            <w xml:id="COR_M11_156r_258">sniden</w>
-            <w xml:id="COR_M11_156r_259">zvo</w>
-            <w xml:id="COR_M11_156r_260">schiben</w>
-            <pc xml:id="COR_M11_156r_261" join="left">.</pc>
-            <w xml:id="COR_M11_156r_262">vnd</w>
-            <w xml:id="COR_M11_156r_263">nim</w>
-            <w xml:id="COR_M11_156r_264">einen</w>
-            <w xml:id="COR_M11_156r_265">reinen</w>
-            <w xml:id="COR_M11_156r_266">honicsaum</w>
-            <w xml:id="COR_M11_156r_267">den</w>
-            <w xml:id="COR_M11_156r_268">suede</w>
-            <pc xml:id="COR_M11_156r_269" join="left">.</pc>
-            <w xml:id="COR_M11_156r_270">vnd</w>
-            <w xml:id="COR_M11_156r_271">nim</w>
-            <w xml:id="COR_M11_156r_272">denne</w>
-            <w xml:id="COR_M11_156r_273">yngeber</w>
-            <pc xml:id="COR_M11_156r_274" join="left">.</pc>
-            <w xml:id="COR_M11_156r_275">vnd</w>
-            <w xml:id="COR_M11_156r_276">galgan</w>
-            <w xml:id="COR_M11_156r_277">vnd</w>
-            <w xml:id="COR_M11_156r_278">negelin</w>
-            <pc xml:id="COR_M11_156r_279" join="left">.</pc>
-            <w xml:id="COR_M11_156r_280">die</w>
-            <w xml:id="COR_M11_156r_281">stoezze</w>
-            <w xml:id="COR_M11_156r_282">vnder</w>
-            <w xml:id="COR_M11_156r_283">ein</w>
-            <w xml:id="COR_M11_156r_284">ander</w>
-            <pc xml:id="COR_M11_156r_285" join="left">.</pc>
-            <w xml:id="COR_M11_156r_286">vnd</w>
-            <w xml:id="COR_M11_156r_287">wirfe</w>
-            <w xml:id="COR_M11_156r_288">sie</w>
-            <w xml:id="COR_M11_156r_289">dar</w>
-            <w xml:id="COR_M11_156r_290">in</w>
-            <pc xml:id="COR_M11_156r_291" join="left">.</pc>
-            <w xml:id="COR_M11_156r_292">vnd</w>
-            <w xml:id="COR_M11_156r_293">nim</w>
-            <w xml:id="COR_M11_156r_294">denne</w>
-            <w xml:id="COR_M11_156r_295">ein</w>
-            <w xml:id="COR_M11_156r_296">faz</w>
-            <pc xml:id="COR_M11_156r_297" join="left">.</pc>
-            <w xml:id="COR_M11_156r_298">oder</w>
-            <w xml:id="COR_M11_156r_299">ein</w>
-            <w xml:id="COR_M11_156r_300">schaf</w>
-            <w xml:id="COR_M11_156r_301">dor</w>
-            <w xml:id="COR_M11_156r_302">in</w>
-            <w xml:id="COR_M11_156r_303">du</w>
-            <w xml:id="COR_M11_156r_304">ez</w>
-            <w xml:id="COR_M11_156r_305">wilt</w>
-            <w xml:id="COR_M11_156r_306">tuon</w>
-            <pc xml:id="COR_M11_156r_307" join="left">.</pc>
-            <w xml:id="COR_M11_156r_308">vnd</w>
-            <w xml:id="COR_M11_156r_309">waschez</w>
-            <w xml:id="COR_M11_156r_310">gar</w>
-            <w xml:id="COR_M11_156r_311">rein</w>
-            <pc xml:id="COR_M11_156r_312" join="left">.</pc>
-            <w xml:id="COR_M11_156r_313">vnd</w>
-            <w xml:id="COR_M11_156r_314">guez</w>
-            <w xml:id="COR_M11_156r_315">ez</w>
-            <w xml:id="COR_M11_156r_316">dor</w>
-            <w xml:id="COR_M11_156r_317">in</w>
-            <w xml:id="COR_M11_156r_318">ein</w>
-            <w xml:id="COR_M11_156r_319">schiht</w>
-            <w xml:id="COR_M11_156r_320">honiges</w>
-            <pc xml:id="COR_M11_156r_321" join="left">.</pc>
-            <w xml:id="COR_M11_156r_322">vnd</w>
-            <w xml:id="COR_M11_156r_323">lege</w>
-            <w xml:id="COR_M11_156r_324">denne</w>
-            <w xml:id="COR_M11_156r_325">ein</w>
-            <w xml:id="COR_M11_156r_326">schiht</w>
-            <w xml:id="COR_M11_156r_327">lebern</w>
-            <pc xml:id="COR_M11_156r_328" join="left">.</pc>
-            <w xml:id="COR_M11_156r_329">vnd</w>
-            <w xml:id="COR_M11_156r_330">also</w>
-            <w xml:id="COR_M11_156r_331">fuerbaz</w>
-            <pc xml:id="COR_M11_156r_332" join="left">.</pc>
-            <w xml:id="COR_M11_156r_333">vnd</w>
-            <w xml:id="COR_M11_156r_334">legez</w>
-            <w xml:id="COR_M11_156r_335">vaste</w>
-            <w xml:id="COR_M11_156r_336">vf</w>
-            <w xml:id="COR_M11_156r_337">ein</w>
-            <w xml:id="COR_M11_156r_338">ander</w>
-            <w xml:id="COR_M11_156r_339">vnd</w>
-            <w xml:id="COR_M11_156r_340">setzze</w>
-            <w xml:id="COR_M11_156r_341">daz</w>
-            <w xml:id="COR_M11_156r_342">hin</w>
-            <pc xml:id="COR_M11_156r_343" join="left">.</pc>
+            <w xml:id="COR_M11_156r_240">Ein</w>
+            <w xml:id="COR_M11_156r_241">hirzes</w>
+            <w xml:id="COR_M11_156r_242">lebern</w>
+            <w xml:id="COR_M11_156r_243">sol</w>
+            <w xml:id="COR_M11_156r_244">man</w>
+            <w xml:id="COR_M11_156r_245">braten</w>
+            <w xml:id="COR_M11_156r_246">vf</w>
+            <w xml:id="COR_M11_156r_247">eime</w>
+            <w xml:id="COR_M11_156r_248">roeste</w>
+            <w xml:id="COR_M11_156r_249">die</w>
+            <w xml:id="COR_M11_156r_250">man</w>
+            <w xml:id="COR_M11_156r_251">lange</w>
+            <w xml:id="COR_M11_156r_252">behalten</w>
+            <w xml:id="COR_M11_156r_253">wil</w>
+            <pc xml:id="COR_M11_156r_254" join="left">.</pc>
+            <w xml:id="COR_M11_156r_255">vnd</w>
+            <w xml:id="COR_M11_156r_256">sol</w>
+            <w xml:id="COR_M11_156r_257">die</w>
+            <w xml:id="COR_M11_156r_258">duenne</w>
+            <w xml:id="COR_M11_156r_259">sniden</w>
+            <w xml:id="COR_M11_156r_260">zvo</w>
+            <w xml:id="COR_M11_156r_261">schiben</w>
+            <pc xml:id="COR_M11_156r_262" join="left">.</pc>
+            <w xml:id="COR_M11_156r_263">vnd</w>
+            <w xml:id="COR_M11_156r_264">nim</w>
+            <w xml:id="COR_M11_156r_265">einen</w>
+            <w xml:id="COR_M11_156r_266">reinen</w>
+            <w xml:id="COR_M11_156r_267">honicsaum</w>
+            <w xml:id="COR_M11_156r_268">den</w>
+            <w xml:id="COR_M11_156r_269">suede</w>
+            <pc xml:id="COR_M11_156r_270" join="left">.</pc>
+            <w xml:id="COR_M11_156r_271">vnd</w>
+            <w xml:id="COR_M11_156r_272">nim</w>
+            <w xml:id="COR_M11_156r_273">denne</w>
+            <w xml:id="COR_M11_156r_274">yngeber</w>
+            <pc xml:id="COR_M11_156r_275" join="left">.</pc>
+            <w xml:id="COR_M11_156r_276">vnd</w>
+            <w xml:id="COR_M11_156r_277">galgan</w>
+            <w xml:id="COR_M11_156r_278">vnd</w>
+            <w xml:id="COR_M11_156r_279">negelin</w>
+            <pc xml:id="COR_M11_156r_280" join="left">.</pc>
+            <w xml:id="COR_M11_156r_281">die</w>
+            <w xml:id="COR_M11_156r_282">stoezze</w>
+            <w xml:id="COR_M11_156r_283">vnder</w>
+            <w xml:id="COR_M11_156r_284">ein</w>
+            <w xml:id="COR_M11_156r_285">ander</w>
+            <pc xml:id="COR_M11_156r_286" join="left">.</pc>
+            <w xml:id="COR_M11_156r_287">vnd</w>
+            <w xml:id="COR_M11_156r_288">wirfe</w>
+            <w xml:id="COR_M11_156r_289">sie</w>
+            <w xml:id="COR_M11_156r_290">dar</w>
+            <w xml:id="COR_M11_156r_291">in</w>
+            <pc xml:id="COR_M11_156r_292" join="left">.</pc>
+            <w xml:id="COR_M11_156r_293">vnd</w>
+            <w xml:id="COR_M11_156r_294">nim</w>
+            <w xml:id="COR_M11_156r_295">denne</w>
+            <w xml:id="COR_M11_156r_296">ein</w>
+            <w xml:id="COR_M11_156r_297">faz</w>
+            <pc xml:id="COR_M11_156r_298" join="left">.</pc>
+            <w xml:id="COR_M11_156r_299">oder</w>
+            <w xml:id="COR_M11_156r_300">ein</w>
+            <w xml:id="COR_M11_156r_301">schaf</w>
+            <w xml:id="COR_M11_156r_302">dor</w>
+            <w xml:id="COR_M11_156r_303">in</w>
+            <w xml:id="COR_M11_156r_304">du</w>
+            <w xml:id="COR_M11_156r_305">ez</w>
+            <w xml:id="COR_M11_156r_306">wilt</w>
+            <w xml:id="COR_M11_156r_307">tuon</w>
+            <pc xml:id="COR_M11_156r_308" join="left">.</pc>
+            <w xml:id="COR_M11_156r_309">vnd</w>
+            <w xml:id="COR_M11_156r_310">waschez</w>
+            <w xml:id="COR_M11_156r_311">gar</w>
+            <w xml:id="COR_M11_156r_312">rein</w>
+            <pc xml:id="COR_M11_156r_313" join="left">.</pc>
+            <w xml:id="COR_M11_156r_314">vnd</w>
+            <w xml:id="COR_M11_156r_315">guez</w>
+            <w xml:id="COR_M11_156r_316">ez</w>
+            <w xml:id="COR_M11_156r_317">dor</w>
+            <w xml:id="COR_M11_156r_318">in</w>
+            <w xml:id="COR_M11_156r_319">ein</w>
+            <w xml:id="COR_M11_156r_320">schiht</w>
+            <w xml:id="COR_M11_156r_321">honiges</w>
+            <pc xml:id="COR_M11_156r_322" join="left">.</pc>
+            <w xml:id="COR_M11_156r_323">vnd</w>
+            <w xml:id="COR_M11_156r_324">lege</w>
+            <w xml:id="COR_M11_156r_325">denne</w>
+            <w xml:id="COR_M11_156r_326">ein</w>
+            <w xml:id="COR_M11_156r_327">schiht</w>
+            <w xml:id="COR_M11_156r_328">lebern</w>
+            <pc xml:id="COR_M11_156r_329" join="left">.</pc>
+            <w xml:id="COR_M11_156r_330">vnd</w>
+            <w xml:id="COR_M11_156r_331">also</w>
+            <w xml:id="COR_M11_156r_332">fuerbaz</w>
+            <pc xml:id="COR_M11_156r_333" join="left">.</pc>
+            <w xml:id="COR_M11_156r_334">vnd</w>
+            <w xml:id="COR_M11_156r_335">legez</w>
+            <w xml:id="COR_M11_156r_336">vaste</w>
+            <w xml:id="COR_M11_156r_337">vf</w>
+            <w xml:id="COR_M11_156r_338">ein</w>
+            <w xml:id="COR_M11_156r_339">ander</w>
+            <w xml:id="COR_M11_156r_340">vnd</w>
+            <w xml:id="COR_M11_156r_341">setzze</w>
+            <w xml:id="COR_M11_156r_342">daz</w>
+            <w xml:id="COR_M11_156r_343">hin</w>
+            <pc xml:id="COR_M11_156r_344" join="left">.</pc>
           </p>
         </div>
         <div type="recipe" n="3">
           <head>
-            <w xml:id="COR_M11_156r_344">wilt</w>
-            <w xml:id="COR_M11_156r_345">du</w>
-            <w xml:id="COR_M11_156r_346">machen</w>
-            <w xml:id="COR_M11_156r_347">einen</w>
-            <w xml:id="COR_M11_156r_348">blamensier</w>
+            <w xml:id="COR_M11_156r_345">wilt</w>
+            <w xml:id="COR_M11_156r_346">du</w>
+            <w xml:id="COR_M11_156r_347">machen</w>
+            <w xml:id="COR_M11_156r_348">einen</w>
+            <w xml:id="COR_M11_156r_349">blamensier</w>
           </head>
           <p>
-            <w xml:id="COR_M11_156r_349">Wie</w>
-            <w xml:id="COR_M11_156r_350">man</w>
-            <w xml:id="COR_M11_156r_351">sol</w>
-            <w xml:id="COR_M11_156r_352">machen</w>
-            <w xml:id="COR_M11_156r_353">einen</w>
-            <w xml:id="COR_M11_156r_354">blamenser</w>
-            <pc xml:id="COR_M11_156r_355" join="left">.</pc>
-            <w xml:id="COR_M11_156r_356">Man</w>
-            <w xml:id="COR_M11_156r_357">sol</w>
-            <w xml:id="COR_M11_156r_358">nemen</w>
-            <w xml:id="COR_M11_156r_359">zigenin</w>
-            <w xml:id="COR_M11_156r_360">milich</w>
-            <pc xml:id="COR_M11_156r_361" join="left">.</pc>
-            <w xml:id="COR_M11_156r_362">vnd</w>
-            <w xml:id="COR_M11_156r_363">mache</w>
-            <w xml:id="COR_M11_156r_364">mandels</w>
-            <w xml:id="COR_M11_156r_365">ein</w>
-            <w xml:id="COR_M11_156r_366">halp</w>
-            <w xml:id="COR_M11_156r_367">phunt</w>
-            <pc xml:id="COR_M11_156r_368" join="left">.</pc>
-            <w xml:id="COR_M11_156r_369">einen</w>
-            <w xml:id="COR_M11_156r_370">vierdunc</w>
-            <w xml:id="COR_M11_156r_371">ryses</w>
-            <w xml:id="COR_M11_156r_372">sol</w>
-            <w xml:id="COR_M11_156r_373">man</w>
-            <w xml:id="COR_M11_156r_374">stoezzen</w>
-            <w xml:id="COR_M11_156r_375">zvo</w>
-            <w xml:id="COR_M11_156r_376">mele</w>
-            <pc xml:id="COR_M11_156r_377" join="left">.</pc>
-            <w xml:id="COR_M11_156r_378">vnd</w>
-            <w xml:id="COR_M11_156r_379">tuo</w>
-            <w xml:id="COR_M11_156r_380">daz</w>
-            <w xml:id="COR_M11_156r_381">in</w>
-            <w xml:id="COR_M11_156r_382">die</w>
-            <w xml:id="COR_M11_156r_383">milich</w>
-            <w xml:id="COR_M11_156r_384">kalt</w>
-            <pc xml:id="COR_M11_156r_385" join="left">.</pc>
-            <w xml:id="COR_M11_156r_386">vnd</w>
-            <w xml:id="COR_M11_156r_387">nim</w>
-            <w xml:id="COR_M11_156r_388">eines</w>
-            <w xml:id="COR_M11_156r_389">huones</w>
-            <w xml:id="COR_M11_156r_390">brust</w>
-            <w xml:id="COR_M11_156r_391">die</w>
-            <w xml:id="COR_M11_156r_392">sol</w>
-            <w xml:id="COR_M11_156r_393">man</w>
-            <w xml:id="COR_M11_156r_394">zeisen</w>
-            <pc xml:id="COR_M11_156r_395" join="left">.</pc>
-            <w xml:id="COR_M11_156r_396">vnd</w>
-            <w xml:id="COR_M11_156r_397">sol</w>
-            <w xml:id="COR_M11_156r_398">die</w>
-            <w xml:id="COR_M11_156r_399">hacken</w>
-            <w xml:id="COR_M11_156r_400">dor</w>
-            <w xml:id="COR_M11_156r_401">in</w>
-            <pc xml:id="COR_M11_156r_402" join="left">.</pc>
-            <w xml:id="COR_M11_156r_403">vnd</w>
-            <w xml:id="COR_M11_156r_404">ein</w>
-            <w xml:id="COR_M11_156r_405">rein</w>
-            <w xml:id="COR_M11_156r_406">smaltz</w>
-            <w xml:id="COR_M11_156r_407">sol</w>
-            <w xml:id="COR_M11_156r_408">man</w>
-            <w xml:id="COR_M11_156r_409">dor</w>
-            <w xml:id="COR_M11_156r_410">in</w>
-            <w xml:id="COR_M11_156r_411">tuon</w>
-            <pc xml:id="COR_M11_156r_412" join="left">.</pc>
-            <w xml:id="COR_M11_156r_413">vnd</w>
-            <w xml:id="COR_M11_156r_414">sol</w>
-            <w xml:id="COR_M11_156r_415">ez</w>
-            <w xml:id="COR_M11_156r_416">dor</w>
-            <w xml:id="COR_M11_156r_417">inne</w>
-            <w xml:id="COR_M11_156r_418">sieden</w>
-            <pc xml:id="COR_M11_156r_419" join="left">.</pc>
-            <w xml:id="COR_M11_156r_420">vnd</w>
-            <w xml:id="COR_M11_156r_421">gibs</w>
-            <w xml:id="COR_M11_156r_422">im</w>
-            <w xml:id="COR_M11_156r_423">genuoc</w>
-            <pc xml:id="COR_M11_156r_424" join="left">.</pc>
-            <w xml:id="COR_M11_156r_425">vnd</w>
-            <w xml:id="COR_M11_156r_426">nime</w>
-            <w xml:id="COR_M11_156r_427">ez</w>
-            <w xml:id="COR_M11_156r_428">denne</w>
-            <w xml:id="COR_M11_156r_429">wider</w>
-            <pc xml:id="COR_M11_156r_430" join="left">.</pc>
-            <w xml:id="COR_M11_156r_431">vnd</w>
-            <w xml:id="COR_M11_156r_432">nim</w>
-            <w xml:id="COR_M11_156r_433">gestoezzen</w>
-            <w xml:id="COR_M11_156r_434">violn</w>
-            <w xml:id="COR_M11_156r_435">vnd</w>
-            <w xml:id="COR_M11_156r_436">wirfe</w>
-            <w xml:id="COR_M11_156r_437">den</w>
-            <w xml:id="COR_M11_156r_438">dor</w>
-            <w xml:id="COR_M11_156r_439">in</w>
-            <pc xml:id="COR_M11_156r_440" join="left">.</pc>
-            <w xml:id="COR_M11_156r_441">vnd</w>
-            <w xml:id="COR_M11_156r_442">einen</w>
-            <w xml:id="COR_M11_156r_443">vierdunc</w>
-            <w xml:id="COR_M11_156r_444">zuckers</w>
-            <pc xml:id="COR_M11_156r_445" join="left">.</pc>
+            <w xml:id="COR_M11_156r_350">Wie</w>
+            <w xml:id="COR_M11_156r_351">man</w>
+            <w xml:id="COR_M11_156r_352">sol</w>
+            <w xml:id="COR_M11_156r_353">machen</w>
+            <w xml:id="COR_M11_156r_354">einen</w>
+            <w xml:id="COR_M11_156r_355">blamenser</w>
+            <pc xml:id="COR_M11_156r_356" join="left">.</pc>
+            <w xml:id="COR_M11_156r_357">Man</w>
+            <w xml:id="COR_M11_156r_358">sol</w>
+            <w xml:id="COR_M11_156r_359">nemen</w>
+            <w xml:id="COR_M11_156r_360">zigenin</w>
+            <w xml:id="COR_M11_156r_361">milich</w>
+            <pc xml:id="COR_M11_156r_362" join="left">.</pc>
+            <w xml:id="COR_M11_156r_363">vnd</w>
+            <w xml:id="COR_M11_156r_364">mache</w>
+            <w xml:id="COR_M11_156r_365">mandels</w>
+            <w xml:id="COR_M11_156r_366">ein</w>
+            <w xml:id="COR_M11_156r_367">halp</w>
+            <w xml:id="COR_M11_156r_368">phunt</w>
+            <pc xml:id="COR_M11_156r_369" join="left">.</pc>
+            <w xml:id="COR_M11_156r_370">einen</w>
+            <w xml:id="COR_M11_156r_371">vierdunc</w>
+            <w xml:id="COR_M11_156r_372">ryses</w>
+            <w xml:id="COR_M11_156r_373">sol</w>
+            <w xml:id="COR_M11_156r_374">man</w>
+            <w xml:id="COR_M11_156r_375">stoezzen</w>
+            <w xml:id="COR_M11_156r_376">zvo</w>
+            <w xml:id="COR_M11_156r_377">mele</w>
+            <pc xml:id="COR_M11_156r_378" join="left">.</pc>
+            <w xml:id="COR_M11_156r_379">vnd</w>
+            <w xml:id="COR_M11_156r_380">tuo</w>
+            <w xml:id="COR_M11_156r_381">daz</w>
+            <w xml:id="COR_M11_156r_382">in</w>
+            <w xml:id="COR_M11_156r_383">die</w>
+            <w xml:id="COR_M11_156r_384">milich</w>
+            <w xml:id="COR_M11_156r_385">kalt</w>
+            <pc xml:id="COR_M11_156r_386" join="left">.</pc>
+            <w xml:id="COR_M11_156r_387">vnd</w>
+            <w xml:id="COR_M11_156r_388">nim</w>
+            <w xml:id="COR_M11_156r_389">eines</w>
+            <w xml:id="COR_M11_156r_390">huones</w>
+            <w xml:id="COR_M11_156r_391">brust</w>
+            <w xml:id="COR_M11_156r_392">die</w>
+            <w xml:id="COR_M11_156r_393">sol</w>
+            <w xml:id="COR_M11_156r_394">man</w>
+            <w xml:id="COR_M11_156r_395">zeisen</w>
+            <pc xml:id="COR_M11_156r_396" join="left">.</pc>
+            <w xml:id="COR_M11_156r_397">vnd</w>
+            <w xml:id="COR_M11_156r_398">sol</w>
+            <w xml:id="COR_M11_156r_399">die</w>
+            <w xml:id="COR_M11_156r_400">hacken</w>
+            <w xml:id="COR_M11_156r_401">dor</w>
+            <w xml:id="COR_M11_156r_402">in</w>
+            <pc xml:id="COR_M11_156r_403" join="left">.</pc>
+            <w xml:id="COR_M11_156r_404">vnd</w>
+            <w xml:id="COR_M11_156r_405">ein</w>
+            <w xml:id="COR_M11_156r_406">rein</w>
+            <w xml:id="COR_M11_156r_407">smaltz</w>
+            <w xml:id="COR_M11_156r_408">sol</w>
+            <w xml:id="COR_M11_156r_409">man</w>
+            <w xml:id="COR_M11_156r_410">dor</w>
+            <w xml:id="COR_M11_156r_411">in</w>
+            <w xml:id="COR_M11_156r_412">tuon</w>
+            <pc xml:id="COR_M11_156r_413" join="left">.</pc>
+            <w xml:id="COR_M11_156r_414">vnd</w>
+            <w xml:id="COR_M11_156r_415">sol</w>
+            <w xml:id="COR_M11_156r_416">ez</w>
+            <w xml:id="COR_M11_156r_417">dor</w>
+            <w xml:id="COR_M11_156r_418">inne</w>
+            <w xml:id="COR_M11_156r_419">sieden</w>
+            <pc xml:id="COR_M11_156r_420" join="left">.</pc>
+            <w xml:id="COR_M11_156r_421">vnd</w>
+            <w xml:id="COR_M11_156r_422">gibs</w>
+            <w xml:id="COR_M11_156r_423">im</w>
+            <w xml:id="COR_M11_156r_424">genuoc</w>
+            <pc xml:id="COR_M11_156r_425" join="left">.</pc>
+            <w xml:id="COR_M11_156r_426">vnd</w>
+            <w xml:id="COR_M11_156r_427">nime</w>
+            <w xml:id="COR_M11_156r_428">ez</w>
+            <w xml:id="COR_M11_156r_429">denne</w>
+            <w xml:id="COR_M11_156r_430">wider</w>
+            <pc xml:id="COR_M11_156r_431" join="left">.</pc>
+            <w xml:id="COR_M11_156r_432">vnd</w>
+            <w xml:id="COR_M11_156r_433">nim</w>
+            <w xml:id="COR_M11_156r_434">gestoezzen</w>
+            <w xml:id="COR_M11_156r_435">violn</w>
+            <w xml:id="COR_M11_156r_436">vnd</w>
+            <w xml:id="COR_M11_156r_437">wirfe</w>
+            <w xml:id="COR_M11_156r_438">den</w>
+            <w xml:id="COR_M11_156r_439">dor</w>
+            <w xml:id="COR_M11_156r_440">in</w>
+            <pc xml:id="COR_M11_156r_441" join="left">.</pc>
+            <w xml:id="COR_M11_156r_442">vnd</w>
+            <w xml:id="COR_M11_156r_443">einen</w>
+            <w xml:id="COR_M11_156r_444">vierdunc</w>
+            <w xml:id="COR_M11_156r_445">zuckers</w>
+            <pc xml:id="COR_M11_156r_446" join="left">.</pc>
             <pb n="156v"/>
             <w xml:id="COR_M11_156v_1">tuo</w>
             <w xml:id="COR_M11_156v_2">man</w>
@@ -3173,194 +3183,195 @@
             <w xml:id="COR_M11_159r_257">vf</w>
             <w xml:id="COR_M11_159r_258">daz</w>
             <w xml:id="COR_M11_159r_259">heizzet</w>
-            <w xml:id="COR_M11_159r_260">caleusvnd</w>
-            <w xml:id="COR_M11_159r_261">gibz</w>
-            <w xml:id="COR_M11_159r_262">hin</w>
-            <w xml:id="COR_M11_159r_263">Also</w>
-            <w xml:id="COR_M11_159r_264">mache</w>
-            <w xml:id="COR_M11_159r_265">auch</w>
-            <w xml:id="COR_M11_159r_266">ander</w>
-            <w xml:id="COR_M11_159r_267">milich</w>
-            <w xml:id="COR_M11_159r_268">ob</w>
-            <w xml:id="COR_M11_159r_269">tu</w>
-            <w xml:id="COR_M11_159r_270">totern</w>
-            <w xml:id="COR_M11_159r_271">dor</w>
-            <w xml:id="COR_M11_159r_272">zvo</w>
-            <w xml:id="COR_M11_159r_273">tuon</w>
-            <w xml:id="COR_M11_159r_274">wilt</w>
+            <w xml:id="COR_M11_159r_260">caleus</w>
+            <w xml:id="COR_M11_159r_261">vnd</w>
+            <w xml:id="COR_M11_159r_262">gibz</w>
+            <w xml:id="COR_M11_159r_263">hin</w>
+            <w xml:id="COR_M11_159r_264">Also</w>
+            <w xml:id="COR_M11_159r_265">mache</w>
+            <w xml:id="COR_M11_159r_266">auch</w>
+            <w xml:id="COR_M11_159r_267">ander</w>
+            <w xml:id="COR_M11_159r_268">milich</w>
+            <w xml:id="COR_M11_159r_269">ob</w>
+            <w xml:id="COR_M11_159r_270">tu</w>
+            <w xml:id="COR_M11_159r_271">totern</w>
+            <w xml:id="COR_M11_159r_272">dor</w>
+            <w xml:id="COR_M11_159r_273">zvo</w>
+            <w xml:id="COR_M11_159r_274">tuon</w>
+            <w xml:id="COR_M11_159r_275">wilt</w>
           </p>
         </div>
         <div type="recipe" n="26">
           <head>
-            <w xml:id="COR_M11_159r_275">Wilt</w>
-            <w xml:id="COR_M11_159r_276">du</w>
-            <w xml:id="COR_M11_159r_277">machen</w>
-            <w xml:id="COR_M11_159r_278">ein</w>
-            <w xml:id="COR_M11_159r_279">gebraten</w>
-            <w xml:id="COR_M11_159r_280">milch</w>
-            <pc xml:id="COR_M11_159r_281" join="left">.</pc>
+            <w xml:id="COR_M11_159r_276">Wilt</w>
+            <w xml:id="COR_M11_159r_277">du</w>
+            <w xml:id="COR_M11_159r_278">machen</w>
+            <w xml:id="COR_M11_159r_279">ein</w>
+            <w xml:id="COR_M11_159r_280">gebraten</w>
+            <w xml:id="COR_M11_159r_281">milch</w>
+            <pc xml:id="COR_M11_159r_282" join="left">.</pc>
           </head>
           <p>
-            <w xml:id="COR_M11_159r_282">Wilt</w>
-            <w xml:id="COR_M11_159r_283">du</w>
-            <w xml:id="COR_M11_159r_284">machen</w>
-            <w xml:id="COR_M11_159r_285">ein</w>
-            <w xml:id="COR_M11_159r_286">gebraten</w>
-            <w xml:id="COR_M11_159r_287">milich</w>
-            <w xml:id="COR_M11_159r_288">So</w>
-            <w xml:id="COR_M11_159r_289">nim</w>
-            <w xml:id="COR_M11_159r_290">die</w>
-            <w xml:id="COR_M11_159r_291">do</w>
-            <w xml:id="COR_M11_159r_292">niht</w>
-            <w xml:id="COR_M11_159r_293">veiztes</w>
-            <w xml:id="COR_M11_159r_294">zvo</w>
-            <w xml:id="COR_M11_159r_295">si</w>
-            <w xml:id="COR_M11_159r_296">die</w>
-            <w xml:id="COR_M11_159r_297">kummen</w>
-            <w xml:id="COR_M11_159r_298">vnd</w>
-            <w xml:id="COR_M11_159r_299">die</w>
-            <w xml:id="COR_M11_159r_300">gelebt</w>
-            <w xml:id="COR_M11_159r_301">si</w>
-            <w xml:id="COR_M11_159r_302">den</w>
-            <w xml:id="COR_M11_159r_303">hafen</w>
-            <w xml:id="COR_M11_159r_304">zvo</w>
-            <w xml:id="COR_M11_159r_305">slahe</w>
-            <w xml:id="COR_M11_159r_306">daz</w>
-            <w xml:id="COR_M11_159r_307">sie</w>
-            <w xml:id="COR_M11_159r_308">sanfte</w>
-            <w xml:id="COR_M11_159r_309">her</w>
-            <w xml:id="COR_M11_159r_310">vz</w>
-            <w xml:id="COR_M11_159r_311">glite</w>
-            <w xml:id="COR_M11_159r_312">vf</w>
-            <w xml:id="COR_M11_159r_313">ein</w>
-            <w xml:id="COR_M11_159r_314">buetel</w>
-            <w xml:id="COR_M11_159r_315">tuoch</w>
-            <w xml:id="COR_M11_159r_316">dor</w>
-            <w xml:id="COR_M11_159r_317">in</w>
-            <w xml:id="COR_M11_159r_318">bewint</w>
-            <w xml:id="COR_M11_159r_319">sie</w>
-            <w xml:id="COR_M11_159r_320">vnd</w>
-            <w xml:id="COR_M11_159r_321">beswer</w>
-            <w xml:id="COR_M11_159r_322">sie</w>
-            <w xml:id="COR_M11_159r_323">sanfte</w>
-            <w xml:id="COR_M11_159r_324">von</w>
-            <w xml:id="COR_M11_159r_325">erst</w>
-            <w xml:id="COR_M11_159r_326">vnd</w>
-            <w xml:id="COR_M11_159r_327">dor</w>
-            <w xml:id="COR_M11_159r_328">noch</w>
-            <w xml:id="COR_M11_159r_329">baz</w>
-            <w xml:id="COR_M11_159r_330">laz</w>
-            <w xml:id="COR_M11_159r_331">sie</w>
-            <w xml:id="COR_M11_159r_332">ligen</w>
-            <w xml:id="COR_M11_159r_333">von</w>
-            <w xml:id="COR_M11_159r_334">dem</w>
-            <w xml:id="COR_M11_159r_335">morgen</w>
-            <w xml:id="COR_M11_159r_336">biz</w>
-            <w xml:id="COR_M11_159r_337">hin</w>
-            <w xml:id="COR_M11_159r_338">zvo</w>
-            <w xml:id="COR_M11_159r_339">abent</w>
-            <w xml:id="COR_M11_159r_340">so</w>
-            <w xml:id="COR_M11_159r_341">snit</w>
-            <w xml:id="COR_M11_159r_342">sie</w>
-            <w xml:id="COR_M11_159r_343">duenne</w>
-            <w xml:id="COR_M11_159r_344">vnd</w>
-            <w xml:id="COR_M11_159r_345">spizze</w>
-            <w xml:id="COR_M11_159r_346">sie</w>
-            <w xml:id="COR_M11_159r_347">besprenge</w>
-            <w xml:id="COR_M11_159r_348">sie</w>
-            <w xml:id="COR_M11_159r_349">mit</w>
-            <w xml:id="COR_M11_159r_350">saltze</w>
-            <pc xml:id="COR_M11_159r_351" join="left">.</pc>
-            <w xml:id="COR_M11_159r_352">vnd</w>
-            <w xml:id="COR_M11_159r_353">lege</w>
-            <w xml:id="COR_M11_159r_354">sie</w>
-            <w xml:id="COR_M11_159r_355">vf</w>
-            <w xml:id="COR_M11_159r_356">einen</w>
-            <w xml:id="COR_M11_159r_357">hueltzinen</w>
-            <w xml:id="COR_M11_159r_358">rost</w>
-            <pc xml:id="COR_M11_159r_359" join="left">.</pc>
-            <w xml:id="COR_M11_159r_360">vnd</w>
-            <w xml:id="COR_M11_159r_361">la</w>
-            <w xml:id="COR_M11_159r_362">sie</w>
-            <w xml:id="COR_M11_159r_363">wol</w>
-            <w xml:id="COR_M11_159r_364">roeste</w>
-            <pc xml:id="COR_M11_159r_365" join="left">.</pc>
-            <w xml:id="COR_M11_159r_366">vnd</w>
-            <w xml:id="COR_M11_159r_367">wirf</w>
-            <w xml:id="COR_M11_159r_368">ein</w>
-            <w xml:id="COR_M11_159r_369">wenic</w>
-            <w xml:id="COR_M11_159r_370">pheffers</w>
-            <w xml:id="COR_M11_159r_371">dor</w>
-            <w xml:id="COR_M11_159r_372">vf</w>
-            <w xml:id="COR_M11_159r_373">vnd</w>
-            <w xml:id="COR_M11_159r_374">betreyfe</w>
-            <w xml:id="COR_M11_159r_375">sie</w>
-            <w xml:id="COR_M11_159r_376">mit</w>
-            <w xml:id="COR_M11_159r_377">butern</w>
-            <pc xml:id="COR_M11_159r_378" join="left">.</pc>
-            <w xml:id="COR_M11_159r_379">oder</w>
-            <w xml:id="COR_M11_159r_380">mit</w>
-            <w xml:id="COR_M11_159r_381">smaltze</w>
-            <w xml:id="COR_M11_159r_382">ob</w>
-            <w xml:id="COR_M11_159r_383">ez</w>
-            <w xml:id="COR_M11_159r_384">fleisch</w>
-            <w xml:id="COR_M11_159r_385">tac</w>
-            <w xml:id="COR_M11_159r_386">si</w>
-            <pc xml:id="COR_M11_159r_387" join="left">.</pc>
-            <w xml:id="COR_M11_159r_388">vnd</w>
-            <w xml:id="COR_M11_159r_389">gib</w>
-            <w xml:id="COR_M11_159r_390">sie</w>
-            <w xml:id="COR_M11_159r_391">hin</w>
-            <pc xml:id="COR_M11_159r_392" join="left">.</pc>
+            <w xml:id="COR_M11_159r_283">Wilt</w>
+            <w xml:id="COR_M11_159r_284">du</w>
+            <w xml:id="COR_M11_159r_285">machen</w>
+            <w xml:id="COR_M11_159r_286">ein</w>
+            <w xml:id="COR_M11_159r_287">gebraten</w>
+            <w xml:id="COR_M11_159r_288">milich</w>
+            <w xml:id="COR_M11_159r_289">So</w>
+            <w xml:id="COR_M11_159r_290">nim</w>
+            <w xml:id="COR_M11_159r_291">die</w>
+            <w xml:id="COR_M11_159r_292">do</w>
+            <w xml:id="COR_M11_159r_293">niht</w>
+            <w xml:id="COR_M11_159r_294">veiztes</w>
+            <w xml:id="COR_M11_159r_295">zvo</w>
+            <w xml:id="COR_M11_159r_296">si</w>
+            <w xml:id="COR_M11_159r_297">die</w>
+            <w xml:id="COR_M11_159r_298">kummen</w>
+            <w xml:id="COR_M11_159r_299">vnd</w>
+            <w xml:id="COR_M11_159r_300">die</w>
+            <w xml:id="COR_M11_159r_301">gelebt</w>
+            <w xml:id="COR_M11_159r_302">si</w>
+            <w xml:id="COR_M11_159r_303">den</w>
+            <w xml:id="COR_M11_159r_304">hafen</w>
+            <w xml:id="COR_M11_159r_305">zvo</w>
+            <w xml:id="COR_M11_159r_306">slahe</w>
+            <w xml:id="COR_M11_159r_307">daz</w>
+            <w xml:id="COR_M11_159r_308">sie</w>
+            <w xml:id="COR_M11_159r_309">sanfte</w>
+            <w xml:id="COR_M11_159r_310">her</w>
+            <w xml:id="COR_M11_159r_311">vz</w>
+            <w xml:id="COR_M11_159r_312">glite</w>
+            <w xml:id="COR_M11_159r_313">vf</w>
+            <w xml:id="COR_M11_159r_314">ein</w>
+            <w xml:id="COR_M11_159r_315">buetel</w>
+            <w xml:id="COR_M11_159r_316">tuoch</w>
+            <w xml:id="COR_M11_159r_317">dor</w>
+            <w xml:id="COR_M11_159r_318">in</w>
+            <w xml:id="COR_M11_159r_319">bewint</w>
+            <w xml:id="COR_M11_159r_320">sie</w>
+            <w xml:id="COR_M11_159r_321">vnd</w>
+            <w xml:id="COR_M11_159r_322">beswer</w>
+            <w xml:id="COR_M11_159r_323">sie</w>
+            <w xml:id="COR_M11_159r_324">sanfte</w>
+            <w xml:id="COR_M11_159r_325">von</w>
+            <w xml:id="COR_M11_159r_326">erst</w>
+            <w xml:id="COR_M11_159r_327">vnd</w>
+            <w xml:id="COR_M11_159r_328">dor</w>
+            <w xml:id="COR_M11_159r_329">noch</w>
+            <w xml:id="COR_M11_159r_330">baz</w>
+            <w xml:id="COR_M11_159r_331">laz</w>
+            <w xml:id="COR_M11_159r_332">sie</w>
+            <w xml:id="COR_M11_159r_333">ligen</w>
+            <w xml:id="COR_M11_159r_334">von</w>
+            <w xml:id="COR_M11_159r_335">dem</w>
+            <w xml:id="COR_M11_159r_336">morgen</w>
+            <w xml:id="COR_M11_159r_337">biz</w>
+            <w xml:id="COR_M11_159r_338">hin</w>
+            <w xml:id="COR_M11_159r_339">zvo</w>
+            <w xml:id="COR_M11_159r_340">abent</w>
+            <w xml:id="COR_M11_159r_341">so</w>
+            <w xml:id="COR_M11_159r_342">snit</w>
+            <w xml:id="COR_M11_159r_343">sie</w>
+            <w xml:id="COR_M11_159r_344">duenne</w>
+            <w xml:id="COR_M11_159r_345">vnd</w>
+            <w xml:id="COR_M11_159r_346">spizze</w>
+            <w xml:id="COR_M11_159r_347">sie</w>
+            <w xml:id="COR_M11_159r_348">besprenge</w>
+            <w xml:id="COR_M11_159r_349">sie</w>
+            <w xml:id="COR_M11_159r_350">mit</w>
+            <w xml:id="COR_M11_159r_351">saltze</w>
+            <pc xml:id="COR_M11_159r_352" join="left">.</pc>
+            <w xml:id="COR_M11_159r_353">vnd</w>
+            <w xml:id="COR_M11_159r_354">lege</w>
+            <w xml:id="COR_M11_159r_355">sie</w>
+            <w xml:id="COR_M11_159r_356">vf</w>
+            <w xml:id="COR_M11_159r_357">einen</w>
+            <w xml:id="COR_M11_159r_358">hueltzinen</w>
+            <w xml:id="COR_M11_159r_359">rost</w>
+            <pc xml:id="COR_M11_159r_360" join="left">.</pc>
+            <w xml:id="COR_M11_159r_361">vnd</w>
+            <w xml:id="COR_M11_159r_362">la</w>
+            <w xml:id="COR_M11_159r_363">sie</w>
+            <w xml:id="COR_M11_159r_364">wol</w>
+            <w xml:id="COR_M11_159r_365">roeste</w>
+            <pc xml:id="COR_M11_159r_366" join="left">.</pc>
+            <w xml:id="COR_M11_159r_367">vnd</w>
+            <w xml:id="COR_M11_159r_368">wirf</w>
+            <w xml:id="COR_M11_159r_369">ein</w>
+            <w xml:id="COR_M11_159r_370">wenic</w>
+            <w xml:id="COR_M11_159r_371">pheffers</w>
+            <w xml:id="COR_M11_159r_372">dor</w>
+            <w xml:id="COR_M11_159r_373">vf</w>
+            <w xml:id="COR_M11_159r_374">vnd</w>
+            <w xml:id="COR_M11_159r_375">betreyfe</w>
+            <w xml:id="COR_M11_159r_376">sie</w>
+            <w xml:id="COR_M11_159r_377">mit</w>
+            <w xml:id="COR_M11_159r_378">butern</w>
+            <pc xml:id="COR_M11_159r_379" join="left">.</pc>
+            <w xml:id="COR_M11_159r_380">oder</w>
+            <w xml:id="COR_M11_159r_381">mit</w>
+            <w xml:id="COR_M11_159r_382">smaltze</w>
+            <w xml:id="COR_M11_159r_383">ob</w>
+            <w xml:id="COR_M11_159r_384">ez</w>
+            <w xml:id="COR_M11_159r_385">fleisch</w>
+            <w xml:id="COR_M11_159r_386">tac</w>
+            <w xml:id="COR_M11_159r_387">si</w>
+            <pc xml:id="COR_M11_159r_388" join="left">.</pc>
+            <w xml:id="COR_M11_159r_389">vnd</w>
+            <w xml:id="COR_M11_159r_390">gib</w>
+            <w xml:id="COR_M11_159r_391">sie</w>
+            <w xml:id="COR_M11_159r_392">hin</w>
+            <pc xml:id="COR_M11_159r_393" join="left">.</pc>
           </p>
         </div>
         <div type="recipe" n="27">
           <head>
-            <w xml:id="COR_M11_159r_393">diz</w>
-            <w xml:id="COR_M11_159r_394">ist</w>
-            <w xml:id="COR_M11_159r_395">ein</w>
-            <w xml:id="COR_M11_159r_396">guot</w>
-            <w xml:id="COR_M11_159r_397">fuelle</w>
+            <w xml:id="COR_M11_159r_394">diz</w>
+            <w xml:id="COR_M11_159r_395">ist</w>
+            <w xml:id="COR_M11_159r_396">ein</w>
+            <w xml:id="COR_M11_159r_397">guot</w>
+            <w xml:id="COR_M11_159r_398">fuelle</w>
           </head>
           <p>
-            <w xml:id="COR_M11_159r_398">Stoz</w>
-            <w xml:id="COR_M11_159r_399">ein</w>
-            <w xml:id="COR_M11_159r_400">gans</w>
-            <w xml:id="COR_M11_159r_401">an</w>
-            <w xml:id="COR_M11_159r_402">einen</w>
-            <w xml:id="COR_M11_159r_403">spiz</w>
-            <w xml:id="COR_M11_159r_404">vnd</w>
-            <w xml:id="COR_M11_159r_405">suet</w>
-            <w xml:id="COR_M11_159r_406">daz</w>
-            <w xml:id="COR_M11_159r_407">gekroese</w>
-            <w xml:id="COR_M11_159r_408">nim</w>
-            <w xml:id="COR_M11_159r_409">vier</w>
-            <w xml:id="COR_M11_159r_410">eyer</w>
-            <w xml:id="COR_M11_159r_411">gesoten</w>
-            <w xml:id="COR_M11_159r_412">herte</w>
-            <pc xml:id="COR_M11_159r_413" join="left">.</pc>
-            <w xml:id="COR_M11_159r_414">vnd</w>
-            <w xml:id="COR_M11_159r_415">nim</w>
-            <w xml:id="COR_M11_159r_416">dor</w>
-            <w xml:id="COR_M11_159r_417">zvo</w>
-            <w xml:id="COR_M11_159r_418">eine</w>
-            <w xml:id="COR_M11_159r_419">brosmen</w>
-            <w xml:id="COR_M11_159r_420">schoenes</w>
-            <w xml:id="COR_M11_159r_421">brotes</w>
-            <w xml:id="COR_M11_159r_422">vnd</w>
-            <w xml:id="COR_M11_159r_423">kuemel</w>
-            <w xml:id="COR_M11_159r_424">dor</w>
-            <w xml:id="COR_M11_159r_425">zvo</w>
-            <w xml:id="COR_M11_159r_426">vnd</w>
-            <w xml:id="COR_M11_159r_427">ein</w>
-            <w xml:id="COR_M11_159r_428">wenic</w>
-            <w xml:id="COR_M11_159r_429">pfeffers</w>
-            <w xml:id="COR_M11_159r_430">vnd</w>
-            <w xml:id="COR_M11_159r_431">saffrans</w>
-            <w xml:id="COR_M11_159r_432">vnd</w>
-            <w xml:id="COR_M11_159r_433">nim</w>
-            <w xml:id="COR_M11_159r_434">dri</w>
-            <w xml:id="COR_M11_159r_435">gesoten</w>
+            <w xml:id="COR_M11_159r_399">Stoz</w>
+            <w xml:id="COR_M11_159r_400">ein</w>
+            <w xml:id="COR_M11_159r_401">gans</w>
+            <w xml:id="COR_M11_159r_402">an</w>
+            <w xml:id="COR_M11_159r_403">einen</w>
+            <w xml:id="COR_M11_159r_404">spiz</w>
+            <w xml:id="COR_M11_159r_405">vnd</w>
+            <w xml:id="COR_M11_159r_406">suet</w>
+            <w xml:id="COR_M11_159r_407">daz</w>
+            <w xml:id="COR_M11_159r_408">gekroese</w>
+            <w xml:id="COR_M11_159r_409">nim</w>
+            <w xml:id="COR_M11_159r_410">vier</w>
+            <w xml:id="COR_M11_159r_411">eyer</w>
+            <w xml:id="COR_M11_159r_412">gesoten</w>
+            <w xml:id="COR_M11_159r_413">herte</w>
+            <pc xml:id="COR_M11_159r_414" join="left">.</pc>
+            <w xml:id="COR_M11_159r_415">vnd</w>
+            <w xml:id="COR_M11_159r_416">nim</w>
+            <w xml:id="COR_M11_159r_417">dor</w>
+            <w xml:id="COR_M11_159r_418">zvo</w>
+            <w xml:id="COR_M11_159r_419">eine</w>
+            <w xml:id="COR_M11_159r_420">brosmen</w>
+            <w xml:id="COR_M11_159r_421">schoenes</w>
+            <w xml:id="COR_M11_159r_422">brotes</w>
+            <w xml:id="COR_M11_159r_423">vnd</w>
+            <w xml:id="COR_M11_159r_424">kuemel</w>
+            <w xml:id="COR_M11_159r_425">dor</w>
+            <w xml:id="COR_M11_159r_426">zvo</w>
+            <w xml:id="COR_M11_159r_427">vnd</w>
+            <w xml:id="COR_M11_159r_428">ein</w>
+            <w xml:id="COR_M11_159r_429">wenic</w>
+            <w xml:id="COR_M11_159r_430">pfeffers</w>
+            <w xml:id="COR_M11_159r_431">vnd</w>
+            <w xml:id="COR_M11_159r_432">saffrans</w>
+            <w xml:id="COR_M11_159r_433">vnd</w>
+            <w xml:id="COR_M11_159r_434">nim</w>
+            <w xml:id="COR_M11_159r_435">dri</w>
+            <w xml:id="COR_M11_159r_436">gesoten</w>
             <pb n="159v"/>
             <w xml:id="COR_M11_159v_1">huones</w>
             <w xml:id="COR_M11_159v_2">lebern</w>
