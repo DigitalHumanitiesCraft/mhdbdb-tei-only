@@ -4,6 +4,7 @@ Die Texte sind Kochrezepte. Fast alle Sätze stehen im Imperativ („nim eyer vn
 
 - `COR_M11`: ostfränkisch, Mitte des 14. Jahrhunderts, mittelhochdeutsch.
 - `COR_W1`: bairisch, zum größeren Teil Mitte des 15. Jahrhunderts, frühneuhochdeutsch. `p` steht oft für b (`prue`, `praten`), `ch`/`kch` für k (`chessel`, `hakch`), `ai`/`ay` für ei, `au` für û, `ei` für î, `ue` für uo und üe, dazu `sz` für ʒ und s.
+- `COR_BS1`: bairisch-alemannisch, frühneuhochdeutsch, das Kochbuch des Meister Hans. Schreibungen wie bei `COR_W1` (`praten`, `ain`, `thuen`), dazu Doppelkonsonanten (`vnnder`, `ganncz`, `annder`), `j` für i im Auslaut (`sej`, `allerlaj`), `ae` und `ue` für Umlaute und Diphthonge.
 
 Das Lexikon (MHDBDB) ist mittelhochdeutsch: Lemmata stehen in normalisierter Form.
 
