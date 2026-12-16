@@ -63,7 +63,7 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 
 `10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte ab W1: `batches --stufe auto`, `autopruefung`, `assign`, `batches` (bulk, instance, split), `uebernehmen`, `apply`, dann für die Wörter ohne Treffer `batches --stufe ohne`, `uebernehmen --stufe ohne`, `assign`, `apply`, zuletzt `quellabgleich` (nur Ausgabe) und `pruefpaket`. M11 lief zuerst ohne die Prüfung der automatischen Treffer und wurde in diesem Zustand mit `messen` gegen GSP gehalten. Korrigiert ist es seit dem 16.12.2026, nach W1, BS1 und GR1. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
 
-**Ausschluss.** Für M11 sind die Belege aus `GSP` und `DES2` vom Nachschlagewerk abgezogen (`AUSSCHLUSS` im Skript). 497 Paare aus Form und Lemma fallen dadurch weg. Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor. Der Ausschluss bleibt auch nach der Messung, weil die Entscheidungen in `ingest/cor/phase1/` auf dieser Einteilung beruhen.
+**Ausschluss.** Für M11 sind die Belege aus `GSP` und `DES2` vom Nachschlagewerk abgezogen (`AUSSCHLUSS` im Skript). 520 Paare aus Form und Lemma fallen dadurch weg (497 vor den Korrekturen in GSP vom 16.12.2026). Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor. Der Ausschluss bleibt auch nach der Messung, weil die Entscheidungen in `ingest/cor/phase1/` auf dieser Einteilung beruhen.
 
 **Abdeckung M11 bei der Messung** (8 048 `<w>`, Stand `04d811d94`, 16.12.2026, heutiger Stand im Abschnitt „M11“ unten):
 
@@ -137,7 +137,7 @@ Die Auszeichnung ist ein Hinweis, keine Vorgabe: `aller` in „aller gestalt“ 
 | GR1 | 3 189 | 3 156 | 344 | nicht gezählt |
 | M11 | 1 145 | 1 144 | 112 | 2 |
 
-In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). In M11 waren es `reigel` (als Birne ausgezeichnet, *regelbir* und nicht der Reiher), `bruot` (Brot, nicht *brüeje*). Das Review fand in derselben Ausgabe noch `bastel` (*pastel*, die Pastete, 4), eine Form ohne Treffer, die in der Spalte nicht mitzählt. Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl. Die letzte Spalte zählt nur, was vor dem Schritt für die Wörter ohne Treffer (nächster Abschnitt) korrigiert wurde, „davon mit Lemma“ ist der Stand danach.
+In W1 waren es unter anderem `spis` (*spiez*, 21), `prat` (Brot, nicht *brâten*, 5), `alle` und `allen` (Aal, 5), `gepachen` und `pachen` (*gebackenes*, 6) und `hoenig sam` (Honigseim, 6), in BS1 `magen` (Mohn, 2), `hoener` (*huon*, nicht *hœner*, 2) und `hausen platter` (Hausenblase, 5). In M11 waren es `reigel` (als Birne ausgezeichnet, *regelbir* und nicht der Reiher), `bruot` (Brot, nicht *brüeje*). Bei GR1 lief er vor dem ersten Commit mit den übrigen Korrekturen zusammen, deshalb gibt es dort keine eigene Zahl. Die letzte Spalte zählt nur, was vor dem Schritt für die Wörter ohne Treffer (nächster Abschnitt) korrigiert wurde, „davon mit Lemma“ ist der Stand danach.
 
 ### Wörter ohne Treffer
 
@@ -157,8 +157,8 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 962 |
-| mehrdeutig, am Kontext entschieden | 6 422 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 949 |
+| mehrdeutig, am Kontext entschieden | 6 435 |
 | ohne Treffer, nachgetragen | 1 116 |
 | **mit `@lemmaRef`** | **18 500 (98,8 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 104 |
@@ -176,8 +176,8 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 15 131 |
-| mehrdeutig, am Kontext entschieden | 7 559 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 15 095 |
+| mehrdeutig, am Kontext entschieden | 7 595 |
 | ohne Treffer, nachgetragen | 1 119 |
 | **mit `@lemmaRef`** | **23 809 (99,1 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 95 |
@@ -197,13 +197,13 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 282 |
-| mehrdeutig, am Kontext entschieden | 8 265 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 243 |
+| mehrdeutig, am Kontext entschieden | 8 304 |
 | ohne Treffer, nachgetragen | 1 528 |
 | **mit `@lemmaRef`** | **24 075 (99,1 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 86 |
-| mehrdeutig, abstain | 1 |
-| ein Kandidat, nach der Prüfung ohne Lemma | 29 |
+| mehrdeutig, abstain | 2 |
+| ein Kandidat, nach der Prüfung ohne Lemma | 28 |
 | ohne Treffer, als fehlend oder unklar entschieden | 109 |
 
 **Wie sicher das ist.** Auch hier fehlt eine lemmatisierte Parallele zum Messen. Von den 175 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (969 Wörter, davon 618 `in`). Bei den übrigen 155 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 90 davon haben nicht mehr. In den anderen 65 Formen (6 674 Wörter, meist Funktionswörter wie `ein`, `das`, `es`) können einzelne Ausreißer stehen geblieben sein. Bei `ein` waren es 118 Richtungsadverbien („thue dar ein“, *în*), die die Stichprobe als Artikel entschieden hatte.
@@ -228,9 +228,13 @@ Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen 
 | ein Kandidat, nach der Prüfung ohne Lemma | 6 |
 | ohne Treffer, als fehlend oder unklar entschieden | 2 |
 
-**Wie sicher das ist.** M11 ist höher abgedeckt als die anderen Bücher, weil GSP dieselbe Handschrift schon lemmatisiert. Damit sind die Lemmata von M11 von GSP nicht mehr unabhängig und taugen nicht mehr zum Messen. Die Session (Claude Fable 5.2) hat die 341 Formen ohne Treffer am Text neben GSP gelesen: 292 tragen das Lemma, das GSP an derselben Stelle hat. Die übrigen 49 haben eine eigene Begründung: Bei 18 gibt GSP an keiner Stelle ein Lemma, bei 27 nur an einem Teil der Stellen oder ein anderes, 4 folgen GSP trotz unsicherer Lesung oder getrennter Schreibung. Die 112 Hapaxe, die in den anderen Büchern zurückgestellt sind, hat sie hier ebenfalls entschieden. Die automatischen Formen mit mehr als 20 Korpusbelegen hat sie als Liste durchgesehen und die auffälligen am Kontext geprüft. Die 37 mehrdeutigen Sammelformen mit mehr als 12 Belegen (2 341 Wörter) hat sie an allen Belegen gelesen, mit je zwei Wörtern davor und danach. Dabei waren 7 `in` zu ändern: eines war das Pronomen und keine Präposition, sechs sind Dativ Plural (*sie*, nicht *er*). Das Review fand auch einen aus GSP übernommenen Fehler (`bastel` als Weißbrot *wastël*) und ein Wort, das im Lexikon doch steht (*hopfen*). Was GSP an einer schwer lesbaren Stelle falsch deutet und hier niemandem auffiel, steht auch hier falsch.
+**Wie sicher das ist.** M11 ist höher abgedeckt als die anderen Bücher, weil GSP dieselbe Handschrift schon lemmatisiert. Damit sind die Lemmata von M11 von GSP nicht mehr unabhängig und taugen nicht mehr zum Messen. Die Session (Claude Fable 5.2) hat die 341 Formen ohne Treffer am Text neben GSP gelesen: 292 tragen das Lemma, das GSP an derselben Stelle hat. Die übrigen 49 haben eine eigene Begründung: Bei 18 gibt GSP an keiner Stelle ein Lemma, bei 25 nur an einem Teil der Stellen oder ein anderes, 6 folgen GSP trotz unsicherer Lesung oder getrennter Schreibung. Diese Zahlen beziehen sich auf GSP vor den Korrekturen vom 16.12.2026 (unten). Die 112 Hapaxe, die in den anderen Büchern zurückgestellt sind, hat sie hier ebenfalls entschieden. Die automatischen Formen mit mehr als 20 Korpusbelegen hat sie als Liste durchgesehen und die auffälligen am Kontext geprüft. Die 37 mehrdeutigen Sammelformen mit mehr als 12 Belegen (2 341 Wörter) hat sie an allen Belegen gelesen, mit je zwei Wörtern davor und danach. Dabei waren 7 `in` zu ändern: eines war das Pronomen und keine Präposition, sechs sind Dativ Plural (*sie*, nicht *er*). Das Review fand auch ein Wort, das im Lexikon doch steht (*hopfen*). `bastel` und `basteln` (4) stehen wie in GSP unter *wastël*, weil Lexer `bastël` auf *wastël* verweist und dort das Buch von guter Speise zitiert, ebenso das Findebuch. CoReMA zeichnet sie als Pastete und Pastetentopf aus, deshalb sind sie als unsicher im Prüfpaket. Was GSP an einer schwer lesbaren Stelle falsch deutet und hier niemandem auffiel, steht auch hier falsch.
 
-**Prüfpaket:** `COR_M11.lemma-pruefpaket.tsv`, 45 Zeilen: 8 ohne Lemma (darunter *bieʒe* und das Adjektiv *lecker*, die dem Lexikon fehlen) und 37 unsichere Entscheidungen.
+**Prüfpaket:** `COR_M11.lemma-pruefpaket.tsv`, 47 Zeilen: 8 ohne Lemma (darunter *bieʒe* und das Adjektiv *lecker*, die dem Lexikon fehlen) und 39 unsichere Entscheidungen.
+
+**Korrekturen in GSP (16.12.2026).** Der Vergleich mit dem fertigen M11 ergab 250 Stellen mit verschiedenem Lemma. 143 Wörter in `tei/GSP.tei.xml` sind danach korrigiert, jedes am Kontext gelesen: Die alte Zuordnung passt dort nicht (`stoz ez in eime moerser` war der Stoß, `mit wine` die Geliebte). Die Liste steht in `ingest/cor/GSP-korrekturen-2026-12-16.tsv`. Nicht geändert ist, was eine Entscheidung braucht: `vemme` und `alvemme` (*vimme*, *alvimme*, Lemmata nur für GSP, wohl *umbe*), `wirtz` (5) und `formen` (2) ohne sicheres Ziellemma, getrennt geschriebene Wörter (`zvo slahe`) und `bastel`.
+
+Weil das Nachschlagewerk das Korpus liest, haben einige Formen in W1, BS1 und GR1 seitdem zwei Kandidaten statt einem (`kes`, `erwellet`, `fuelle`). Kein `@lemmaRef` hat sich dort dadurch geändert, nur die Aufteilung in den Tabellen. In BS1 stehen dafür 8 Verbstellen von `fuelle` neu in der Korrekturdatei, die Urteile zu `kes` (W1) und `erwellet` (BS1) sind aus `lemma-auto.tsv` entfernt. Die Messung von M11 gegen GSP oben ist vor den Korrekturen gemacht.
 
 ## Entschieden und offen
 

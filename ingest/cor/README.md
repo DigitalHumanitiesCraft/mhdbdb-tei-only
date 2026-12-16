@@ -9,6 +9,7 @@ Artefakte der Stufe 0 und der Lemmatisierung für den CoReMA-Pilot aus Issue [#1
 | `COR_M11.tei.xml` | München, Universitätsbibl., Cim. 4 (Hausbuch Michaels de Leone), mit `@lemmaRef` an 8 038 von 8 048 `<w>` | `--buch m11`, dann `10-lemma.py` |
 | `COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 18 500 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py` |
 | `COR_<BUCH>.annotationen.tsv` | die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) mit Q-IDs, verankert an den `xml:id` der Wörter | dasselbe Skript |
+| `GSP-korrekturen-2026-12-16.tsv` | 143 korrigierte Lemmata in `tei/GSP.tei.xml`, je Zeile alt, neu, Kontext und Grund | von Hand entschieden nach dem Vergleich mit `COR_M11`, kein Skript liest die Datei |
 | `phase1/COR_<BUCH>.lemma-*.tsv` | `pending` (mehrdeutige Wörter mit Kandidaten und Entscheidung), `bulk` (Entscheidung je Form), `patch` (je Wort), `unmatched` (ohne Treffer), `auto` (Prüfung der automatischen Treffer), `ohne` (Entscheidung je Form ohne Treffer), `korrektur` (Korrekturen, gehen vor) und `pruefpaket` (entschiedene Wörter ohne Lemma und unsichere Entscheidungen, für die Prüfung durch einen Menschen), nur M11: `abweichungen-GSP` (Unterschiede zu den Lemmata von GSP vor der Korrektur) | `10-lemma.py` |
 | `quellen.tsv` | Je Buch Signatur, Datierung, PID, Pfad, Größe und sha256 der gelesenen Quelldatei, Wort- und Satzzeichenzahl | `--buch alle` |
 
