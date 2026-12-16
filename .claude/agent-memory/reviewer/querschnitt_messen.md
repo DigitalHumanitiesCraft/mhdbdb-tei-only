@@ -38,6 +38,7 @@ metadata:
 - JSON mit Issue-Nummern als Schlüssel: JS `Object.keys` sortiert ganzzahlige Schlüssel aufsteigend, Python `json.loads` behält die Dateireihenfolge. Eine Spec, die eine Reihenfolge aus solchem JSON erwartet, muss den Rohtext lesen (`hilfe-unterseiten.spec.js`, #537, 27.11.2026).
 - Restsuche nach Katalogzahlen über die Zahlwörter mit `\b`, nicht über das Nomen. CSVs oft `;` plus BOM (`utf-8-sig`). Leere Suche: Control (`type="sigle"` trifft jede Korpusdatei).
 - Markerzählung in einer Datei mit Legende im Header: die Legende enthält jeden Marker einmal. Nur den Körper zählen (`tail -n +<header+1>`), sonst +1 je Marker (Rontzier-README, #730, 07.12.2026: `[?]` 11 statt 10, `[sic]` 5 statt 4, in Runde 1 durchgerutscht).
+- **`sort -u` in Git Bash faltet nach Locale:** `weiß`/`weiss`, `stoß`/`stoss`, `ess`/`eß` zählen als eine Zeile (#139 GR1, 16.12.2026: 611 statt 618 Formen). Formen immer mit `LC_ALL=C sort -u` zählen, Gegenprobe `grep -c '^## '` ohne Sortierung.
 - Treffer über Lemmata verlieren die unannotierten Formen (rund ein Fünftel der `<w>` ohne `@lemmaRef`, Stand Oktober 2026), „hintereinander" über annotierte Tokens springt Wörter. Gegenprobe über alle `<w>`.
 
 **JS ohne Browser**
