@@ -12,7 +12,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 **Was über den Einzelfall hinausgilt:**
 - Ein Text, der als Messlatte dient, verliert diese Rolle mit der ersten Korrektur. `10-lemma.py messen` bricht für M11 deshalb ab, sobald eine Korrekturdatei da ist.
-- `bastel` galt einen Abend lang als Fehler in GSP (Pastete statt *wastël*), mit Review. Erst der Blick in Lexer zeigte, dass das Wörterbuch genau diese Stellen unter *wastël* führt. Ein Lemma ist erst dann eindeutig falsch, wenn auch das Wörterbuch nicht widerspricht.
+- `bastel` galt einen Abend lang als Fehler in GSP (Pastete statt *wastël*), mit Review. Erst der Blick in Lexer zeigte, dass das Wörterbuch `bastël` auf *wastël* verweist und dort diesen Text zitiert. Ein Lemma ist erst dann eindeutig falsch, wenn auch das Wörterbuch nicht widerspricht.
 - Danach sind in GSP 143 eindeutige Fehler korrigiert, nach der neuen Regel in `CLAUDE.md` ohne Rückfrage (Christian, 16.12.2026).
 - „Fehlt im Lexikon“ stimmte in W1 bei 21 von 57 gemeldeten Formen nicht, in M11 übersah die Session selbst *hopfen*. Gesucht wird mit der mittelhochdeutschen Normalform und den Nachbarformen, nicht mit der Schreibung des Textes.
 - Die README schrieb dem `reviewer` eine Lesung zu, die er so nicht gemacht hatte. Die nachgeholte Lesung der 37 häufigsten mehrdeutigen Formen fand sieben falsch zugeordnete `in`.
