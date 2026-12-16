@@ -16,7 +16,7 @@ legk		abstain		llm:claude-fable-5-2	Lage, Schicht: lege und lâge führen diese 
 COR_BS1_022r_133	lemma_829	instance-llm	high	llm:claude-fable-5-2	braten, gebraten
 COR_BS1_032v_9	lemma_829	instance-llm	high	llm:claude-fable-5-2	braten, gebraten
 pratt	lemma_829	instance-llm	high	llm:claude-fable-5-2	braten, gebraten
-schnicz		abstain		llm:claude-fable-5-2	Schnitz (Obst, Brot): kein Lemma
+schnicz	lemma_47677	instance-llm	high	llm:claude-fable-5-2	Schnitz (Obst, Brot)
 schniten	lemma_26723	instance-llm	high	llm:claude-fable-5-2	Schnitte
 COR_BS1_068v_5	lemma_26712	instance-llm	high	llm:claude-fable-5-2	würzen
 COR_BS1_106v_1	lemma_26712	instance-llm	high	llm:claude-fable-5-2	würzen
@@ -64,7 +64,7 @@ drittel	lemma_32709	instance-llm	high	llm:claude-fable-5-2	Drittel
 erwellten		abstain		llm:claude-fable-5-2	erwellten visch: erwählt oder gewellt, nicht entschieden
 fasz	lemma_6775	instance-llm	high	llm:claude-fable-5-2	fasse in den Darm
 fluessen	lemma_7153	instance-llm	high	llm:claude-fable-5-2	Fluss, Krankheit
-gallas		abstain		llm:claude-fable-5-2	Galläpfel für Tinte: kein Lemma
+gallas	lemma_1878	instance-llm	medium	llm:claude-fable-5-2	Galläpfel für Tinte: galle führt auch die Bedeutung Pflanzenkrankheiten
 garen	lemma_1919	instance-llm	high	llm:claude-fable-5-2	Garn
 gasz		abstain		llm:claude-fable-5-2	nit annderlaj haben gasz: gegessen oder Speise, nicht entschieden
 geislicz	lemma_51023	instance-llm	high	llm:claude-fable-5-2	Geislitz, Speise aus Hafer: Lemma stimmt
@@ -86,7 +86,7 @@ huell	lemma_38495	instance-llm	high	llm:claude-fable-5-2	hülle zu
 klaub	lemma_3371	instance-llm	high	llm:claude-fable-5-2	klaube die Kräuter
 kleb	lemma_10034	instance-llm	medium	llm:claude-fable-5-2	klebe; das Korpus führt klebet unter klîben
 knit	lemma_26838	instance-llm	high	llm:claude-fable-5-2	knete
-lene		abstain		llm:claude-fable-5-2	lene toetter: weiche Dotter, kein Lemma
+lene		abstain		llm:claude-fable-5-2	lene toetter: weiche Dotter; lin führt nur Temperatur und Schwäche, nicht entschieden
 lenngen	lemma_3705	instance-llm	high	llm:claude-fable-5-2	nach der Länge
 lidlein	lemma_69015	instance-llm	medium	llm:claude-fable-5-2	Deckelchen
 lueg	lemma_14923	instance-llm	high	llm:claude-fable-5-2	Loch für den Dotter
@@ -250,9 +250,9 @@ ram	lemma_49239	instance-llm	high	llm:claude-fable-5-2	Milchrahm
 COR_BS1_108v_23	lemma_5366	instance-llm	high	llm:claude-fable-5-2	so sehe ich den Affen
 aell	lemma_22573	instance-llm	high	llm:claude-fable-5-2	Aal
 lay	lemma_3685	instance-llm	high	llm:claude-fable-5-2	der lay, dreyer lay: Art
-COR_BS1_023v_122		abstain		llm:claude-fable-5-2	wuerff lat, schaffczag lat, getrennt geschriebene Adjektive: kein Lemma
-COR_BS1_023v_123		abstain		llm:claude-fable-5-2	wuerff lat, schaffczag lat, getrennt geschriebene Adjektive: kein Lemma
-COR_BS1_100v_80		abstain		llm:claude-fable-5-2	wuerff lat, schaffczag lat, getrennt geschriebene Adjektive: kein Lemma
+COR_BS1_023v_122	lemma_26711	instance-llm	high	llm:claude-fable-5-2	wuerff lat: würfelförmig, getrennt geschrieben: an beiden Teilen das Ganze
+COR_BS1_023v_123	lemma_26711	instance-llm	high	llm:claude-fable-5-2	wuerff lat: würfelförmig, getrennt geschrieben: an beiden Teilen das Ganze
+COR_BS1_100v_80	lemma_51063	instance-llm	high	llm:claude-fable-5-2	schaffczag lat: schachbrettartig, getrennt geschrieben; schaffczag hat keinen Treffer; das Korpus führt schafftzaglot unter schâchzabeleht
 COR_BS1_018r_38	lemma_2975	instance-llm	high	llm:claude-fable-5-2	ein, dar ein: Richtungsadverb
 COR_BS1_018v_105	lemma_2975	instance-llm	high	llm:claude-fable-5-2	ein, dar ein: Richtungsadverb
 COR_BS1_027v_12	lemma_2975	instance-llm	high	llm:claude-fable-5-2	ein, dar ein: Richtungsadverb
@@ -305,3 +305,8 @@ COR_BS1_042r_79	lemma_49714	instance-llm	medium	llm:claude-fable-5-2	hausen plas
 COR_BS1_043v_33	lemma_702	instance-llm	low	llm:claude-fable-5-2	Iung pier: Bier oder Birne; CoReMA pear
 COR_BS1_101r_81	lemma_3495	instance-llm	low	llm:claude-fable-5-2	in ainer kuchen: Kueche oder Kuchen; CoReMA cake
 COR_BS1_046r_122	lemma_10610	instance-llm	low	llm:claude-fable-5-2	auf ain kuele: Kuehle oder Kohle; CoReMA ember
+COR_BS1_037r_23	lemma_1888	instance-llm	medium	llm:claude-fable-5-2	gab raid aus Schweinsfüßen: wohl verschrieben für galraid, Galreide, getrennt geschrieben: an beiden Teilen das Ganze
+COR_BS1_037r_24	lemma_1888	instance-llm	medium	llm:claude-fable-5-2	gab raid aus Schweinsfüßen: wohl verschrieben für galraid, Galreide, getrennt geschrieben: an beiden Teilen das Ganze
+COR_BS1_037r_32	lemma_1888	instance-llm	medium	llm:claude-fable-5-2	gab raid aus Schweinsfüßen: wohl verschrieben für galraid, Galreide, getrennt geschrieben: an beiden Teilen das Ganze
+COR_BS1_037r_33	lemma_1888	instance-llm	medium	llm:claude-fable-5-2	gab raid aus Schweinsfüßen: wohl verschrieben für galraid, Galreide, getrennt geschrieben: an beiden Teilen das Ganze
+COR_BS1_044v_49	lemma_1236	instance-llm	medium	llm:claude-fable-5-2	ze samen trucken die ponnen: drücken, wie zu samen trukchen W1 013r_266

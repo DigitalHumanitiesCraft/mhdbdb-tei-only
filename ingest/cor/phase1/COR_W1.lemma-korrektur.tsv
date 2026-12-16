@@ -131,7 +131,7 @@ geweichten		abstain		llm:claude-fable-5-2	Überschrift, nicht verstanden
 habech		abstain		llm:claude-fable-5-2	habech mues: nicht bestimmt
 lab		abstain		llm:claude-fable-5-2	mach lab: lau oder Lab, nicht bestimmt
 lener		abstain		llm:claude-fable-5-2	nicht bestimmt
-peil		abstain		llm:claude-fable-5-2	Spund am Fass: kein Lemma
+peil	lemma_20787	instance-llm	medium	llm:claude-fable-5-2	Spund am Fass: pîl führt in der zweiten Bedeutung Werkzeug und Gefäße, im Korpus nicht belegt
 pert		abstain		llm:claude-fable-5-2	bern lemma_542 oder lemma_17940, nicht entschieden
 prennt		abstain		llm:claude-fable-5-2	Gestell oder Gefäß auf dem Feuer, nicht bestimmt
 virdig		abstain		llm:claude-fable-5-2	vorjährig: kein Lemma, virne ist eine andere Bildung
@@ -274,3 +274,5 @@ COR_W1_013v_70	lemma_15177	instance-llm	high	llm:claude-fable-5-2	Hirse neben Gr
 COR_W1_023r_76	lemma_50902	instance-llm	medium	llm:claude-fable-5-2	den alten zwischen Fischnamen: wohl Aland, nicht alt
 COR_W1_023r_78	lemma_26728	instance-llm	high	llm:claude-fable-5-2	Brachse in einer Reihe von Fischen, nicht Brosame
 COR_W1_010v_403		abstain		llm:claude-fable-5-2	piessen: Mangold, pîse führt nur Hülsenfrüchte, wie in BS1
+COR_W1_020v_199	lemma_4912	instance-llm	high	llm:claude-fable-5-2	Gericht, Speise: rihte führt auch die Bedeutung Speisen
+COR_W1_026r_149	lemma_4912	instance-llm	high	llm:claude-fable-5-2	Gericht, Speise: rihte führt auch die Bedeutung Speisen
