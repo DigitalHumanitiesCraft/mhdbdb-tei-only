@@ -4,6 +4,24 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-16: CoReMA-Pilot (#139), vier Bücher lemmatisiert
+
+**Was:** Nach der Entscheidungsrunde mit Christian sind elf PRs gemergt, #812 bis #822. #812 hat Stufe 0 nachgezogen (Gattung, Sprachstufe, zwei Worttrennungen in M11), #813 hat `COR_M11` lemmatisiert und gegen GSP gemessen, #814, #815 und #817 haben W1, BS1 und GR1 lemmatisiert. #816 und #818 bis #821 sind Korrekturen nach Abgleich und Lesung sowie die Wörter ohne Treffer im Nachschlagewerk. #822 hat M11 fertig bearbeitet. `@lemmaRef` steht jetzt in W1 an 18 500 von 18 729 Wörtern, in BS1 an 23 809 von 24 031, in GR1 an 24 075 von 24 300 und in M11 an 8 038 von 8 048. Die Dateien liegen weiter in `ingest/cor/`, nicht in `tei/`. Wege, Zahlen und Prüfpakete stehen in `scripts/ingest/cor/README.md`.
+
+**Entschieden:** Die semantische Schicht bleibt für den Pilot in `annotationen.tsv`, die Segmentierung bleibt wie in der Quelle, lemmatisiert wird buchweise (Christian). `COR_M11` kommt ins Korpus, GSP bleibt vorerst daneben und wird in einem späteren eigenen Schritt als veraltet gekennzeichnet (Katharina).
+
+**Was über den Einzelfall hinausgilt:**
+- Ein Text, der als Messlatte dient, verliert diese Rolle mit der ersten Korrektur. `10-lemma.py messen` bricht für M11 deshalb ab, sobald eine Korrekturdatei da ist.
+- Wer Lemmata aus einer Parallele übernimmt, übernimmt ihre Fehler, und keine Messung zeigt sie: `bastel` (Pastete) stand in GSP als Weißbrot *wastël* und kam so nach M11.
+- „Fehlt im Lexikon“ stimmte in W1 bei 21 von 57 gemeldeten Formen nicht, in M11 übersah die Session selbst *hopfen*. Gesucht wird mit der mittelhochdeutschen Normalform und den Nachbarformen, nicht mit der Schreibung des Textes.
+- Die README schrieb dem `reviewer` eine Lesung zu, die er so nicht gemacht hatte. Die nachgeholte Lesung der 37 häufigsten mehrdeutigen Formen fand sieben falsch zugeordnete `in`.
+
+**Link-Check (#653):** Der Zeitplanlauf vom 16.12. meldet 1 von 403 Links tot, `d-nb.info/1008286524/34`, am selben Abend lokal wieder 200. `boris.unibe.ch` ist nicht mehr dabei.
+
+**Offen:** Umzug der vier Bücher nach `tei/` mit vollem Data-Change-Lifecycle. In #139 liegen bei Katharina die Korrekturen in GSP und der Vermerk zur maschinellen Annotation im Header, dazu die Prüfpakete, die nicht eilen.
+
+---
+
 ## 2026-12-15: Linecode-Export, WUT-Abschnitte, contributors
 
 **Was:** Gemergt sind #804 (Ralf Vitasek als contrib_053 aus #801, Notiz zu contrib_047 mit DHCraft als selbständiger Firma), #805 (DHCraft-Sitz Kainbach bei Graz), #806 (KZWs conversionTools-Tokenexport `txtLc`: 664 von 666 Dateien byte-identisch in `sources/linecode-export/`, Importskript `scripts/ingest/legacy-sources/05-import-txtlc-export.py`, Paket und Bestandsaufnahme im Drive `extern/`) und #808 (WUT: `@n` an allen `<lg type="stanza">`, die beiden Gruppen von Abschnitt 345 zu einer zusammengeführt, 345 statt 346, Leseansicht „Strophe 1“ bis „Strophe 345“, Sprung „Abschnitt.Vers“). #808 hat eine Background Session auf Sonnet gebaut, Chrome-Prüfung lokal und live und Merge lagen hier. Neu angelegt: #803 (Ingest Meißnisches Küchenbuch Cgm 4128 von Ralf, gereiht hinter #139) und #807 (MAI und NEI im Export, Frage an KZW).
