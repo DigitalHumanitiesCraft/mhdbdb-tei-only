@@ -21,7 +21,8 @@ Vorbild sind scripts/ingest/bre/10 bis 13; Normalisierung, Lexikon und TSV-Helfe
                Lemma, jede Entscheidung mit low und jede Korrektur unter high, mit leerer Spalte antwort
   quellabgleich  Lemmata gegen die Auszeichnung von Zutat, Geraet und Speise (Q-ID) in
                <SIGLE>.annotationen.tsv halten, gibt nur aus. Ein Hinweis, kein Goldstandard
-  messen       nur M11: gegen die Lemmata von GSP, derselben Handschrift nach der Ausgabe Hajek
+  messen       nur M11: gegen die Lemmata von GSP, derselben Handschrift nach der Ausgabe Hajek. Nur vor der
+               ersten Korrektur: gemessen am Stand 04d811d94, Ergebnis im README
 
 AUSSCHLUSS: variants.xml ist aus dem Korpus abgeleitet. Fuer M11 enthaelt es ueber GSP und DES2
 (work_205) die Loesungen, an denen gemessen wird. Deren Belege werden deshalb abgezogen, und ein
@@ -184,11 +185,10 @@ def autopruefung(buch, sigle, a):
           + ", ".join(f"{k} {v}" for k, v in sorted(z.items())))
 
 
-def korrekturen(buch, sigle, lexikon, was="korrektur"):
-    """<SIGLE>.lemma-korrektur.tsv oder -ohne.tsv -> {norm oder xml_id: Zeile}. In einem Buch aus GOLD
-    leer: an ihm wird gemessen."""
+def korrekturen(sigle, lexikon, was="korrektur"):
+    """<SIGLE>.lemma-korrektur.tsv oder -ohne.tsv -> {norm oder xml_id: Zeile}."""
     korr, name = {}, "Korrektur" if was == "korrektur" else f"lemma-{was}.tsv"
-    if buch in GOLD or not tsv(sigle, was).is_file():
+    if not tsv(sigle, was).is_file():
         return korr
     for r in ba.lies_tsv(tsv(sigle, was), KORREKTUR if was == "korrektur" else BULK):
         if r["schluessel"] in korr:
@@ -211,11 +211,9 @@ def ohne_gruppen(sigle, lex):
     return dict(sorted(out.items(), key=lambda x: (-len(x[1]), x[0])))
 
 
-def pruefe_korrekturen(buch, sigle, lex, korr, nachtrag):
+def pruefe_korrekturen(sigle, lex, korr, nachtrag):
     """Hart, wenn die Pruefung der Auto-Treffer fehlt, Beanstandetes offen ist oder eine Korrektur ins
     Leere geht."""
-    if buch in GOLD:
-        return
     bekannt = set()
     for t in ba.tokens(ba.lies(tei(sigle))):
         eindeutig, kand = kandidat(t["form"], lex)
@@ -245,9 +243,9 @@ def pruefe_korrekturen(buch, sigle, lex, korr, nachtrag):
 def assign(buch, sigle, a):
     lex, weg = nachschlagewerk(AUSSCHLUSS.get(buch, ()))
     lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
-    korr, nachtrag = korrekturen(buch, sigle, lexikon), korrekturen(buch, sigle, lexikon, "ohne")
+    korr, nachtrag = korrekturen(sigle, lexikon), korrekturen(sigle, lexikon, "ohne")
     if not a.trocken:
-        pruefe_korrekturen(buch, sigle, lex, korr, nachtrag)
+        pruefe_korrekturen(sigle, lex, korr, nachtrag)
     baum = ba.lies(tei(sigle))
     pending, ohne, z = [], collections.defaultdict(list), collections.Counter()
     for t in ba.tokens(baum):
@@ -340,8 +338,6 @@ def vorschlaege(lex, lexikon):
 
 
 def batches_ohne(buch, sigle, a):
-    if buch in GOLD:
-        raise HarterFehler(f"{sigle}: an diesem Buch wird gemessen, die Stufe ohne gilt hier nicht")
     lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
     lex = nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0]
     nach_grob = vorschlaege(lex, lexikon)
@@ -506,7 +502,7 @@ def apply(buch, sigle, a):
     patch = {p["xml_id"]: p for p in ba.lies_tsv(tsv(sigle, "patch"), PATCH)}
     if set(patch) - {p["xml_id"] for p in pending}:
         raise HarterFehler("Patch-Zeilen ohne Wort in der Pending-TSV")
-    korr = korrekturen(buch, sigle, ba.lade_lexikon())
+    korr = korrekturen(sigle, ba.lade_lexikon())
     ziel, z, frei = {}, collections.Counter(), set()
     for p in pending:
         e = korr.get(p["xml_id"]) or korr.get(p["norm"])
@@ -545,7 +541,7 @@ def apply(buch, sigle, a):
 
 def pruefpaket(buch, sigle, a):
     lexikon = ba.lade_lexikon()
-    korr, nachtrag = korrekturen(buch, sigle, lexikon), korrekturen(buch, sigle, lexikon, "ohne")
+    korr, nachtrag = korrekturen(sigle, lexikon), korrekturen(sigle, lexikon, "ohne")
     pending = {p["xml_id"]: p for p in ba.lies_tsv(tsv(sigle, "pending"), PENDING)}
     lex, gruppen = nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0], collections.defaultdict(list)
     for t in ba.tokens(ba.lies(tei(sigle))):
@@ -620,6 +616,8 @@ def messen(buch, sigle, a):
     """Vergleich mit den Lemmata der Parallele an allen formgleich ausgerichteten Woertern."""
     if buch not in GOLD:
         raise HarterFehler(f"messen: keine lemmatisierte Parallele fuer {buch}")
+    if any(tsv(sigle, was).is_file() for was in ("korrektur", "ohne")):
+        raise HarterFehler(f"messen: {sigle} ist schon korrigiert, auch nach {GOLD[buch]}: am Stand vor der Korrektur messen")
     gold_tok = ba.tokens(ba.lies(REPO / "tei" / f"{GOLD[buch]}.tei.xml"))
     tok = ba.tokens(ba.lies(tei(sigle)))
     pending = {p["xml_id"]: p for p in ba.lies_tsv(tsv(sigle, "pending"), PENDING)}
