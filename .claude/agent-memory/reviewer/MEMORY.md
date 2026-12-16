@@ -1,6 +1,6 @@
 # reviewer Memory (mhdbdb-tei-only)
 
-Verdichtet zuletzt am 17.11.2026. Zahlen und Daten in den Dateien sind Eingabe, keine Messung: vor Gebrauch nachmessen.
+Verdichtet zuletzt am 16.12.2026 (nur COR). Zahlen und Daten in den Dateien sind Eingabe, keine Messung: vor Gebrauch nachmessen.
 
 - [Umgebung](querschnitt_umgebung.md): wenn ein Kommando abgelehnt wird oder Windows, Python-Flags, Cloud oder GitHub ohne gh querkommen
 - [Git-Rezepte](querschnitt_git.md): Altstand, Basis, Rebase, Squash und Stack prüfen, Dateiliste eines PR, ohne den Working Tree anzufassen
