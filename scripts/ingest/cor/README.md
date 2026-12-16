@@ -1,6 +1,6 @@
 # COR: CoReMA-Pilot (Kochrezepte des Mittelalters)
 
-Stufe 0 und Phase 1 (Lemma, bisher M11 und W1) für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): vier Kochbücher, Bs1, GR1, M11 und W1 (Entscheidung chsteiner, 05.11.2026), Siglen `COR_BS1`, `COR_GR1`, `COR_M11`, `COR_W1`. Das Ergebnis liegt in [`ingest/cor/`](../../../ingest/cor/README.md), nicht in `tei/`, und es gibt noch keine Eintragung in `authority-files/` (Entscheidung chsteiner, 08.11.2026). Die gemeinsame Sitzung war am 16.12.2026, ihre Entscheidungen stehen unten.
+Stufe 0 und Phase 1 (Lemma, bisher M11, W1 und BS1) für den Pilot aus Issue [#139](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/139): vier Kochbücher, Bs1, GR1, M11 und W1 (Entscheidung chsteiner, 05.11.2026), Siglen `COR_BS1`, `COR_GR1`, `COR_M11`, `COR_W1`. Das Ergebnis liegt in [`ingest/cor/`](../../../ingest/cor/README.md), nicht in `tei/`, und es gibt noch keine Eintragung in `authority-files/` (Entscheidung chsteiner, 08.11.2026). Die gemeinsame Sitzung war am 16.12.2026, ihre Entscheidungen stehen unten.
 
 ## Quelle und Rechte
 
@@ -24,7 +24,7 @@ python -P -E scripts/ingest/cor/test_cor.py
 python -P -E scripts/ingest/cor/test_lemma.py
 ```
 
-**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11 und W1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1 und BS1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu.
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -107,12 +107,14 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Korrekturdatei.** Was beanstandet ist, braucht eine Zeile in `<SIGLE>.lemma-korrektur.tsv`, sonst bricht `assign` ab. Der Schlüssel ist die normalisierte Form oder eine `xml:id` (die geht vor), ein leeres `resolved` nimmt das Lemma weg, auch ein schon gesetztes. Antworten aus dem Prüfpaket kommen als weitere Zeilen hierher, danach laufen `assign`, `apply` und `pruefpaket` noch einmal. Wird eine Korrektur zurückgenommen, brechen `assign` oder `apply` am alten Lemma ab: dann das TEI ohne Annotation aus Git zurückholen und neu setzen. Sie gilt auch für Formen über der Schwelle und für mehrdeutige Wörter, deren richtiges Lemma unter den Kandidaten fehlt (`mues` als Speise).
 
-**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 48 davon brauchten eine Korrektur. BS1 und GR1 brauchen dieselbe Durchsicht.
+**Die Schwelle aus M11 reicht für W1 nicht.** W1 schreibt bairisch, und etliche Formen fallen mit einem häufigen anderen Wort zusammen: `weisz` (41 Belege als *wiʒʒen*, gemeint ist *wîʒ*), `chuem` (32 als *komen*, Kümmel), `pach` (75 als *bach*, backe), `peter` (402 als *Petrus*, in „peter sil“). Die 556 Formen über der Schwelle hat die Session deshalb als Liste durchgesehen und die auffälligen am Kontext geprüft. 48 davon brauchten eine Korrektur. In BS1 waren es 44 von 681, darunter wieder `pach` und `weisz`, dazu `muosz` als *müezen*, gemeint ist *muos*, und `keren` als *kêren*, gemeint ist an 28 von 29 Stellen *kerne*. GR1 braucht dieselbe Durchsicht.
 
-| W1, automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
+| automatische Treffer | Formen | Wörter | korrigiert: Formen | korrigiert: Wörter |
 |---|---:|---:|---:|---:|
-| höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 115 | 281 |
-| mehr als 20, als Liste durchgesehen | 556 | 9 001 | 48 | 158 |
+| W1, höchstens 20 Korpusbelege, einzeln geprüft | 613 | 1 978 | 115 | 281 |
+| W1, mehr als 20, als Liste durchgesehen | 556 | 9 001 | 48 | 158 |
+| BS1, höchstens 20 Korpusbelege, einzeln geprüft | 690 | 2 095 | 111 | 269 |
+| BS1, mehr als 20, als Liste durchgesehen | 681 | 13 073 | 44 | 276 |
 
 ### W1
 
@@ -132,13 +134,32 @@ Ein einziger Kandidat heißt nur, dass die Form im Korpus unter keinem anderen L
 
 **Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 71 Zeilen mit Belegen und leerer Spalte `antwort`: 27 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Blüte als Gewürz, Kaneel) und 44 unsichere Entscheidungen. Die 105 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
 
-### BS1 und GR1
+### BS1
 
-Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit. Stand der beiden offenen Bücher vor jeder Prüfung (`assign --trocken`, 16.12.2026):
+**Abdeckung** (24 031 `<w>`, Ausgabe von `assign` und `apply`, 16.12.2026):
+
+| | Wörter |
+|---|---:|
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 15 128 |
+| mehrdeutig, am Kontext entschieden | 7 546 |
+| **mit `@lemmaRef`** | **22 674 (94,4 %)** |
+| mehrdeutig, Hapax, zurückgestellt | 96 |
+| mehrdeutig, abstain | 13 |
+| ein Kandidat, nach der Prüfung ohne Lemma | 40 |
+| ohne Treffer (`COR_BS1.lemma-unmatched.tsv`) | 1 208 |
+
+**Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `hoenig samen`, `hausen plater`, `wein per`) tragen an beiden Teilen das Lemma des ganzen Worts, außer wo ein Teil keinen Treffer im Nachschlagewerk hat (`zer czaiss`). `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
+
+**Abgleich mit der Quelle.** CoReMA zeichnet Zutaten, Geräte und Speisen mit einer Q-ID aus. 3 332 dieser Auszeichnungen mit `commodity` umfassen genau ein Wort, 2 778 davon haben ein Lemma. Für jede Q-ID sind die Lemmata verglichen und die Minderheiten am Text gelesen, dazu die 350 Auszeichnungen aus zwei bis vier Wörtern nach Lemma durchgesehen. 17 Wörter wurden daraufhin korrigiert, 9 aus Ein-Wort- und 8 aus Zwei-Wort-Auszeichnungen, etwa `magen` (Mohn, nicht Magen), `hoener` (*huon*, nicht *hœner*) und `hausen platter` (Hausenblase). Die Auszeichnung ist ein Hinweis, keine Vorgabe (`aller` in „aller gestalt“ ist dort ein Aal). Wo der Text es nicht klärt, steht die Stelle als unsicher im Prüfpaket: `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` (043v_55) heißt im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse.
+
+**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 79 Zeilen: 34 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Bertram, Äsche, Galläpfel) und 45 unsichere Entscheidungen. Die 96 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
+
+### GR1
+
+Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit. Stand von GR1 vor jeder Prüfung (`assign --trocken`, 16.12.2026):
 
 | Buch | `<w>` | eindeutig | mehrdeutig | ohne Treffer |
 |---|---:|---:|---:|---:|
-| COR_BS1 | 24 031 | 15 168 (63,1 %) | 7 655 (31,9 %) | 1 208 (5,0 %) |
 | COR_GR1 | 24 300 | 14 311 (58,9 %) | 8 352 (34,4 %) | 1 637 (6,7 %) |
 
 ## Entschieden und offen
@@ -155,4 +176,4 @@ Stand nach der Sitzung vom 16.12.2026 (chsteiner, Kommentar in #139). Wo kein En
 - **Header.** Gesetzt seit dem 16.12.2026: Gattung `genre_dd3d7dd7` (Kochbuch) mit der Oberkategorie `genre_1d40ec18` (Kochkunst), wie in GSP und MBS1, und Sprachstufe `gmh` wie im ganzen Korpus (die Unterscheidung nach Sprachstufen ist #118, die Angabe der Quelle steht in `ingest/cor/quellen.tsv`). Platzhalter bis zur Registrierung in `tei/`: `works.xml#work_TBD` (je Buch ein eigenes Werk, für M11 hängt es an der Frage oben) und `#<SIGLE>_TBD`. Autor `person_anonym`, Datum `2026`. Nicht mehr offen ist die Lizenz: CC BY 4.0 (chsteiner, 09.11.2026), die Lizenz der Textdaten der Quelle, übernommen wie bei ARI (dort CC BY-SA 4.0). Bis dahin trugen die Header CC BY-NC-SA 4.0 nach dem Bestandsmuster.
 - **Wortzahl.** Der Pilot hat 75 108 `<w>` und 1 428 `<pc>`. Die Zahl von 79 000 Wörtern (Messung 10.07. an der hyperdiplomatischen Ebene) ist eine andere Ebene mit anderer Zählweise.
 - **Zeitebene der Quelle.** Entschieden, nicht mechanisch: Stufe 0 ist auf den Stand `04835312` von `corema` gehoben und nimmt alle Attribute mit, auch `resp` (chsteiner, 13.12.2026, #139). Dort tragen `<time>` die Attribute `type`, `subtype`, `ana`, `cert`, `resp`, `quantity`, `unit`, `atLeast` und `atMost`, `<title>` dazu `cert` und `resp`. Sie stehen wie alle anderen in der Spalte `attribute` von `annotationen.tsv`, `resp` nennt dort die annotierenden Agenten aus `corema`. Das Schema ist nicht berührt.
-- **Gegenprobe fyndling.** Die 213 Lemmavorschläge (#376) betreffen W1 und GR1 und kommen erst nach der Lemmatisierung.
+- **Gegenprobe fyndling.** Die Lemmavorschläge (#376) kommen erst nach der Lemmatisierung. Sie betreffen W1, BS1 (in der Lieferung als `mha`, Meister Hans: bei 18 der 31 Zeilen steht die Form auf dem genannten Blatt von BS1) und GR1 (`mon`, Zuordnung vom Absender bestätigt).
