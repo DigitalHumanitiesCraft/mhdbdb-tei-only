@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projekte der MHDBDB: laufende, geplante und abgeschlossene Vorhaben mit Förderung, Laufzeit, Team und Links.">
+    <meta name="author" content="Universität Salzburg">
+
+    <title>Projekte – MHDBDB</title>
+
+    <link rel="stylesheet" href="assets/css/tailwind-output.css">
+    <link rel="icon" type="image/png" href="assets/images/mhdbdb-logo.png">
+    <link rel="stylesheet" href="assets/css/shared.css">
+    <link rel="stylesheet" href="assets/css/projekte.css">
+<!-- SEO:START -->
+<link rel="canonical" href="https://dhcraft.org/mhdbdb-tei-only/projekte.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MHDBDB">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Projekte – MHDBDB">
+<meta property="og:description" content="Projekte der MHDBDB: laufende, geplante und abgeschlossene Vorhaben mit Förderung, Laufzeit, Team und Links.">
+<meta property="og:url" content="https://dhcraft.org/mhdbdb-tei-only/projekte.html">
+<meta property="og:image" content="https://dhcraft.org/mhdbdb-tei-only/assets/images/mhdbdb-logo.png">
+<!-- SEO:END -->
+<!-- MATOMO:START -->
+<script>
+  (function() {
+    var optedOut = false;
+    try { optedOut = window.localStorage && localStorage.getItem('mhdbdb-matomo-optout') === '1'; } catch (e) {}
+    if (optedOut) return;
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['disableCookies']);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    var u="https://webstatistics.sbg.ac.at/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '15']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- MATOMO:END -->
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+<!-- NAV:START -->
+<header class="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4">
+        <nav class="flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="assets/images/mhdbdb-logo.png" alt="MHDBDB Logo" class="w-40">
+                <span class="text-lg font-bold text-brand-600">MHDBDB</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="index.html" data-nav="start" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    Startseite
+                </a>
+                <a href="korpus.html" data-nav="korpus" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    Korpussuche
+                </a>
+                <a href="playground/index.html" data-nav="playground" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    Playground
+                </a>
+                <a href="woerterbuch.html" data-nav="woerterbuch" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    Wörterbuch
+                </a>
+                <a href="hilfe.html" data-nav="hilfe" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    Hilfe
+                </a>
+                <a href="index.html#contact" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    Kontakt
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuButton" class="md:hidden p-2 text-slate-600 hover:text-slate-900 transition" aria-label="Toggle menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Navigation (Hidden by default, only visible on mobile) -->
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-slate-200">
+            <div class="flex flex-col gap-3 pt-4">
+                <a href="index.html" data-nav="start" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition py-2">
+                    Startseite
+                </a>
+                <a href="korpus.html" data-nav="korpus" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition py-2">
+                    Korpussuche
+                </a>
+                <a href="playground/index.html" data-nav="playground" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition py-2">
+                    Playground
+                </a>
+                <a href="woerterbuch.html" data-nav="woerterbuch" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition py-2">
+                    Wörterbuch
+                </a>
+                <a href="hilfe.html" data-nav="hilfe" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition py-2">
+                    Hilfe
+                </a>
+                <a href="index.html#contact" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition py-2">
+                    Kontakt
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- NAV:END -->
+
+    <main class="container mx-auto px-6 py-12 max-w-6xl">
+        <section class="mb-10">
+            <h1 class="text-4xl font-bold text-slate-900 mb-4">Projekte</h1>
+            <p class="pj-einleitung text-lg text-slate-600 leading-relaxed">
+                Die MHDBDB wird seit Jahren über Drittmittelprojekte weiterentwickelt und ist
+                an Verbund- und Netzwerkprojekten beteiligt. Zu jedem Projekt stehen Laufzeit,
+                Förderung, Team und, wo es sie gibt, Links zu Projektseiten und Publikationen.
+                Eine Übersicht der Veröffentlichungen aus diesen Projekten bietet die Seite
+                <a href="hilfe-publikationen.html">Publikationen</a>.
+            </p>
+        </section>
+
+        <section class="pj-gruppe" aria-labelledby="pj-laufend"><h2 id="pj-laufend">Laufende Projekte (3)</h2><div class="pj-raster"><article class="pj-karte" id="dia-xai"><figure class="pj-bild"><img src="assets/images/projekte/dia-xai.jpg" alt="Mönch in der Schreibstube an einem Schrägpult, ringsum Bücher" loading="lazy"><figcaption>Bild: Mönch in der Schreibstube, Holzstich (Blades, The Pentateuch of Printing, 1891); gemeinfrei (<a href="https://commons.wikimedia.org/wiki/File:Scriptorium-monk-at-work.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-laufend">Laufend</p><h3>DIA-XAI</h3><p class="pj-titel">DIA-XAI: Wissensschätze der Universität Salzburg. Pilot für Explainable AI zu diachronen Kulturdaten aus Literaturarchiv und MHDBDB</p><p class="pj-beschreibung">DIA-XAI entwickelt einen Expert-in-the-Loop-Prototyp: Ein KI-gestütztes Werkzeug schlägt Annotationen vor, die Fachleute prüfen und verbessern, wobei ihre Eingriffe für die Bewertung der Ergebnisse dokumentiert werden. Erprobt wird das an zwei Beständen der Universität Salzburg, der MHDBDB und dem Stefan Zweig Haus | Literaturarchiv Salzburg. Auf der Seite der MHDBDB dient die Aufnahme der Wenzelsbibel als Testfall. Das Projekt bereitet einen Folgeantrag beim österreichischen Wissenschaftsfonds (FWF) vor.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>06/2026 – 06/2027</dd></div><div><dt>Förderung</dt><dd>Early Career Grant der Universität Salzburg</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer; Co-Projektleitung: Lina Maria Zangerl; Projektmitarbeit: Julia Hintersteiner.</p></div></article><article class="pj-karte" id="wb-dea-meets-mhdbdb"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/wb-dea-meets.jpg" alt="Die Wenzelsbibel in der Korpussuche der MHDBDB: Trefferliste und Metadatenansicht des Textes" loading="lazy"><figcaption>Bild: Screenshot der MHDBDB (Korpussuche, Wenzelsbibel)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-laufend">Laufend</p><h3>WB-DEA meets MHDBDB</h3><p class="pj-titel">WB-DEA meets MHDBDB: Die Wenzelsbibel als Pilotmodell für interoperable Editionen</p><p class="pj-beschreibung">Das Projekt hat den Text der Wenzelsbibel (Wien, ÖNB, Cod. 2759–2764), einer Bibelübersetzung aus der Zeit um 1390, aus der digitalen Edition WB-DEA in die MHDBDB übernommen. Die rund 150.000 Wörter der fünf Bücher Mose wurden in das TEI-Format der MHDBDB überführt, lemmatisiert, nach Wortarten bestimmt und semantisch erschlossen; mehrdeutige Formen wurden mit Hilfe großer Sprachmodelle vorsortiert und geprüft. Der annotierte Text ist seit Juni 2026 in der MHDBDB durchsuchbar, die Arbeitsschritte sind im Repositorium der MHDBDB dokumentiert.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>08/2025 – 12/2026</dd></div><div><dt>Förderung</dt><dd>CLARIAH-AT</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Julia Hintersteiner und Katharina Zeppezauer-Wachauer; Projektmitarbeit: Julia Hintersteiner.</p><ul class="pj-links" aria-label="Links zu WB-DEA meets MHDBDB"><li><a href="https://clariah.at/de/projects/wb-meets-mhdbdb-die-wenzelsbibel-als-pilotmodell-fuer-interoperable-editionen" target="_blank" rel="noopener">Projektseite bei CLARIAH-AT</a></li><li><a href="https://mittelalter.hypotheses.org/41016" target="_blank" rel="noopener">Blogbeitrag auf mittelalter.hypotheses.org</a></li><li><a href="https://doi.org/10.5281/zenodo.21277765" target="_blank" rel="noopener">Vortrag IMC Leeds 2026 (Folien, Zenodo)</a></li><li><a href="https://dhcraft.org/mhdbdb-tei-only/" target="_blank" rel="noopener">MHDBDB</a></li></ul></div></article><article class="pj-karte" id="mhdbdb-goes-ai"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/parzivai-logo.png" alt="ParzivAI-Logo: verzierte Initiale P auf Pergamentgrund" loading="lazy"><figcaption>Logo: ParzivAI, Copyright: Thomas Renkert</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-laufend">Laufend</p><h3>MHDBDB goes AI</h3><p class="pj-titel">MHDBDB goes AI: Datenaufbereitung für das OER-LLM ParzivAI</p><p class="pj-beschreibung">An der Universität Heidelberg entsteht mit ParzivAI ein Sprachmodell, das mittelhochdeutsche Texte ins Neuhochdeutsche übersetzt und als offene Bildungsressource (OER) veröffentlicht werden soll. Die MHDBDB stellt dafür Texte, Metadaten und lexikalische Daten bereit und bereitet sie technisch auf; dazu gehören die Bereinigung fehlerhafter Exporte der älteren Datenbank und ein Prototyp für die Abfrage von Lemmata. Das Projekt schließt an einen Hackathon zu KI und Mittelalter an, den das Heidelberg Center for Digital Humanities im Februar 2024 mit dem Netzwerk Offenes Mittelalter veranstaltet hat.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>01/2025 – 12/2026</dd></div><div><dt>Förderung</dt><dd>CLARIAH-AT</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer; Projektmitarbeit: Alan van Beek, Julia Hintersteiner.</p><ul class="pj-links" aria-label="Links zu MHDBDB goes AI"><li><a href="https://clariah.at/de/projects/mhdbdb-goes-ai-datenaufbereitung-fuer-das-oer-llm-parziv-ai" target="_blank" rel="noopener">Projektseite bei CLARIAH-AT</a></li><li><a href="https://github.com/ssciwr/parzivAI" target="_blank" rel="noopener">ParzivAI auf GitHub</a></li><li><a href="https://hcdh.hypotheses.org/1915" target="_blank" rel="noopener">Bericht zum Hackathon „KI und Mittelalter“</a></li></ul></div></article></div></section><section class="pj-gruppe" aria-labelledby="pj-geplant"><h2 id="pj-geplant">Startet demnächst (3)</h2><div class="pj-raster"><article class="pj-karte" id="alltag-als-wissensraum"><figure class="pj-bild"><img src="assets/images/projekte/alltag.jpg" alt="Kohlernte im Garten: ein Mann trägt einen Korb mit Kohl, eine Frau hält einen Korb mit Gemüse" loading="lazy"><figcaption>Bild: Tacuinum Sanitatis, Kohlernte, Paris, BnF (Gallica); gemeinfrei (<a href="https://commons.wikimedia.org/wiki/File:Tacuinum_Sanitatis-cabbage_harvest.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-geplant">Startet demnächst</p><h3>Alltag als Wissensraum</h3><p class="pj-titel">Alltag als Wissensraum. Eine historisch-realienkundliche Erschließung von Nahrung, Haushalt und sozialer Praxis im deutschsprachigen Mittelalter</p><p class="pj-beschreibung">Das Projekt liest volkssprachliche Texte des 11. bis 16. Jahrhunderts als Quelle für materielle Kultur und Alltagspraxis. Untersucht werden die Wortfelder zu Nahrung, Haushalt, Körper und Krankheit sowie sozialer Praxis, etwa formelhafte Wendungen wie „niht ein ber wert“, in denen sich soziale Bewertungen verdichten. Grundlage ist das annotierte Korpus der MHDBDB; gemeinsam mit Digital Humanities Craft (Graz) entstehen eine semantische Heuristik zur Auflösung mehrdeutiger Wörter dieser Felder und eine Forschungsoberfläche für historische Fragen. Das Vorhaben setzt die Studie „Dichtung und Nahrung im Mittelalter“ (2020) fort, die sich auf das Begriffsfeld der Speise beschränkte.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>03/2027 – 08/2027</dd></div><div><dt>Förderung</dt><dd>Gerda Henkel Stiftung</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer; Projektmitarbeit: Linda Beutel-Thurow.</p></div></article><article class="pj-karte" id="dh-videos"><figure class="pj-bild"><img src="assets/images/projekte/vorlesung.jpg" alt="Mittelalterliche Darstellung einer Vorlesung vor Studenten" loading="lazy"><figcaption>Bild: Laurentius de Voltolina, Vorlesung vor Studenten, 2. Hälfte 14. Jh., Berlin, Kupferstichkabinett, Min 1233; Public Domain Mark (<a href="https://commons.wikimedia.org/wiki/File:Laurentius_de_Voltolina_Vorlesung_vor_Studenten_-_Min_1233_-_Kupferstichkabinett_Berlin.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-geplant">Startet demnächst</p><h3>DH-Videos</h3><p class="pj-titel">DH-Lehrvideos als Wissensressource für die Universität Salzburg</p><p class="pj-beschreibung">Das von CLARIAH-AT geförderte Kleinprojekt soll Lehrvideos zu Werkzeugen und Methoden der Digital Humanities erarbeiten, die an der Universität Salzburg als Wissensressource zur Verfügung stehen. Geplant sind unter anderem Videos zum Wissensmanagement mit Obsidian, zur Literaturverwaltung mit Zotero, zum Transkribieren und Annotieren mit Transkribus, zur Kartierung von Daten mit GIS und zur Visualisierung von Informationen mit KI. Ein Toolkit mit Einsatzszenarien und begleitenden Dokumenten soll die Arbeit mit den Videos in der Lehre erleichtern, eine Blogserie im DH-Blog der Universität Salzburg wird das Projekt begleiten. Die Videos sollen im Lauf des Jahres 2027 erscheinen.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>01/2027 – 12/2027</dd></div><div><dt>Förderung</dt><dd>CLARIAH-AT</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer und Karoline Döring; Video zu Obsidian: Alan van Beek.</p></div></article><article class="pj-karte" id="figuren-digital"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/figurenprojekt.jpg" alt="Collage: ein Iwein-Fresko als Hintergrund, darüber ein Liniendiagramm zu Figurenszenen und unten ein Schema vom Text über Annotation und Koreferenzauflösung bis zur Interpretation" loading="lazy"><figcaption>Bild: Katharina Zeppezauer-Wachauer und Friedrich Michael Dimpel</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-geplant">Startet demnächst</p><h3>Figuren digital (WEAVE)</h3><p class="pj-titel">Literary Characters from a Digital Perspective. „Figuren digital. Annotation, Methodik und Analyse im Kontext semantischer Konzepte“</p><p class="pj-beschreibung">Das Kooperationsprojekt startet im Mai 2027 und ist auf drei Jahre angelegt. Federführend ist die Universität Stuttgart, Teilprojekte sind an der Friedrich-Alexander-Universität Erlangen-Nürnberg und an der Universität Salzburg angesiedelt; gefördert wird es gemeinsam von FWF und DFG im Weave-Programm. Es soll Grundlagen für eine digitale Figurenforschung zur mittelhochdeutschen Literatur schaffen: In einem Hauptkorpus sollen Figurenreferenzen einschließlich der Pronomen teilautomatisch annotiert werden, an einem erweiterten Korpus eine vollautomatische Erkennung erprobt werden. Das Begriffssystem der MHDBDB soll dafür überarbeitet werden, etwa um Antonyme und randständige Bedeutungen, und mit den Figurenannotationen zusammengeführt werden. Das annotierte Korpus soll in die MHDBDB eingehen und für weitere Forschung bereitstehen.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>05/2027 – 04/2030</dd></div><div><dt>Förderung</dt><dd>FWF und DFG (Weave)</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Leitung des Teilprojekts Salzburg</dd></div></dl><p class="pj-team">Gesamtleitung (Lead): Nora Ketschik (Universität Stuttgart); Teilprojekt FAU Erlangen-Nürnberg: Friedrich Michael Dimpel; Teilprojekt Salzburg: Katharina Zeppezauer-Wachauer.</p><ul class="pj-links" aria-label="Links zu Figuren digital (WEAVE)"><li><a href="https://dhsalzburg.hypotheses.org/7164" target="_blank" rel="noopener">Ankündigung im DH-Blog der Universität Salzburg</a></li><li><a href="https://www.fau.eu/2026/07/news/digital-figure-research-dfg-and-fwf-fund-fau-project/" target="_blank" rel="noopener">Meldung der FAU Erlangen-Nürnberg (englisch)</a></li></ul></div></article></div></section><section class="pj-gruppe" aria-labelledby="pj-abgeschlossen"><h2 id="pj-abgeschlossen">Abgeschlossene Projekte (10)</h2><div class="pj-raster"><article class="pj-karte" id="users-first"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/users-first.jpg" alt="Logos der MHDBDB und von DHCraft nebeneinander" loading="lazy"><figcaption>Logos: MHDBDB und DHCraft</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>Users First</h3><p class="pj-titel">Users First: Optimierung von User Interface, User Experience und Crowdsourcing an der Mittelhochdeutschen Begriffsdatenbank</p><p class="pj-beschreibung">Users First hat die Zugänglichkeit und Benutzbarkeit der MHDBDB auf zwei Wegen verbessert. Die RDF-basierte Fassung aus dem Relaunch von 2023 (heute „MHDBDB Graph“) wurde stabilisiert und erhielt eine API als Schicht zwischen Datenbank und Oberflächen. Daneben wurde mit „MHDBDB Next“ eine neue Generation auf Grundlage TEI-annotierter Volltexte aufgebaut, deren Playground kombinierte Abfragen im Browser erlaubt. Nutzende können dort auch selbst Belege beitragen.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>01/2025 – 12/2025</dd></div><div><dt>Förderung</dt><dd>CLARIAH-AT</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer; Projektmitarbeit: Alan van Beek, Julia Hintersteiner.</p><ul class="pj-links" aria-label="Links zu Users First"><li><a href="https://clariah.at/de/projects/users-first-optimierung-von-user-interface-user-experience-und-crowdsourcing-an-der-mittelhochdeutschen-begriffsdatenbank" target="_blank" rel="noopener">Projektseite bei CLARIAH-AT</a></li><li><a href="https://dhcraft.org/mhdbdb-tei-only/" target="_blank" rel="noopener">MHDBDB Next</a></li><li><a href="https://mhdbdb.plus.ac.at/graph/" target="_blank" rel="noopener">MHDBDB Graph</a></li></ul></div></article><article class="pj-karte" id="dh-infra"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/dh-infra.jpg" alt="Schriftzug DHinfra.at auf dunklem Grund" loading="lazy"><figcaption>Schriftzug: DHinfra.at (dhinfra.at)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>DH-Infra</h3><p class="pj-titel">DH-Infra: Digital Humanities Infrastructure Austria (DHinfra.at)</p><p class="pj-beschreibung">DHinfra.at ist ein österreichisches Verbundprojekt, das eine gemeinsame Infrastruktur für digital gestützte Forschung in den Geisteswissenschaften aufbaut. Am Standort Salzburg war die MHDBDB eine der Anwendungen, deren technische Anforderungen erhoben wurden, um ihren Betrieb auf der dort entstehenden Infrastruktur zu planen.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>03/2023 – 06/2026</dd></div><div><dt>Förderung</dt><dd>Bundesministerium für Bildung, Wissenschaft und Forschung (BMBWF)</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektmitarbeit</dd></div></dl><p class="pj-team">Gesamtleitung: Georg Vogeler (Universität Graz); Koordination Salzburg: Christina Antenhofer; Mitarbeit in Salzburg: Martin Schäler, Ingrid Matschinegg, Lina Maria Zangerl, Katharina Zeppezauer-Wachauer.</p><ul class="pj-links" aria-label="Links zu DH-Infra"><li><a href="https://www.dhinfra.at/" target="_blank" rel="noopener">DHinfra.at</a></li></ul></div></article><article class="pj-karte" id="mhdbdb-relaunch"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/relaunch.jpg" alt="Beta-Version des neuen MHDBDB-Frontends mit der Suchmaske über einer Miniatur aus dem Codex Manesse" loading="lazy"><figcaption>Bild: Ausschnitt aus dem Poster „Digital Sustainability. Relaunch of the MHDBDB“ (2024)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>MHDBDB-Relaunch</h3><p class="pj-titel">MHDBDB-Relaunch. Digital Sustainability: Relaunch of the MHDBDB</p><p class="pj-beschreibung">Im Relaunch erhielt die MHDBDB ein neues Datenmodell auf Grundlage von Semantic-Web-Technologien. Die Korpustexte wurden in TEI kodiert und im Stand-off-Verfahren mit Linked Open Data verknüpft; Begriffssystem, Namensystem und die neue Textreihentypologie wurden als SKOS-Vokabulare beschrieben, die Lemmata nach dem OntoLex-Lemon-Modell. Normdaten der GND und aus Wikidata werden seither nachgenutzt, die Daten stehen unter einer Creative-Commons-Lizenz.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>11/2022 – 11/2023</dd></div><div><dt>Förderung</dt><dd>CLARIAH-AT</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer; Projektmitarbeit: Peter Färberböck, Alan van Beek.</p><ul class="pj-links" aria-label="Links zu MHDBDB-Relaunch"><li><a href="https://clariah.at/de/projects/digital-sustainability-relaunch-of-the-mhdbdb" target="_blank" rel="noopener">Projektseite bei CLARIAH-AT</a></li><li><a href="https://mhdbdb.plus.ac.at/graph/" target="_blank" rel="noopener">MHDBDB Graph</a></li></ul></div></article><article class="pj-karte" id="wb-dea"><figure class="pj-bild"><img src="assets/images/projekte/wb-dea.jpg" alt="Anfang des Buches Genesis in der Wenzelsbibel: Bildinitiale mit Schöpfungsszenen, Rankenwerk und Wappen neben dem Text" loading="lazy"><figcaption>Bild: Wenzelsbibel, Wien, ÖNB, Cod. 2759, Beginn der Genesis (Wenzelsbibel Digital, ÖNB)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>WB-DEA</h3><p class="pj-titel">WB-DEA: Die Wenzelsbibel. Digitale Edition und Analyse (Pilotprojekt)</p><p class="pj-beschreibung">Das vom Land Salzburg geförderte Pilotprojekt WB-DEA (01.02.2022–31.10.2024) hat eine digitale Edition der Wenzelsbibel erarbeitet, einer Bilderhandschrift der Österreichischen Nationalbibliothek. Das Editionskonzept sah eine handschriftennahe und eine nach Büchern, Kapiteln und Versen gegliederte Textdarstellung vor, dazu die Beschreibung der Miniaturen und einen Abgleich mit der lateinischen Vulgata. Die Editionsdaten bildeten später die Grundlage für das Projekt „WB-DEA meets MHDBDB“, mit dem der Text in die MHDBDB aufgenommen wurde. Inzwischen ist ein Folgeantrag zu WB-DEA bewilligt.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>02/2022 – 10/2024</dd></div><div><dt>Förderung</dt><dd>Land Salzburg</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektmitarbeit (Peter Hinkelmanns)</dd></div></dl><p class="pj-team">Projektleitung: Manfred Kern. Projektmitarbeit im vom Land Salzburg geförderten Pilotprojekt (01.02.2022–31.10.2024): Peter Hinkelmanns, Andreas Uhl, Linda Beutel-Thurow, Julia Hintersteiner, Oleksii Sapov-Erlinger, Viktoria Spadinger. Katharina Zeppezauer-Wachauer: Beraterin in der Antragsphase.</p><ul class="pj-links" aria-label="Links zu WB-DEA"><li><a href="https://edition.onb.ac.at/fedora/objects/o:wen.red-projectinformation/methods/sdef:TEI/get?mode=project-info" target="_blank" rel="noopener">Wenzelsbibel Digital (Projektinformation, ÖNB)</a></li></ul></div></article><article class="pj-karte" id="textreihentypologie"><figure class="pj-bild"><img src="textreihen/img/startbild-royal-ms-6-e-vi-f329r.jpg" alt="Initiale aus einer mittelalterlichen Handschrift: ein Maler am Pult mischt Farben, neben ihm eine Reihe von Farbschalen" loading="lazy"><figcaption>Bild: London, British Library, Royal MS 6 E VI, f. 329r</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>Textreihentypologie</h3><p class="pj-titel">MHDBDB-Textreihentypologie. Ein kontrolliertes SKOS-Vokabular zur Annotation mediävistischer Datenbestände</p><p class="pj-beschreibung">Die Textreihentypologie ist ein kontrolliertes Vokabular für die Textreihen, also Gattungen und Textsorten, der mittelhochdeutschen und frühneuhochdeutschen Literatur bis um 1520. Sie ist in SKOS als Linked Open Data modelliert und dient dazu, Werke in Datenbeständen einheitlich zu annotieren; als Anwendungsfälle dienen die MHDBDB und das Hausbuch des Michael de Leone. Daten und Bibliografie liegen mit DOI im Forschungsdatenrepositorium der Universität Hamburg; die MHDBDB führt die Typologie in einem eigenen, weiterentwickelten Datenstand fort.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>05/2021 – 04/2025</dd></div><div><dt>Förderung</dt><dd>Deutsche Forschungsgemeinschaft (DFG), als In-kind-Beitrag des Netzwerks Offenes Mittelalter</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Konzeption und Ausarbeitung gemeinsam mit Marco Heiles</dd></div></dl><p class="pj-team">Katharina Zeppezauer-Wachauer (MHDBDB) und Marco Heiles (Universität Hamburg, CSMC), unter Mitarbeit von Peter Färberböck, Julia Höpfner und Leonie Weiß.</p><ul class="pj-links" aria-label="Links zu Textreihentypologie"><li><a href="https://dhcraft.org/mhdbdb-tei-only/textreihen/" target="_blank" rel="noopener">Textreihentypologie in der MHDBDB</a></li><li><a href="https://doi.org/10.26012/mittelalter-30680" target="_blank" rel="noopener">Aufsatz in „Mittelalter“ 6 (2023)</a></li><li><a href="https://doi.org/10.25592/uhhfdm.12414" target="_blank" rel="noopener">Datensatz (Universität Hamburg, DOI)</a></li><li><a href="https://github.com/Middle-High-German-Conceptual-Database/textseries" target="_blank" rel="noopener">SKOS-Daten auf GitHub</a></li></ul></div></article><article class="pj-karte" id="netzwerk-offenes-mittelalter"><figure class="pj-bild"><img src="textreihen/img/logo-offenes-mittelalter.png" alt="Logo des Netzwerks Offenes Mittelalter: Schiff mit Figuren in einer Handschriftenminiatur, daneben der Schriftzug" loading="lazy"><figcaption>Logo: Netzwerk Offenes Mittelalter</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>Netzwerk Offenes Mittelalter</h3><p class="pj-titel">Netzwerk Offenes Mittelalter. Linked Open Data in der germanistischen Mediävistik</p><p class="pj-beschreibung">Das wissenschaftliche Netzwerk, dessen Laufzeit kostenneutral bis April 2025 verlängert wurde, brachte vor allem Forschende in frühen Karrierephasen zusammen, um zu erproben, wie sich mediävistische Datenbestände über Linked Open Data verknüpfen lassen. In thematischen Treffen zu Text, Daten, Objekten, Methodenkritik und der Mediävistik als Schnittstelle sowie einer Abschlusskonferenz in Darmstadt (Februar 2024) entstanden Blogbeiträge, eine Ressourcensammlung auf GitHub und das Themenheft „Schnittstelle Mediävistik“ der Zeitschrift „Das Mittelalter“ (2025). Die MHDBDB richtete im April 2023 das vierte Netzwerktreffen in Salzburg aus, bei dem die neue Oberfläche der Datenbank mit den Teilnehmenden getestet wurde.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>05/2021 – 04/2025</dd></div><div><dt>Förderung</dt><dd>Deutsche Forschungsgemeinschaft (DFG), Programm Wissenschaftliche Netzwerke</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Mitantragstellerin und Ko-Koordination</dd></div></dl><p class="pj-team">Antragstellerin: Luise Borek (TU Darmstadt); Mitantragstellerin und Ko-Koordination: Katharina Zeppezauer-Wachauer.</p><ul class="pj-links" aria-label="Links zu Netzwerk Offenes Mittelalter"><li><a href="https://offenesmittelalter.de/" target="_blank" rel="noopener">Website des Netzwerks</a></li><li><a href="https://gepris.dfg.de/gepris/projekt/454820576" target="_blank" rel="noopener">Projekt in GEPRIS</a></li><li><a href="https://github.com/offenesMA/medieval-lod" target="_blank" rel="noopener">Ressourcensammlung auf GitHub</a></li><li><a href="https://doi.org/10.17885/heiup.mial.2025.1" target="_blank" rel="noopener">Themenheft „Schnittstelle Mediävistik“ (DOI)</a></li></ul></div></article><article class="pj-karte" id="ditah"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/ditah-logo.png" alt="Logo von DiTAH" loading="lazy"><figcaption>Logo: DiTAH (ditah.at)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>DiTAH</h3><p class="pj-titel">DiTAH: Digitale und Soziale Transformation in der Hochschulbildung</p><p class="pj-beschreibung">DiTAH ist ein österreichisches Verbundprojekt zur digitalen Transformation der Geisteswissenschaften. Am Interdisziplinären Zentrum für Mittelalter und Frühneuzeit in Salzburg wurden in diesem Rahmen die Datenarchitekturen der MHDBDB und des Instituts für Realienkunde (IMAREAL) und ihre Modellierung in RDF im Hinblick auf übergreifende Abfragen im Semantic Web evaluiert und dokumentiert. Die Ergebnisse wurden unter anderem in Beiträgen im Blog „Digital Humanities an der PLUS“ veröffentlicht.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>05/2020 – 12/2024</dd></div><div><dt>Förderung</dt><dd>Bundesministerium für Bildung, Wissenschaft und Forschung (BMBWF)</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektpartnerin</dd></div></dl><p class="pj-team">Projektleitung: Georg Vogeler (Universität Graz); Projektpartnerin: Katharina Zeppezauer-Wachauer.</p><ul class="pj-links" aria-label="Links zu DiTAH"><li><a href="https://www.ditah.at/" target="_blank" rel="noopener">DiTAH</a></li><li><a href="https://doi.org/10.58079/12p9n" target="_blank" rel="noopener">Blogbeitrag: Evaluation der MHDBDB (2024)</a></li></ul></div></article><article class="pj-karte" id="onama"><figure class="pj-bild pj-bild-voll"><img src="assets/images/projekte/onama-logo.png" alt="ONAMA-Logo: Schriftzug in Aquarelltextur" loading="lazy"><figcaption>Logo: ONAMA</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>ONAMA</h3><p class="pj-titel">ONAMA: Ontology of Narratives of the Middle Ages</p><p class="pj-beschreibung">ONAMA hat eine Ontologie entwickelt, mit der sich Erzählungen des Mittelalters unabhängig vom Medium beschreiben lassen, in Texten ebenso wie in Bildern. Getragen wurde das Projekt von der MHDBDB und dem Institut für Realienkunde des Mittelalters und der Frühen Neuzeit (IMAREAL): Textbelege kamen aus der MHDBDB, Bildbelege aus der Bilddatenbank REALonline, etwa zur Argonautensage und zu Erzählungen vom Töten und Zähmen wilder Tiere. Die Ontologie ist an CIDOC CRM ausgerichtet und mit Dokumentation auf GitHub und Zenodo veröffentlicht.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>03/2019 – 12/2021</dd></div><div><dt>Förderung</dt><dd>Österreichische Akademie der Wissenschaften (ÖAW), Programm go!digital Next Generation</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer; Projektmitarbeit: Peter Hinkelmanns, Miriam Landkammer, Isabella Nicka (Leitung Teilprojekt IMAREAL), Manuel Schwembacher.</p><ul class="pj-links" aria-label="Links zu ONAMA"><li><a href="https://github.com/Middle-High-German-Conceptual-Database/onama" target="_blank" rel="noopener">Ontologie und Dokumentation auf GitHub</a></li><li><a href="https://doi.org/10.5281/zenodo.4285987" target="_blank" rel="noopener">ONAMA-Ontologie auf Zenodo</a></li></ul></div></article><article class="pj-karte" id="dh-repository-hilfskraft"><figure class="pj-bild"><img src="assets/images/projekte/dh-repository.jpg" alt="Der Schreiber Ezra vor einem geöffneten Bücherschrank" loading="lazy"><figcaption>Bild: Ezra als Schreiber, Codex Amiatinus, Florenz, Biblioteca Medicea Laurenziana, Amiatinus 1, fol. 5r (Detail); gemeinfrei (<a href="https://commons.wikimedia.org/wiki/File:Esdra_en_scriptorium.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>Hilfskraft für das DH-Repository</h3><p class="pj-titel">CLARIAH-AT-finanzierte Hilfskraft für das Digital Humanities Repository der PLUS</p><p class="pj-beschreibung">Mit Mitteln von CLARIAH-AT wurde an der Universität Salzburg eine Hilfskraftstelle für das Digital Humanities Repository der Universität finanziert, das den Betrieb von Digital-Humanities-Projekten über ihre Laufzeit hinaus sichern sollte. Als erste Projekte waren dort die digitale Edition „EbnerOnline“, „Stefan Zweig digital“ des Literaturarchivs Salzburg und der Relaunch der MHDBDB vorgesehen. Die Finanzierung der Stelle wurde bis Dezember 2021 verlängert.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>03/2019 – 12/2021</dd></div><div><dt>Förderung</dt><dd>CLARIAH-AT</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektleitung</dd></div></dl><p class="pj-team">Projektleitung: Katharina Zeppezauer-Wachauer; Projektmitarbeit: Peter Hinkelmanns, Verena Maria Höller.</p><ul class="pj-links" aria-label="Links zu Hilfskraft für das DH-Repository"><li><a href="https://www.plus.ac.at/news/die-digitalen-geisteswissenschaften-bekommen-mit-dhplus-eine-plattform-fuer-den-dauerhaften-und-sicheren-betrieb-ihrer-projekte/" target="_blank" rel="noopener">Universität Salzburg: Meldung zu dhPLUS</a></li></ul></div></article><article class="pj-karte" id="konde"><figure class="pj-bild"><img src="assets/images/projekte/konde.jpg" alt="Schreiber an einem Schrägpult, ringsum Bücher und Tintenfässchen" loading="lazy"><figcaption>Bild: Jean Le Tavernier, Der Schreiber bei der Arbeit (Jean Miélot), Reproduktion; gemeinfrei (<a href="https://commons.wikimedia.org/wiki/File:The_Scribe_at_Work.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure><div class="pj-text"><p class="pj-status pj-status-abgeschlossen">Abgeschlossen</p><h3>KONDE</h3><p class="pj-titel">Digital Humanities Kompetenz- und Wissensnetzwerk „Digitale Edition“ (KONDE)</p><p class="pj-beschreibung">KONDE war ein österreichisches Netzwerk, das Kompetenzen zur digitalen Edition bündelte und unter anderem eine Publikationsplattform für digitale Editionen mit Anbindung an Langzeitarchive erarbeiten sollte. Die MHDBDB brachte die Überführung ihrer Texte nach TEI-XML ein; dazu kam der Entwurf eines Werkzeugs, das Mehrdeutigkeiten bei der Zuordnung zum Begriffssystem automatisch auflösen sollte. 2018 richtete die MHDBDB die KONDE-Jahrestagung in Salzburg aus.</p><dl class="pj-meta"><div><dt>Zeitraum</dt><dd>01/2017 – 04/2021</dd></div><div><dt>Förderung</dt><dd>Bundesministerium für Wissenschaft und Forschung (BMBWF), Hochschulraum-Strukturmittel (HRSM)</dd></div><div><dt>Rolle der MHDBDB</dt><dd>Projektpartnerin für die Universität Salzburg</dd></div></dl><p class="pj-team">Leitung: Johannes Stigler (Universität Graz); Koordination Salzburg: Florin Guma und Richard Hörmann; weitere Beteiligte für Salzburg (dhPLUS): Daniel Schlager, Katharina Zeppezauer-Wachauer, Lina Maria Zangerl, Manfred Mittermayer.</p><ul class="pj-links" aria-label="Links zu KONDE"><li><a href="https://www.digitale-edition.at/" target="_blank" rel="noopener">KONDE: Digitale Edition</a></li><li><a href="https://journals.univie.ac.at/index.php/voebm/article/view/3048" target="_blank" rel="noopener">Beitrag in den Mitteilungen der VÖB</a></li></ul></div></article></div></section>
+    </main>
+
+<!-- FOOTER:START -->
+<footer class="bg-slate-100 text-slate-900 py-8">
+  <div class="container mx-auto px-6">
+    <!-- Logos Row -->
+    <div
+      class="flex flex-wrap items-center justify-center gap-8 mb-6 pb-6 border-b border-slate-300"
+    >
+      <img
+        src="assets/images/mhdbdb-logo.png"
+        alt="MHDBDB Logo"
+        class="h-16 w-auto"
+      />
+      <img
+        src="assets/images/university-logo.png"
+        alt="Universität Salzburg"
+        class="h-16 w-auto"
+      />
+      <img
+        src="assets/images/clariah-logo.svg"
+        alt="CLARIAH-AT"
+        class="h-16 w-auto"
+      />
+    </div>
+
+    <!-- Info and Button Row -->
+    <div
+      class="flex flex-col md:flex-row justify-between items-center gap-6"
+    >
+      <div class="text-center md:text-left">
+        <p class="text-sm mb-2">
+          Universität Salzburg, 2025–<span class="current-year">2026</span> |
+          <a
+            href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+            class="hover:text-brand-600 transition"
+            target="_blank"
+            rel="noopener"
+          >
+            CC BY-NC-SA 4.0
+          </a>
+        </p>
+        <div
+          class="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-slate-600"
+        >
+          <a
+            href="mailto:mhdbdb@plus.ac.at"
+            class="hover:text-brand-600 transition"
+            >mhdbdb@plus.ac.at</a
+          >
+          <span>|</span>
+          <a
+            href="https://mhdbdb.plus.ac.at"
+            class="hover:text-brand-600 transition"
+            target="_blank"
+            rel="noopener"
+          >
+            mhdbdb.plus.ac.at
+          </a>
+          <span>|</span>
+          <a
+            href="https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only"
+            class="hover:text-brand-600 transition"
+            target="_blank"
+            rel="noopener"
+          >
+            GitHub
+          </a>
+          <span>|</span>
+          <a
+            href="textreihen/index.html"
+            class="hover:text-brand-600 transition"
+          >
+            Textreihentypologie
+          </a>
+          <span>|</span>
+          <a
+            href="projekte.html"
+            class="hover:text-brand-600 transition"
+          >
+            Projekte
+          </a>
+          <span>|</span>
+          <a
+            href="hilfe-publikationen.html"
+            class="hover:text-brand-600 transition"
+          >
+            Publikationen
+          </a>
+          <span>|</span>
+          <a
+            href="impressum.html"
+            class="hover:text-brand-600 transition"
+          >
+            Impressum
+          </a>
+          <span>|</span>
+          <a
+            href="barrierefreiheit.html"
+            class="hover:text-brand-600 transition"
+          >
+            Barrierefreiheit
+          </a>
+        </div>
+      </div>
+      <button
+        id="clearSiteDataBtn"
+        class="btn-secondary text-sm flex items-center gap-2"
+        title="Alle gespeicherten Daten löschen (Cache, IndexedDB, etc.)"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+        <span>Website-Daten löschen</span>
+      </button>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site-chrome.js" defer></script>
+<!-- FOOTER:END -->
+
+</body>
+</html>

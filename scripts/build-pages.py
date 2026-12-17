@@ -57,6 +57,7 @@ PAGES = {
     "korpus.html": ("korpus", ""),
     "woerterbuch.html": ("woerterbuch", ""),
     "impressum.html": (None, ""),
+    "projekte.html": (None, ""),
     "barrierefreiheit.html": (None, ""),
     "hilfe.html": ("hilfe", ""),
     "hilfe-daten.html": ("hilfe", ""),
