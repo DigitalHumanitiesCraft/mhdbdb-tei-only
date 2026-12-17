@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Erzeugt eine eigenstaendige HTML-Pruefseite (ohne CDN, noindex, ohne Em-Dashes)
+"""Erzeugt eine eigenstaendige, interaktive HTML-Pruefseite im Projektformat #443
+(scripts/review/review_page.py: Einzeldatei ohne Server, lokal unter file:// oeffenbar,
+mit Auswahl-Optionen, Kommentarfeld, 3 Bearbeitungsstaenden, JSON-Export und Bericht)
 nach den Quality Gates aus docs/POS-TAGSET.md §6.3:
   1) Alle Entscheidungen mit confidence='low'
-  2) Alle geflaggten Faelle (lemma_suspect, foreign, corrupt_text, abstain) + Doppeltags
+  2) Alle geflaggten Faelle, Warnungen und Doppeltags mit @reason
   3) Reproduzierbare Zufallsstichprobe (Default: 50) aus high/medium-Entscheidungen
 
 Usage:
@@ -12,7 +14,6 @@ Usage:
 """
 
 import argparse
-import html
 import importlib.util
 import random
 import re
@@ -24,6 +25,14 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 import pos_common as pc  # noqa: E402
 
+sys.path.insert(0, str(pc.REPO_ROOT / "scripts" / "review"))
+from review_page import e as html_e, render as render_review_page  # noqa: E402
+
+ALL_TAGS_ORDERED = [
+    "NOM", "NAM", "ADJ", "ADV", "DET", "POS", "PRO", "PRP", "NEG", "NUM",
+    "CCNJ", "SCNJ", "CNJ", "IPA", "VRB", "VEX", "VEM", "INJ", "DIG",
+]
+
 
 def _load_validator():
     spec = importlib.util.spec_from_file_location("validate_pos_results", SCRIPT_DIR / "validate-pos-results.py")
@@ -32,48 +41,109 @@ def _load_validator():
     return mod
 
 
-def highlight_context(short_ctx: str) -> str:
-    escaped = html.escape(short_ctx)
-    return re.sub(r"\[([^\]]+)\]", r"<mark>\1</mark>", escaped)
+def _split_short_context(short_ctx: str, form: str) -> tuple[str, str, str]:
+    m = re.search(r"\[([^\]]+)\]", short_ctx)
+    if not m:
+        return "", form, short_ctx
+    before = short_ctx[: m.start()].strip()
+    hit = m.group(1).strip()
+    after = short_ctx[m.end() :].strip()
+    return before, hit, after
 
 
-def render_table(rows: list[tuple[dict, dict]], empty_msg: str) -> str:
-    if not rows:
-        return f"<p class=\"empty\">{html.escape(empty_msg)}</p>"
-    parts = [
-        "<table>",
-        "<thead><tr>"
-        "<th>xml:id</th><th>Form</th><th>Alt -> Neu</th><th>Lemma (Lexikon-POS)</th>"
-        "<th>Sicherheit / Flag</th><th>Kontext</th><th>Begründung</th>"
-        "</tr></thead>",
-        "<tbody>",
+def _build_options(target: dict, dec: dict) -> tuple[list[str], int]:
+    """Stellt die passendsten Wortart-Optionen nach vorne, Rest ins Aufklappfeld."""
+    primary: list[str] = []
+
+    def add(opt: str):
+        if opt and opt not in primary:
+            primary.append(opt)
+
+    if dec["new_pos"]:
+        add(dec["new_pos"])
+    for tok in pc.normalize_legacy_pos(target.get("old_pos", "")):
+        if tok == "CNJ":
+            add("CCNJ")
+            add("SCNJ")
+            add("ADV")
+            add("CNJ")
+        elif tok in pc.VALID_19:
+            add(tok)
+    for tok in (target.get("lexicon_pos") or "").split("|"):
+        t = tok.strip()
+        if t == "CNJ":
+            add("CCNJ")
+            add("SCNJ")
+            add("CNJ")
+        elif t in pc.VALID_19:
+            add(t)
+
+    visible = min(max(len(primary), 4), 6)
+    all_opts = list(primary)
+    for t in ALL_TAGS_ORDERED:
+        if t not in all_opts:
+            all_opts.append(t)
+    all_opts.append("Lemma im Korpus prüfen (nicht nur PoS)")
+    return all_opts, visible
+
+
+def _build_case(sigle: str, titel: str, gruppe_id: str, target: dict, dec: dict) -> dict:
+    before, hit, after = _split_short_context(target["short_context"], target["form"])
+    old_pos = target["old_pos"] or "(leer)"
+    new_pos = dec["new_pos"] or "(abstain)"
+    lemma_info = target["lemma"] or target["lemma_id"] or "ohne Lemma"
+    if target["lexicon_pos"]:
+        lemma_info += f" ({target['lexicon_pos']})"
+
+    merkmale = [
+        ("Alt", old_pos),
+        ("Lemma", lemma_info),
+        ("Klasse", target["k_class"]),
+        ("Sicherheit", dec["confidence"].lower()),
     ]
-    for target, dec in rows:
-        old_p = html.escape(target["old_pos"] or "(leer)")
-        new_p = html.escape(dec["new_pos"] or "(abstain)")
-        reason_badge = (
-            f"<div class=\"reason\">@reason=\"{html.escape(dec['reason_attr'])}\"</div>"
-            if dec["reason_attr"]
-            else ""
-        )
-        lemma_cell = html.escape(target["lemma"] or target["lemma_id"] or "-")
-        if target["lexicon_pos"]:
-            lemma_cell += f" <span class=\"lex\">({html.escape(target['lexicon_pos'])})</span>"
-        conf = html.escape(dec["confidence"].lower())
-        flag_html = f" <span class=\"flag\">{html.escape(dec['flag'])}</span>" if dec["flag"] else ""
-        parts.append(
-            "<tr>"
-            f"<td class=\"mono\">{html.escape(target['xml_id'])}</td>"
-            f"<td><strong>{html.escape(target['form'])}</strong></td>"
-            f"<td class=\"mono\">{old_p} &rarr; <strong>{new_p}</strong>{reason_badge}</td>"
-            f"<td>{lemma_cell}</td>"
-            f"<td><span class=\"conf conf-{conf}\">{conf}</span>{flag_html}</td>"
-            f"<td class=\"ctx\">{highlight_context(target['short_context'])}</td>"
-            f"<td>{html.escape(dec['rationale'])}</td>"
-            "</tr>"
-        )
-    parts.append("</tbody></table>")
-    return "\n".join(parts)
+    if dec["flag"]:
+        merkmale.append(("Flag", dec["flag"]))
+    if dec["reason_attr"]:
+        merkmale.append(("@reason", dec["reason_attr"]))
+
+    vorschlag_text = (
+        f"Vorschlag: <b>{html_e(new_pos)}</b>"
+        + (f' (mit <span class="mono">@reason="{html_e(dec["reason_attr"])}"</span>)' if dec["reason_attr"] else "")
+    )
+    unsicherheit = ""
+    if dec["confidence"].lower() != "high" or dec["flag"]:
+        parts = [f"Confidence: {html_e(dec['confidence'].lower())}"]
+        if dec["flag"]:
+            parts.append(f"Flag: {html_e(dec['flag'])}")
+        unsicherheit = "; ".join(parts)
+
+    optionen, sichtbar = _build_options(target, dec)
+    return dict(
+        id=target["xml_id"],
+        gruppe=gruppe_id,
+        kopf=f"{target['form']} ({target['xml_id']})",
+        frage=f"Welche Wortart (@pos) trägt '{target['form']}' in diesem Kontext (bisher: {old_pos})?",
+        merkmale=merkmale,
+        belege=[
+            dict(
+                werk=f"{sigle} ({titel})" if titel else sigle,
+                fundstelle=f"Sektion {target['section']}",
+                xml_id=target["xml_id"],
+                wortart=f"alt: {old_pos}",
+                zeile_n="",
+                treffer_davor=before,
+                treffer=hit,
+                treffer_danach=after,
+            )
+        ],
+        vorschlag=dict(
+            text=vorschlag_text,
+            begruendung=html_e(dec["rationale"]),
+            unsicherheit=unsicherheit,
+        ),
+        optionen=optionen,
+        sichtbar=sichtbar,
+    )
 
 
 def build_html(
@@ -109,60 +179,60 @@ def build_html(
 
     s = report["summary"]
     sigle = manifest["sigle"]
-    title = manifest["meta"].get("title", "")
+    titel = manifest["meta"].get("title", "")
     today = date.today().isoformat()
     auto_n = manifest["counts"]["auto_total"]
 
-    doc = f"""<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
-<title>PoS-Prüfseite: {html.escape(sigle)}</title>
-<style>
-  body {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #1c1917; background: #fafaf9; line-height: 1.45; }}
-  h1, h2 {{ margin-top: 1.4em; }}
-  .meta {{ background: #fff; border: 1px solid #d6d3d1; padding: 14px 18px; border-radius: 6px; margin-bottom: 20px; }}
-  .meta dt {{ font-weight: 600; float: left; width: 190px; clear: left; }}
-  .meta dd {{ margin: 0 0 6px 200px; }}
-  table {{ width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; margin-bottom: 24px; }}
-  th, td {{ border: 1px solid #e7e5e4; padding: 6px 8px; text-align: left; vertical-align: top; }}
-  th {{ background: #f5f5f4; position: sticky; top: 0; }}
-  .mono {{ font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; white-space: nowrap; }}
-  .ctx {{ max-width: 360px; }}
-  mark {{ background: #fde68a; padding: 1px 3px; border-radius: 2px; font-weight: 600; }}
-  .lex {{ color: #57534e; font-size: 0.82rem; }}
-  .reason {{ font-size: 0.78rem; color: #0f766e; margin-top: 2px; }}
-  .conf {{ display: inline-block; padding: 1px 6px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; }}
-  .conf-high {{ background: #dcfce7; color: #166534; }}
-  .conf-medium {{ background: #fef9c3; color: #854d0e; }}
-  .conf-low {{ background: #fee2e2; color: #991b1b; }}
-  .flag {{ display: inline-block; padding: 1px 6px; border-radius: 10px; font-size: 0.78rem; background: #e0e7ff; color: #3730a3; }}
-  .empty {{ color: #57534e; font-style: italic; }}
-</style>
-</head>
-<body>
-<h1>PoS-Prüfseite: {html.escape(sigle)} ({html.escape(title)})</h1>
-<dl class="meta">
-  <dt>Datum / Modell</dt><dd>{html.escape(today)} / {html.escape(model_name)}</dd>
-  <dt>Gesamtwörter (&lt;body&gt;)</dt><dd>{manifest['total_words']:,} (LLM-Ziele: {s['total_targets']:,}, deterministisch: {auto_n:,})</dd>
-  <dt>Validierungsstatus</dt><dd>{'CLEAN' if report['is_clean'] else 'FEHLER'} (Entschieden: {s['total_decided']}/{s['total_targets']}, Warnungen: {s['total_warnings']})</dd>
-  <dt>Sicherheit (LLM)</dt><dd>high: {s['confidence'].get('high', 0)}, medium: {s['confidence'].get('medium', 0)}, low: {s['confidence'].get('low', 0)}</dd>
-  <dt>Stichproben-Gate (§6.3)</dt><dd>Alle {len(low_rows)} low-Fälle + alle {len(special_rows)} Sonderfälle + {len(sample_rows)} Zufallsfälle (Seed {seed}, Ziel: Fehlerquote &le; 5 %)</dd>
-</dl>
+    faelle = (
+        [_build_case(sigle, titel, "low", t, d) for t, d in low_rows]
+        + [_build_case(sigle, titel, "special", t, d) for t, d in special_rows]
+        + [_build_case(sigle, titel, "sample", t, d) for t, d in sample_rows]
+    )
+    if not faelle:
+        raise pc.HardError(f"Keine Faelle fuer die Pruefseite von {sigle} vorhanden.")
 
-<h2>1. Alle low-Confidence-Entscheidungen ({len(low_rows)})</h2>
-{render_table(low_rows, "Keine Entscheidungen mit confidence='low'.")}
+    spec = dict(
+        kennung=f"pos-{sigle}-{today}-s{seed}",
+        titel=f"PoS-Prüfseite: {sigle}",
+        untertitel=html_e(
+            f"{titel} | Stichproben- und Sonderfallprüfung nach docs/POS-TAGSET.md §6.3 "
+            f"(Einzeldatei ohne Server, lokal im Browser zu öffnen)."
+        ),
+        vorgang="#27",
+        datenstand=[
+            ("Text / Sigle", f"{sigle} ({titel})" if titel else sigle),
+            ("Datum / Modell", f"{today} / {model_name}"),
+            ("Gesamtwörter (<body>)", f"{manifest['total_words']:,} (LLM-Ziele: {s['total_targets']:,}, deterministisch: {auto_n:,})"),
+            ("Validierung", f"{'CLEAN' if report['is_clean'] else 'FEHLER'} ({s['total_decided']}/{s['total_targets']} entschieden, Warnungen: {s['total_warnings']})"),
+            ("Sicherheit (LLM)", f"high: {s['confidence'].get('high', 0)}, medium: {s['confidence'].get('medium', 0)}, low: {s['confidence'].get('low', 0)}"),
+            ("Stichproben-Gate (§6.3)", f"Alle {len(low_rows)} low-Fälle + alle {len(special_rows)} Sonderfälle + {len(sample_rows)} Zufallsfälle (Seed {seed}, Ziel: Fehlerquote <= 5 %)"),
+        ],
+        anleitung=[
+            "Prüfen Sie den Maschinenvorschlag anhand des Kontexts und wählen Sie die passende Wortart aus dem 19er-Tagset (oder geben Sie eine eigene Antwort bzw. einen Kommentar ein).",
+            "Änderungen werden automatisch lokal im Browser gespeichert. Am Ende bitte oben auf <b>JSON</b> klicken und die gespeicherte Datei zurücksenden.",
+        ],
+        gruppen=[
+            dict(
+                id="low",
+                titel=f"1. Alle low-Confidence-Entscheidungen ({len(low_rows)})",
+                beschreibung="Vollständige Prüfung aller Fälle, bei denen das Modell selbst geringe Sicherheit gemeldet hat.",
+            ),
+            dict(
+                id="special",
+                titel=f"2. Geflaggte Fälle, Warnungen und Doppeltags ({len(special_rows)})",
+                beschreibung="Fälle mit Flag (lemma_suspect, foreign, corrupt_text, abstain), Watch-List-/Lexikon-Warnung oder Doppeltag mit @reason.",
+            ),
+            dict(
+                id="sample",
+                titel=f"3. Zufallsstichprobe aus high/medium ({len(sample_rows)} von {len(regular_rows)}, Seed {seed})",
+                beschreibung="Reproduzierbare Stichprobe nach docs/POS-TAGSET.md §6.3; bei mehr als 5 % Fehlern wird der Batch verworfen.",
+            ),
+        ],
+        faelle=faelle,
+        fuss=f"Erzeugt am {today} mit build-review-page.py auf Basis von scripts/review/review_page.py (#443).",
+    )
 
-<h2>2. Geflaggte Fälle, Warnungen und Doppeltags mit @reason ({len(special_rows)})</h2>
-{render_table(special_rows, "Keine geflaggten Fälle, Warnungen oder Doppeltags.")}
-
-<h2>3. Zufallsstichprobe aus high/medium ({len(sample_rows)} von {len(regular_rows)}, Seed {seed})</h2>
-{render_table(sample_rows, "Keine regulären Entscheidungen für eine Stichprobe.")}
-</body>
-</html>
-"""
-    # Mechanische Hausregel: kein Em-Dash (U+2014) in HTML
+    doc = render_review_page(spec)
     if "\u2014" in doc:
         doc = doc.replace("\u2014", " - ")
     return doc
@@ -170,7 +240,7 @@ def build_html(
 
 def main(argv=None) -> int:
     pc.ensure_utf8_stdio()
-    ap = argparse.ArgumentParser(description="Erzeugt HTML-Pruefseite nach POS-TAGSET.md §6.3")
+    ap = argparse.ArgumentParser(description="Erzeugt interaktive #443-HTML-Pruefseite nach POS-TAGSET.md §6.3")
     ap.add_argument("work_dir", help="Arbeitsverzeichnis mit manifest.json")
     ap.add_argument("--out", default=None, help="Ausgabepfad der HTML-Pruefseite (Default: <work_dir>/pruefseite-<SIGLE>.html)")
     ap.add_argument("--sample", type=int, default=50, help="Anzahl Zufallsfaelle (Default: 50)")
@@ -193,7 +263,7 @@ def main(argv=None) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     html_str = build_html(manifest, report, targets, decisions, args.sample, args.seed, args.model)
     out_path.write_text(html_str, encoding="utf-8")
-    print(f"Pruefseite geschrieben: {out_path}")
+    print(f"Pruefseite (#443) geschrieben: {out_path}")
     return 0
 
 

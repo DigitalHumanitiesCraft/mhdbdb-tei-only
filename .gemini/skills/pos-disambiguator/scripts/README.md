@@ -60,7 +60,7 @@ python .gemini/skills/pos-disambiguator/scripts/prepare-fix-batch.py temp/disamb
 ```
 
 ### 5. `build-review-page.py`
-Erzeugt eine eigenständige HTML-Prüfseite (ohne CDN, `noindex`, ohne Em-Dashes) nach `docs/POS-TAGSET.md §6.3`: alle `low`-Entscheidungen, alle Sonder-/Flag-/Doppeltag-Fälle und eine reproduzierbare Stichprobe (`--sample 50 --seed 42`) aus `high`/`medium`.
+Erzeugt eine eigenständige, interaktive HTML-Prüfseite im Projektformat `#443` (`scripts/review/review_page.py`, lokal unter `file://` ohne Server zu öffnen, mit Auswahl-Optionen, Kommentarfeld, 3 Bearbeitungsständen und JSON-Export) nach `docs/POS-TAGSET.md §6.3`: alle `low`-Entscheidungen, alle Sonder-/Flag-/Warn-/Doppeltag-Fälle und eine reproduzierbare Stichprobe (`--sample 50 --seed 42`) aus `high`/`medium`.
 
 ```powershell
 python .gemini/skills/pos-disambiguator/scripts/build-review-page.py temp/disambiguation/AGS --out ingest/pos-disambig/ags-pilot/pruefseite-AGS.html

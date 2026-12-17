@@ -247,12 +247,13 @@ def test_review_page_and_surgical_apply_preserve_crlf_and_comments(tmp_path):
     ]
     pc.write_tsv(out / "batch-001-result.tsv", pc.RESULT_FIELDS, good)
 
-    # Pruefseite bauen und pruefen (kein Em-Dash, noindex)
+    # Pruefseite (#443) bauen und pruefen (kein Em-Dash, noindex, JSON-Export-Format)
     html_out = out / "pruefseite-TST.html"
     assert review_mod.main([str(out), "--out", str(html_out), "--sample", "50", "--seed", "7"]) == 0
     html_text = html_out.read_text(encoding="utf-8")
     assert "\u2014" not in html_text
-    assert 'content="noindex, nofollow"' in html_text
+    assert 'content="noindex"' in html_text
+    assert "window.__PRUEFDATEN__" in html_text
     assert "TST_1_8" in html_text
     assert "wilt+du" in html_text
 
@@ -450,3 +451,36 @@ def test_pilot_refinements_cnj_adv_and_extended_k6(tmp_path):
     assert m["counts"]["by_category"].get("K6_suspect") == 3
     b1 = pc.read_tsv(out / "batch-001.tsv", pc.BATCH_FIELDS)
     assert [r["xml_id"] for r in b1] == ["K6_1", "K6_2", "K6_3"]
+
+
+def test_multiword_lemma_unit_never_auto_inherits(tmp_path):
+    # POS-TAGSET.md §7 (PR #826 Review-Befund): aufeinanderfolgende <w> mit gleichem @lemmaRef
+    # duerfen NICHT per auto_inherit die Wortart der Einheit erhalten (z. B. zer+tayl -> VRB+VRB).
+    tei_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="MWU">\n'
+        '<teiHeader><fileDesc><titleStmt><title>MWU</title></titleStmt>'
+        '<publicationStmt><p>x</p></publicationStmt>'
+        '<sourceDesc><msDesc><msIdentifier corresp="works.xml#w"><idno type="sigle">MWU</idno></msIdentifier></msDesc></sourceDesc>'
+        '</fileDesc><revisionDesc><change when="2026-01-01" who="#editor">init</change></revisionDesc></teiHeader>\n'
+        '<text><body><p>\n'
+        '  <w xml:id="MW_1" lemmaRef="lexicon.xml#lemma_2">man</w>\n'
+        '  <w xml:id="MW_2" lemmaRef="lexicon.xml#lemma_10">zer</w>\n'
+        '  <w xml:id="MW_3" lemmaRef="lexicon.xml#lemma_10">tayl</w>\n'
+        '</p></body></text></TEI>\n'
+    )
+    tei = tmp_path / "MWU.tei.xml"
+    lex = tmp_path / "lex.xml"
+    out = tmp_path / "out"
+    tei.write_text(tei_xml, encoding="utf-8")
+    lex.write_text(SAMPLE_LEXICON, encoding="utf-8")
+
+    assert extract_mod.main([str(tei), "--lexicon", str(lex), "--out-dir", str(out)]) == 0
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    # MW_1 ist Einzel-Token mit 1-POS-Lemma -> auto_inherit; MW_2 & MW_3 sind Mehrwort-Einheit -> LLM!
+    assert m["counts"]["auto_total"] == 1
+    assert m["counts"]["llm_total"] == 2
+    auto = pc.read_tsv(out / "auto-deterministic.tsv", pc.AUTO_FIELDS)
+    assert [r["xml_id"] for r in auto] == ["MW_1"]
+    b1 = pc.read_tsv(out / "batch-001.tsv", pc.BATCH_FIELDS)
+    assert [r["xml_id"] for r in b1] == ["MW_2", "MW_3"]

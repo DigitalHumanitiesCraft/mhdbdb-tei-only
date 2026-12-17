@@ -323,7 +323,15 @@ def classify_word(
             if include_unlemmatized:
                 return "missing_unlemmatized", None
             return "skip_unlemmatized_missing", None
-        if len(lemma_ids) == 1 and len(lex_pos) == 1:
+        # Mehrwort-Lemmaeinheit (aufeinanderfolgende <w> mit gleichem @lemmaRef,
+        # docs/POS-TAGSET.md §7): @pos richtet sich nach der Wortart des Einzel-Tokens,
+        # niemals mechanisch nach der Einheit -> kein auto_inherit!
+        ref_curr = w.get("lemma_ref", "")
+        is_multiword_unit = bool(ref_curr) and (
+            (idx > 0 and words[idx - 1].get("lemma_ref", "") == ref_curr)
+            or (idx + 1 < len(words) and words[idx + 1].get("lemma_ref", "") == ref_curr)
+        )
+        if not is_multiword_unit and len(lemma_ids) == 1 and len(lex_pos) == 1:
             return "auto_inherit", {
                 "xml_id": w["xml_id"],
                 "form": w["form"],
