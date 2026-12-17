@@ -121,6 +121,7 @@
       <change when="2026-12-16" who="#mhdbdb-team">Initiale Konversion aus dem CoReMA-Datenrepository (Rezeptebene o:corema.m11.recipes) via scripts/ingest/cor/01-convert-corema-to-mhdbdb.py.</change>
       <change when="2026-12-16" who="#mhdbdb-team">Lemmatisierung (lemmaRef) mit Sprachmodellen (Claude Sonnet 5.5, Claude Fable 5.2), noch nicht von Menschen geprüft. Unsichere Stellen: ingest/cor/phase1/.</change>
       <change when="2026-12-17" who="#mhdbdb-team">Aufnahme in das Korpus (#139). Variantentypen (corresp) mechanisch gesetzt, wo variants.xml zu Schreibung und Lemma genau einen Typ führt (scripts/ingest/cor/11-corresp.py).</change>
+      <change when="2026-12-17" who="#mhdbdb-team">Neue Variantentypen für Schreibungen, die es zu ihrem Lemma noch nicht gab, außer bei unsicherem Lemma und bei Teilen getrennt geschriebener Wörter (#139, 11-corresp.py --neue-typen).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -168,7 +169,7 @@
           <w xml:id="COR_M11_156r_36" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_4999">er</w>
           <w xml:id="COR_M11_156r_37" lemmaRef="lexicon.xml#lemma_2534" corresp="variants.xml#type_65559">groez</w>
           <w xml:id="COR_M11_156r_38" lemmaRef="lexicon.xml#lemma_2164" corresp="variants.xml#type_7331">gerihte</w>
-          <w xml:id="COR_M11_156r_39" lemmaRef="lexicon.xml#lemma_3538">kuenne</w>
+          <w xml:id="COR_M11_156r_39" lemmaRef="lexicon.xml#lemma_3538" corresp="variants.xml#type_373587">kuenne</w>
           <w xml:id="COR_M11_156r_40" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13685">machen</w>
           <pc xml:id="COR_M11_156r_41" join="left">.</pc>
           <w xml:id="COR_M11_156r_42" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
@@ -190,7 +191,7 @@
           <w xml:id="COR_M11_156r_58" lemmaRef="lexicon.xml#lemma_7473" corresp="variants.xml#type_26922">wil</w>
           <w xml:id="COR_M11_156r_59" lemmaRef="lexicon.xml#lemma_1961" corresp="variants.xml#type_6623">geben</w>
           <pc xml:id="COR_M11_156r_60" join="left">.</pc>
-          <w xml:id="COR_M11_156r_61" lemmaRef="lexicon.xml#lemma_7387">wanne</w>
+          <w xml:id="COR_M11_156r_61" lemmaRef="lexicon.xml#lemma_7387" corresp="variants.xml#type_374237">wanne</w>
           <w xml:id="COR_M11_156r_62" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="COR_M11_156r_63" lemmaRef="lexicon.xml#lemma_3538" corresp="variants.xml#type_12282">kan</w>
           <w xml:id="COR_M11_156r_64" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
@@ -221,7 +222,7 @@
           <w xml:id="COR_M11_156r_89" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="COR_M11_156r_90" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
           <w xml:id="COR_M11_156r_91" lemmaRef="lexicon.xml#lemma_3349" corresp="variants.xml#type_11514">klein</w>
-          <w xml:id="COR_M11_156r_92" lemmaRef="lexicon.xml#lemma_6173">gethrahte</w>
+          <w xml:id="COR_M11_156r_92" lemmaRef="lexicon.xml#lemma_6173" corresp="variants.xml#type_374070">gethrahte</w>
           <w xml:id="COR_M11_156r_93" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
           <w xml:id="COR_M11_156r_94" lemmaRef="lexicon.xml#lemma_2866" corresp="variants.xml#type_9700">hoher</w>
           <w xml:id="COR_M11_156r_95" lemmaRef="lexicon.xml#lemma_5669" corresp="variants.xml#type_19868">spise</w>
@@ -295,7 +296,7 @@
             <w xml:id="COR_M11_156r_158" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_156r_159" lemmaRef="lexicon.xml#lemma_4123" corresp="variants.xml#type_98989">milich</w>
             <w xml:id="COR_M11_156r_160" lemmaRef="lexicon.xml#lemma_6342" corresp="variants.xml#type_56282">vz</w>
-            <w xml:id="COR_M11_156r_161" lemmaRef="lexicon.xml#lemma_5783">stoezzen</w>
+            <w xml:id="COR_M11_156r_161" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_374002">stoezzen</w>
             <pc xml:id="COR_M11_156r_162" join="left">.</pc>
             <w xml:id="COR_M11_156r_163" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156r_164" lemmaRef="lexicon.xml#lemma_17514" corresp="variants.xml#type_130011">kirsen</w>
@@ -325,7 +326,7 @@
             <w xml:id="COR_M11_156r_188" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
             <w xml:id="COR_M11_156r_189" lemmaRef="lexicon.xml#lemma_5608" corresp="variants.xml#type_19651">sol</w>
             <w xml:id="COR_M11_156r_190" lemmaRef="lexicon.xml#lemma_3958" corresp="variants.xml#type_13805">man</w>
-            <w xml:id="COR_M11_156r_191" lemmaRef="lexicon.xml#lemma_5783">stoezzen</w>
+            <w xml:id="COR_M11_156r_191" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_374002">stoezzen</w>
             <w xml:id="COR_M11_156r_192" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_156r_193" lemmaRef="lexicon.xml#lemma_4067" corresp="variants.xml#type_99331">mele</w>
             <pc xml:id="COR_M11_156r_194" join="left">.</pc>
@@ -388,7 +389,7 @@
             <w xml:id="COR_M11_156r_245" lemmaRef="lexicon.xml#lemma_829" corresp="variants.xml#type_80742">braten</w>
             <w xml:id="COR_M11_156r_246" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_156r_247" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4318">eime</w>
-            <w xml:id="COR_M11_156r_248" lemmaRef="lexicon.xml#lemma_4953">roeste</w>
+            <w xml:id="COR_M11_156r_248" lemmaRef="lexicon.xml#lemma_4953" corresp="variants.xml#type_373786">roeste</w>
             <w xml:id="COR_M11_156r_249" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_156r_250" lemmaRef="lexicon.xml#lemma_3958" corresp="variants.xml#type_13805">man</w>
             <w xml:id="COR_M11_156r_251" lemmaRef="lexicon.xml#lemma_3595" corresp="variants.xml#type_12536">lange</w>
@@ -422,7 +423,7 @@
             <w xml:id="COR_M11_156r_279" lemmaRef="lexicon.xml#lemma_4302" corresp="variants.xml#type_130026">negelin</w>
             <pc xml:id="COR_M11_156r_280" join="left">.</pc>
             <w xml:id="COR_M11_156r_281" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="COR_M11_156r_282" lemmaRef="lexicon.xml#lemma_5783">stoezze</w>
+            <w xml:id="COR_M11_156r_282" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_374001">stoezze</w>
             <w xml:id="COR_M11_156r_283" lemmaRef="lexicon.xml#lemma_6471" corresp="variants.xml#type_45574">vnder</w>
             <w xml:id="COR_M11_156r_284" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_156r_285" lemmaRef="lexicon.xml#lemma_204" corresp="variants.xml#type_537">ander</w>
@@ -441,7 +442,7 @@
             <pc xml:id="COR_M11_156r_298" join="left">.</pc>
             <w xml:id="COR_M11_156r_299" lemmaRef="lexicon.xml#lemma_4470" corresp="variants.xml#type_15544">oder</w>
             <w xml:id="COR_M11_156r_300" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_156r_301" lemmaRef="lexicon.xml#lemma_23087">schaf</w>
+            <w xml:id="COR_M11_156r_301" lemmaRef="lexicon.xml#lemma_23087" corresp="variants.xml#type_374772">schaf</w>
             <w xml:id="COR_M11_156r_302" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_156r_303" lemmaRef="lexicon.xml#lemma_2975">in</w>
             <w xml:id="COR_M11_156r_304" lemmaRef="lexicon.xml#lemma_1242" corresp="variants.xml#type_3966">du</w>
@@ -460,14 +461,14 @@
             <w xml:id="COR_M11_156r_317" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_156r_318" lemmaRef="lexicon.xml#lemma_2975">in</w>
             <w xml:id="COR_M11_156r_319" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_156r_320" lemmaRef="lexicon.xml#lemma_24524">schiht</w>
+            <w xml:id="COR_M11_156r_320" lemmaRef="lexicon.xml#lemma_24524" corresp="variants.xml#type_374796">schiht</w>
             <w xml:id="COR_M11_156r_321" lemmaRef="lexicon.xml#lemma_2898" corresp="variants.xml#type_130032">honiges</w>
             <pc xml:id="COR_M11_156r_322" join="left">.</pc>
             <w xml:id="COR_M11_156r_323" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156r_324" lemmaRef="lexicon.xml#lemma_3674" corresp="variants.xml#type_12771">lege</w>
             <w xml:id="COR_M11_156r_325" lemmaRef="lexicon.xml#lemma_1117" corresp="variants.xml#type_3500">denne</w>
             <w xml:id="COR_M11_156r_326" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_156r_327" lemmaRef="lexicon.xml#lemma_24524">schiht</w>
+            <w xml:id="COR_M11_156r_327" lemmaRef="lexicon.xml#lemma_24524" corresp="variants.xml#type_374796">schiht</w>
             <w xml:id="COR_M11_156r_328" lemmaRef="lexicon.xml#lemma_10157" corresp="variants.xml#type_71761">lebern</w>
             <pc xml:id="COR_M11_156r_329" join="left">.</pc>
             <w xml:id="COR_M11_156r_330" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -493,7 +494,7 @@
             <w xml:id="COR_M11_156r_346" lemmaRef="lexicon.xml#lemma_1242" corresp="variants.xml#type_3966">du</w>
             <w xml:id="COR_M11_156r_347" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13685">machen</w>
             <w xml:id="COR_M11_156r_348" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
-            <w xml:id="COR_M11_156r_349" lemmaRef="lexicon.xml#lemma_18205">blamensier</w>
+            <w xml:id="COR_M11_156r_349" lemmaRef="lexicon.xml#lemma_18205" corresp="variants.xml#type_374672">blamensier</w>
           </head>
           <p>
             <w xml:id="COR_M11_156r_350" lemmaRef="lexicon.xml#lemma_7608" corresp="variants.xml#type_27506">Wie</w>
@@ -521,7 +522,7 @@
             <w xml:id="COR_M11_156r_372" lemmaRef="lexicon.xml#lemma_4882" corresp="variants.xml#type_130105">ryses</w>
             <w xml:id="COR_M11_156r_373" lemmaRef="lexicon.xml#lemma_5608" corresp="variants.xml#type_19651">sol</w>
             <w xml:id="COR_M11_156r_374" lemmaRef="lexicon.xml#lemma_3958" corresp="variants.xml#type_13805">man</w>
-            <w xml:id="COR_M11_156r_375" lemmaRef="lexicon.xml#lemma_5783">stoezzen</w>
+            <w xml:id="COR_M11_156r_375" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_374002">stoezzen</w>
             <w xml:id="COR_M11_156r_376" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_156r_377" lemmaRef="lexicon.xml#lemma_4067" corresp="variants.xml#type_99331">mele</w>
             <pc xml:id="COR_M11_156r_378" join="left">.</pc>
@@ -580,7 +581,7 @@
             <pc xml:id="COR_M11_156r_431" join="left">.</pc>
             <w xml:id="COR_M11_156r_432" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156r_433" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
-            <w xml:id="COR_M11_156r_434" lemmaRef="lexicon.xml#lemma_67050">gestoezzen</w>
+            <w xml:id="COR_M11_156r_434" lemmaRef="lexicon.xml#lemma_67050" corresp="variants.xml#type_375349">gestoezzen</w>
             <w xml:id="COR_M11_156r_435" lemmaRef="lexicon.xml#lemma_7055" corresp="variants.xml#type_130107">violn</w>
             <w xml:id="COR_M11_156r_436" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156r_437" lemmaRef="lexicon.xml#lemma_7490" corresp="variants.xml#type_27084">wirfe</w>
@@ -653,7 +654,7 @@
             <w xml:id="COR_M11_156v_51" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_156v_52" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
             <w xml:id="COR_M11_156v_53" lemmaRef="lexicon.xml#lemma_26594" corresp="variants.xml#type_128762">vierdunc</w>
-            <w xml:id="COR_M11_156v_54" lemmaRef="lexicon.xml#lemma_4951">roesen</w>
+            <w xml:id="COR_M11_156v_54" lemmaRef="lexicon.xml#lemma_4951" corresp="variants.xml#type_373782">roesen</w>
             <w xml:id="COR_M11_156v_55" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_156v_56" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_156v_57" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -835,7 +836,7 @@
             <w xml:id="COR_M11_156v_215" lemmaRef="lexicon.xml#lemma_4079" corresp="variants.xml#type_372874">menge</w>
             <w xml:id="COR_M11_156v_216" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_156v_217" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_156v_218" lemmaRef="lexicon.xml#lemma_7736">wuertzen</w>
+            <w xml:id="COR_M11_156v_218" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_374338">wuertzen</w>
             <pc xml:id="COR_M11_156v_219" join="left">.</pc>
             <w xml:id="COR_M11_156v_220" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156v_221" lemmaRef="lexicon.xml#lemma_5813" corresp="variants.xml#type_20472">striche</w>
@@ -895,7 +896,7 @@
             <w xml:id="COR_M11_156v_269" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156v_270" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_156v_271" lemmaRef="lexicon.xml#lemma_7428" corresp="variants.xml#type_26773">wenic</w>
-            <w xml:id="COR_M11_156v_272" lemmaRef="lexicon.xml#lemma_879">broetes</w>
+            <w xml:id="COR_M11_156v_272" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_373149">broetes</w>
             <w xml:id="COR_M11_156v_273" lemmaRef="lexicon.xml#lemma_9507" corresp="variants.xml#type_104747">geriben</w>
             <w xml:id="COR_M11_156v_274" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="COR_M11_156v_275" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
@@ -933,7 +934,7 @@
           <p>
             <w xml:id="COR_M11_156v_302" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">Ein</w>
             <w xml:id="COR_M11_156v_303" lemmaRef="lexicon.xml#lemma_829" corresp="variants.xml#type_2598">gebraten</w>
-            <w xml:id="COR_M11_156v_304" lemmaRef="lexicon.xml#lemma_76373">gefultez</w>
+            <w xml:id="COR_M11_156v_304" lemmaRef="lexicon.xml#lemma_76373" corresp="variants.xml#type_375422">gefultez</w>
             <w xml:id="COR_M11_156v_305" lemmaRef="lexicon.xml#lemma_6759" corresp="variants.xml#type_130577">ferhelin</w>
             <w xml:id="COR_M11_156v_306" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13684">mache</w>
             <w xml:id="COR_M11_156v_307" lemmaRef="lexicon.xml#lemma_152" corresp="variants.xml#type_378">also</w>
@@ -968,7 +969,7 @@
             <w xml:id="COR_M11_156v_336" lemmaRef="lexicon.xml#lemma_5608" corresp="variants.xml#type_19651">sol</w>
             <w xml:id="COR_M11_156v_337" lemmaRef="lexicon.xml#lemma_3958" corresp="variants.xml#type_13805">man</w>
             <w xml:id="COR_M11_156v_338" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_32780">im</w>
-            <w xml:id="COR_M11_156v_339" lemmaRef="lexicon.xml#lemma_6422">vemme</w>
+            <w xml:id="COR_M11_156v_339" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374113">vemme</w>
             <w xml:id="COR_M11_156v_340" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
             <w xml:id="COR_M11_156v_341" lemmaRef="lexicon.xml#lemma_26866" corresp="variants.xml#type_130149">rans</w>
             <w xml:id="COR_M11_156v_342" lemmaRef="lexicon.xml#lemma_6345" corresp="variants.xml#type_270178">vssene</w>
@@ -1043,7 +1044,7 @@
             <w xml:id="COR_M11_156v_411" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156v_412" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4320">eine</w>
             <w xml:id="COR_M11_156v_413" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19577">sniten</w>
-            <w xml:id="COR_M11_156v_414" lemmaRef="lexicon.xml#lemma_879">broetes</w>
+            <w xml:id="COR_M11_156v_414" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_373149">broetes</w>
             <w xml:id="COR_M11_156v_415" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156v_416" lemmaRef="lexicon.xml#lemma_26717" corresp="variants.xml#type_129384">peterlin</w>
             <w xml:id="COR_M11_156v_417" lemmaRef="lexicon.xml#lemma_3487" corresp="variants.xml#type_66876">krut</w>
@@ -1060,7 +1061,7 @@
             <w xml:id="COR_M11_156v_428" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_156v_429" lemmaRef="lexicon.xml#lemma_6759" corresp="variants.xml#type_130578">ferkelin</w>
             <w xml:id="COR_M11_156v_430" lemmaRef="lexicon.xml#lemma_4377" corresp="variants.xml#type_15286">niht</w>
-            <w xml:id="COR_M11_156v_431" lemmaRef="lexicon.xml#lemma_9188">alzv</w>
+            <w xml:id="COR_M11_156v_431" lemmaRef="lexicon.xml#lemma_9188" corresp="variants.xml#type_374432">alzv</w>
             <w xml:id="COR_M11_156v_432" lemmaRef="lexicon.xml#lemma_7163" corresp="variants.xml#type_25418">vol</w>
             <w xml:id="COR_M11_156v_433" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_156v_434" lemmaRef="lexicon.xml#lemma_7205" corresp="variants.xml#type_130160">forne</w>
@@ -1094,7 +1095,7 @@
             <w xml:id="COR_M11_157r_16" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_157r_17" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
             <w xml:id="COR_M11_157r_18" lemmaRef="lexicon.xml#lemma_68432" corresp="variants.xml#type_343936">huelzinen</w>
-            <w xml:id="COR_M11_157r_19" lemmaRef="lexicon.xml#lemma_4953">roest</w>
+            <w xml:id="COR_M11_157r_19" lemmaRef="lexicon.xml#lemma_4953" corresp="variants.xml#type_373785">roest</w>
             <w xml:id="COR_M11_157r_20" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157r_21" lemmaRef="lexicon.xml#lemma_829" corresp="variants.xml#type_372875">brate</w>
             <w xml:id="COR_M11_157r_22" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
@@ -1143,13 +1144,13 @@
             <w xml:id="COR_M11_157r_65" lemmaRef="lexicon.xml#lemma_4523" corresp="variants.xml#type_61484">auch</w>
             <w xml:id="COR_M11_157r_66" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_157r_67" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4318">eime</w>
-            <w xml:id="COR_M11_157r_68" lemmaRef="lexicon.xml#lemma_737">blate</w>
+            <w xml:id="COR_M11_157r_68" lemmaRef="lexicon.xml#lemma_737" corresp="variants.xml#type_373093">blate</w>
             <w xml:id="COR_M11_157r_69" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157r_70" lemmaRef="lexicon.xml#lemma_3567" corresp="variants.xml#type_80173">laz</w>
             <w xml:id="COR_M11_157r_71" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_32780">im</w>
             <w xml:id="COR_M11_157r_72" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="COR_M11_157r_73" lemmaRef="lexicon.xml#lemma_4447">oeren</w>
-            <w xml:id="COR_M11_157r_74" lemmaRef="lexicon.xml#lemma_1090">darvz</w>
+            <w xml:id="COR_M11_157r_73" lemmaRef="lexicon.xml#lemma_4447" corresp="variants.xml#type_373717">oeren</w>
+            <w xml:id="COR_M11_157r_74" lemmaRef="lexicon.xml#lemma_1090" corresp="variants.xml#type_373177">darvz</w>
             <w xml:id="COR_M11_157r_75" lemmaRef="lexicon.xml#lemma_1844" corresp="variants.xml#type_81038">gen</w>
             <w xml:id="COR_M11_157r_76" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157r_77" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
@@ -1232,7 +1233,7 @@
             <w xml:id="COR_M11_157r_148" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4320">eine</w>
             <w xml:id="COR_M11_157r_149" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19577">sniten</w>
             <w xml:id="COR_M11_157r_150" lemmaRef="lexicon.xml#lemma_5280" corresp="variants.xml#type_18381">schoenes</w>
-            <w xml:id="COR_M11_157r_151" lemmaRef="lexicon.xml#lemma_879">broetes</w>
+            <w xml:id="COR_M11_157r_151" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_373149">broetes</w>
             <w xml:id="COR_M11_157r_152" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="COR_M11_157r_153" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <pc xml:id="COR_M11_157r_154" join="left">.</pc>
@@ -1262,8 +1263,8 @@
             <w xml:id="COR_M11_157r_178" lemmaRef="lexicon.xml#lemma_4261" corresp="variants.xml#type_372877">muose</w>
             <pc xml:id="COR_M11_157r_179" join="left">.</pc>
             <w xml:id="COR_M11_157r_180" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_157r_181" lemmaRef="lexicon.xml#lemma_6255">truckem</w>
-            <w xml:id="COR_M11_157r_182" lemmaRef="lexicon.xml#lemma_67050">gestoezzeme</w>
+            <w xml:id="COR_M11_157r_181" lemmaRef="lexicon.xml#lemma_6255" corresp="variants.xml#type_374078">truckem</w>
+            <w xml:id="COR_M11_157r_182" lemmaRef="lexicon.xml#lemma_67050" corresp="variants.xml#type_375348">gestoezzeme</w>
             <w xml:id="COR_M11_157r_183" lemmaRef="lexicon.xml#lemma_3487" corresp="variants.xml#type_66840">krute</w>
             <pc xml:id="COR_M11_157r_184" join="left">.</pc>
             <w xml:id="COR_M11_157r_185" lemmaRef="lexicon.xml#lemma_152" corresp="variants.xml#type_378">also</w>
@@ -1309,7 +1310,7 @@
             <w xml:id="COR_M11_157r_219" lemmaRef="lexicon.xml#lemma_26872" corresp="variants.xml#type_130178">enis</w>
             <pc xml:id="COR_M11_157r_220" join="left">.</pc>
             <w xml:id="COR_M11_157r_221" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_157r_222" lemmaRef="lexicon.xml#lemma_16892">roe</w>
+            <w xml:id="COR_M11_157r_222" lemmaRef="lexicon.xml#lemma_16892" corresp="variants.xml#type_374628">roe</w>
             <w xml:id="COR_M11_157r_223" lemmaRef="lexicon.xml#lemma_1324" corresp="variants.xml#type_79885">eyer</w>
             <w xml:id="COR_M11_157r_224" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19575">snit</w>
             <w xml:id="COR_M11_157r_225" lemmaRef="lexicon.xml#lemma_7929" corresp="variants.xml#type_117989">zwe</w>
@@ -1317,7 +1318,7 @@
             <w xml:id="COR_M11_157r_227" lemmaRef="lexicon.xml#lemma_5224" corresp="variants.xml#type_80532">schiben</w>
             <w xml:id="COR_M11_157r_228" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_157r_229" lemmaRef="lexicon.xml#lemma_5280" corresp="variants.xml#type_18374">schoenem</w>
-            <w xml:id="COR_M11_157r_230" lemmaRef="lexicon.xml#lemma_879">broete</w>
+            <w xml:id="COR_M11_157r_230" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_373147">broete</w>
             <w xml:id="COR_M11_157r_231" lemmaRef="lexicon.xml#lemma_7284" corresp="variants.xml#type_130157">fuelle</w>
             <w xml:id="COR_M11_157r_232" lemmaRef="lexicon.xml#lemma_1169" corresp="variants.xml#type_3698">diz</w>
             <w xml:id="COR_M11_157r_233" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_3255">da</w>
@@ -1341,7 +1342,7 @@
             <w xml:id="COR_M11_157r_251" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4325">einez</w>
             <w xml:id="COR_M11_157r_252" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_157r_253" lemmaRef="lexicon.xml#lemma_3039" corresp="variants.xml#type_10397">inne</w>
-            <w xml:id="COR_M11_157r_254" lemmaRef="lexicon.xml#lemma_6422">vemm</w>
+            <w xml:id="COR_M11_157r_254" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374112">vemm</w>
             <w xml:id="COR_M11_157r_255" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157r_256" lemmaRef="lexicon.xml#lemma_26873" corresp="variants.xml#type_130185">backez</w>
             <w xml:id="COR_M11_157r_257" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
@@ -1366,7 +1367,7 @@
             <w xml:id="COR_M11_157r_272" lemmaRef="lexicon.xml#lemma_2573" corresp="variants.xml#type_8633">guot</w>
             <w xml:id="COR_M11_157r_273" lemmaRef="lexicon.xml#lemma_5669" corresp="variants.xml#type_19868">spise</w>
             <w xml:id="COR_M11_157r_274" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
-            <w xml:id="COR_M11_157r_275" lemmaRef="lexicon.xml#lemma_2961">hunneern</w>
+            <w xml:id="COR_M11_157r_275" lemmaRef="lexicon.xml#lemma_2961" corresp="variants.xml#type_373442">hunneern</w>
             <pc xml:id="COR_M11_157r_276" join="left">.</pc>
           </head>
           <p>
@@ -1387,7 +1388,7 @@
             <pc xml:id="COR_M11_157r_291" join="left">.</pc>
             <w xml:id="COR_M11_157r_292" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157r_293" lemmaRef="lexicon.xml#lemma_4630" corresp="variants.xml#type_34490">pfeffer</w>
-            <w xml:id="COR_M11_157r_294" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_157r_294" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_157r_295" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157r_296" lemmaRef="lexicon.xml#lemma_6301" corresp="variants.xml#type_22322">tuo</w>
             <w xml:id="COR_M11_157r_297" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
@@ -1409,7 +1410,7 @@
             <w xml:id="COR_M11_157r_313" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_130124">smaltze</w>
             <pc xml:id="COR_M11_157r_314" join="left">.</pc>
             <w xml:id="COR_M11_157r_315" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_157r_316" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_157r_316" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_157r_317" lemmaRef="lexicon.xml#lemma_1169" corresp="variants.xml#type_3698">diz</w>
             <w xml:id="COR_M11_157r_318" lemmaRef="lexicon.xml#lemma_11030">alzvo</w>
             <w xml:id="COR_M11_157r_319" lemmaRef="lexicon.xml#lemma_11030">male</w>
@@ -1430,7 +1431,7 @@
             <w xml:id="COR_M11_157r_334" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
             <w xml:id="COR_M11_157r_335" lemmaRef="lexicon.xml#lemma_26724" corresp="variants.xml#type_130193">moerser</w>
             <w xml:id="COR_M11_157r_336" lemmaRef="lexicon.xml#lemma_1136" corresp="variants.xml#type_3556">dicke</w>
-            <w xml:id="COR_M11_157r_337" lemmaRef="lexicon.xml#lemma_6422">vmeme</w>
+            <w xml:id="COR_M11_157r_337" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374114">vmeme</w>
             <w xml:id="COR_M11_157r_338" lemmaRef="lexicon.xml#lemma_2007" corresp="variants.xml#type_6805">gen</w>
             <w xml:id="COR_M11_157r_339" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3504">dem</w>
             <w xml:id="COR_M11_157r_340" lemmaRef="lexicon.xml#lemma_7108" corresp="variants.xml#type_259851">fuere</w>
@@ -1520,7 +1521,7 @@
             <w xml:id="COR_M11_157r_418" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157r_419" lemmaRef="lexicon.xml#lemma_3674" corresp="variants.xml#type_12771">lege</w>
             <w xml:id="COR_M11_157r_420" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_3258">dar</w>
-            <w xml:id="COR_M11_157r_421" lemmaRef="lexicon.xml#lemma_6422">vmeme</w>
+            <w xml:id="COR_M11_157r_421" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374114">vmeme</w>
             <w xml:id="COR_M11_157r_422" lemmaRef="lexicon.xml#lemma_66488" corresp="variants.xml#type_338249">glueende</w>
             <w xml:id="COR_M11_157r_423" lemmaRef="lexicon.xml#lemma_3395" corresp="variants.xml#type_11672">koln</w>
             <pc xml:id="COR_M11_157r_424" join="left">.</pc>
@@ -1591,7 +1592,7 @@
         <div type="recipe" n="14">
           <head>
             <w xml:id="COR_M11_157v_30" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">Ein</w>
-            <w xml:id="COR_M11_157v_31" lemmaRef="lexicon.xml#lemma_76373">gefuelten</w>
+            <w xml:id="COR_M11_157v_31" lemmaRef="lexicon.xml#lemma_76373" corresp="variants.xml#type_375421">gefuelten</w>
             <w xml:id="COR_M11_157v_32" lemmaRef="lexicon.xml#lemma_26324" corresp="variants.xml#type_129980">kuochen</w>
           </head>
           <p>
@@ -1615,9 +1616,9 @@
             <w xml:id="COR_M11_157v_50" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_157v_51" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_157v_52" lemmaRef="lexicon.xml#lemma_7428" corresp="variants.xml#type_26773">wenic</w>
-            <w xml:id="COR_M11_157v_53" lemmaRef="lexicon.xml#lemma_879">broetes</w>
+            <w xml:id="COR_M11_157v_53" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_373149">broetes</w>
             <w xml:id="COR_M11_157v_54" lemmaRef="lexicon.xml#lemma_4470" corresp="variants.xml#type_15544">oder</w>
-            <w xml:id="COR_M11_157v_55" lemmaRef="lexicon.xml#lemma_67050">gestoezzene</w>
+            <w xml:id="COR_M11_157v_55" lemmaRef="lexicon.xml#lemma_67050" corresp="variants.xml#type_375350">gestoezzene</w>
             <w xml:id="COR_M11_157v_56" lemmaRef="lexicon.xml#lemma_7100" corresp="variants.xml#type_25091">vische</w>
             <w xml:id="COR_M11_157v_57" lemmaRef="lexicon.xml#lemma_4470" corresp="variants.xml#type_15544">oder</w>
             <w xml:id="COR_M11_157v_58" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
@@ -1671,7 +1672,7 @@
             <w xml:id="COR_M11_157v_100" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_157v_101" lemmaRef="lexicon.xml#lemma_3039" corresp="variants.xml#type_10397">inne</w>
             <w xml:id="COR_M11_157v_102" lemmaRef="lexicon.xml#lemma_3730" corresp="variants.xml#type_64630">liden</w>
-            <w xml:id="COR_M11_157v_103" lemmaRef="lexicon.xml#lemma_3538">kuenne</w>
+            <w xml:id="COR_M11_157v_103" lemmaRef="lexicon.xml#lemma_3538" corresp="variants.xml#type_373587">kuenne</w>
             <pc xml:id="COR_M11_157v_104" join="left">.</pc>
             <w xml:id="COR_M11_157v_105" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157v_106" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15081">neme</w>
@@ -1726,7 +1727,7 @@
             <w xml:id="COR_M11_157v_155" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_157v_156" lemmaRef="lexicon.xml#lemma_7557" corresp="variants.xml#type_27392">wider</w>
             <w xml:id="COR_M11_157v_157" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_157v_158" lemmaRef="lexicon.xml#lemma_5324">schueme</w>
+            <w xml:id="COR_M11_157v_158" lemmaRef="lexicon.xml#lemma_5324" corresp="variants.xml#type_373864">schueme</w>
             <w xml:id="COR_M11_157v_159" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_157v_160" lemmaRef="lexicon.xml#lemma_7736">wirtz</w>
             <w xml:id="COR_M11_157v_161" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
@@ -1834,7 +1835,7 @@
             <w xml:id="COR_M11_157v_263" lemmaRef="lexicon.xml#lemma_21010" corresp="variants.xml#type_130258">gesschende</w>
             <w xml:id="COR_M11_157v_264" lemmaRef="lexicon.xml#lemma_7489" corresp="variants.xml#type_27049">werde</w>
             <w xml:id="COR_M11_157v_265" lemmaRef="lexicon.xml#lemma_5601" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="COR_M11_157v_266" lemmaRef="lexicon.xml#lemma_1102">decke</w>
+            <w xml:id="COR_M11_157v_266" lemmaRef="lexicon.xml#lemma_1102" corresp="variants.xml#type_373184">decke</w>
             <w xml:id="COR_M11_157v_267" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_157v_268" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_157v_269" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
@@ -1881,7 +1882,7 @@
             <w xml:id="COR_M11_157v_310" lemmaRef="lexicon.xml#lemma_1216" corresp="variants.xml#type_3853">drie</w>
             <w xml:id="COR_M11_157v_311" lemmaRef="lexicon.xml#lemma_4303" corresp="variants.xml#type_14981">naht</w>
             <w xml:id="COR_M11_157v_312" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_157v_313" lemmaRef="lexicon.xml#lemma_7284">fulle</w>
+            <w xml:id="COR_M11_157v_313" lemmaRef="lexicon.xml#lemma_7284" corresp="variants.xml#type_374197">fulle</w>
             <w xml:id="COR_M11_157v_314" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
             <w xml:id="COR_M11_157v_315" lemmaRef="lexicon.xml#lemma_106" corresp="variants.xml#type_258">alle</w>
             <w xml:id="COR_M11_157v_316" lemmaRef="lexicon.xml#lemma_3" corresp="variants.xml#type_14">abende</w>
@@ -1919,7 +1920,7 @@
             <pc xml:id="COR_M11_157v_348" join="left">.</pc>
             <w xml:id="COR_M11_157v_349" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="COR_M11_157v_350" lemmaRef="lexicon.xml#lemma_4281" corresp="variants.xml#type_14891">nach</w>
-            <w xml:id="COR_M11_157v_351" lemmaRef="lexicon.xml#lemma_3567">loez</w>
+            <w xml:id="COR_M11_157v_351" lemmaRef="lexicon.xml#lemma_3567" corresp="variants.xml#type_373595">loez</w>
             <w xml:id="COR_M11_157v_352" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
             <w xml:id="COR_M11_157v_353" lemmaRef="lexicon.xml#lemma_29" corresp="variants.xml#type_87">abe</w>
             <w xml:id="COR_M11_157v_354" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
@@ -2026,7 +2027,7 @@
             <w xml:id="COR_M11_158r_1" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_158r_2" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_158r_3" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_158r_4" lemmaRef="lexicon.xml#lemma_1102">decke</w>
+            <w xml:id="COR_M11_158r_4" lemmaRef="lexicon.xml#lemma_1102" corresp="variants.xml#type_373184">decke</w>
             <w xml:id="COR_M11_158r_5" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="COR_M11_158r_6" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_158r_7" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_32738">eyme</w>
@@ -2035,9 +2036,9 @@
             <w xml:id="COR_M11_158r_10" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_158r_11" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13684">mache</w>
             <w xml:id="COR_M11_158r_12" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
-            <w xml:id="COR_M11_158r_13" lemmaRef="lexicon.xml#lemma_6422">vmeme</w>
+            <w xml:id="COR_M11_158r_13" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374114">vmeme</w>
             <w xml:id="COR_M11_158r_14" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_158r_15" lemmaRef="lexicon.xml#lemma_6422">vem</w>
+            <w xml:id="COR_M11_158r_15" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374111">vem</w>
             <pc xml:id="COR_M11_158r_16" join="left">.</pc>
             <w xml:id="COR_M11_158r_17" lemmaRef="lexicon.xml#lemma_1912" corresp="variants.xml#type_46430">gantz</w>
             <w xml:id="COR_M11_158r_18" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -2097,7 +2098,7 @@
             <w xml:id="COR_M11_158r_66" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_158r_67" lemmaRef="lexicon.xml#lemma_5608" corresp="variants.xml#type_19651">sol</w>
             <w xml:id="COR_M11_158r_68" lemmaRef="lexicon.xml#lemma_3958" corresp="variants.xml#type_13805">man</w>
-            <w xml:id="COR_M11_158r_69" lemmaRef="lexicon.xml#lemma_5783">stoezzen</w>
+            <w xml:id="COR_M11_158r_69" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_374002">stoezzen</w>
             <w xml:id="COR_M11_158r_70" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_158r_71" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4318">eime</w>
             <w xml:id="COR_M11_158r_72" lemmaRef="lexicon.xml#lemma_26724" corresp="variants.xml#type_130193">moerser</w>
@@ -2160,7 +2161,7 @@
         <div type="recipe" n="18">
           <head>
             <w xml:id="COR_M11_158r_127" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
-            <w xml:id="COR_M11_158r_128" lemmaRef="lexicon.xml#lemma_76373">gefuelten</w>
+            <w xml:id="COR_M11_158r_128" lemmaRef="lexicon.xml#lemma_76373" corresp="variants.xml#type_375421">gefuelten</w>
             <w xml:id="COR_M11_158r_129" lemmaRef="lexicon.xml#lemma_24961" corresp="variants.xml#type_130289">hechden</w>
             <pc xml:id="COR_M11_158r_130" join="left">.</pc>
           </head>
@@ -2177,7 +2178,7 @@
             <w xml:id="COR_M11_158r_140" lemmaRef="lexicon.xml#lemma_2314" corresp="variants.xml#type_70894">gefuege</w>
             <w xml:id="COR_M11_158r_141" lemmaRef="lexicon.xml#lemma_24961" corresp="variants.xml#type_130109">hechede</w>
             <w xml:id="COR_M11_158r_142" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_158r_143" lemmaRef="lexicon.xml#lemma_69050">schuepe</w>
+            <w xml:id="COR_M11_158r_143" lemmaRef="lexicon.xml#lemma_69050" corresp="variants.xml#type_375375">schuepe</w>
             <w xml:id="COR_M11_158r_144" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_158r_145" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_158r_146" lemmaRef="lexicon.xml#lemma_3837" corresp="variants.xml#type_13416">loese</w>
@@ -2187,13 +2188,13 @@
             <w xml:id="COR_M11_158r_150" lemmaRef="lexicon.xml#lemma_1085" corresp="variants.xml#type_3358">darm</w>
             <w xml:id="COR_M11_158r_151" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_158r_152" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="COR_M11_158r_153" lemmaRef="lexicon.xml#lemma_4447">oeren</w>
+            <w xml:id="COR_M11_158r_153" lemmaRef="lexicon.xml#lemma_4447" corresp="variants.xml#type_373717">oeren</w>
             <w xml:id="COR_M11_158r_154" lemmaRef="lexicon.xml#lemma_6342" corresp="variants.xml#type_56282">vz</w>
             <pc xml:id="COR_M11_158r_155" join="left">.</pc>
             <w xml:id="COR_M11_158r_156" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_158r_157" lemmaRef="lexicon.xml#lemma_7100" corresp="variants.xml#type_25091">vische</w>
             <w xml:id="COR_M11_158r_158" lemmaRef="lexicon.xml#lemma_7469" corresp="variants.xml#type_41378">welcher</w>
-            <w xml:id="COR_M11_158r_159" lemmaRef="lexicon.xml#lemma_3512">kuenne</w>
+            <w xml:id="COR_M11_158r_159" lemmaRef="lexicon.xml#lemma_3512" corresp="variants.xml#type_373583">kuenne</w>
             <w xml:id="COR_M11_158r_160" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_158r_161" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_76844">sin</w>
             <pc xml:id="COR_M11_158r_162" join="left">.</pc>
@@ -2205,7 +2206,7 @@
             <w xml:id="COR_M11_158r_168" lemmaRef="lexicon.xml#lemma_6342" corresp="variants.xml#type_56282">vz</w>
             <w xml:id="COR_M11_158r_169" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_158r_170" lemmaRef="lexicon.xml#lemma_2482" corresp="variants.xml#type_78839">grete</w>
-            <w xml:id="COR_M11_158r_171" lemmaRef="lexicon.xml#lemma_5783">stoezze</w>
+            <w xml:id="COR_M11_158r_171" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_374001">stoezze</w>
             <w xml:id="COR_M11_158r_172" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_158r_173" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_158r_174" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4318">eime</w>
@@ -2219,7 +2220,7 @@
             <w xml:id="COR_M11_158r_182" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_158r_183" lemmaRef="lexicon.xml#lemma_10698" corresp="variants.xml#type_38063">safran</w>
             <pc xml:id="COR_M11_158r_184" join="left">.</pc>
-            <w xml:id="COR_M11_158r_185" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
+            <w xml:id="COR_M11_158r_185" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
             <pc xml:id="COR_M11_158r_186" join="left">.</pc>
             <w xml:id="COR_M11_158r_187" lemmaRef="lexicon.xml#lemma_5083" corresp="variants.xml#type_372886">saltz</w>
             <w xml:id="COR_M11_158r_188" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
@@ -2243,7 +2244,7 @@
             <w xml:id="COR_M11_158r_206" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_158r_207" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4318">eime</w>
             <w xml:id="COR_M11_158r_208" lemmaRef="lexicon.xml#lemma_68432" corresp="variants.xml#type_343936">huelzinen</w>
-            <w xml:id="COR_M11_158r_209" lemmaRef="lexicon.xml#lemma_4953">roeste</w>
+            <w xml:id="COR_M11_158r_209" lemmaRef="lexicon.xml#lemma_4953" corresp="variants.xml#type_373786">roeste</w>
             <w xml:id="COR_M11_158r_210" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_158r_211" lemmaRef="lexicon.xml#lemma_829" corresp="variants.xml#type_343761">brat</w>
             <w xml:id="COR_M11_158r_212" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
@@ -2306,7 +2307,7 @@
             <w xml:id="COR_M11_158r_263" lemmaRef="lexicon.xml#lemma_6301" corresp="variants.xml#type_22322">tuo</w>
             <w xml:id="COR_M11_158r_264" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="COR_M11_158r_265" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
-            <w xml:id="COR_M11_158r_266" lemmaRef="lexicon.xml#lemma_67050">gestoezzen</w>
+            <w xml:id="COR_M11_158r_266" lemmaRef="lexicon.xml#lemma_67050" corresp="variants.xml#type_375349">gestoezzen</w>
             <w xml:id="COR_M11_158r_267" lemmaRef="lexicon.xml#lemma_14366" corresp="variants.xml#type_57473">ingeber</w>
             <w xml:id="COR_M11_158r_268" lemmaRef="lexicon.xml#lemma_4630" corresp="variants.xml#type_131052">pfefer</w>
             <pc xml:id="COR_M11_158r_269" join="left">.</pc>
@@ -2378,7 +2379,7 @@
             <w xml:id="COR_M11_158r_329" lemmaRef="lexicon.xml#lemma_26717" corresp="variants.xml#type_129384">peterlin</w>
             <w xml:id="COR_M11_158r_330" lemmaRef="lexicon.xml#lemma_5080" corresp="variants.xml#type_130307">selbey</w>
             <w xml:id="COR_M11_158r_331" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">Nim</w>
-            <w xml:id="COR_M11_158r_332" lemmaRef="lexicon.xml#lemma_67050">gestoezzen</w>
+            <w xml:id="COR_M11_158r_332" lemmaRef="lexicon.xml#lemma_67050" corresp="variants.xml#type_375349">gestoezzen</w>
             <w xml:id="COR_M11_158r_333" lemmaRef="lexicon.xml#lemma_14366" corresp="variants.xml#type_130025">yngeber</w>
             <w xml:id="COR_M11_158r_334" lemmaRef="lexicon.xml#lemma_4630" corresp="variants.xml#type_34490">pfeffer</w>
             <pc xml:id="COR_M11_158r_335" join="left">.</pc>
@@ -2454,7 +2455,7 @@
             <w xml:id="COR_M11_158r_405" lemmaRef="lexicon.xml#lemma_1242" corresp="variants.xml#type_3966">du</w>
             <w xml:id="COR_M11_158r_406" lemmaRef="lexicon.xml#lemma_2598" corresp="variants.xml#type_8756">hast</w>
             <w xml:id="COR_M11_158r_407" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="COR_M11_158r_408" lemmaRef="lexicon.xml#lemma_1816">formen</w>
+            <w xml:id="COR_M11_158r_408" lemmaRef="lexicon.xml#lemma_1816" corresp="variants.xml#type_373283">formen</w>
             <w xml:id="COR_M11_158r_409" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_158r_410" lemmaRef="lexicon.xml#lemma_21151" corresp="variants.xml#type_287124">backe</w>
             <pb n="158v"/>
@@ -2466,7 +2467,7 @@
             <w xml:id="COR_M11_158v_6" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_158v_7" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_158v_8" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="COR_M11_158v_9" lemmaRef="lexicon.xml#lemma_1816">formen</w>
+            <w xml:id="COR_M11_158v_9" lemmaRef="lexicon.xml#lemma_1816" corresp="variants.xml#type_373283">formen</w>
             <pc xml:id="COR_M11_158v_10" join="left">.</pc>
             <w xml:id="COR_M11_158v_11" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_158v_12" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
@@ -2485,7 +2486,7 @@
             <w xml:id="COR_M11_158v_25" lemmaRef="lexicon.xml#lemma_1125" corresp="variants.xml#type_3524">deste</w>
             <w xml:id="COR_M11_158v_26" lemmaRef="lexicon.xml#lemma_675" corresp="variants.xml#type_2041">bezzer</w>
             <w xml:id="COR_M11_158v_27" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_158v_28" lemmaRef="lexicon.xml#lemma_26859">fersaltzez</w>
+            <w xml:id="COR_M11_158v_28" lemmaRef="lexicon.xml#lemma_26859" corresp="variants.xml#type_374972">fersaltzez</w>
             <w xml:id="COR_M11_158v_29" lemmaRef="lexicon.xml#lemma_4377" corresp="variants.xml#type_15286">niht</w>
           </p>
         </div>
@@ -2513,7 +2514,7 @@
             <w xml:id="COR_M11_158v_47" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_158v_48" lemmaRef="lexicon.xml#lemma_2939" corresp="variants.xml#type_10012">hut</w>
             <w xml:id="COR_M11_158v_49" lemmaRef="lexicon.xml#lemma_29" corresp="variants.xml#type_87">abe</w>
-            <w xml:id="COR_M11_158v_50" lemmaRef="lexicon.xml#lemma_7448">weich</w>
+            <w xml:id="COR_M11_158v_50" lemmaRef="lexicon.xml#lemma_7448" corresp="variants.xml#type_374260">weich</w>
             <w xml:id="COR_M11_158v_51" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
             <w xml:id="COR_M11_158v_52" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_158v_53" lemmaRef="lexicon.xml#lemma_3188" corresp="variants.xml#type_43848">kaltem</w>
@@ -2695,7 +2696,7 @@
             <pc xml:id="COR_M11_158v_223" join="left">.</pc>
             <w xml:id="COR_M11_158v_224" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_158v_225" lemmaRef="lexicon.xml#lemma_26717" corresp="variants.xml#type_130301">petersilien</w>
-            <w xml:id="COR_M11_158v_226" lemmaRef="lexicon.xml#lemma_26902">bolei</w>
+            <w xml:id="COR_M11_158v_226" lemmaRef="lexicon.xml#lemma_26902" corresp="variants.xml#type_375009">bolei</w>
             <w xml:id="COR_M11_158v_227" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_158v_228" lemmaRef="lexicon.xml#lemma_26742" corresp="variants.xml#type_130338">minzzen</w>
             <pc xml:id="COR_M11_158v_229" join="left">.</pc>
@@ -2719,7 +2720,7 @@
             <w xml:id="COR_M11_158v_247" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_158v_248" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
             <w xml:id="COR_M11_158v_249" lemmaRef="lexicon.xml#lemma_5331" corresp="variants.xml#type_130008">schuezzeln</w>
-            <w xml:id="COR_M11_158v_250" lemmaRef="lexicon.xml#lemma_1169">idiz</w>
+            <w xml:id="COR_M11_158v_250" lemmaRef="lexicon.xml#lemma_1169" corresp="variants.xml#type_373203">idiz</w>
             <w xml:id="COR_M11_158v_251" lemmaRef="lexicon.xml#lemma_3955" corresp="variants.xml#type_265326">male</w>
             <w xml:id="COR_M11_158v_252" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_158v_253" lemmaRef="lexicon.xml#lemma_1765" corresp="variants.xml#type_130279">ezzige</w>
@@ -2771,7 +2772,7 @@
             <w xml:id="COR_M11_158v_293" lemmaRef="lexicon.xml#lemma_1216" corresp="variants.xml#type_3847">dri</w>
             <w xml:id="COR_M11_158v_294" lemmaRef="lexicon.xml#lemma_75633" corresp="variants.xml#type_360437">gesotene</w>
             <w xml:id="COR_M11_158v_295" lemmaRef="lexicon.xml#lemma_5562" corresp="variants.xml#type_61843">smale</w>
-            <w xml:id="COR_M11_158v_296" lemmaRef="lexicon.xml#lemma_5975">swinez</w>
+            <w xml:id="COR_M11_158v_296" lemmaRef="lexicon.xml#lemma_5975" corresp="variants.xml#type_374051">swinez</w>
             <w xml:id="COR_M11_158v_297" lemmaRef="lexicon.xml#lemma_1085" corresp="variants.xml#type_3359">darme</w>
             <w xml:id="COR_M11_158v_298" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_158v_299" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_3258">dar</w>
@@ -2960,7 +2961,7 @@
             <w xml:id="COR_M11_159r_34" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_159r_35" lemmaRef="lexicon.xml#lemma_7282" corresp="variants.xml#type_75755">fuege</w>
             <w xml:id="COR_M11_159r_36" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
-            <w xml:id="COR_M11_159r_37" lemmaRef="lexicon.xml#lemma_6422">vmeme</w>
+            <w xml:id="COR_M11_159r_37" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374114">vmeme</w>
             <w xml:id="COR_M11_159r_38" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
             <w xml:id="COR_M11_159r_39" lemmaRef="lexicon.xml#lemma_5673" corresp="variants.xml#type_198864">spiz</w>
             <w xml:id="COR_M11_159r_40" lemmaRef="lexicon.xml#lemma_148" corresp="variants.xml#type_369">als</w>
@@ -3281,7 +3282,7 @@
             <w xml:id="COR_M11_159r_343" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_159r_344" lemmaRef="lexicon.xml#lemma_1245" corresp="variants.xml#type_124011">duenne</w>
             <w xml:id="COR_M11_159r_345" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_159r_346" lemmaRef="lexicon.xml#lemma_37862">spizze</w>
+            <w xml:id="COR_M11_159r_346" lemmaRef="lexicon.xml#lemma_37862" corresp="variants.xml#type_375187">spizze</w>
             <w xml:id="COR_M11_159r_347" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_159r_348" lemmaRef="lexicon.xml#lemma_15034" corresp="variants.xml#type_61829">besprenge</w>
             <w xml:id="COR_M11_159r_349" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
@@ -3381,7 +3382,7 @@
             <pb n="159v"/>
             <w xml:id="COR_M11_159v_1" lemmaRef="lexicon.xml#lemma_2961" corresp="variants.xml#type_130106">huones</w>
             <w xml:id="COR_M11_159v_2" lemmaRef="lexicon.xml#lemma_10157" corresp="variants.xml#type_71761">lebern</w>
-            <w xml:id="COR_M11_159v_3" lemmaRef="lexicon.xml#lemma_3955">Mals</w>
+            <w xml:id="COR_M11_159v_3" lemmaRef="lexicon.xml#lemma_3955" corresp="variants.xml#type_373647">Mals</w>
             <w xml:id="COR_M11_159v_4" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_159v_5" lemmaRef="lexicon.xml#lemma_5090" corresp="variants.xml#type_130119">sammene</w>
             <w xml:id="COR_M11_159v_6" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
@@ -3502,7 +3503,7 @@
           <p>
             <w xml:id="COR_M11_159v_116" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">Nim</w>
             <w xml:id="COR_M11_159v_117" lemmaRef="lexicon.xml#lemma_68368" corresp="variants.xml#type_343700">gebratene</w>
-            <w xml:id="COR_M11_159v_118" lemmaRef="lexicon.xml#lemma_712">byern</w>
+            <w xml:id="COR_M11_159v_118" lemmaRef="lexicon.xml#lemma_712" corresp="variants.xml#type_373081">byern</w>
             <w xml:id="COR_M11_159v_119" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_159v_120" lemmaRef="lexicon.xml#lemma_16892" corresp="variants.xml#type_130181">ro</w>
             <w xml:id="COR_M11_159v_121" lemmaRef="lexicon.xml#lemma_5858" corresp="variants.xml#type_20652">sur</w>
@@ -3565,7 +3566,7 @@
             <w xml:id="COR_M11_159v_178" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_159v_179" lemmaRef="lexicon.xml#lemma_8532" corresp="variants.xml#type_60853">legez</w>
             <w xml:id="COR_M11_159v_180" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
-            <w xml:id="COR_M11_159v_181" lemmaRef="lexicon.xml#lemma_75648">siedenz</w>
+            <w xml:id="COR_M11_159v_181" lemmaRef="lexicon.xml#lemma_75648" corresp="variants.xml#type_375417">siedenz</w>
             <w xml:id="COR_M11_159v_182" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_130015">smaltz</w>
             <w xml:id="COR_M11_159v_183" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_159v_184" lemmaRef="lexicon.xml#lemma_26873" corresp="variants.xml#type_130185">backez</w>
@@ -3643,7 +3644,7 @@
             <w xml:id="COR_M11_159v_250" lemmaRef="lexicon.xml#lemma_8532" corresp="variants.xml#type_60853">legez</w>
             <w xml:id="COR_M11_159v_251" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_159v_252" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
-            <w xml:id="COR_M11_159v_253" lemmaRef="lexicon.xml#lemma_68432">hultzinen</w>
+            <w xml:id="COR_M11_159v_253" lemmaRef="lexicon.xml#lemma_68432" corresp="variants.xml#type_375369">hultzinen</w>
             <w xml:id="COR_M11_159v_254" lemmaRef="lexicon.xml#lemma_4953" corresp="variants.xml#type_272210">rost</w>
             <w xml:id="COR_M11_159v_255" lemmaRef="lexicon.xml#lemma_829" corresp="variants.xml#type_343761">brat</w>
             <w xml:id="COR_M11_159v_256" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
@@ -3702,7 +3703,7 @@
             <w xml:id="COR_M11_159v_309" lemmaRef="lexicon.xml#lemma_5601" corresp="variants.xml#type_19596">so</w>
             <w xml:id="COR_M11_159v_310" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13683">mach</w>
             <w xml:id="COR_M11_159v_311" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
-            <w xml:id="COR_M11_159v_312" lemmaRef="lexicon.xml#lemma_5185">scharfp</w>
+            <w xml:id="COR_M11_159v_312" lemmaRef="lexicon.xml#lemma_5185" corresp="variants.xml#type_373820">scharfp</w>
             <w xml:id="COR_M11_159v_313" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_159v_314" lemmaRef="lexicon.xml#lemma_1765" corresp="variants.xml#type_130279">ezzige</w>
             <w xml:id="COR_M11_159v_315" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -3894,7 +3895,7 @@
             <w xml:id="COR_M11_160r_62" lemmaRef="lexicon.xml#lemma_16347" corresp="variants.xml#type_130340">sode</w>
             <w xml:id="COR_M11_160r_63" lemmaRef="lexicon.xml#lemma_152" corresp="variants.xml#type_378">also</w>
             <w xml:id="COR_M11_160r_64" lemmaRef="lexicon.xml#lemma_12343" corresp="variants.xml#type_48977">veizt</w>
-            <w xml:id="COR_M11_160r_65" lemmaRef="lexicon.xml#lemma_5458">sude</w>
+            <w xml:id="COR_M11_160r_65" lemmaRef="lexicon.xml#lemma_5458" corresp="variants.xml#type_373920">sude</w>
             <w xml:id="COR_M11_160r_66" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_160r_67" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_160r_68" lemmaRef="lexicon.xml#lemma_3567" corresp="variants.xml#type_80173">laz</w>
@@ -3942,7 +3943,7 @@
             <w xml:id="COR_M11_160r_110" lemmaRef="lexicon.xml#lemma_14366" corresp="variants.xml#type_57473">ingeber</w>
             <w xml:id="COR_M11_160r_111" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_160r_112" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
-            <w xml:id="COR_M11_160r_113" lemmaRef="lexicon.xml#lemma_5185">scharfp</w>
+            <w xml:id="COR_M11_160r_113" lemmaRef="lexicon.xml#lemma_5185" corresp="variants.xml#type_373820">scharfp</w>
             <w xml:id="COR_M11_160r_114" lemmaRef="lexicon.xml#lemma_7489" corresp="variants.xml#type_27049">werde</w>
             <w xml:id="COR_M11_160r_115" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_160r_116" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
@@ -4026,7 +4027,7 @@
             <w xml:id="COR_M11_160r_188" lemmaRef="lexicon.xml#lemma_22026" corresp="variants.xml#type_343763">entlide</w>
             <w xml:id="COR_M11_160r_189" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_160r_190" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
-            <w xml:id="COR_M11_160r_191" lemmaRef="lexicon.xml#lemma_4277">morseln</w>
+            <w xml:id="COR_M11_160r_191" lemmaRef="lexicon.xml#lemma_4277" corresp="variants.xml#type_373680">morseln</w>
             <w xml:id="COR_M11_160r_192" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_160r_193" lemmaRef="lexicon.xml#lemma_3567" corresp="variants.xml#type_80173">laz</w>
             <w xml:id="COR_M11_160r_194" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
@@ -4231,7 +4232,7 @@
             <w xml:id="COR_M11_160r_381" lemmaRef="lexicon.xml#lemma_2961" corresp="variants.xml#type_340881">huenner</w>
             <w xml:id="COR_M11_160r_382" lemmaRef="lexicon.xml#lemma_16916" corresp="variants.xml#type_72971">morchen</w>
             <w xml:id="COR_M11_160r_383" lemmaRef="lexicon.xml#lemma_4470" corresp="variants.xml#type_15544">oder</w>
-            <w xml:id="COR_M11_160r_384" lemmaRef="lexicon.xml#lemma_5928">swemme</w>
+            <w xml:id="COR_M11_160r_384" lemmaRef="lexicon.xml#lemma_5928" corresp="variants.xml#type_374040">swemme</w>
             <w xml:id="COR_M11_160r_385" lemmaRef="lexicon.xml#lemma_4470" corresp="variants.xml#type_15544">oder</w>
             <w xml:id="COR_M11_160r_386" lemmaRef="lexicon.xml#lemma_5941" corresp="variants.xml#type_20941">waz</w>
             <w xml:id="COR_M11_160r_387" lemmaRef="lexicon.xml#lemma_1242" corresp="variants.xml#type_3966">du</w>
@@ -4268,7 +4269,7 @@
             <w xml:id="COR_M11_160r_412" lemmaRef="lexicon.xml#lemma_7532" corresp="variants.xml#type_372872">wine</w>
             <pc xml:id="COR_M11_160r_413" join="left">.</pc>
             <w xml:id="COR_M11_160r_414" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_160r_415" lemmaRef="lexicon.xml#lemma_25288">drueckes</w>
+            <w xml:id="COR_M11_160r_415" lemmaRef="lexicon.xml#lemma_25288" corresp="variants.xml#type_374814">drueckes</w>
             <w xml:id="COR_M11_160r_416" lemmaRef="lexicon.xml#lemma_6342" corresp="variants.xml#type_56282">vz</w>
             <pc xml:id="COR_M11_160r_417" join="left">.</pc>
             <w xml:id="COR_M11_160r_418" lemmaRef="lexicon.xml#lemma_1169" corresp="variants.xml#type_3688">dise</w>
@@ -4276,7 +4277,7 @@
             <w xml:id="COR_M11_160r_420" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_18956">ist</w>
             <w xml:id="COR_M11_160r_421" lemmaRef="lexicon.xml#lemma_2573" corresp="variants.xml#type_8633">guot</w>
             <w xml:id="COR_M11_160r_422" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
-            <w xml:id="COR_M11_160r_423" lemmaRef="lexicon.xml#lemma_70615">scheffinen</w>
+            <w xml:id="COR_M11_160r_423" lemmaRef="lexicon.xml#lemma_70615" corresp="variants.xml#type_375390">scheffinen</w>
             <w xml:id="COR_M11_160r_424" lemmaRef="lexicon.xml#lemma_828" corresp="variants.xml#type_2593">braten</w>
             <pc xml:id="COR_M11_160r_425" join="left">.</pc>
             <w xml:id="COR_M11_160r_426" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -4517,7 +4518,7 @@
             <w xml:id="COR_M11_160v_182" lemmaRef="lexicon.xml#lemma_829" corresp="variants.xml#type_343761">brat</w>
             <w xml:id="COR_M11_160v_183" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
             <w xml:id="COR_M11_160v_184" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_160v_185" lemmaRef="lexicon.xml#lemma_7282">wuege</w>
+            <w xml:id="COR_M11_160v_185" lemmaRef="lexicon.xml#lemma_7282" corresp="variants.xml#type_374193">wuege</w>
             <w xml:id="COR_M11_160v_186" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_160v_187" lemmaRef="lexicon.xml#lemma_2912" corresp="variants.xml#type_85991">haubt</w>
             <w xml:id="COR_M11_160v_188" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
@@ -4571,7 +4572,7 @@
             <w xml:id="COR_M11_160v_230" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_160v_231" lemmaRef="lexicon.xml#lemma_2939" corresp="variants.xml#type_10012">hut</w>
             <w xml:id="COR_M11_160v_232" lemmaRef="lexicon.xml#lemma_29" corresp="variants.xml#type_87">abe</w>
-            <w xml:id="COR_M11_160v_233" lemmaRef="lexicon.xml#lemma_7448">weich</w>
+            <w xml:id="COR_M11_160v_233" lemmaRef="lexicon.xml#lemma_7448" corresp="variants.xml#type_374260">weich</w>
             <w xml:id="COR_M11_160v_234" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
             <w xml:id="COR_M11_160v_235" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_160v_236" lemmaRef="lexicon.xml#lemma_3188" corresp="variants.xml#type_130558">kaldem</w>
@@ -4586,7 +4587,7 @@
             <w xml:id="COR_M11_160v_245" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_4999">er</w>
             <w xml:id="COR_M11_160v_246" lemmaRef="lexicon.xml#lemma_1912" corresp="variants.xml#type_46430">gantz</w>
             <w xml:id="COR_M11_160v_247" lemmaRef="lexicon.xml#lemma_504" corresp="variants.xml#type_56533">blibe</w>
-            <w xml:id="COR_M11_160v_248" lemmaRef="lexicon.xml#lemma_709">bin</w>
+            <w xml:id="COR_M11_160v_248" lemmaRef="lexicon.xml#lemma_709" corresp="variants.xml#type_373080">bin</w>
             <w xml:id="COR_M11_160v_249" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
             <w xml:id="COR_M11_160v_250" lemmaRef="lexicon.xml#lemma_3595" corresp="variants.xml#type_170582">langes</w>
             <w xml:id="COR_M11_160v_251" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -4732,7 +4733,7 @@
             <w xml:id="COR_M11_160v_385" lemmaRef="lexicon.xml#lemma_1294" corresp="variants.xml#type_4216">eben</w>
             <w xml:id="COR_M11_160v_386" lemmaRef="lexicon.xml#lemma_1136" corresp="variants.xml#type_3556">dicke</w>
             <w xml:id="COR_M11_160v_387" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_160v_388" lemmaRef="lexicon.xml#lemma_4920">rink</w>
+            <w xml:id="COR_M11_160v_388" lemmaRef="lexicon.xml#lemma_4920" corresp="variants.xml#type_373780">rink</w>
             <w xml:id="COR_M11_160v_389" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_160v_390" lemmaRef="lexicon.xml#lemma_1258" corresp="variants.xml#type_4044">durch</w>
             <w xml:id="COR_M11_160v_391" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
@@ -4749,7 +4750,7 @@
             <w xml:id="COR_M11_160v_402" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_372878">stoz</w>
             <w xml:id="COR_M11_160v_403" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_160v_404" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_160v_405" lemmaRef="lexicon.xml#lemma_4920">rinc</w>
+            <w xml:id="COR_M11_160v_405" lemmaRef="lexicon.xml#lemma_4920" corresp="variants.xml#type_373779">rinc</w>
             <w xml:id="COR_M11_160v_406" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_160v_407" lemmaRef="lexicon.xml#lemma_6342" corresp="variants.xml#type_56282">vz</w>
             <w xml:id="COR_M11_160v_408" lemmaRef="lexicon.xml#lemma_9731" corresp="variants.xml#type_130893">schuetez</w>
@@ -4770,7 +4771,7 @@
             <w xml:id="COR_M11_160v_422" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_160v_423" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_160v_424" lemmaRef="lexicon.xml#lemma_1324" corresp="variants.xml#type_79885">eyer</w>
-            <w xml:id="COR_M11_160v_425" lemmaRef="lexicon.xml#lemma_5158">schaln</w>
+            <w xml:id="COR_M11_160v_425" lemmaRef="lexicon.xml#lemma_5158" corresp="variants.xml#type_373818">schaln</w>
             <w xml:id="COR_M11_160v_426" lemmaRef="lexicon.xml#lemma_7163" corresp="variants.xml#type_25418">vol</w>
             <w xml:id="COR_M11_160v_427" lemmaRef="lexicon.xml#lemma_7532" corresp="variants.xml#type_45764">wines</w>
             <w xml:id="COR_M11_160v_428" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -4782,7 +4783,7 @@
             <w xml:id="COR_M11_160v_434" lemmaRef="lexicon.xml#lemma_5458" corresp="variants.xml#type_130713">gesiede</w>
             <w xml:id="COR_M11_160v_435" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_160v_436" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_160v_437" lemmaRef="lexicon.xml#lemma_5280">schuen</w>
+            <w xml:id="COR_M11_160v_437" lemmaRef="lexicon.xml#lemma_5280" corresp="variants.xml#type_373855">schuen</w>
             <w xml:id="COR_M11_160v_438" lemmaRef="lexicon.xml#lemma_26956" corresp="variants.xml#type_130715">bueteltuoch</w>
             <w xml:id="COR_M11_160v_439" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_160v_440" lemmaRef="lexicon.xml#lemma_3674" corresp="variants.xml#type_12771">lege</w>
@@ -4880,13 +4881,13 @@
             <w xml:id="COR_M11_161r_83" lemmaRef="lexicon.xml#lemma_4623" corresp="variants.xml#type_15903">pfannen</w>
             <w xml:id="COR_M11_161r_84" lemmaRef="lexicon.xml#lemma_2730" corresp="variants.xml#type_9193">heiz</w>
             <w xml:id="COR_M11_161r_85" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_161r_86" lemmaRef="lexicon.xml#lemma_12343">veitz</w>
+            <w xml:id="COR_M11_161r_86" lemmaRef="lexicon.xml#lemma_12343" corresp="variants.xml#type_374522">veitz</w>
             <w xml:id="COR_M11_161r_87" lemmaRef="lexicon.xml#lemma_148" corresp="variants.xml#type_369">als</w>
             <w xml:id="COR_M11_161r_88" lemmaRef="lexicon.xml#lemma_3958" corresp="variants.xml#type_13805">man</w>
             <w xml:id="COR_M11_161r_89" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_161r_90" lemmaRef="lexicon.xml#lemma_26324" corresp="variants.xml#type_130246">kuechin</w>
             <w xml:id="COR_M11_161r_91" lemmaRef="lexicon.xml#lemma_7473" corresp="variants.xml#type_129994">woelle</w>
-            <w xml:id="COR_M11_161r_92" lemmaRef="lexicon.xml#lemma_21151">bachen</w>
+            <w xml:id="COR_M11_161r_92" lemmaRef="lexicon.xml#lemma_21151" corresp="variants.xml#type_374723">bachen</w>
             <w xml:id="COR_M11_161r_93" lemmaRef="lexicon.xml#lemma_7490" corresp="variants.xml#type_27083">wirf</w>
             <w xml:id="COR_M11_161r_94" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_161r_95" lemmaRef="lexicon.xml#lemma_2975">in</w>
@@ -4983,7 +4984,7 @@
             <w xml:id="COR_M11_161r_180" lemmaRef="lexicon.xml#lemma_1288" corresp="variants.xml#type_4191">erst</w>
             <w xml:id="COR_M11_161r_181" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_161r_182" lemmaRef="lexicon.xml#lemma_3400" corresp="variants.xml#type_11726">kumt</w>
-            <w xml:id="COR_M11_161r_183" lemmaRef="lexicon.xml#lemma_26939">sudez</w>
+            <w xml:id="COR_M11_161r_183" lemmaRef="lexicon.xml#lemma_26939" corresp="variants.xml#type_375028">sudez</w>
             <w xml:id="COR_M11_161r_184" lemmaRef="lexicon.xml#lemma_26961" corresp="variants.xml#type_130724">mot</w>
             <w xml:id="COR_M11_161r_185" lemmaRef="lexicon.xml#lemma_26962" corresp="variants.xml#type_130727">saltzez</w>
             <w xml:id="COR_M11_161r_186" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
@@ -5003,7 +5004,7 @@
             <w xml:id="COR_M11_161r_200" lemmaRef="lexicon.xml#lemma_5458" corresp="variants.xml#type_19061">sieden</w>
             <w xml:id="COR_M11_161r_201" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_161r_202" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4318">eime</w>
-            <w xml:id="COR_M11_161r_203" lemmaRef="lexicon.xml#lemma_12343">veizsten</w>
+            <w xml:id="COR_M11_161r_203" lemmaRef="lexicon.xml#lemma_12343" corresp="variants.xml#type_374523">veizsten</w>
             <w xml:id="COR_M11_161r_204" lemmaRef="lexicon.xml#lemma_16347" corresp="variants.xml#type_130340">sode</w>
             <w xml:id="COR_M11_161r_205" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_161r_206">reiz</w>
@@ -5307,7 +5308,7 @@
           <p>
             <w xml:id="COR_M11_161v_55" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">Nim</w>
             <w xml:id="COR_M11_161v_56" lemmaRef="lexicon.xml#lemma_5458" corresp="variants.xml#type_19060">gesoten</w>
-            <w xml:id="COR_M11_161v_57" lemmaRef="lexicon.xml#lemma_17882">erbeiz</w>
+            <w xml:id="COR_M11_161v_57" lemmaRef="lexicon.xml#lemma_17882" corresp="variants.xml#type_374669">erbeiz</w>
             <w xml:id="COR_M11_161v_58" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_161v_59" lemmaRef="lexicon.xml#lemma_5525" corresp="variants.xml#type_19340">slahe</w>
             <w xml:id="COR_M11_161v_60" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
@@ -5322,7 +5323,7 @@
             <w xml:id="COR_M11_161v_69" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_161v_70" lemmaRef="lexicon.xml#lemma_148" corresp="variants.xml#type_369">als</w>
             <w xml:id="COR_M11_161v_71" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
-            <w xml:id="COR_M11_161v_72" lemmaRef="lexicon.xml#lemma_17882">erwiz</w>
+            <w xml:id="COR_M11_161v_72" lemmaRef="lexicon.xml#lemma_17882" corresp="variants.xml#type_374670">erwiz</w>
             <w xml:id="COR_M11_161v_73" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_42770">si</w>
             <w xml:id="COR_M11_161v_74" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_161v_75" lemmaRef="lexicon.xml#lemma_26939" corresp="variants.xml#type_130606">suedez</w>
@@ -5333,7 +5334,7 @@
             <w xml:id="COR_M11_161v_80" lemmaRef="lexicon.xml#lemma_12343" corresp="variants.xml#type_108366">feizt</w>
             <w xml:id="COR_M11_161v_81" lemmaRef="lexicon.xml#lemma_3567" corresp="variants.xml#type_80173">laz</w>
             <w xml:id="COR_M11_161v_82" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
-            <w xml:id="COR_M11_161v_83" lemmaRef="lexicon.xml#lemma_3498">kuln</w>
+            <w xml:id="COR_M11_161v_83" lemmaRef="lexicon.xml#lemma_3498" corresp="variants.xml#type_373582">kuln</w>
             <w xml:id="COR_M11_161v_84" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19575">snit</w>
             <w xml:id="COR_M11_161v_85" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_161v_86" lemmaRef="lexicon.xml#lemma_199" corresp="variants.xml#type_522">an</w>
@@ -5440,7 +5441,7 @@
             <w xml:id="COR_M11_161v_175" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_161v_176" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_161v_177" lemmaRef="lexicon.xml#lemma_15177" corresp="variants.xml#type_62465">hirse</w>
-            <w xml:id="COR_M11_161v_178" lemmaRef="lexicon.xml#lemma_26966">gruetzze</w>
+            <w xml:id="COR_M11_161v_178" lemmaRef="lexicon.xml#lemma_26966" corresp="variants.xml#type_375046">gruetzze</w>
             <w xml:id="COR_M11_161v_179" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_161v_180" lemmaRef="lexicon.xml#lemma_75633" corresp="variants.xml#type_360437">gesotene</w>
             <w xml:id="COR_M11_161v_181" lemmaRef="lexicon.xml#lemma_1324" corresp="variants.xml#type_79885">eyer</w>
@@ -5581,7 +5582,7 @@
             <w xml:id="COR_M11_161v_304" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">Nim</w>
             <w xml:id="COR_M11_161v_305" lemmaRef="lexicon.xml#lemma_7532" corresp="variants.xml#type_27258">win</w>
             <w xml:id="COR_M11_161v_306" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_161v_307" lemmaRef="lexicon.xml#lemma_16550">honigsaum</w>
+            <w xml:id="COR_M11_161v_307" lemmaRef="lexicon.xml#lemma_16550" corresp="variants.xml#type_374618">honigsaum</w>
             <w xml:id="COR_M11_161v_308" lemmaRef="lexicon.xml#lemma_5423" corresp="variants.xml#type_190487">setzze</w>
             <w xml:id="COR_M11_161v_309" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_161v_310" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
@@ -5652,7 +5653,7 @@
             <w xml:id="COR_M11_161v_369" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_161v_370" lemmaRef="lexicon.xml#lemma_13271" corresp="variants.xml#type_130525">roeste</w>
             <w xml:id="COR_M11_161v_371" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_161v_372" lemmaRef="lexicon.xml#lemma_6422">vmeme</w>
+            <w xml:id="COR_M11_161v_372" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374114">vmeme</w>
             <w xml:id="COR_M11_161v_373" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19577">sniten</w>
             <w xml:id="COR_M11_161v_374" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_161v_375" lemmaRef="lexicon.xml#lemma_5393" corresp="variants.xml#type_18790">semeln</w>
@@ -5664,7 +5665,7 @@
             <w xml:id="COR_M11_161v_381" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_130124">smaltze</w>
             <w xml:id="COR_M11_161v_382" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_161v_383" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19575">snit</w>
-            <w xml:id="COR_M11_161v_384" lemmaRef="lexicon.xml#lemma_16373">bizzen</w>
+            <w xml:id="COR_M11_161v_384" lemmaRef="lexicon.xml#lemma_16373" corresp="variants.xml#type_374615">bizzen</w>
             <pc xml:id="COR_M11_161v_385" join="left">.</pc>
             <w xml:id="COR_M11_161v_386" lemmaRef="lexicon.xml#lemma_148" corresp="variants.xml#type_369">als</w>
             <w xml:id="COR_M11_161v_387" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
@@ -5724,7 +5725,7 @@
             <w xml:id="COR_M11_162r_1" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_162r_2" lemmaRef="lexicon.xml#lemma_5090" corresp="variants.xml#type_130119">sammene</w>
             <w xml:id="COR_M11_162r_3" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_162r_4" lemmaRef="lexicon.xml#lemma_1102">decke</w>
+            <w xml:id="COR_M11_162r_4" lemmaRef="lexicon.xml#lemma_1102" corresp="variants.xml#type_373184">decke</w>
             <w xml:id="COR_M11_162r_5" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_162r_6" lemmaRef="lexicon.xml#lemma_5331" corresp="variants.xml#type_130008">schuezzeln</w>
             <w xml:id="COR_M11_162r_7" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
@@ -5734,7 +5735,7 @@
             <w xml:id="COR_M11_162r_11" lemmaRef="lexicon.xml#lemma_1117" corresp="variants.xml#type_3500">denne</w>
             <w xml:id="COR_M11_162r_12" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_162r_13" lemmaRef="lexicon.xml#lemma_4623" corresp="variants.xml#type_15903">pfannen</w>
-            <w xml:id="COR_M11_162r_14" lemmaRef="lexicon.xml#lemma_6422">vemme</w>
+            <w xml:id="COR_M11_162r_14" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374113">vemme</w>
             <w xml:id="COR_M11_162r_15" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19575">snit</w>
             <w xml:id="COR_M11_162r_16" lemmaRef="lexicon.xml#lemma_4459" corresp="variants.xml#type_15514">oben</w>
             <w xml:id="COR_M11_162r_17" lemmaRef="lexicon.xml#lemma_1258" corresp="variants.xml#type_4044">durch</w>
@@ -5783,8 +5784,8 @@
             <w xml:id="COR_M11_162r_54" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19575">snit</w>
             <w xml:id="COR_M11_162r_55" lemmaRef="lexicon.xml#lemma_1117" corresp="variants.xml#type_3500">denne</w>
             <w xml:id="COR_M11_162r_56" lemmaRef="lexicon.xml#lemma_95" corresp="variants.xml#type_216">aht</w>
-            <w xml:id="COR_M11_162r_57" lemmaRef="lexicon.xml#lemma_26723">sniten</w>
-            <w xml:id="COR_M11_162r_58" lemmaRef="lexicon.xml#lemma_26974">armeritter</w>
+            <w xml:id="COR_M11_162r_57" lemmaRef="lexicon.xml#lemma_26723" corresp="variants.xml#type_374893">sniten</w>
+            <w xml:id="COR_M11_162r_58" lemmaRef="lexicon.xml#lemma_26974" corresp="variants.xml#type_375047">armeritter</w>
             <w xml:id="COR_M11_162r_59" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162r_60" lemmaRef="lexicon.xml#lemma_21151" corresp="variants.xml#type_287124">backe</w>
             <w xml:id="COR_M11_162r_61" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
@@ -5792,7 +5793,7 @@
             <w xml:id="COR_M11_162r_63" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_130124">smaltze</w>
             <w xml:id="COR_M11_162r_64" lemmaRef="lexicon.xml#lemma_4377" corresp="variants.xml#type_15286">niht</w>
             <w xml:id="COR_M11_162r_65" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
-            <w xml:id="COR_M11_162r_66" lemmaRef="lexicon.xml#lemma_51388">truege</w>
+            <w xml:id="COR_M11_162r_66" lemmaRef="lexicon.xml#lemma_51388" corresp="variants.xml#type_375307">truege</w>
             <w xml:id="COR_M11_162r_67" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162r_68" lemmaRef="lexicon.xml#lemma_5203" corresp="variants.xml#type_130594">schele</w>
             <w xml:id="COR_M11_162r_69" lemmaRef="lexicon.xml#lemma_5858" corresp="variants.xml#type_20652">sur</w>
@@ -5812,7 +5813,7 @@
             <w xml:id="COR_M11_162r_83" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_162r_84" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_162r_85" lemmaRef="lexicon.xml#lemma_7428" corresp="variants.xml#type_44425">wenig</w>
-            <w xml:id="COR_M11_162r_86" lemmaRef="lexicon.xml#lemma_9808">insmaltze</w>
+            <w xml:id="COR_M11_162r_86" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_374449">insmaltze</w>
             <w xml:id="COR_M11_162r_87" lemmaRef="lexicon.xml#lemma_5601" corresp="variants.xml#type_19596">So</w>
             <w xml:id="COR_M11_162r_88" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13684">mache</w>
             <w xml:id="COR_M11_162r_89" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
@@ -5834,7 +5835,7 @@
             <w xml:id="COR_M11_162r_105" lemmaRef="lexicon.xml#lemma_3674" corresp="variants.xml#type_12771">lege</w>
             <w xml:id="COR_M11_162r_106" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_162r_107" lemmaRef="lexicon.xml#lemma_1288" corresp="variants.xml#type_35613">ersten</w>
-            <w xml:id="COR_M11_162r_108" lemmaRef="lexicon.xml#lemma_24524">schiht</w>
+            <w xml:id="COR_M11_162r_108" lemmaRef="lexicon.xml#lemma_24524" corresp="variants.xml#type_374796">schiht</w>
             <w xml:id="COR_M11_162r_109" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_162r_110" lemmaRef="lexicon.xml#lemma_261" corresp="variants.xml#type_129560">epfeln</w>
             <w xml:id="COR_M11_162r_111" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
@@ -5854,7 +5855,7 @@
             <w xml:id="COR_M11_162r_125" lemmaRef="lexicon.xml#lemma_6301" corresp="variants.xml#type_22322">tuo</w>
             <w xml:id="COR_M11_162r_126" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_162r_127" lemmaRef="lexicon.xml#lemma_3006" corresp="variants.xml#type_32466">ieglich</w>
-            <w xml:id="COR_M11_162r_128" lemmaRef="lexicon.xml#lemma_24524">schiht</w>
+            <w xml:id="COR_M11_162r_128" lemmaRef="lexicon.xml#lemma_24524" corresp="variants.xml#type_374796">schiht</w>
             <w xml:id="COR_M11_162r_129" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="COR_M11_162r_130" lemmaRef="lexicon.xml#lemma_7428" corresp="variants.xml#type_44425">wenig</w>
             <w xml:id="COR_M11_162r_131" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_269334">wuertze</w>
@@ -5888,7 +5889,7 @@
             <w xml:id="COR_M11_162r_159" lemmaRef="lexicon.xml#lemma_3266" corresp="variants.xml#type_11149">kere</w>
             <w xml:id="COR_M11_162r_160" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_162r_161" lemmaRef="lexicon.xml#lemma_4623" corresp="variants.xml#type_15903">pfannen</w>
-            <w xml:id="COR_M11_162r_162" lemmaRef="lexicon.xml#lemma_6422">vmeme</w>
+            <w xml:id="COR_M11_162r_162" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374114">vmeme</w>
             <w xml:id="COR_M11_162r_163" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19575">snit</w>
             <w xml:id="COR_M11_162r_164" lemmaRef="lexicon.xml#lemma_4459" corresp="variants.xml#type_15515">obene</w>
             <w xml:id="COR_M11_162r_165" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
@@ -6006,7 +6007,7 @@
             <w xml:id="COR_M11_162r_263" lemmaRef="lexicon.xml#lemma_3414" corresp="variants.xml#type_130808">koestelin</w>
             <pc xml:id="COR_M11_162r_264" join="left">.</pc>
             <w xml:id="COR_M11_162r_265" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
-            <w xml:id="COR_M11_162r_266" lemmaRef="lexicon.xml#lemma_26976">stichelinges</w>
+            <w xml:id="COR_M11_162r_266" lemmaRef="lexicon.xml#lemma_26976" corresp="variants.xml#type_375048">stichelinges</w>
             <w xml:id="COR_M11_162r_267" lemmaRef="lexicon.xml#lemma_26595" corresp="variants.xml#type_372892">magin</w>
             <w xml:id="COR_M11_162r_268" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162r_269" lemmaRef="lexicon.xml#lemma_11783" corresp="variants.xml#type_130823">mucken</w>
@@ -6109,7 +6110,7 @@
             <w xml:id="COR_M11_162r_358" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15082">nemen</w>
             <w xml:id="COR_M11_162r_359" lemmaRef="lexicon.xml#lemma_18749" corresp="variants.xml#type_82113">binzen</w>
             <pc xml:id="COR_M11_162r_360" join="left">.</pc>
-            <w xml:id="COR_M11_162r_361" lemmaRef="lexicon.xml#lemma_26985">luebstikel</w>
+            <w xml:id="COR_M11_162r_361" lemmaRef="lexicon.xml#lemma_26985" corresp="variants.xml#type_375050">luebstikel</w>
             <w xml:id="COR_M11_162r_362" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162r_363" lemmaRef="lexicon.xml#lemma_26742" corresp="variants.xml#type_130338">minzzen</w>
             <pc xml:id="COR_M11_162r_364" join="left">.</pc>
@@ -6156,7 +6157,7 @@
             <w xml:id="COR_M11_162r_405" lemmaRef="lexicon.xml#lemma_16190" corresp="variants.xml#type_68817">nuer</w>
             <w xml:id="COR_M11_162r_406" lemmaRef="lexicon.xml#lemma_4377" corresp="variants.xml#type_15286">niht</w>
             <pc xml:id="COR_M11_162r_407" join="left">.</pc>
-            <w xml:id="COR_M11_162r_408" lemmaRef="lexicon.xml#lemma_7387">wanne</w>
+            <w xml:id="COR_M11_162r_408" lemmaRef="lexicon.xml#lemma_7387" corresp="variants.xml#type_374237">wanne</w>
             <w xml:id="COR_M11_162r_409" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="COR_M11_162r_410" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_18956">ist</w>
             <w xml:id="COR_M11_162r_411" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
@@ -6225,7 +6226,7 @@
             <w xml:id="COR_M11_162v_45" lemmaRef="lexicon.xml#lemma_7428" corresp="variants.xml#type_26773">wenic</w>
             <w xml:id="COR_M11_162v_46" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_130345">smaltzes</w>
             <w xml:id="COR_M11_162v_47" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
-            <w xml:id="COR_M11_162v_48" lemmaRef="lexicon.xml#lemma_6301">ingeton</w>
+            <w xml:id="COR_M11_162v_48" lemmaRef="lexicon.xml#lemma_6301" corresp="variants.xml#type_374095">ingeton</w>
             <pc xml:id="COR_M11_162v_49" join="left">.</pc>
             <w xml:id="COR_M11_162v_50" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162v_51" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
@@ -6284,7 +6285,7 @@
             <w xml:id="COR_M11_162v_98" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_130345">smaltzes</w>
             <w xml:id="COR_M11_162v_99" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_162v_100" lemmaRef="lexicon.xml#lemma_2975">in</w>
-            <w xml:id="COR_M11_162v_101" lemmaRef="lexicon.xml#lemma_6301">getoen</w>
+            <w xml:id="COR_M11_162v_101" lemmaRef="lexicon.xml#lemma_6301" corresp="variants.xml#type_374094">getoen</w>
             <pc xml:id="COR_M11_162v_102" join="left">.</pc>
             <w xml:id="COR_M11_162v_103" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162v_104" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
@@ -6356,7 +6357,7 @@
             <w xml:id="COR_M11_162v_164" lemmaRef="lexicon.xml#lemma_26875" corresp="variants.xml#type_130192">mengez</w>
             <w xml:id="COR_M11_162v_165" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_162v_166" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_162v_167" lemmaRef="lexicon.xml#lemma_7736">wuertzen</w>
+            <w xml:id="COR_M11_162v_167" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_374338">wuertzen</w>
             <pc xml:id="COR_M11_162v_168" join="left">.</pc>
             <w xml:id="COR_M11_162v_169" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162v_170" lemmaRef="lexicon.xml#lemma_3674" corresp="variants.xml#type_12771">lege</w>
@@ -6427,7 +6428,7 @@
             <w xml:id="COR_M11_162v_229" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_18956">ist</w>
             <w xml:id="COR_M11_162v_230" lemmaRef="lexicon.xml#lemma_2573" corresp="variants.xml#type_8633">guot</w>
             <w xml:id="COR_M11_162v_231" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
-            <w xml:id="COR_M11_162v_232" lemmaRef="lexicon.xml#lemma_76373">gefuelten</w>
+            <w xml:id="COR_M11_162v_232" lemmaRef="lexicon.xml#lemma_76373" corresp="variants.xml#type_375421">gefuelten</w>
             <w xml:id="COR_M11_162v_233" lemmaRef="lexicon.xml#lemma_3445" corresp="variants.xml#type_129955">krapfen</w>
             <pc xml:id="COR_M11_162v_234" join="left">.</pc>
           </p>
@@ -6451,7 +6452,7 @@
             <w xml:id="COR_M11_162v_247" lemmaRef="lexicon.xml#lemma_4441" corresp="variants.xml#type_130863">nuezze</w>
             <pc xml:id="COR_M11_162v_248" join="left">.</pc>
             <w xml:id="COR_M11_162v_249" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_162v_250" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_162v_250" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_162v_251" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_162v_252" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_162v_253" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4321">einem</w>
@@ -6472,7 +6473,7 @@
             <w xml:id="COR_M11_162v_268" lemmaRef="lexicon.xml#lemma_4079" corresp="variants.xml#type_372874">menge</w>
             <w xml:id="COR_M11_162v_269" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_162v_270" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_162v_271" lemmaRef="lexicon.xml#lemma_7736">wuertzen</w>
+            <w xml:id="COR_M11_162v_271" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_374338">wuertzen</w>
             <w xml:id="COR_M11_162v_272" lemmaRef="lexicon.xml#lemma_7469" corresp="variants.xml#type_270304">welherley</w>
             <w xml:id="COR_M11_162v_273" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_162v_274" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_76844">sin</w>
@@ -6525,7 +6526,7 @@
             <w xml:id="COR_M11_162v_315" lemmaRef="lexicon.xml#lemma_1093" corresp="variants.xml#type_130867">dorunder</w>
             <pc xml:id="COR_M11_162v_316" join="left">.</pc>
             <w xml:id="COR_M11_162v_317" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_162v_318" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_162v_318" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_162v_319" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_162v_320" lemmaRef="lexicon.xml#lemma_3349" corresp="variants.xml#type_11509">cleine</w>
             <pc xml:id="COR_M11_162v_321" join="left">.</pc>
@@ -6605,7 +6606,7 @@
             <w xml:id="COR_M11_162v_389" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162v_390" lemmaRef="lexicon.xml#lemma_26875" corresp="variants.xml#type_130192">mengez</w>
             <w xml:id="COR_M11_162v_391" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_162v_392" lemmaRef="lexicon.xml#lemma_7736">wuertzen</w>
+            <w xml:id="COR_M11_162v_392" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_374338">wuertzen</w>
             <w xml:id="COR_M11_162v_393" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_162v_394" lemmaRef="lexicon.xml#lemma_6301" corresp="variants.xml#type_22322">tuo</w>
             <w xml:id="COR_M11_162v_395" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
@@ -6699,7 +6700,7 @@
             <w xml:id="COR_M11_163r_19" lemmaRef="lexicon.xml#lemma_21930" corresp="variants.xml#type_98759">mandelkern</w>
             <pc xml:id="COR_M11_163r_20" join="left">.</pc>
             <w xml:id="COR_M11_163r_21" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_163r_22" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_163r_22" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_163r_23" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_163r_24" lemmaRef="lexicon.xml#lemma_1913" corresp="variants.xml#type_6476">gar</w>
             <w xml:id="COR_M11_163r_25" lemmaRef="lexicon.xml#lemma_3349" corresp="variants.xml#type_11509">cleine</w>
@@ -6715,11 +6716,11 @@
             <w xml:id="COR_M11_163r_35" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_163r_36" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_163r_37" lemmaRef="lexicon.xml#lemma_2573" corresp="variants.xml#type_8636">guoten</w>
-            <w xml:id="COR_M11_163r_38" lemmaRef="lexicon.xml#lemma_7736">wuertzen</w>
+            <w xml:id="COR_M11_163r_38" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_374338">wuertzen</w>
             <w xml:id="COR_M11_163r_39" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_163r_40" lemmaRef="lexicon.xml#lemma_2104" corresp="variants.xml#type_7109">gemenget</w>
             <w xml:id="COR_M11_163r_41" lemmaRef="lexicon.xml#lemma_5601" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="COR_M11_163r_42" lemmaRef="lexicon.xml#lemma_14005">ersz</w>
+            <w xml:id="COR_M11_163r_42" lemmaRef="lexicon.xml#lemma_14005" corresp="variants.xml#type_374563">ersz</w>
             <w xml:id="COR_M11_163r_43" lemmaRef="lexicon.xml#lemma_106" corresp="variants.xml#type_261">aller</w>
             <w xml:id="COR_M11_163r_44" lemmaRef="lexicon.xml#lemma_597" corresp="variants.xml#type_1798">beste</w>
             <w xml:id="COR_M11_163r_45" lemmaRef="lexicon.xml#lemma_2598" corresp="variants.xml#type_8758">hat</w>
@@ -6952,7 +6953,7 @@
             <w xml:id="COR_M11_163r_248" lemmaRef="lexicon.xml#lemma_5594" corresp="variants.xml#type_19575">snit</w>
             <w xml:id="COR_M11_163r_249" lemmaRef="lexicon.xml#lemma_148" corresp="variants.xml#type_369">als</w>
             <w xml:id="COR_M11_163r_250" lemmaRef="lexicon.xml#lemma_7075" corresp="variants.xml#type_25008">vil</w>
-            <w xml:id="COR_M11_163r_251" lemmaRef="lexicon.xml#lemma_26993">semelbroetes</w>
+            <w xml:id="COR_M11_163r_251" lemmaRef="lexicon.xml#lemma_26993" corresp="variants.xml#type_375052">semelbroetes</w>
             <w xml:id="COR_M11_163r_252" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_163r_253" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_163r_254" lemmaRef="lexicon.xml#lemma_26711" corresp="variants.xml#type_130855">wuerfeleht</w>
@@ -7026,7 +7027,7 @@
             <w xml:id="COR_M11_163r_316" lemmaRef="lexicon.xml#lemma_26724" corresp="variants.xml#type_130193">moerser</w>
             <pc xml:id="COR_M11_163r_317" join="left">.</pc>
             <w xml:id="COR_M11_163r_318" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_163r_319" lemmaRef="lexicon.xml#lemma_5783">stoezze</w>
+            <w xml:id="COR_M11_163r_319" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_374001">stoezze</w>
             <w xml:id="COR_M11_163r_320" lemmaRef="lexicon.xml#lemma_5454" corresp="variants.xml#type_19044">sie</w>
             <w xml:id="COR_M11_163r_321" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_163r_322" lemmaRef="lexicon.xml#lemma_3039" corresp="variants.xml#type_10397">inne</w>
@@ -7146,14 +7147,14 @@
             <w xml:id="COR_M11_163r_424" lemmaRef="lexicon.xml#lemma_7473" corresp="variants.xml#type_26924">wilt</w>
             <w xml:id="COR_M11_163r_425" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13685">machen</w>
             <w xml:id="COR_M11_163r_426" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_163r_427" lemmaRef="lexicon.xml#lemma_26994">mandelmus</w>
+            <w xml:id="COR_M11_163r_427" lemmaRef="lexicon.xml#lemma_26994" corresp="variants.xml#type_375053">mandelmus</w>
             <pc xml:id="COR_M11_163r_428" join="left">.</pc>
             <w xml:id="COR_M11_163r_429" lemmaRef="lexicon.xml#lemma_5601" corresp="variants.xml#type_19596">so</w>
             <w xml:id="COR_M11_163r_430" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_163r_431" lemmaRef="lexicon.xml#lemma_26828" corresp="variants.xml#type_129913">mandelmilch</w>
             <pc xml:id="COR_M11_163r_432" join="left">.</pc>
             <w xml:id="COR_M11_163r_433" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_163r_434" lemmaRef="lexicon.xml#lemma_49293">semelin</w>
+            <w xml:id="COR_M11_163r_434" lemmaRef="lexicon.xml#lemma_49293" corresp="variants.xml#type_375281">semelin</w>
             <w xml:id="COR_M11_163r_435" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_247806">broet</w>
             <pc xml:id="COR_M11_163r_436" join="left">.</pc>
             <w xml:id="COR_M11_163r_437" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -7212,7 +7213,7 @@
             <w xml:id="COR_M11_163v_6" lemmaRef="lexicon.xml#lemma_1242" corresp="variants.xml#type_3966">du</w>
             <w xml:id="COR_M11_163v_7" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13685">machen</w>
             <w xml:id="COR_M11_163v_8" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_163v_9" lemmaRef="lexicon.xml#lemma_26804">cyger</w>
+            <w xml:id="COR_M11_163v_9" lemmaRef="lexicon.xml#lemma_26804" corresp="variants.xml#type_374955">cyger</w>
             <w xml:id="COR_M11_163v_10" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_163v_11" lemmaRef="lexicon.xml#lemma_18426" corresp="variants.xml#type_130888">mandeln</w>
             <pc xml:id="COR_M11_163v_12" join="left">.</pc>
@@ -7221,7 +7222,7 @@
             <w xml:id="COR_M11_163v_15" lemmaRef="lexicon.xml#lemma_21930" corresp="variants.xml#type_98759">mandelkern</w>
             <pc xml:id="COR_M11_163v_16" join="left">.</pc>
             <w xml:id="COR_M11_163v_17" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_163v_18" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_163v_18" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_163v_19" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_163v_20" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_163v_21" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4321">einem</w>
@@ -7258,7 +7259,7 @@
             <w xml:id="COR_M11_163v_52" lemmaRef="lexicon.xml#lemma_5331" corresp="variants.xml#type_130008">schuezzeln</w>
             <pc xml:id="COR_M11_163v_53" join="left">.</pc>
             <w xml:id="COR_M11_163v_54" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_163v_55" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_163v_55" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_163v_56" lemmaRef="lexicon.xml#lemma_1055" corresp="variants.xml#type_154678">dor</w>
             <w xml:id="COR_M11_163v_57" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_163v_58" lemmaRef="lexicon.xml#lemma_21930" corresp="variants.xml#type_98759">mandelkern</w>
@@ -7296,7 +7297,7 @@
             <w xml:id="COR_M11_163v_84" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_163v_85" lemmaRef="lexicon.xml#lemma_21930" corresp="variants.xml#type_98759">mandelkern</w>
             <w xml:id="COR_M11_163v_86" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_163v_87" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_163v_87" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_163v_88" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <pc xml:id="COR_M11_163v_89" join="left">.</pc>
             <w xml:id="COR_M11_163v_90" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -7375,7 +7376,7 @@
             <w xml:id="COR_M11_163v_157" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="COR_M11_163v_158" lemmaRef="lexicon.xml#lemma_35" corresp="variants.xml#type_98">aber</w>
             <w xml:id="COR_M11_163v_159" lemmaRef="lexicon.xml#lemma_21930" corresp="variants.xml#type_98759">mandelkern</w>
-            <w xml:id="COR_M11_163v_160" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
+            <w xml:id="COR_M11_163v_160" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
             <w xml:id="COR_M11_163v_161" lemmaRef="lexicon.xml#lemma_7770" corresp="variants.xml#type_196213">zvo</w>
             <w xml:id="COR_M11_163v_162" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4323">einer</w>
             <w xml:id="COR_M11_163v_163" lemmaRef="lexicon.xml#lemma_4123" corresp="variants.xml#type_98989">milich</w>
@@ -7503,7 +7504,7 @@
             <w xml:id="COR_M11_163v_279" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="COR_M11_163v_280" lemmaRef="lexicon.xml#lemma_2731" corresp="variants.xml#type_9212">heizzet</w>
             <w xml:id="COR_M11_163v_281" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_163v_282" lemmaRef="lexicon.xml#lemma_26997">mandelkuechin</w>
+            <w xml:id="COR_M11_163v_282" lemmaRef="lexicon.xml#lemma_26997" corresp="variants.xml#type_375055">mandelkuechin</w>
             <pc xml:id="COR_M11_163v_283" join="left">.</pc>
           </p>
         </div>
@@ -7593,12 +7594,12 @@
             <w xml:id="COR_M11_163v_359" lemmaRef="lexicon.xml#lemma_7473" corresp="variants.xml#type_129994">woelle</w>
             <w xml:id="COR_M11_163v_360" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13685">machen</w>
             <w xml:id="COR_M11_163v_361" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_163v_362" lemmaRef="lexicon.xml#lemma_49716">rysmuos</w>
+            <w xml:id="COR_M11_163v_362" lemmaRef="lexicon.xml#lemma_49716" corresp="variants.xml#type_375288">rysmuos</w>
             <pc xml:id="COR_M11_163v_363" join="left">.</pc>
             <w xml:id="COR_M11_163v_364" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
             <w xml:id="COR_M11_163v_365" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15080">nem</w>
             <w xml:id="COR_M11_163v_366" lemmaRef="lexicon.xml#lemma_35" corresp="variants.xml#type_98">aber</w>
-            <w xml:id="COR_M11_163v_367" lemmaRef="lexicon.xml#lemma_67050">gestoezzen</w>
+            <w xml:id="COR_M11_163v_367" lemmaRef="lexicon.xml#lemma_67050" corresp="variants.xml#type_375349">gestoezzen</w>
             <w xml:id="COR_M11_163v_368" lemmaRef="lexicon.xml#lemma_18426" corresp="variants.xml#type_80345">mandel</w>
             <w xml:id="COR_M11_163v_369" lemmaRef="lexicon.xml#lemma_4123" corresp="variants.xml#type_98989">milich</w>
             <pc xml:id="COR_M11_163v_370" join="left">.</pc>
@@ -7707,7 +7708,7 @@
             <w xml:id="COR_M11_163v_461" lemmaRef="lexicon.xml#lemma_2961" corresp="variants.xml#type_130609">huenern</w>
             <w xml:id="COR_M11_163v_462" lemmaRef="lexicon.xml#lemma_199" corresp="variants.xml#type_522">an</w>
             <w xml:id="COR_M11_163v_463" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
-            <w xml:id="COR_M11_163v_464" lemmaRef="lexicon.xml#lemma_909">bruest</w>
+            <w xml:id="COR_M11_163v_464" lemmaRef="lexicon.xml#lemma_909" corresp="variants.xml#type_373166">bruest</w>
             <pc xml:id="COR_M11_163v_465" join="left">.</pc>
             <w xml:id="COR_M11_163v_466" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <pb n="164r"/>
@@ -7792,7 +7793,7 @@
               <pc xml:id="COR_M11_164r_74" join="left">.</pc>
               <w xml:id="COR_M11_164r_75" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
               <w xml:id="COR_M11_164r_76" lemmaRef="lexicon.xml#lemma_9808" corresp="variants.xml#type_130015">smaltz</w>
-              <w xml:id="COR_M11_164r_77" lemmaRef="lexicon.xml#lemma_1961">gibn</w>
+              <w xml:id="COR_M11_164r_77" lemmaRef="lexicon.xml#lemma_1961" corresp="variants.xml#type_373301">gibn</w>
               <w xml:id="COR_M11_164r_78" lemmaRef="lexicon.xml#lemma_2141" corresp="variants.xml#type_7272">genuoc</w>
               <pc xml:id="COR_M11_164r_79" join="left">.</pc>
               <w xml:id="COR_M11_164r_80" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -7821,7 +7822,7 @@
             <w xml:id="COR_M11_164r_96" lemmaRef="lexicon.xml#lemma_7473" corresp="variants.xml#type_129994">woelle</w>
             <w xml:id="COR_M11_164r_97" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13685">machen</w>
             <w xml:id="COR_M11_164r_98" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="COR_M11_164r_99" lemmaRef="lexicon.xml#lemma_27001">vialmuos</w>
+            <w xml:id="COR_M11_164r_99" lemmaRef="lexicon.xml#lemma_27001" corresp="variants.xml#type_375065">vialmuos</w>
             <pc xml:id="COR_M11_164r_100" join="left">.</pc>
             <w xml:id="COR_M11_164r_101" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
             <w xml:id="COR_M11_164r_102" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15081">neme</w>
@@ -7844,7 +7845,7 @@
             <w xml:id="COR_M11_164r_119" lemmaRef="lexicon.xml#lemma_2141" corresp="variants.xml#type_7272">genuoc</w>
             <pc xml:id="COR_M11_164r_120" join="left">.</pc>
             <w xml:id="COR_M11_164r_121" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_164r_122" lemmaRef="lexicon.xml#lemma_7018">ferwez</w>
+            <w xml:id="COR_M11_164r_122" lemmaRef="lexicon.xml#lemma_7018" corresp="variants.xml#type_374165">ferwez</w>
             <w xml:id="COR_M11_164r_123" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_164r_124" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_164r_125" lemmaRef="lexicon.xml#lemma_7055" corresp="variants.xml#type_130912">fial</w>
@@ -7873,7 +7874,7 @@
             <w xml:id="COR_M11_164r_142" lemmaRef="lexicon.xml#lemma_4261" corresp="variants.xml#type_299039">muos</w>
             <w xml:id="COR_M11_164r_143" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
             <w xml:id="COR_M11_164r_144" lemmaRef="lexicon.xml#lemma_4330" corresp="variants.xml#type_15080">nem</w>
-            <w xml:id="COR_M11_164r_145" lemmaRef="lexicon.xml#lemma_16916">moerchen</w>
+            <w xml:id="COR_M11_164r_145" lemmaRef="lexicon.xml#lemma_16916" corresp="variants.xml#type_374632">moerchen</w>
             <w xml:id="COR_M11_164r_146" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_164r_147" lemmaRef="lexicon.xml#lemma_26725" corresp="variants.xml#type_129595">erwelle</w>
             <w xml:id="COR_M11_164r_148" lemmaRef="lexicon.xml#lemma_1097" corresp="variants.xml#type_3398">daz</w>
@@ -7925,7 +7926,7 @@
             <w xml:id="COR_M11_164r_194" lemmaRef="lexicon.xml#lemma_2141" corresp="variants.xml#type_7272">genuoc</w>
             <pc xml:id="COR_M11_164r_195" join="left">.</pc>
             <w xml:id="COR_M11_164r_196" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_164r_197" lemmaRef="lexicon.xml#lemma_7018">ferwe</w>
+            <w xml:id="COR_M11_164r_197" lemmaRef="lexicon.xml#lemma_7018" corresp="variants.xml#type_374164">ferwe</w>
             <w xml:id="COR_M11_164r_198" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="COR_M11_164r_199" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_164r_200" lemmaRef="lexicon.xml#lemma_7055" corresp="variants.xml#type_130912">fial</w>
@@ -7958,7 +7959,7 @@
             <w xml:id="COR_M11_164r_221" lemmaRef="lexicon.xml#lemma_3288" corresp="variants.xml#type_269027">kern</w>
             <pc xml:id="COR_M11_164r_222" join="left">.</pc>
             <w xml:id="COR_M11_164r_223" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_164r_224" lemmaRef="lexicon.xml#lemma_5783">stoez</w>
+            <w xml:id="COR_M11_164r_224" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373999">stoez</w>
             <w xml:id="COR_M11_164r_225" lemmaRef="lexicon.xml#lemma_1139" corresp="variants.xml#type_3568">die</w>
             <w xml:id="COR_M11_164r_226" lemmaRef="lexicon.xml#lemma_3349" corresp="variants.xml#type_11509">cleine</w>
             <pc xml:id="COR_M11_164r_227" join="left">.</pc>
@@ -7977,9 +7978,9 @@
             <w xml:id="COR_M11_164r_240" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_164r_241" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_164r_242" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4323">einer</w>
-            <w xml:id="COR_M11_164r_243" lemmaRef="lexicon.xml#lemma_883">broesmen</w>
+            <w xml:id="COR_M11_164r_243" lemmaRef="lexicon.xml#lemma_883" corresp="variants.xml#type_373155">broesmen</w>
             <w xml:id="COR_M11_164r_244" lemmaRef="lexicon.xml#lemma_5393" corresp="variants.xml#type_18790">semeln</w>
-            <w xml:id="COR_M11_164r_245" lemmaRef="lexicon.xml#lemma_879">broetes</w>
+            <w xml:id="COR_M11_164r_245" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_373149">broetes</w>
             <w xml:id="COR_M11_164r_246" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_164r_247" lemmaRef="lexicon.xml#lemma_5458" corresp="variants.xml#type_19060">gesoten</w>
             <w xml:id="COR_M11_164r_248" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
@@ -8102,7 +8103,7 @@
             <w xml:id="COR_M11_164r_353" lemmaRef="lexicon.xml#lemma_6298" corresp="variants.xml#type_22273">tuoch</w>
             <w xml:id="COR_M11_164r_354" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_164r_355" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4323">einer</w>
-            <w xml:id="COR_M11_164r_356" lemmaRef="lexicon.xml#lemma_27006">semelbroesmen</w>
+            <w xml:id="COR_M11_164r_356" lemmaRef="lexicon.xml#lemma_27006" corresp="variants.xml#type_375073">semelbroesmen</w>
             <pc xml:id="COR_M11_164r_357" join="left">.</pc>
             <w xml:id="COR_M11_164r_358" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_164r_359" lemmaRef="lexicon.xml#lemma_26725">der</w>
@@ -8370,7 +8371,7 @@
             <w xml:id="COR_M11_164v_163" lemmaRef="lexicon.xml#lemma_6255" corresp="variants.xml#type_22130">trucken</w>
             <w xml:id="COR_M11_164v_164" lemmaRef="lexicon.xml#lemma_7489" corresp="variants.xml#type_27050">werden</w>
             <w xml:id="COR_M11_164v_165" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_164v_166" lemmaRef="lexicon.xml#lemma_1517">sines</w>
+            <w xml:id="COR_M11_164v_166" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_373261">sines</w>
             <w xml:id="COR_M11_164v_167" lemmaRef="lexicon.xml#lemma_5385" corresp="variants.xml#type_30894">selbes</w>
             <w xml:id="COR_M11_164v_168" lemmaRef="lexicon.xml#lemma_26715" corresp="variants.xml#type_131860">brue</w>
             <pc xml:id="COR_M11_164v_169" join="left">.</pc>
@@ -8422,7 +8423,7 @@
             <w xml:id="COR_M11_164v_215" lemmaRef="lexicon.xml#lemma_6255" corresp="variants.xml#type_22130">trucken</w>
             <w xml:id="COR_M11_164v_216" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_42770">si</w>
             <pc xml:id="COR_M11_164v_217" join="left">.</pc>
-            <w xml:id="COR_M11_164v_218" lemmaRef="lexicon.xml#lemma_2942">hoet</w>
+            <w xml:id="COR_M11_164v_218" lemmaRef="lexicon.xml#lemma_2942" corresp="variants.xml#type_373426">hoet</w>
             <w xml:id="COR_M11_164v_219" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3507">der</w>
             <w xml:id="COR_M11_164v_220" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3510">des</w>
             <w xml:id="COR_M11_164v_221" lemmaRef="lexicon.xml#lemma_3889" corresp="variants.xml#type_130950">luftz</w>
@@ -8431,7 +8432,7 @@
             <w xml:id="COR_M11_164v_224" lemmaRef="lexicon.xml#lemma_5423" corresp="variants.xml#type_18918">setze</w>
             <w xml:id="COR_M11_164v_225" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_164v_226" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
-            <w xml:id="COR_M11_164v_227" lemmaRef="lexicon.xml#lemma_10610">kueln</w>
+            <w xml:id="COR_M11_164v_227" lemmaRef="lexicon.xml#lemma_10610" corresp="variants.xml#type_374471">kueln</w>
             <w xml:id="COR_M11_164v_228" lemmaRef="lexicon.xml#lemma_2886" corresp="variants.xml#type_9855">hof</w>
             <pc xml:id="COR_M11_164v_229" join="left">.</pc>
             <w xml:id="COR_M11_164v_230" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -8443,7 +8444,7 @@
             <w xml:id="COR_M11_164v_236" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_164v_237" lemmaRef="lexicon.xml#lemma_27007" corresp="variants.xml#type_130953">bestrauwez</w>
             <w xml:id="COR_M11_164v_238" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_164v_239" lemmaRef="lexicon.xml#lemma_7736">wuertzen</w>
+            <w xml:id="COR_M11_164v_239" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_374338">wuertzen</w>
             <pc xml:id="COR_M11_164v_240" join="left">.</pc>
             <w xml:id="COR_M11_164v_241" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_164v_242" lemmaRef="lexicon.xml#lemma_1764" corresp="variants.xml#type_65554">iz</w>
@@ -8579,7 +8580,7 @@
             <w xml:id="COR_M11_164v_360" lemmaRef="lexicon.xml#lemma_5432" corresp="variants.xml#type_18956">ist</w>
             <pc xml:id="COR_M11_164v_361" join="left">.</pc>
             <w xml:id="COR_M11_164v_362" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_164v_363" lemmaRef="lexicon.xml#lemma_8649">rurrez</w>
+            <w xml:id="COR_M11_164v_363" lemmaRef="lexicon.xml#lemma_8649" corresp="variants.xml#type_374422">rurrez</w>
             <w xml:id="COR_M11_164v_364" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <pc xml:id="COR_M11_164v_365" join="left">.</pc>
             <w xml:id="COR_M11_164v_366" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -8739,7 +8740,7 @@
             <w xml:id="COR_M11_165r_36" lemmaRef="lexicon.xml#lemma_1082" corresp="variants.xml#type_3351">drin</w>
             <w xml:id="COR_M11_165r_37" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_165r_38" lemmaRef="lexicon.xml#lemma_8548" corresp="variants.xml#type_130970">machz</w>
-            <w xml:id="COR_M11_165r_39" lemmaRef="lexicon.xml#lemma_12343">veitz</w>
+            <w xml:id="COR_M11_165r_39" lemmaRef="lexicon.xml#lemma_12343" corresp="variants.xml#type_374522">veitz</w>
             <w xml:id="COR_M11_165r_40" lemmaRef="lexicon.xml#lemma_2141" corresp="variants.xml#type_7272">genuoc</w>
             <w xml:id="COR_M11_165r_41" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_165r_42" lemmaRef="lexicon.xml#lemma_23256" corresp="variants.xml#type_130971">specke</w>
@@ -8752,7 +8753,7 @@
             <w xml:id="COR_M11_165r_49" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_165r_50" lemmaRef="lexicon.xml#lemma_6040" corresp="variants.xml#type_130203">teyge</w>
             <w xml:id="COR_M11_165r_51" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_165r_52" lemmaRef="lexicon.xml#lemma_62550">swinin</w>
+            <w xml:id="COR_M11_165r_52" lemmaRef="lexicon.xml#lemma_62550" corresp="variants.xml#type_375343">swinin</w>
             <w xml:id="COR_M11_165r_53" lemmaRef="lexicon.xml#lemma_3333" corresp="variants.xml#type_114859">clawen</w>
             <w xml:id="COR_M11_165r_54" lemmaRef="lexicon.xml#lemma_4470" corresp="variants.xml#type_15544">oder</w>
             <w xml:id="COR_M11_165r_55" lemmaRef="lexicon.xml#lemma_3187" corresp="variants.xml#type_130559">kalbz</w>
@@ -8774,7 +8775,7 @@
             <w xml:id="COR_M11_165r_71" lemmaRef="lexicon.xml#lemma_26709" corresp="variants.xml#type_130975">bastede</w>
             <w xml:id="COR_M11_165r_72" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_165r_73" lemmaRef="lexicon.xml#lemma_2573" corresp="variants.xml#type_8636">guoten</w>
-            <w xml:id="COR_M11_165r_74" lemmaRef="lexicon.xml#lemma_2961">hunren</w>
+            <w xml:id="COR_M11_165r_74" lemmaRef="lexicon.xml#lemma_2961" corresp="variants.xml#type_373444">hunren</w>
             <w xml:id="COR_M11_165r_75" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165r_76" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_13682">gemaht</w>
             <pc xml:id="COR_M11_165r_77" join="left">.</pc>
@@ -8819,7 +8820,7 @@
             <w xml:id="COR_M11_165r_110" lemmaRef="lexicon.xml#lemma_2141" corresp="variants.xml#type_7272">genuoc</w>
             <w xml:id="COR_M11_165r_111" lemmaRef="lexicon.xml#lemma_1093" corresp="variants.xml#type_3388">drunder</w>
             <w xml:id="COR_M11_165r_112" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_80365">eynen</w>
-            <w xml:id="COR_M11_165r_113" lemmaRef="lexicon.xml#lemma_27012">holbroeten</w>
+            <w xml:id="COR_M11_165r_113" lemmaRef="lexicon.xml#lemma_27012" corresp="variants.xml#type_375074">holbroeten</w>
             <w xml:id="COR_M11_165r_114" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165r_115" lemmaRef="lexicon.xml#lemma_3917">ge</w>
             <w xml:id="COR_M11_165r_116" lemmaRef="lexicon.xml#lemma_3917" corresp="variants.xml#type_328559">maht</w>
@@ -9013,7 +9014,7 @@
             <w xml:id="COR_M11_165r_286" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_165r_287" lemmaRef="lexicon.xml#lemma_27009" corresp="variants.xml#type_130965">wensten</w>
             <w xml:id="COR_M11_165r_288" lemmaRef="lexicon.xml#lemma_5601" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="COR_M11_165r_289" lemmaRef="lexicon.xml#lemma_5458">sude</w>
+            <w xml:id="COR_M11_165r_289" lemmaRef="lexicon.xml#lemma_5458" corresp="variants.xml#type_373920">sude</w>
             <w xml:id="COR_M11_165r_290" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008">in</w>
             <w xml:id="COR_M11_165r_291" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165r_292" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -9118,7 +9119,7 @@
             <w xml:id="COR_M11_165r_385" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165r_386" lemmaRef="lexicon.xml#lemma_2104" corresp="variants.xml#type_7109">gemenget</w>
             <w xml:id="COR_M11_165r_387" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="COR_M11_165r_388" lemmaRef="lexicon.xml#lemma_7736">wuertzen</w>
+            <w xml:id="COR_M11_165r_388" lemmaRef="lexicon.xml#lemma_7736" corresp="variants.xml#type_374338">wuertzen</w>
             <pc xml:id="COR_M11_165r_389" join="left">.</pc>
             <w xml:id="COR_M11_165r_390" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_165r_391" lemmaRef="lexicon.xml#lemma_4523" corresp="variants.xml#type_61484">auch</w>
@@ -9126,7 +9127,7 @@
             <w xml:id="COR_M11_165r_393" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_165r_394" lemmaRef="lexicon.xml#lemma_1324" corresp="variants.xml#type_130164">eyern</w>
             <w xml:id="COR_M11_165r_395" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_165r_396" lemmaRef="lexicon.xml#lemma_12343">veitz</w>
+            <w xml:id="COR_M11_165r_396" lemmaRef="lexicon.xml#lemma_12343" corresp="variants.xml#type_374522">veitz</w>
             <w xml:id="COR_M11_165r_397" lemmaRef="lexicon.xml#lemma_2141" corresp="variants.xml#type_7272">genuoc</w>
             <w xml:id="COR_M11_165r_398" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_165r_399" lemmaRef="lexicon.xml#lemma_23256" corresp="variants.xml#type_130971">specke</w>
@@ -9155,7 +9156,7 @@
             <w xml:id="COR_M11_165v_12" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_165v_13" lemmaRef="lexicon.xml#lemma_5423" corresp="variants.xml#type_18918">setze</w>
             <w xml:id="COR_M11_165v_14" lemmaRef="lexicon.xml#lemma_7063" corresp="variants.xml#type_24969">vier</w>
-            <w xml:id="COR_M11_165v_15" lemmaRef="lexicon.xml#lemma_5673">spizze</w>
+            <w xml:id="COR_M11_165v_15" lemmaRef="lexicon.xml#lemma_5673" corresp="variants.xml#type_373972">spizze</w>
             <w xml:id="COR_M11_165v_16" lemmaRef="lexicon.xml#lemma_4176" corresp="variants.xml#type_14545">mitten</w>
             <w xml:id="COR_M11_165v_17" lemmaRef="lexicon.xml#lemma_1082" corresp="variants.xml#type_3351">drin</w>
             <w xml:id="COR_M11_165v_18" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4324">eines</w>
@@ -9172,7 +9173,7 @@
             <w xml:id="COR_M11_165v_29" lemmaRef="lexicon.xml#lemma_2573" corresp="variants.xml#type_8636">guoten</w>
             <w xml:id="COR_M11_165v_30" lemmaRef="lexicon.xml#lemma_2617" corresp="variants.xml#type_8815">halben</w>
             <w xml:id="COR_M11_165v_31" lemmaRef="lexicon.xml#lemma_828" corresp="variants.xml#type_2593">braten</w>
-            <w xml:id="COR_M11_165v_32" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
+            <w xml:id="COR_M11_165v_32" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
             <w xml:id="COR_M11_165v_33" lemmaRef="lexicon.xml#lemma_8028" corresp="variants.xml#type_41783">dran</w>
             <pc xml:id="COR_M11_165v_34" join="left">.</pc>
             <w xml:id="COR_M11_165v_35" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
@@ -9188,7 +9189,7 @@
             <w xml:id="COR_M11_165v_45" lemmaRef="lexicon.xml#lemma_5423" corresp="variants.xml#type_325872">gesetzzet</w>
             <w xml:id="COR_M11_165v_46" lemmaRef="lexicon.xml#lemma_7934" corresp="variants.xml#type_28818">zwelf</w>
             <w xml:id="COR_M11_165v_47" lemmaRef="lexicon.xml#lemma_2617" corresp="variants.xml#type_8813">halbe</w>
-            <w xml:id="COR_M11_165v_48" lemmaRef="lexicon.xml#lemma_879">broeten</w>
+            <w xml:id="COR_M11_165v_48" lemmaRef="lexicon.xml#lemma_879" corresp="variants.xml#type_373148">broeten</w>
             <w xml:id="COR_M11_165v_49" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_165v_50" lemmaRef="lexicon.xml#lemma_3006" corresp="variants.xml#type_69930">ieglichen</w>
             <w xml:id="COR_M11_165v_51" lemmaRef="lexicon.xml#lemma_5682">spitz</w>
@@ -9235,12 +9236,12 @@
             <w xml:id="COR_M11_165v_92" lemmaRef="lexicon.xml#lemma_3595" corresp="variants.xml#type_12535">lanc</w>
             <pc xml:id="COR_M11_165v_93" join="left">.</pc>
             <w xml:id="COR_M11_165v_94" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_165v_95" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
+            <w xml:id="COR_M11_165v_95" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
             <w xml:id="COR_M11_165v_96" lemmaRef="lexicon.xml#lemma_199" corresp="variants.xml#type_522">an</w>
             <w xml:id="COR_M11_165v_97" lemmaRef="lexicon.xml#lemma_3349" corresp="variants.xml#type_11509">cleine</w>
-            <w xml:id="COR_M11_165v_98" lemmaRef="lexicon.xml#lemma_5673">spizze</w>
-            <w xml:id="COR_M11_165v_99" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
-            <w xml:id="COR_M11_165v_100" lemmaRef="lexicon.xml#lemma_165">alvemme</w>
+            <w xml:id="COR_M11_165v_98" lemmaRef="lexicon.xml#lemma_5673" corresp="variants.xml#type_373972">spizze</w>
+            <w xml:id="COR_M11_165v_99" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
+            <w xml:id="COR_M11_165v_100" lemmaRef="lexicon.xml#lemma_165" corresp="variants.xml#type_372989">alvemme</w>
             <w xml:id="COR_M11_165v_101" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
             <w xml:id="COR_M11_165v_102" lemmaRef="lexicon.xml#lemma_26843" corresp="variants.xml#type_130359">fladen</w>
             <w xml:id="COR_M11_165v_103" lemmaRef="lexicon.xml#lemma_5498" corresp="variants.xml#type_19200">sinewel</w>
@@ -9255,7 +9256,7 @@
             <w xml:id="COR_M11_165v_112" lemmaRef="lexicon.xml#lemma_3444" corresp="variants.xml#type_11882">krantz</w>
             <w xml:id="COR_M11_165v_113" lemmaRef="lexicon.xml#lemma_106" corresp="variants.xml#type_256">al</w>
             <w xml:id="COR_M11_165v_114" lemmaRef="lexicon.xml#lemma_30703" corresp="variants.xml#type_157734">druemme</w>
-            <w xml:id="COR_M11_165v_115" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
+            <w xml:id="COR_M11_165v_115" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
             <w xml:id="COR_M11_165v_116" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="COR_M11_165v_117" lemmaRef="lexicon.xml#lemma_3863" corresp="variants.xml#type_131015">laubern</w>
             <pc xml:id="COR_M11_165v_118" join="left">.</pc>
@@ -9326,7 +9327,7 @@
             <w xml:id="COR_M11_165v_177" lemmaRef="lexicon.xml#lemma_5224" corresp="variants.xml#type_80532">schiben</w>
             <w xml:id="COR_M11_165v_178" lemmaRef="lexicon.xml#lemma_7929" corresp="variants.xml#type_28805">zwene</w>
             <w xml:id="COR_M11_165v_179" lemmaRef="lexicon.xml#lemma_5729" corresp="variants.xml#type_20148">starke</w>
-            <w xml:id="COR_M11_165v_180" lemmaRef="lexicon.xml#lemma_5673">spizze</w>
+            <w xml:id="COR_M11_165v_180" lemmaRef="lexicon.xml#lemma_5673" corresp="variants.xml#type_373972">spizze</w>
             <w xml:id="COR_M11_165v_181" lemmaRef="lexicon.xml#lemma_1082" corresp="variants.xml#type_3351">drin</w>
             <w xml:id="COR_M11_165v_182" lemmaRef="lexicon.xml#lemma_148" corresp="variants.xml#type_369">als</w>
             <w xml:id="COR_M11_165v_183" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
@@ -9352,7 +9353,7 @@
             <pc xml:id="COR_M11_165v_203" join="left">.</pc>
             <w xml:id="COR_M11_165v_204" lemmaRef="lexicon.xml#lemma_6330" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="COR_M11_165v_205" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
-            <w xml:id="COR_M11_165v_206" lemmaRef="lexicon.xml#lemma_4953">roest</w>
+            <w xml:id="COR_M11_165v_206" lemmaRef="lexicon.xml#lemma_4953" corresp="variants.xml#type_373785">roest</w>
             <w xml:id="COR_M11_165v_207" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165v_208" lemmaRef="lexicon.xml#lemma_583" corresp="variants.xml#type_1741">beslagen</w>
             <w xml:id="COR_M11_165v_209" lemmaRef="lexicon.xml#lemma_4172" corresp="variants.xml#type_14531">mit</w>
@@ -9369,11 +9370,11 @@
             <w xml:id="COR_M11_165v_220" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4322">einen</w>
             <w xml:id="COR_M11_165v_221" lemmaRef="lexicon.xml#lemma_26843" corresp="variants.xml#type_130359">fladen</w>
             <w xml:id="COR_M11_165v_222" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_165v_223" lemmaRef="lexicon.xml#lemma_1324">eyers</w>
+            <w xml:id="COR_M11_165v_223" lemmaRef="lexicon.xml#lemma_1324" corresp="variants.xml#type_373248">eyers</w>
             <w xml:id="COR_M11_165v_224" lemmaRef="lexicon.xml#lemma_25352" corresp="variants.xml#type_130583">totern</w>
             <w xml:id="COR_M11_165v_225" lemmaRef="lexicon.xml#lemma_2787" corresp="variants.xml#type_9424">hertes</w>
             <w xml:id="COR_M11_165v_226" lemmaRef="lexicon.xml#lemma_1082" corresp="variants.xml#type_3351">drin</w>
-            <w xml:id="COR_M11_165v_227" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
+            <w xml:id="COR_M11_165v_227" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
             <w xml:id="COR_M11_165v_228" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369">in</w>
             <w xml:id="COR_M11_165v_229" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_67997">sin</w>
             <w xml:id="COR_M11_165v_230" lemmaRef="lexicon.xml#lemma_4252" corresp="variants.xml#type_14816">munt</w>
@@ -9391,9 +9392,9 @@
             <w xml:id="COR_M11_165v_242" lemmaRef="lexicon.xml#lemma_21151" corresp="variants.xml#type_129496">gebacken</w>
             <w xml:id="COR_M11_165v_243" lemmaRef="lexicon.xml#lemma_26324" corresp="variants.xml#type_129980">kuochen</w>
             <w xml:id="COR_M11_165v_244" lemmaRef="lexicon.xml#lemma_199" corresp="variants.xml#type_522">an</w>
-            <w xml:id="COR_M11_165v_245" lemmaRef="lexicon.xml#lemma_5673">spizze</w>
-            <w xml:id="COR_M11_165v_246" lemmaRef="lexicon.xml#lemma_5783">gestoezzen</w>
-            <w xml:id="COR_M11_165v_247" lemmaRef="lexicon.xml#lemma_6422">vemme</w>
+            <w xml:id="COR_M11_165v_245" lemmaRef="lexicon.xml#lemma_5673" corresp="variants.xml#type_373972">spizze</w>
+            <w xml:id="COR_M11_165v_246" lemmaRef="lexicon.xml#lemma_5783" corresp="variants.xml#type_373994">gestoezzen</w>
+            <w xml:id="COR_M11_165v_247" lemmaRef="lexicon.xml#lemma_6422" corresp="variants.xml#type_374113">vemme</w>
             <w xml:id="COR_M11_165v_248" lemmaRef="lexicon.xml#lemma_1119" corresp="variants.xml#type_3506">den</w>
             <w xml:id="COR_M11_165v_249" lemmaRef="lexicon.xml#lemma_26843" corresp="variants.xml#type_130359">fladen</w>
             <w xml:id="COR_M11_165v_250" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
@@ -9415,7 +9416,7 @@
             <w xml:id="COR_M11_165v_260" lemmaRef="lexicon.xml#lemma_7193" corresp="variants.xml#type_25544">von</w>
             <w xml:id="COR_M11_165v_261" lemmaRef="lexicon.xml#lemma_1331" corresp="variants.xml#type_4318">eime</w>
             <w xml:id="COR_M11_165v_262" lemmaRef="lexicon.xml#lemma_3187" corresp="variants.xml#type_10924">kalbe</w>
-            <w xml:id="COR_M11_165v_263" lemmaRef="lexicon.xml#lemma_829">gebroeten</w>
+            <w xml:id="COR_M11_165v_263" lemmaRef="lexicon.xml#lemma_829" corresp="variants.xml#type_373116">gebroeten</w>
             <w xml:id="COR_M11_165v_264" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="COR_M11_165v_265" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165v_266" lemmaRef="lexicon.xml#lemma_5458" corresp="variants.xml#type_19060">gesoten</w>
@@ -9437,9 +9438,9 @@
             <w xml:id="COR_M11_165v_282" lemmaRef="lexicon.xml#lemma_6298" corresp="variants.xml#type_22273">tuoch</w>
             <w xml:id="COR_M11_165v_283" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165v_284" lemmaRef="lexicon.xml#lemma_29" corresp="variants.xml#type_87">abe</w>
-            <w xml:id="COR_M11_165v_285" lemmaRef="lexicon.xml#lemma_26712">gewuertz</w>
+            <w xml:id="COR_M11_165v_285" lemmaRef="lexicon.xml#lemma_26712" corresp="variants.xml#type_374878">gewuertz</w>
             <w xml:id="COR_M11_165v_286" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="COR_M11_165v_287" lemmaRef="lexicon.xml#lemma_3567">loez</w>
+            <w xml:id="COR_M11_165v_287" lemmaRef="lexicon.xml#lemma_3567" corresp="variants.xml#type_373595">loez</w>
             <w xml:id="COR_M11_165v_288" lemmaRef="lexicon.xml#lemma_1762" corresp="variants.xml#type_6020">es</w>
             <w xml:id="COR_M11_165v_289" lemmaRef="lexicon.xml#lemma_7677" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="COR_M11_165v_290" lemmaRef="lexicon.xml#lemma_1583" corresp="variants.xml#type_130894">erkalden</w>

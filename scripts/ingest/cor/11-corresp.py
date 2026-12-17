@@ -4,13 +4,20 @@
 Mechanisch, ohne Sprachmodell, nach dem Muster von scripts/ingest/wzb/wzb-corresp-apply.py (#370
 Punkt 1): fuehrt variants.xml fuer (Schreibung, Lemma) genau einen Typ, bekommt das Wort ihn. Die
 Schreibung wird NFC und klein verglichen, sonst genau, ohne die Normalisierung der Lemmatisierung.
-Ohne Typ oder mit mehreren Typen bleibt das Wort ohne @corresp; neue Typen legt das Skript nicht an.
+Ohne Typ oder mit mehreren Typen bleibt das Wort ohne @corresp.
+
+Mit --neue-typen (chsteiner, 17.12.2026) bekommt vorher jedes Paar (Schreibung, Lemma) ohne Typ eine neue
+Nummer, ausser:
+- das Paar steht mit diesem Lemma in einem der vier Pruefpakete (unsicher), gleich an welcher Stelle,
+- alle seine Belege sind Teil eines getrennt geschriebenen Worts (`er wallen`, beide Teile tragen dasselbe
+  Lemma): `er` ist keine Schreibung von erwallen.
+Danach muessen scripts/sync/extract-variants.py --apply und der Rest des Data-Change-Lifecycle laufen.
 
 Es rechnet jedes Wort neu: ein @corresp, das nicht mehr zum Lemma passt, wird ersetzt oder entfernt.
 Nach jedem assign und apply von 10-lemma.py ist es deshalb noch einmal zu fahren. Ein zweiter Lauf
 aendert nichts. Dazu traegt es die Zeilen AENDERUNGEN in die revisionDesc ein, wenn sie fehlen.
 
-Aufruf: python -P -E scripts/ingest/cor/11-corresp.py --buch m11|alle [--trocken]
+Aufruf: python -P -E scripts/ingest/cor/11-corresp.py --buch m11|alle [--neue-typen] [--trocken]
 """
 import argparse
 import collections
@@ -30,7 +37,9 @@ AENDERUNGEN = [
     ("2026-12-16", "Lemmatisierung (lemmaRef) mit Sprachmodellen (Claude Sonnet 5.5, Claude Fable 5.2), noch nicht "
                    "von Menschen geprüft. Unsichere Stellen: ingest/cor/phase1/."),
     ("2026-12-17", "Aufnahme in das Korpus (#139). Variantentypen (corresp) mechanisch gesetzt, wo variants.xml zu "
-                   "Schreibung und Lemma genau einen Typ führt (scripts/ingest/cor/11-corresp.py).")]
+                   "Schreibung und Lemma genau einen Typ führt (scripts/ingest/cor/11-corresp.py)."),
+    ("2026-12-17", "Neue Variantentypen für Schreibungen, die es zu ihrem Lemma noch nicht gab, außer bei unsicherem Lemma "
+                   "und bei Teilen getrennt geschriebener Wörter (#139, 11-corresp.py --neue-typen).")]
 
 
 def schluessel(form):
@@ -44,6 +53,32 @@ def lade_typen():
         for tid, lid, form in liste:
             typen[(schluessel(form), lid)].add(tid)
     return typen
+
+
+def lade_unsichere():
+    """(normalisierte Schreibung, Lemma) aus den Pruefpaketen aller vier Buecher."""
+    return {(r["form"], r["lemma"].split()[0]) for sigle in lem.BUECHER.values()
+            for r in ba.lies_tsv(lem.tsv(sigle, "pruefpaket"), lem.PAKET) if r["lemma"]}
+
+
+def neue_typen(baeume, typen, unsicher):
+    """Ergaenzt typen um neue Nummern. Sortiert nach Lemma und Schreibung, damit ein Lauf vor
+    extract-variants.py --apply dieselben Nummern vergibt."""
+    belege = collections.defaultdict(list)
+    for baum in baeume:
+        ws = [(ba.wort(w), (w.get("lemmaRef") or "").split("#")[-1]) for w in baum.getroot().iter(ba.T + "w")]
+        for i, (form, lid) in enumerate(ws):
+            if lid and not typen.get((schluessel(form), lid)):
+                teil = any(nl == lid and schluessel(nf) != schluessel(form) for nf, nl in ws[max(0, i - 1):i + 2])
+                belege[(schluessel(form), lid)].append((ba.norm(form), teil))
+    z, hoechste = collections.Counter(), max(int(t.split("_")[1]) for ts in typen.values() for t in ts)
+    for (form, lid), bs in sorted(belege.items(), key=lambda x: (int(x[0][1].split("_")[1]), x[0][0])):
+        art = "unsicher" if any((n, lid) in unsicher for n, _ in bs) else "Wortteil" if all(t for _, t in bs) else "neu"
+        z[art] += 1
+        z[art + " Belege"] += len(bs)
+        if art == "neu":
+            typen[(form, lid)] = {f"type_{hoechste + z['neu']}"}
+    return z, hoechste
 
 
 def setze_typen(baum, typen):
@@ -79,12 +114,18 @@ def main():
     lem.ausgabe_utf8()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--buch", choices=[*lem.BUECHER, "alle"], required=True)
+    ap.add_argument("--neue-typen", action="store_true", help="fehlende Typen anlegen, nur mit --buch alle")
     ap.add_argument("--trocken", action="store_true", help="nichts schreiben")
     a = ap.parse_args()
+    if a.neue_typen and a.buch != "alle":
+        ap.error("--neue-typen braucht --buch alle: die Nummern gelten fuer alle vier Buecher")
     typen, summe = lade_typen(), collections.Counter()
-    for buch in lem.BUECHER if a.buch == "alle" else [a.buch]:
-        sigle = lem.BUECHER[buch]
-        baum = ba.lies(lem.tei(sigle))
+    baeume = {lem.BUECHER[b]: ba.lies(lem.tei(lem.BUECHER[b])) for b in (lem.BUECHER if a.buch == "alle" else [a.buch])}
+    if a.neue_typen:
+        z, hoechste = neue_typen(baeume.values(), typen, lade_unsichere())
+        print(f"neue Typen {z['neu']} ab type_{hoechste + 1} fuer {z['neu Belege']} Woerter; ohne Typ bleiben unsicher "
+              f"{z['unsicher']} Paare/{z['unsicher Belege']} Woerter, Wortteil {z['Wortteil']} Paare/{z['Wortteil Belege']} Woerter")
+    for sigle, baum in baeume.items():
         z = setze_typen(baum, typen)
         setze_aenderungen(baum)
         if not a.trocken:

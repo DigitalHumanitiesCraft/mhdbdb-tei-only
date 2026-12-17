@@ -4,6 +4,18 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-17: CoReMA, Einzelstellen und neue Schreibungen (#139)
+
+**Was:** Die 174 zurückgestellten Einzelstellen in W1, BS1 und GR1 sind am Kontext gelesen, 158 haben ein Lemma. Danach haben 2.443 Schreibungen, die es zu ihrem Lemma noch nicht gab, einen Variantentyp bekommen (5.227 Wörter). Corpus 4.4.3, Authority 1.11.3. Einzelheiten in `scripts/ingest/cor/README.md`.
+
+**Entschieden (chsteiner):** Neue Typen gibt es jetzt auch auf Lemmata, die kein Mensch geprüft hat, aber nur, wo das Lemma in keinem Prüfpaket als unsicher steht. Vorher galt, dass keine angelegt werden. Der Grund für den Wechsel ist die Suche: `czuker` war über die eigene Schreibung nicht zu finden.
+
+**Was über den Einzelfall hinausgilt:**
+- Teile getrennt geschriebener Wörter (`er wallen`) bekommen keinen neuen Typ. Sie tragen das Lemma des ganzen Worts, aber `er` ist keine Schreibung von *erwallen* und stünde sonst bei jeder späteren Lemmatisierung als Kandidat da.
+- 90 Schreibungen führen in der Suche jetzt zuerst zu einem anderen Lemma: 61, weil es jetzt mehr Belege hat (`ymber` zum Ingwer statt zu *iemer*), 29 bei gleich vielen Belegen.
+
+---
+
 ## 2026-12-17: Parallelrezepte, zweiter Teil: die älteren Kochbücher (#139)
 
 **Was:** 769 falsche Lemmata in 16 älteren Kochbüchern sind berichtigt, jede Stelle am Kontext gelesen (Liste in `ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv`). 11 unsichere Stellen stehen mit einer Frage in `kochbuecher-offen-2026-12-17.tsv`. `GSP` ist nicht angefasst. Corpus 4.4.2, Authority 1.11.2. Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Die älteren Kochbücher“.

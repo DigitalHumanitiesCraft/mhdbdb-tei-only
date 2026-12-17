@@ -154,6 +154,8 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 **Getrennt geschriebene Wörter** sind in allen vier Büchern nach derselben Regel behandelt. Ergibt ein Teil allein kein passendes Wort (`zer reib`, `gegenein ander`, `zwayer laey`) oder ist das Ganze ein festes Wort (`peter sil`, `stock visch`, `muscat plue`), tragen beide Teile das Lemma des Ganzen. Durchsichtige Fügungen (`mandel milich`, `rocken prott`, `schweins kopff`) und trennbare Verben (`ab geczogen`, `vmb geschlagen`) bleiben zwei Wörter, auch wenn das Lexikon das Ganze führt. In der Stufe `ohne` sieht ein Agent nur den Teil ohne Treffer. Nach dem Schritt sind deshalb die Stellen zu suchen, an denen nur einer der beiden Teile das Lemma des Ganzen trägt. In GR1 hat sie erst das Review gefunden.
 
+**Einzelstellen (Hapaxe).** Die mehrdeutigen Formen mit nur einer Stelle waren in W1 (65), BS1 (59) und GR1 (50) zunächst zurückgestellt. Seit dem 17.12.2026 hat die Session (Claude Fable 5.2) alle 174 am Kontext gelesen, die schwierigen auch an den Parallelrezepten. 158 haben ein Lemma, 10 davon mit mittlerer Sicherheit. 16 bleiben ohne Lemma, weil die Stelle verderbt oder mehrdeutig ist oder das Wort im Lexikon fehlt. Die unsicheren und die offenen stehen in den Prüfpaketen.
+
 ### W1
 
 **Abdeckung** (18 729 `<w>`, Ausgabe von `assign` und `apply`, 17.12.2026):
@@ -161,17 +163,16 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 | | Wörter |
 |---|---:|
 | ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 839 |
-| mehrdeutig, am Kontext entschieden | 6 585 |
+| mehrdeutig, am Kontext entschieden | 6 646 |
 | ohne Treffer, nachgetragen | 1 121 |
-| **mit `@lemmaRef`** | **18 545 (99,0 %)** |
-| mehrdeutig, Hapax, zurückgestellt | 65 |
-| mehrdeutig, abstain | 3 |
+| **mit `@lemmaRef`** | **18 606 (99,3 %)** |
+| mehrdeutig, abstain | 7 |
 | ein Kandidat, nach der Prüfung ohne Lemma | 21 |
 | ohne Treffer, als fehlend oder unklar entschieden | 95 |
 
 **Wie sicher das ist.** Eine Messung wie bei M11 gibt es für W1 nicht, eine lemmatisierte Parallele fehlt. Die Entscheidungen je Form beruhen auf höchstens 12 gezeigten Belegen. Die Session (Claude Fable 5.2) hat alle 158 durchgesehen, dazu 37 Formen mit Verwechslungsgefahr an allen Belegen gelesen. Zusammen mit dem Review kamen dabei 10 Ausreißer heraus (`sein` als Pronomen, `salcz` als Imperativ, `im` als Präposition). In den übrigen Sammelformen können einzelne stehen geblieben sein. Für getrennt geschriebene Wörter gilt die Regel oben: `peter sil` und `stokch visch` tragen an beiden Teilen das Lemma des ganzen Worts, so wie das Korpus `hausen plater` behandelt, `mandel milch` bleibt zwei Wörter. Verderbte Stellen klärt zum Teil die Berliner Handschrift B4 (Ms. germ. qu. 1187, im CoReMA-Bestand ohne Lemmata), die viele der Rezepte auch hat: `hosen` ist dort der Hosennestel, `west` die Wurst.
 
-**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 215 Zeilen mit Belegen und leerer Spalte `antwort`: 99 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Kaneel und *talentum* für das Pfund) und 116 unsichere Entscheidungen. Die 65 Hapaxe ohne Entscheidung stehen nicht darin, sondern in `COR_W1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_W1.lemma-pruefpaket.tsv`, 224 Zeilen mit Belegen und leerer Spalte `antwort`: 103 Zeilen ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark, Kaneel und *talentum* für das Pfund) und 121 unsichere Entscheidungen.
 
 ### BS1
 
@@ -180,19 +181,18 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 | | Wörter |
 |---|---:|
 | ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 849 |
-| mehrdeutig, am Kontext entschieden | 7 872 |
-| ohne Treffer, nachgetragen | 1 128 |
-| **mit `@lemmaRef`** | **23 849 (99,2 %)** |
-| mehrdeutig, Hapax, zurückgestellt | 59 |
-| mehrdeutig, abstain | 6 |
+| mehrdeutig, am Kontext entschieden | 7 927 |
+| ohne Treffer, nachgetragen | 1 129 |
+| **mit `@lemmaRef`** | **23 905 (99,5 %)** |
+| mehrdeutig, abstain | 10 |
 | ein Kandidat, nach der Prüfung ohne Lemma | 37 |
-| ohne Treffer, als fehlend oder unklar entschieden | 80 |
+| ohne Treffer, als fehlend oder unklar entschieden | 79 |
 
 **Wie sicher das ist.** Wie bei W1 fehlt eine lemmatisierte Parallele zum Messen. Von den 169 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (875 Wörter, davon 582 `in`). Bei den übrigen 149 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 78 davon haben nicht mehr, und 26 weitere mit Verwechslungsgefahr hat die Session (Claude Fable 5.2) an allen Belegen gelesen. Die restlichen 45 Formen (5 162 Wörter, meist Funktionswörter wie `das`, `die`, `es`) sind nur an der Stichprobe entschieden und teilweise gezielt nach Wendungen durchsucht. Dort fielen 16 `ein` als Richtungsadverb auf („thue dar ein“), in den ganz gelesenen Formen 11 weitere Ausreißer (`salcz` als Imperativ 5, `hausen` 2, `prat`, `stat`, `sich` und `mag` je 1). Einzelne können stehen geblieben sein. Einige getrennt geschriebene Wörter (`zer glid`, `zer czaiss`, `hoenig samen`, `hausen plater`, `wein per`, `stock vischen`) tragen an beiden Teilen das Lemma des ganzen Worts. `mandel milich` und `mandel keren` bleiben dagegen zwei Wörter (*mandel* und *milch* oder *kerne*), wie `mandel milch` in W1, obwohl das Lexikon auch *mandelmilch* und *mandelkern* führt.
 
 **Was der Abgleich nicht klärt** (alles im Prüfpaket): `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` und `hirsz` (043v_55, 043v_61, 043v_66) heißen im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse. `als ain hirsz praten` beim Hohlbraten aus Fisch (098r_80) steht als Hirschbraten, kann aber auch auf dieses Hirse-Rezept verweisen.
 
-**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 216 Zeilen: 99 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 117 unsichere Entscheidungen. Die 59 Hapaxe ohne Entscheidung stehen in `COR_BS1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 221 Zeilen: 102 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 119 unsichere Entscheidungen.
 
 ### GR1
 
@@ -201,19 +201,18 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 | | Wörter |
 |---|---:|
 | ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 059 |
-| mehrdeutig, am Kontext entschieden | 8 522 |
-| ohne Treffer, nachgetragen | 1 529 |
-| **mit `@lemmaRef`** | **24 110 (99,2 %)** |
-| mehrdeutig, Hapax, zurückgestellt | 50 |
-| mehrdeutig, abstain | 5 |
+| mehrdeutig, am Kontext entschieden | 8 564 |
+| ohne Treffer, nachgetragen | 1 530 |
+| **mit `@lemmaRef`** | **24 153 (99,4 %)** |
+| mehrdeutig, abstain | 13 |
 | ein Kandidat, nach der Prüfung ohne Lemma | 27 |
-| ohne Treffer, als fehlend oder unklar entschieden | 108 |
+| ohne Treffer, als fehlend oder unklar entschieden | 107 |
 
 **Wie sicher das ist.** Auch hier fehlt eine lemmatisierte Parallele zum Messen. Von den 175 mehrdeutigen Sammelformen sind 20 Wort für Wort entschieden (969 Wörter, davon 618 `in`). Bei den übrigen 155 beruht die Entscheidung auf höchstens 12 gezeigten Belegen. 90 davon haben nicht mehr. In den anderen 65 Formen (6 674 Wörter, meist Funktionswörter wie `ein`, `das`, `es`) können einzelne Ausreißer stehen geblieben sein. Bei `ein` waren es 118 Richtungsadverbien („thue dar ein“, *în*), die die Stichprobe als Artikel entschieden hatte.
 
 GR1 schreibt etliche Wörter in zwei Teilen: `er boll` (*erwellen*), `zer gieß`, `ge sew` (gesotten), `schaff czagel` (*schâchzabel*), `er faulcz` (*ervûlen*). Sie tragen an beiden Teilen das Lemma des ganzen Worts (Regel oben).
 
-**Prüfpaket:** `COR_GR1.lemma-pruefpaket.tsv`, 433 Zeilen: 122 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und die Rutte, ein Fisch) und 311 unsichere Entscheidungen. Die 50 Hapaxe ohne Entscheidung stehen in `COR_GR1.lemma-pending.tsv`.
+**Prüfpaket:** `COR_GR1.lemma-pruefpaket.tsv`, 444 Zeilen: 129 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und die Rutte, ein Fisch) und 315 unsichere Entscheidungen.
 
 Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen wie `ribe` oder `schele` haben damit ihr richtiges Lemma unter den Kandidaten. Die Fehler aus GSP wandern aber auf demselben Weg mit.
 
@@ -231,7 +230,7 @@ Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen 
 | ein Kandidat, nach der Prüfung ohne Lemma | 6 |
 | ohne Treffer, als fehlend oder unklar entschieden | 2 |
 
-**Wie sicher das ist.** M11 ist höher abgedeckt als die anderen Bücher, weil GSP dieselbe Handschrift schon lemmatisiert. Damit sind die Lemmata von M11 von GSP nicht mehr unabhängig und taugen nicht mehr zum Messen. Die Session (Claude Fable 5.2) hat die 341 Formen ohne Treffer am Text neben GSP gelesen: 292 tragen das Lemma, das GSP an derselben Stelle hat. Die übrigen 49 haben eine eigene Begründung: Bei 18 gibt GSP an keiner Stelle ein Lemma, bei 25 nur an einem Teil der Stellen oder ein anderes, 6 folgen GSP trotz unsicherer Lesung oder getrennter Schreibung. Diese Zahlen beziehen sich auf GSP vor den Korrekturen vom 16.12.2026 (unten). Die 112 Hapaxe, die in den anderen Büchern zurückgestellt sind, hat sie hier ebenfalls entschieden. Die automatischen Formen mit mehr als 20 Korpusbelegen hat sie als Liste durchgesehen und die auffälligen am Kontext geprüft. Die 37 mehrdeutigen Sammelformen mit mehr als 12 Belegen (2 341 Wörter) hat sie an allen Belegen gelesen, mit je zwei Wörtern davor und danach. Dabei waren 7 `in` zu ändern: eines war das Pronomen und keine Präposition, sechs sind Dativ Plural (*sie*, nicht *er*). Das Review fand auch ein Wort, das im Lexikon doch steht (*hopfen*). `bastel` und `basteln` (4) stehen wie in GSP unter *wastël*, weil Lexer `bastël` auf *wastël* verweist und dort das Buch von guter Speise zitiert, ebenso das Findebuch. CoReMA zeichnet sie als Pastete und Pastetentopf aus, deshalb sind sie als unsicher im Prüfpaket. Was GSP an einer schwer lesbaren Stelle falsch deutet und hier niemandem auffiel, steht auch hier falsch.
+**Wie sicher das ist.** M11 ist höher abgedeckt als die anderen Bücher, weil GSP dieselbe Handschrift schon lemmatisiert. Damit sind die Lemmata von M11 von GSP nicht mehr unabhängig und taugen nicht mehr zum Messen. Die Session (Claude Fable 5.2) hat die 341 Formen ohne Treffer am Text neben GSP gelesen: 292 tragen das Lemma, das GSP an derselben Stelle hat. Die übrigen 49 haben eine eigene Begründung: Bei 18 gibt GSP an keiner Stelle ein Lemma, bei 25 nur an einem Teil der Stellen oder ein anderes, 6 folgen GSP trotz unsicherer Lesung oder getrennter Schreibung. Diese Zahlen beziehen sich auf GSP vor den Korrekturen vom 16.12.2026 (unten). Die 112 Hapaxe hat sie hier gleich mit entschieden. Die automatischen Formen mit mehr als 20 Korpusbelegen hat sie als Liste durchgesehen und die auffälligen am Kontext geprüft. Die 37 mehrdeutigen Sammelformen mit mehr als 12 Belegen (2 341 Wörter) hat sie an allen Belegen gelesen, mit je zwei Wörtern davor und danach. Dabei waren 7 `in` zu ändern: eines war das Pronomen und keine Präposition, sechs sind Dativ Plural (*sie*, nicht *er*). Das Review fand auch ein Wort, das im Lexikon doch steht (*hopfen*). `bastel` und `basteln` (4) stehen wie in GSP unter *wastël*, weil Lexer `bastël` auf *wastël* verweist und dort das Buch von guter Speise zitiert, ebenso das Findebuch. CoReMA zeichnet sie als Pastete und Pastetentopf aus, deshalb sind sie als unsicher im Prüfpaket. Was GSP an einer schwer lesbaren Stelle falsch deutet und hier niemandem auffiel, steht auch hier falsch.
 
 **Prüfpaket:** `COR_M11.lemma-pruefpaket.tsv`, 47 Zeilen: 8 ohne Lemma (darunter *bieʒe* und das Adjektiv *lecker*, die dem Lexikon fehlen) und 39 unsichere Entscheidungen.
 
@@ -260,10 +259,10 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 - **Werke:** `work_COR_BS1`, `work_COR_W1` und `work_COR_GR1` sind neu in `works.xml`, `COR_M11` hängt als weitere Sigle an `work_205` (Buch von guter Speise, dort auch `GSP` und `DES2`). Die Titel stehen in `WERKE` in `01`.
 - **Mundart:** die Angaben aus `quellen.tsv` stehen im Header unter `<language>`, die Sprachstufe bleibt `gmh`.
 - **Vermerk zur maschinellen Annotation** (chsteiner, 17.12.2026, KZW kann den Wortlaut ändern): bei der Quellenangabe (`note[@type="fidelity"]`) steht, was schon in der Quelle von Sprachmodellen stammt, in der `revisionDesc`, dass die Lemmata von Claude Sonnet 5.5 und Claude Fable 5.2 stammen und nicht von Menschen geprüft sind.
-- **`@corresp`:** gesetzt an 68 366 von 74 542 Wörtern mit Lemma (91,7 %: BS1 21 955, GR1 21 760, M11 7 767, W1 16 884). Für die übrigen 6 176 gibt es zu Lemma und Schreibung noch keinen Typ. Neue Typen sind nicht angelegt, weil sie auf ungeprüften Lemmata stünden. Folge: Eine Schreibung, die nur hier vorkommt (`czuker`), findet die Suche noch nicht über ihre Form, wohl aber über das Lemma (*zucker*).
+- **`@corresp`:** gesetzt an 73 714 von 74 702 Wörtern mit Lemma (98,7 %: BS1 23 728, GR1 23 628, M11 7 936, W1 18 422). Dafür sind 2 443 neue Typen angelegt (`type_372982` bis `type_375424`, 5 227 Wörter, `11-corresp.py --neue-typen`), damit die Suche auch Schreibungen findet, die nur hier vorkommen (`czuker`). Das hat chsteiner am 17.12.2026 entschieden, obwohl die Lemmata nicht von Menschen geprüft sind. Ohne Typ bleiben 988 Wörter: 466 Paare aus Schreibung und Lemma (761 Wörter), die in einem Prüfpaket als unsicher stehen, und 168 Paare (227 Wörter), die nur als Teil eines getrennt geschriebenen Worts vorkommen (`er` in `er wallen`). Wird ein unsicheres Lemma bestätigt, legt der nächste Lauf mit `--neue-typen` den Typ an.
 - **Stufe 1 der Schemaprüfung (`tei_all`)** bestehen die vier Dateien nicht, weil der Text eines Elternrezepts nach dem Unterrezept weiterläuft. Die Segmentierung bleibt wie in der Quelle, deshalb stehen sie in der Baseline ([TEI-MODEL.md §10](../../../docs/TEI-MODEL.md)).
 - **Leseansicht:** die editorischen Notizen der Quelle (37) bleiben im TEI und stehen nicht im Lesetext, wie bei den Weingrüßen.
-- **Noch offen:** neue Variantentypen, Wortart (`@pos`) und Bedeutung (`@ana`, mit der Anbindung an `concepts.xml`).
+- **Noch offen:** Wortart (`@pos`) und Bedeutung (`@ana`, mit der Anbindung an `concepts.xml`).
 
 ## Entschieden und offen
 

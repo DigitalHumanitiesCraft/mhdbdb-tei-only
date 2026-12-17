@@ -1,6 +1,6 @@
 {
-  "from": "1.11.1",
-  "to": "1.11.2",
-  "flips": 32,
-  "reason": "#139: 769 falsche Lemmata in 16 älteren Kochbüchern berichtigt, jede Stelle am Kontext gelesen (ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv). 32 Schreibungen führen dadurch ein anderes Lemma an, weil ihre Belege gewandert sind: brat und brate brâten, buluer, pulueren und puluern pulvern, czwe zuo, dunnen dünne, gebeysset beiʒen, geschelten scheln, gwuercz würzen, haicz heiʒen, hawt hût, hayss und hayß heiʒ, hefen haven, kuchew kuoche, lasß lâʒen, meng mengen, pach bachen, pratenn brâten, reisch rîs, rost und roste rôst, snyde und snyt snîden, steck stecken, stoß stôʒen, tus tuonz, tw und twe tuon, weinn wîn, weisses wîʒ. Liste aus data/authority-index.json.gz gegen origin/main. Wo das alte Lemma noch Belege hat, bleibt es als Kandidat in variantCandidates."
+  "from": "1.11.2",
+  "to": "1.11.3",
+  "flips": 90,
+  "reason": "#139: 2.443 neue Variantentypen für Schreibungen der vier CoReMA-Kochbücher, die es zu ihrem (sicheren) Lemma noch nicht gab (11-corresp.py --neue-typen, chsteiner 17.12.2026). 90 Schreibungen führen dadurch ein anderes Lemma an, weil es jetzt mehr Belege hat oder bei Gleichstand das gewöhnliche Wort statt eines Namens steht, z. B. ymber ingwer (51) statt iemer (8), losz lâʒen (30) statt lôs (4), phan phanne (15) statt vane (2), dorin darinne (32) statt dürren (1). Alle 90 am Paar altes und neues Lemma mit Belegzahlen durchgesehen. wegen kippt durch einen Beleg (COR_BS1_047r_118 „von essens wegen“) von wëc (62) auf wëgen (63). Das alte Lemma bleibt jeweils als weiterer Kandidat."
 }
