@@ -9,6 +9,10 @@ description: Validates and disambiguates Middle High German Part-of-Speech (@pos
 
 **Ausführungsmodus:** Antigravity (AGY) / Gemini CLI mit großem Context Window (Volltext-Kontext bzw. 50k-Sektionen) und frischen parallelen Subagenten je TSV-Zielbatch.
 
+**Modell-Empfehlung (ReM-v2.1-Benchmark, 8 Dokumente / 7.531 Tokens):**
+- **Standard-Tagger:** `gemini-4-carbon-low` im Volltext-Kontext (Bestwert im Feld: 92,46 % Accuracy / 0,8907 Macro-F1; 95,31 % ohne Prompt-vs.-HiTS-`VEX`-Mismatch). Bei Gemini 4 kein `-high` fürs PoS-Tagging verwenden (überlange Thinking-Timeouts ohne Qualitätsgewinn).
+- **Eskalation / Zweitmeinung (Phase 4):** Frischer Subagent, idealerweise modellübergreifend (`gpt-6.3-astra` oder `claude-fable-5-2` als komplementäre Zweitmeinung).
+
 ---
 
 ## 1. Kernprinzipien der Architektur

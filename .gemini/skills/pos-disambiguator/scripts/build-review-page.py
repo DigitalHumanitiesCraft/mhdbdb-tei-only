@@ -41,6 +41,11 @@ def _load_validator():
     return mod
 
 
+def _safe_html(text: str) -> str:
+    """HTML-escaped text without raw backticks (review_page.py backtick gate)."""
+    return html_e(text).replace("`", "&#96;")
+
+
 def _split_short_context(short_ctx: str, form: str) -> tuple[str, str, str]:
     m = re.search(r"\[([^\]]+)\]", short_ctx)
     if not m:
@@ -107,14 +112,14 @@ def _build_case(sigle: str, titel: str, gruppe_id: str, target: dict, dec: dict)
         merkmale.append(("@reason", dec["reason_attr"]))
 
     vorschlag_text = (
-        f"Vorschlag: <b>{html_e(new_pos)}</b>"
-        + (f' (mit <span class="mono">@reason="{html_e(dec["reason_attr"])}"</span>)' if dec["reason_attr"] else "")
+        f"Vorschlag: <b>{_safe_html(new_pos)}</b>"
+        + (f' (mit <span class="mono">@reason="{_safe_html(dec["reason_attr"])}"</span>)' if dec["reason_attr"] else "")
     )
     unsicherheit = ""
     if dec["confidence"].lower() != "high" or dec["flag"]:
-        parts = [f"Confidence: {html_e(dec['confidence'].lower())}"]
+        parts = [f"Confidence: {_safe_html(dec['confidence'].lower())}"]
         if dec["flag"]:
-            parts.append(f"Flag: {html_e(dec['flag'])}")
+            parts.append(f"Flag: {_safe_html(dec['flag'])}")
         unsicherheit = "; ".join(parts)
 
     optionen, sichtbar = _build_options(target, dec)
@@ -138,7 +143,7 @@ def _build_case(sigle: str, titel: str, gruppe_id: str, target: dict, dec: dict)
         ],
         vorschlag=dict(
             text=vorschlag_text,
-            begruendung=html_e(dec["rationale"]),
+            begruendung=_safe_html(dec["rationale"]),
             unsicherheit=unsicherheit,
         ),
         optionen=optionen,
@@ -194,7 +199,7 @@ def build_html(
     spec = dict(
         kennung=f"pos-{sigle}-{today}-s{seed}",
         titel=f"PoS-Prüfseite: {sigle}",
-        untertitel=html_e(
+        untertitel=_safe_html(
             f"{titel} | Stichproben- und Sonderfallprüfung nach docs/POS-TAGSET.md §6.3 "
             f"(Einzeldatei ohne Server, lokal im Browser zu öffnen)."
         ),

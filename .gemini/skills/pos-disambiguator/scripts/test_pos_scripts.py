@@ -484,3 +484,24 @@ def test_multiword_lemma_unit_never_auto_inherits(tmp_path):
     assert [r["xml_id"] for r in auto] == ["MW_1"]
     b1 = pc.read_tsv(out / "batch-001.tsv", pc.BATCH_FIELDS)
     assert [r["xml_id"] for r in b1] == ["MW_2", "MW_3"]
+
+
+def test_review_page_escapes_backticks_in_llm_fields(tmp_path):
+    # PR #826 Review Runde 2: Backticks in LLM-rationale / @reason duerfen review_page.render() nicht crashen.
+    tei, lex, out = _setup_fixture(tmp_path)
+    extract_mod.main([str(tei), "--lexicon", str(lex), "--out-dir", str(out)])
+    good = [
+        {"xml_id": "TST_1_3", "new_pos": "VRB", "reason_attr": "", "confidence": "high", "flag": "", "rationale": "Vollverb `hat` mit Objekt"},
+        {"xml_id": "TST_1_4", "new_pos": "CCNJ", "reason_attr": "", "confidence": "high", "flag": "", "rationale": "`aber` koordinierend"},
+        {"xml_id": "TST_1_5", "new_pos": "VEM PRO", "reason_attr": "wilt+du", "confidence": "high", "flag": "", "rationale": "Enklise `wilt+du`"},
+        {"xml_id": "TST_1_6", "new_pos": "ADJ NOM", "reason_attr": "Beleg `guot` bleibt offen", "confidence": "low", "flag": "", "rationale": "offen nach `#387`"},
+        {"xml_id": "TST_1_7", "new_pos": "ADV", "reason_attr": "", "confidence": "high", "flag": "", "rationale": "Vergleich `als`"},
+        {"xml_id": "TST_1_8", "new_pos": "DET", "reason_attr": "", "confidence": "high", "flag": "", "rationale": "Artikel `daz`"},
+    ]
+    pc.write_tsv(out / "batch-001-result.tsv", pc.RESULT_FIELDS, good)
+    html_out = out / "pruefseite-backtick.html"
+    assert review_mod.main([str(out), "--out", str(html_out), "--sample", "50", "--seed", "7"]) == 0
+    html_text = html_out.read_text(encoding="utf-8")
+    assert "&#96;hat&#96;" in html_text
+    assert "&#96;guot&#96;" in html_text
+    assert "&#96;#387&#96;" in html_text
