@@ -4,6 +4,19 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-17: CoReMA-Pilot (#139), Parallelrezepte
+
+**Was:** Viele Rezepte stehen in mehreren der vier Bücher oder auch in den älteren Kochbüchern des Korpus. Die Fassungen sind über die Schreibung nebeneinandergelegt, und die Stellen mit verschiedenem oder fehlendem Lemma sind gelesen. 178 Wörter sind geändert (117 hatten kein Lemma, 61 ein anderes), 36 unsichere stehen mit der anderen Fassung in den Prüfpaketen. `@lemmaRef` steht damit an 74 539 von 75 108 Wörtern (Corpus 4.4.1, Authority 1.11.1). Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Parallelrezepte“.
+
+**Was über den Einzelfall hinausgilt:**
+- Eine Parallele zeigt, wo zu lesen ist, sie entscheidet nicht. Hat der Schreiber ein anderes Wort geschrieben (`pieren essach` statt Bieressig), behält die Stelle ihr eigenes Lemma.
+- Auch die lemmatisierten älteren Kochbücher tragen Fehler (`wine` als Geliebte, `snit` als Substantiv). Wer ihre Lemmata übernimmt, übernimmt die mit. Sie sind hier nicht geändert.
+- Bei kurzen Formen genügt ein Beleg, damit eine Suche kippt: `wind` führt jetzt zuerst zu *winden* (12 zu 12 Belege), der Wind bleibt als Kandidat.
+
+**Offen:** die Fehler der älteren Kochbücher und die Frage, ob eine Parallelansicht für Leser lohnt.
+
+---
+
 ## 2026-12-17: CoReMA-Pilot (#139), Umzug nach `tei/`
 
 **Was:** `COR_BS1`, `COR_GR1`, `COR_M11` und `COR_W1` liegen in `tei/`, mit drei neuen Werken in `works.xml` (M11 an `work_205`), Mundart und Vermerk zur maschinellen Annotation im Header, `@corresp` an 67 953 von 74 422 Wörtern mit Lemma und neu gebauten Indexen (Corpus 4.4.0, Authority 1.11.0). Das Korpus hat damit 692 Texte. Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Umzug“.

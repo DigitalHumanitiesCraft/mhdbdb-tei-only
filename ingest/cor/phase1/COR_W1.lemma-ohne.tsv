@@ -464,7 +464,7 @@ oerwenglein	1		abstain		llm:claude-sonnet-5-5	unklar, Gebäckform oder Teil, nic
 oerwenglen	1		abstain		llm:claude-sonnet-5-5	unklar, Gebäckform oder Teil, nicht bestimmbar
 palkch	1	lemma_356	bulk-llm	low	llm:claude-sonnet-5-5	balc, Balg oder Haut, unsicher
 pampel	1		abstain		llm:claude-sonnet-5-5	unklar
-parischoerner	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: paradîskorn, Paradieskörner
+parischoerner	1	lemma_26777	instance-llm	high	llm:claude-fable-5-2	parischoerner: Pariskörner
 pearbem	1	lemma_27061	bulk-llm	high	llm:claude-sonnet-5-5	barbe, Barbenrogen
 pearem	1	lemma_27061	bulk-llm	medium	llm:claude-sonnet-5-5	barbe, Barbenrogen
 pedn	1	lemma_468	bulk-llm	high	llm:claude-sonnet-5-5	beide, Dativ Plural
@@ -507,7 +507,7 @@ raysling	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: Fischname, nicht be
 rayuol	1	lemma_32013	bulk-llm	high	llm:claude-sonnet-5-5	reinval, Wein
 rechel	1		abstain		llm:claude-sonnet-5-5	unklar
 rechvleisch	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: rehvleisch, Rehfleisch
-regelspieren	1		abstain		llm:claude-sonnet-5-5	unklar
+regelspieren	1	lemma_48898	instance-llm	high	llm:claude-fable-5-2	regelspieren: Regelbirnen, so in BS1 und GR1
 reibz	1	lemma_49287	bulk-llm	high	llm:claude-sonnet-5-5	rîben mit es, reibe es
 reidlen	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: reindelîn, Pfännchen
 rephuen	1	lemma_21938	bulk-llm	high	llm:claude-sonnet-5-5	rëphuon, Rebhuhn
@@ -653,7 +653,7 @@ wampem	1	lemma_7383	bulk-llm	high	llm:claude-sonnet-5-5	wambe, Bauch
 weachlischen	1	lemma_7475	bulk-llm	medium	llm:claude-sonnet-5-5	welsch, welscher Wein
 weagst	1	lemma_7360	bulk-llm	high	llm:claude-sonnet-5-5	wahsen, wächst
 weassern	1	lemma_57988	bulk-llm	high	llm:claude-sonnet-5-5	waʒʒern, wässern
-wechlicherlay	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: welcherleie, welcherlei
+wechlicherlay	1	lemma_7469	instance-llm	high	llm:claude-fable-5-2	wechlicherlay: welcherlei
 wechlische	1	lemma_7475	bulk-llm	medium	llm:claude-sonnet-5-5	welsch, welsche Weinbeeren
 weerden	1	lemma_7489	bulk-llm	high	llm:claude-sonnet-5-5	werden, Infinitiv
 weichsl	1	lemma_27005	bulk-llm	high	llm:claude-sonnet-5-5	wîhsel, Weichsel, Kirschenart
@@ -718,3 +718,6 @@ COR_W1_026v_22	1	lemma_26712	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme 
 COR_W1_028v_15	1	lemma_7284	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zu vvll: Füllung als Substantiv, an den Ausnahmen Verb füllen
 COR_W1_028v_25	1	lemma_7284	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zu vvll: Füllung als Substantiv, an den Ausnahmen Verb füllen
 COR_W1_029v_297	1	lemma_9630	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zu trukchen: trocken als Adjektiv oder Adverb, an den Ausnahmen Verb trocknen
+COR_W1_010r_230	1	lemma_48898	instance-llm	high	llm:claude-fable-5-2	reglspieren: Regelbirnen, so in BS1
+COR_W1_025r_317	1	lemma_31101	instance-llm	low	llm:claude-fable-5-2	solg es in einem zuker: welgen? GR1 (COR_GR1_032v_89) hat sol man es mit czucker
+COR_W1_025v_37	1	lemma_31101	instance-llm	low	llm:claude-fable-5-2	solg es in einem zuker: welgen? GR1 (COR_GR1_032v_89) hat sol man es mit czucker

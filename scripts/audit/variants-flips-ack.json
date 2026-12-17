@@ -1,6 +1,6 @@
 {
-  "from": "1.10.6",
-  "to": "1.11.0",
-  "flips": 24,
-  "reason": "#139 CoReMA: vier Kochbücher (COR_BS1, COR_GR1, COR_M11, COR_W1) neu im Korpus, 67.953 Wörter mit @corresp. 24 Formen kippen, weil ein Wort der Küche jetzt öfter belegt ist als der Gleichklang: auster, drew, drin, duennen, gabel, gulden, hausen, i, kes, lauch, lot, mandel, plat, reis, schaid, schuope, spicz, stecken, stich, veigen, vir, werde, weyssen, wuerff. Alle folgen Vorschrift B (z. B. mandel: lemma_3979 mantel 19, lemma_18426 mandel vorher 4, nachher 258). Bei jeder sind bis zu vier der neuen Belege am Kontext gelesen, keiner war falsch. hausen geht auf lemma_49714 hûsenblâter, weil in hausen plater beide Teile das Lemma des ganzen Worts tragen. Gemessen aus variants.xml gegen origin/main."
+  "from": "1.11.0",
+  "to": "1.11.1",
+  "flips": 4,
+  "reason": "#139 CoReMA: 178 Lemmata nach dem Vergleich der Parallelrezepte gesetzt oder ersetzt. 4 Formen kippen durch je einen neuen Beleg, jeder am Kontext gelesen: diech (Schenkel, COR_GR1_076v_144, lemma_14782 jetzt 10 gegen lemma_8041 9), platern (COR_W1_022r_365, hausen platern, lemma_49714 hûsenblâter jetzt 3 gegen lemma_738 2, weil beide Teile das Lemma des ganzen Worts tragen), pratz (Brot, COR_W1_020v_227, lemma_879 jetzt 3 zu 3 mit lemma_68388), wind (Imperativ von winden, COR_W1_003v_89, lemma_7631 jetzt 12 zu 12 mit lemma_7638 wint). Die anderen Lemmata bleiben als Kandidaten in variantCandidates. Gemessen aus variants.xml gegen origin/main."
 }

@@ -450,7 +450,7 @@ paisss	1	lemma_27050	bulk-llm	medium	llm:claude-sonnet-5-5	beize, Imperativ beiz
 pannck	1	lemma_369	bulk-llm	high	llm:claude-sonnet-5-5	banc, Bank
 pariskoernlein	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: paradîskorn
 parolum	1		abstain		llm:claude-sonnet-5-5	unklar
-paryskoernlein	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: paradîskorn
+paryskoernlein	1	lemma_26777	instance-llm	high	llm:claude-fable-5-2	paryskoernlein: Pariskörner
 pawtel	1	lemma_730	bulk-llm	high	llm:claude-sonnet-5-5	biutel, Beutel
 paysse	1	lemma_27050	bulk-llm	low	llm:claude-sonnet-5-5	beize, Beize (vorher beschrieben)
 pennsel	1	lemma_4596	bulk-llm	high	llm:claude-sonnet-5-5	pensel
@@ -633,9 +633,9 @@ wallennden	1	lemma_7374	bulk-llm	medium	llm:claude-sonnet-5-5	wallen, kochen, Pa
 wallg	1	lemma_7369	bulk-llm	low	llm:claude-sonnet-5-5	walgen, wälzen; Walgholz fehlt, Nudelholz gemeint
 wampen	1	lemma_7383	bulk-llm	high	llm:claude-sonnet-5-5	Wamme, Pansen
 wechallteren	1	lemma_47474	bulk-llm	high	llm:claude-sonnet-5-5	wëcholterber, Wacholderbeere
-wecherlaj	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: welcherleie
+wecherlaj	1	lemma_7469	instance-llm	high	llm:claude-fable-5-2	wecherlaj: welcherlei
 weinperrn	1	lemma_24316	bulk-llm	high	llm:claude-sonnet-5-5	wînbere, Weinbeere
-welcherlaj	1		abstain		llm:claude-sonnet-5-5	fehlt im Lexikon: welcherleie
+welcherlaj	1	lemma_7469	instance-llm	high	llm:claude-fable-5-2	welcherlaj: welcherlei
 wenndig	1	lemma_14321	bulk-llm	medium	llm:claude-sonnet-5-5	ûzwendec, auswendig, in aus wenndig
 wennds	1	lemma_13386	bulk-llm	medium	llm:claude-sonnet-5-5	wenden mit es, Imperativ
 wercz	1	lemma_24300	bulk-llm	medium	llm:claude-sonnet-5-5	ûfwert, aufwärts
@@ -685,7 +685,7 @@ zynamonium	1	lemma_7879	bulk-llm	medium	llm:claude-sonnet-5-5	lateinisch cinnamo
 COR_BS1_031r_33	1	lemma_2731	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zu haisz: heiß, einmal heißt (benennt)
 COR_BS1_058v_98	1	lemma_5323	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zu schaim: abschäumen, einmal Schaum
 COR_BS1_059r_72	1		abstain		llm:claude-sonnet-5-5	Ausnahme zu dimpten: wohl Tinte, in Tintenrezept; zweite Stelle unklar
-COR_BS1_062v_141	1		abstain		llm:claude-sonnet-5-5	Ausnahme zu plattern: Blase, erste Stelle Wendung unklar
+COR_BS1_062v_141	1	lemma_734	instance-llm	high	llm:claude-fable-5-2	In ain plattern: in eine Blase füllen, so in fünf anderen Kochbüchern
 COR_BS1_063r_1	1		abstain		llm:claude-sonnet-5-5	Ausnahme zu stupffs: stupf es, stüpfen; Wendung stupffs weiss unklar
 COR_BS1_075v_26	1	lemma_5669	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zu spisz: Bratspieß, an einer Stelle Ackerspeise
 COR_BS1_081r_100	1	lemma_3188	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zu kallten: erkalten lassen, einmal substantiviertes kalt
@@ -693,3 +693,5 @@ COR_BS1_091v_123	1		abstain		llm:claude-sonnet-5-5	Ausnahme zu schlein: Schleie,
 COR_BS1_091v_67	1		abstain		llm:claude-sonnet-5-5	Ausnahme zu schlein: Schleie, Fisch; Haut schlein streichen unklar
 COR_BS1_094r_125	1	lemma_23273	instance-llm	medium	llm:claude-sonnet-5-5	Ausnahme zu schleins: Schleie, einmal wohl Schleim
 COR_BS1_097v_81	1	lemma_5083	instance-llm	high	llm:claude-sonnet-5-5	Ausnahme zu sallcz: Salz, einmal Imperativ salzen
+COR_BS1_047v_80	1	lemma_7469	instance-llm	high	llm:claude-fable-5-2	welherlaj: welcherlei
+COR_BS1_081r_30	1	lemma_7469	instance-llm	high	llm:claude-fable-5-2	welherlaj: welcherlei

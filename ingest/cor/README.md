@@ -4,10 +4,10 @@ Artefakte der Stufe 0 und der Lemmatisierung für den CoReMA-Pilot aus Issue [#1
 
 | Datei | Inhalt | Erzeugt von |
 |---|---|---|
-| `../../tei/COR_BS1.tei.xml` | Basel, UB Basel, AN V 12 (Kochbuch des Meister Hans), mit `@lemmaRef` an 23 809 von 24 031 `<w>` | `01-convert-corema-to-mhdbdb.py --buch bs1`, dann `10-lemma.py` und `11-corresp.py` |
-| `../../tei/COR_GR1.tei.xml` | Graz, Universitätsbibliothek, Ms. 1609 (Mondseer Koch- und Haushaltsbuch), mit `@lemmaRef` an 24 075 von 24 300 `<w>` | `--buch gr1`, dann `10-lemma.py` und `11-corresp.py` |
+| `../../tei/COR_BS1.tei.xml` | Basel, UB Basel, AN V 12 (Kochbuch des Meister Hans), mit `@lemmaRef` an 23 847 von 24 031 `<w>` | `01-convert-corema-to-mhdbdb.py --buch bs1`, dann `10-lemma.py` und `11-corresp.py` |
+| `../../tei/COR_GR1.tei.xml` | Graz, Universitätsbibliothek, Ms. 1609 (Mondseer Koch- und Haushaltsbuch), mit `@lemmaRef` an 24 111 von 24 300 `<w>` | `--buch gr1`, dann `10-lemma.py` und `11-corresp.py` |
 | `../../tei/COR_M11.tei.xml` | München, Universitätsbibl., Cim. 4 (Hausbuch Michaels de Leone), mit `@lemmaRef` an 8 038 von 8 048 `<w>` | `--buch m11`, dann `10-lemma.py` und `11-corresp.py` |
-| `../../tei/COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 18 500 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py` und `11-corresp.py` |
+| `../../tei/COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 18 543 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py` und `11-corresp.py` |
 | `COR_<BUCH>.annotationen.tsv` | die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) mit Q-IDs, verankert an den `xml:id` der Wörter | dasselbe Skript |
 | `GSP-korrekturen-2026-12-16.tsv` | 143 korrigierte Lemmata in `tei/GSP.tei.xml`, je Zeile alt, neu, Kontext und Grund | von Hand entschieden nach dem Vergleich mit `COR_M11`, kein Skript liest die Datei |
 | `phase1/COR_<BUCH>.lemma-*.tsv` | `pending` (mehrdeutige Wörter mit Kandidaten und Entscheidung), `bulk` (Entscheidung je Form), `patch` (je Wort), `unmatched` (ohne Treffer), `auto` (Prüfung der automatischen Treffer), `ohne` (Entscheidung je Form ohne Treffer), `korrektur` (Korrekturen, gehen vor) und `pruefpaket` (entschiedene Wörter ohne Lemma und unsichere Entscheidungen, für die Prüfung durch einen Menschen), nur M11: `abweichungen-GSP` (Unterschiede zu den Lemmata von GSP vor der Korrektur) | `10-lemma.py` |
