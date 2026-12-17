@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""11-corresp.py: @corresp (Variantentyp) an die lemmatisierten Woerter der CoReMA-Buecher, #139.
+
+Mechanisch, ohne Sprachmodell, nach dem Muster von scripts/ingest/wzb/wzb-corresp-apply.py (#370
+Punkt 1): fuehrt variants.xml fuer (Schreibung, Lemma) genau einen Typ, bekommt das Wort ihn. Die
+Schreibung wird NFC und klein verglichen, sonst genau, ohne die Normalisierung der Lemmatisierung.
+Ohne Typ oder mit mehreren Typen bleibt das Wort ohne @corresp; neue Typen legt das Skript nicht an.
+
+Es rechnet jedes Wort neu: ein @corresp, das nicht mehr zum Lemma passt, wird ersetzt oder entfernt.
+Nach jedem assign und apply von 10-lemma.py ist es deshalb noch einmal zu fahren. Ein zweiter Lauf
+aendert nichts. Dazu traegt es die Zeilen AENDERUNGEN in die revisionDesc ein, wenn sie fehlen.
+
+Aufruf: python -P -E scripts/ingest/cor/11-corresp.py --buch m11|alle [--trocken]
+"""
+import argparse
+import collections
+import importlib.util
+import sys
+import unicodedata
+from pathlib import Path
+
+from lxml import etree
+
+spec = importlib.util.spec_from_file_location("lem", Path(__file__).resolve().parent / "10-lemma.py")
+lem = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lem)
+ba = lem.ba
+
+AENDERUNGEN = [
+    ("2026-12-16", "Lemmatisierung (lemmaRef) mit Sprachmodellen (Claude Sonnet 5.5, Claude Fable 5.2), noch nicht "
+                   "von Menschen geprüft. Unsichere Stellen: ingest/cor/phase1/."),
+    ("2026-12-17", "Aufnahme in das Korpus (#139). Variantentypen (corresp) mechanisch gesetzt, wo variants.xml zu "
+                   "Schreibung und Lemma genau einen Typ führt (scripts/ingest/cor/11-corresp.py).")]
+
+
+def schluessel(form):
+    return unicodedata.normalize("NFC", form.strip()).lower()
+
+
+def lade_typen():
+    """(Schreibung, Lemma) -> Menge der Typen in variants.xml."""
+    typen = collections.defaultdict(set)
+    for liste in ba.lade_varianten()[1].values():
+        for tid, lid, form in liste:
+            typen[(schluessel(form), lid)].add(tid)
+    return typen
+
+
+def setze_typen(baum, typen):
+    z = collections.Counter()
+    for w in baum.getroot().iter(ba.T + "w"):
+        z["w"] += 1
+        lid, ist = (w.get("lemmaRef") or "").split("#")[-1], w.get("corresp")
+        kand = typen.get((schluessel(ba.wort(w)), lid), set()) if lid else set()
+        ziel = f"variants.xml#{next(iter(kand))}" if len(kand) == 1 else None
+        z["Lemma"] += bool(lid)
+        if lid:
+            z["gesetzt" if ziel else "mehrere Typen" if kand else "kein Typ"] += 1
+        if ist == ziel:
+            continue
+        z["geaendert"] += 1
+        w.attrib.pop("corresp", None)
+        if ziel:
+            w.set("corresp", ziel)
+    return z
+
+
+def setze_aenderungen(baum):
+    rev = baum.getroot().find(f".//{ba.T}revisionDesc")
+    da = {c.text for c in rev}
+    for wann, text in AENDERUNGEN:
+        if text not in da:
+            rev[-1].tail = rev.text
+            c = etree.SubElement(rev, ba.T + "change", when=wann, who="#mhdbdb-team")
+            c.text, c.tail = text, rev.text[:-2]
+
+
+def main():
+    lem.ausgabe_utf8()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--buch", choices=[*lem.BUECHER, "alle"], required=True)
+    ap.add_argument("--trocken", action="store_true", help="nichts schreiben")
+    a = ap.parse_args()
+    typen, summe = lade_typen(), collections.Counter()
+    for buch in lem.BUECHER if a.buch == "alle" else [a.buch]:
+        sigle = lem.BUECHER[buch]
+        baum = ba.lies(lem.tei(sigle))
+        z = setze_typen(baum, typen)
+        setze_aenderungen(baum)
+        if not a.trocken:
+            ba.schreibe(baum, lem.tei(sigle))
+        summe.update(z)
+        print(zeile(sigle, z))
+    if a.buch == "alle":
+        print(zeile("zusammen", summe))
+
+
+def zeile(name, z):
+    return (f"{name}: {z['Lemma']} von {z['w']} <w> mit Lemma; @corresp {ba.prozent(z['gesetzt'], z['Lemma'])}, "
+            f"kein Typ {z['kein Typ']}, mehrere Typen {z['mehrere Typen']}; geaendert {z['geaendert']}")
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except lem.HarterFehler as e:
+        print(f"FEHLER: {e}", file=sys.stderr)
+        sys.exit(1)

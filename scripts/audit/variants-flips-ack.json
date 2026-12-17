@@ -1,6 +1,6 @@
 {
-  "from": "1.10.5",
-  "to": "1.10.6",
-  "flips": 3,
-  "reason": "#139 GSP: 143 eindeutig falsche Lemmata korrigiert (Liste in ingest/cor/GSP-korrekturen-2026-12-16.tsv). Drei Formen kippen. wine: lemma_7633 wine (die Geliebte) vorher 81, nachher 69, lemma_7532 wîn vorher 59 (Form wîne), nachher 71, also knapp vorn nach Vorschrift B. brue (lemma_876 briuwen vorher 7, nachher 4, lemma_26715 brüeje vorher 4, nachher 7) und hopphen (lemma_18076 hupfen vorher 1, nachher 0, lemma_13822 hopfen neu 1) folgen ihr ebenso. Gemessen aus variants.xml gegen origin/main."
+  "from": "1.10.6",
+  "to": "1.11.0",
+  "flips": 24,
+  "reason": "#139 CoReMA: vier Kochbücher (COR_BS1, COR_GR1, COR_M11, COR_W1) neu im Korpus, 67.953 Wörter mit @corresp. 24 Formen kippen, weil ein Wort der Küche jetzt öfter belegt ist als der Gleichklang: auster, drew, drin, duennen, gabel, gulden, hausen, i, kes, lauch, lot, mandel, plat, reis, schaid, schuope, spicz, stecken, stich, veigen, vir, werde, weyssen, wuerff. Alle folgen Vorschrift B (z. B. mandel: lemma_3979 mantel 19, lemma_18426 mandel vorher 4, nachher 258). Bei jeder sind bis zu vier der neuen Belege am Kontext gelesen, keiner war falsch. hausen geht auf lemma_49714 hûsenblâter, weil in hausen plater beide Teile das Lemma des ganzen Worts tragen. Gemessen aus variants.xml gegen origin/main."
 }

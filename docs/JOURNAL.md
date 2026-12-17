@@ -4,6 +4,19 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-17: CoReMA-Pilot (#139), Umzug nach `tei/`
+
+**Was:** `COR_BS1`, `COR_GR1`, `COR_M11` und `COR_W1` liegen in `tei/`, mit drei neuen Werken in `works.xml` (M11 an `work_205`), Mundart und Vermerk zur maschinellen Annotation im Header, `@corresp` an 67 953 von 74 422 Wörtern mit Lemma und neu gebauten Indexen (Corpus 4.4.0, Authority 1.11.0). Das Korpus hat damit 692 Texte. Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Umzug“.
+
+**Entschieden:** Der Vermerk steht zweimal, bei der Quelle (was dort schon Sprachmodelle entschieden haben) und in der `revisionDesc` (unsere Lemmata, nicht von Menschen geprüft). Katharina hatte auf die Frage vom 13.12. noch nicht geantwortet, sie kann den Wortlaut ändern (Christian). Neue Variantentypen sind nicht angelegt, weil sie auf ungeprüften Lemmata stünden.
+
+**Was über den Einzelfall hinausgilt:**
+- Ein Skript, das `tei/` als Nachschlagewerk liest, bestätigt nach dem Umzug seine eigenen Ausgaben. `10-lemma.py` zieht deshalb für jedes der vier Bücher die Belege aller vier ab. Ohne den Abzug brach `assign` bei allen ab, statt still andere Ergebnisse zu liefern: Die Prüfung gegen die abgelegten Tabellen hat sich hier bezahlt gemacht.
+- Neue Notiztypen fallen in der Leseansicht sonst in den Text. 37 Anmerkungen der Quelle standen vor der Anpassung im Rezept, zum Teil mitten im Satz.
+- 24 Formen führen in der Suche jetzt zu einem anderen Lemma, weil die Kochbücher Küchenwörter oft belegen (`mandel` war bisher *mantel*). Jede ist am Kontext gelesen.
+
+---
+
 ## 2026-12-16: CoReMA-Pilot (#139), vier Bücher lemmatisiert
 
 **Was:** Nach der Entscheidungsrunde mit Christian sind elf PRs gemergt, #812 bis #822. #812 hat Stufe 0 nachgezogen (Gattung, Sprachstufe, zwei Worttrennungen in M11), #813 hat `COR_M11` lemmatisiert und gegen GSP gemessen, #814, #815 und #817 haben W1, BS1 und GR1 lemmatisiert. #816 und #818 bis #821 sind Korrekturen nach Abgleich und Lesung sowie die Wörter ohne Treffer im Nachschlagewerk. #822 hat M11 fertig bearbeitet. `@lemmaRef` steht jetzt in W1 an 18 500 von 18 729 Wörtern, in BS1 an 23 809 von 24 031, in GR1 an 24 075 von 24 300 und in M11 an 8 038 von 8 048. Die Dateien liegen weiter in `ingest/cor/`, nicht in `tei/`. Wege, Zahlen und Prüfpakete stehen in `scripts/ingest/cor/README.md`.

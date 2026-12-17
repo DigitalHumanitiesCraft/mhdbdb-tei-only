@@ -27,7 +27,11 @@ Vorbild sind scripts/ingest/bre/10 bis 13; Normalisierung, Lexikon und TSV-Helfe
 AUSSCHLUSS: variants.xml ist aus dem Korpus abgeleitet. Fuer M11 enthaelt es ueber GSP und DES2
 (work_205) die Loesungen, an denen gemessen wird. Deren Belege werden deshalb abgezogen, und ein
 Paar Form/Lemma, das nur dort belegt ist, ist kein Kandidat. Das gilt auch fuer die
-Kandidatenlisten der LLM-Entscheidungen.
+Kandidatenlisten der LLM-Entscheidungen. Seit dem Umzug der vier Buecher nach tei/ (17.12.2026)
+stehen auch ihre eigenen Belege in variants.xml. Fuer diese vier werden sie alle abgezogen: sonst
+bestaetigte ein Buch sich selbst, und die Entscheidungen in phase1/, die auf der Einteilung ohne sie
+beruhen, passten nicht mehr. Ein Buch ausserhalb von PILOT darf sie als Belege nutzen. Abgezogen
+wird wie extract-variants.py zaehlt: nur Woerter mit @lemmaRef und einem Variantentyp in @corresp.
 
 Anders als bei BRE wird <w> in <head> mitlemmatisiert: die Rezepttitel gehoeren zum Text, und GSP
 haelt es ebenso.
@@ -64,11 +68,13 @@ PHASE1 = INGEST / "phase1"
 BATCHES = REPO / "temp" / "cor-batches"
 ANTWORTEN = REPO / "temp" / "cor-entscheidungen"
 BUECHER = {"bs1": "COR_BS1", "gr1": "COR_GR1", "m11": "COR_M11", "w1": "COR_W1"}
-AUSSCHLUSS = {"m11": ("GSP", "DES2")}
+PILOT = ("COR_BS1", "COR_GR1", "COR_M11", "COR_W1")
+AUSSCHLUSS = {"bs1": PILOT, "gr1": PILOT, "m11": ("GSP", "DES2") + PILOT, "w1": PILOT}
 GOLD = {"m11": "GSP"}
 
 RE_ROEMISCH = re.compile(r"^[IVXLCM]+$")
 RE_LEMMA = re.compile(r"\b(lemma_\d+)\b")
+RE_TYP = re.compile(r"^variants\.xml#type_\d+$")
 LEMMA_ZAHL = "lemma_13826"
 AUSSERHALB = "[außerhalb der Kandidaten] "
 BATCH, MAX_BELEGE, SEED = 50, 12, 139
@@ -99,7 +105,7 @@ def tsv(sigle, was):
 
 
 def tei(sigle):
-    return INGEST / f"{sigle}.tei.xml"
+    return REPO / "tei" / f"{sigle}.tei.xml"
 
 
 def stufe(n):
@@ -113,12 +119,13 @@ def nachschlagewerk(ausschluss):
         return {n: dict(c) for n, c in voll.items()}, 0
     ab = collections.Counter()
     for sigle in ausschluss:
-        pfad = REPO / "tei" / f"{sigle}.tei.xml"
+        pfad = tei(sigle)
         if not pfad.is_file():
             raise HarterFehler(f"AUSSCHLUSS: {pfad} fehlt")
         for w in ba.lies(pfad).getroot().iter(ba.T + "w"):
-            for ref in (w.get("lemmaRef") or "").split():
-                ab[(ba.norm(ba.wort(w)), ref.split("#")[-1])] += 1
+            ref, form = (w.get("lemmaRef") or "").split("#")[-1], ba.wort(w)
+            if ref and form:
+                ab[(ba.norm(form), ref)] += sum(1 for c in (w.get("corresp") or "").split() if RE_TYP.match(c))
     out, weg = collections.defaultdict(dict), 0
     for n, c in voll.items():
         for lid, anzahl in c.items():
@@ -131,6 +138,17 @@ def nachschlagewerk(ausschluss):
             else:
                 out[n][lid] = rest
     return dict(out), weg
+
+
+def setze(w, ziel):
+    """@lemmaRef setzen oder (ziel leer) entfernen. Wechselt das Lemma, faellt der Variantentyp in
+    @corresp mit: er gehoert zum alten Lemma. 11-corresp.py setzt den neuen."""
+    if w.get("lemmaRef") == (ziel or None):
+        return
+    for a in ("lemmaRef", "corresp"):
+        w.attrib.pop(a, None)
+    if ziel:
+        w.set("lemmaRef", ziel)
 
 
 def kandidat(form, lex):
@@ -257,7 +275,7 @@ def assign(buch, sigle, a):
             neu = e["resolved"] if e else eindeutig
             z["korrigiert"] += neu != eindeutig
             if not neu:
-                t["w"].attrib.pop("lemmaRef", None)
+                setze(t["w"], None)
                 z["verworfen"] += 1
                 continue
             eindeutig = neu
@@ -267,7 +285,7 @@ def assign(buch, sigle, a):
             ziel = f"lexicon.xml#{eindeutig}"
             if ist and ist != ziel and not e:
                 raise HarterFehler(f"{t['id']}: @lemmaRef {ist} != {ziel}")
-            t["w"].set("lemmaRef", ziel)
+            setze(t["w"], ziel)
             z["eindeutig"] += 1
         elif kand:
             z["mehrdeutig"] += 1
@@ -280,9 +298,7 @@ def assign(buch, sigle, a):
             e = korr.get(t["id"]) or korr.get(n) or nachtrag.get(t["id"]) or nachtrag.get(n)
             if ist and not e:
                 raise HarterFehler(f"{t['id']}: @lemmaRef {ist} ohne Kandidat")
-            t["w"].attrib.pop("lemmaRef", None)
-            if e and e["resolved"]:
-                t["w"].set("lemmaRef", f"lexicon.xml#{e['resolved']}")
+            setze(t["w"], f"lexicon.xml#{e['resolved']}" if e and e["resolved"] else None)
             z["ohne"] += 1
             z["nachgetragen" if e and e["resolved"] else "kein Lemma" if e else "offen"] += 1
             ohne[n].append(t)
@@ -527,9 +543,7 @@ def apply(buch, sigle, a):
         w = je_id[xid]
         if w.get("lemmaRef") not in (None, ref) and xid not in frei:
             raise HarterFehler(f"{xid}: @lemmaRef {w.get('lemmaRef')} != {ref or 'keine Entscheidung'}")
-        w.attrib.pop("lemmaRef", None)
-        if ref:
-            w.set("lemmaRef", ref)
+        setze(w, ref)
     if not a.trocken:
         ba.schreibe(baum, tei(sigle))
         ba.schreibe_tsv(tsv(sigle, "pending"), PENDING, pending)

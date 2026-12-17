@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_lemma.py: Mini-Fixtures fuer 10-lemma.py und die Ueberschreibsperre in 01 (#139).
+"""test_lemma.py: Mini-Fixtures fuer 10-lemma.py, 11-corresp.py und die Ueberschreibsperre in 01 (#139).
 
 Das Skript laeuft gegen einen Temp-Ordner mit erfundenem Nachschlagewerk, Lexikon und Text.
 Aufruf: python -P -E scripts/ingest/cor/test_lemma.py
@@ -22,7 +22,8 @@ def lade(name, datei):
     return m
 
 
-lem = lade("lem", "10-lemma.py")
+cor = lade("cor", "11-corresp.py")
+lem = cor.lem
 conv = lade("conv", "01-convert-corema-to-mhdbdb.py")
 ba = lem.ba
 NS = 'xmlns="http://www.tei-c.org/ns/1.0"'
@@ -33,9 +34,11 @@ VARIANTEN = {"muos": {"lemma_1": 5, "lemma_2": 3}, "hecht": {"lemma_4": 1}, "nim
              "lauch": {"lemma_7": 1, "lemma_8": 1}, "peter": {"lemma_9": 21}}
 
 
-def text(worte, refs=None):
+def text(worte, refs=None, typ=True):
+    """refs: {Nr.: Lemma}; mit typ=True haben diese Woerter auch einen Variantentyp, wie im Korpus."""
     refs = refs or {}
-    ws = "".join(f'<w xml:id="x_{i}"' + (f' lemmaRef="lexicon.xml#{refs[i]}"' if i in refs else "") + f">{w}</w>"
+    ws = "".join(f'<w xml:id="x_{i}"' + (f' lemmaRef="lexicon.xml#{refs[i]}"' if i in refs else "")
+                 + (f' corresp="variants.xml#type_{i}"' if i in refs and typ else "") + f">{w}</w>"
                  for i, w in enumerate(worte.split(), 1))
     return f"<TEI {NS}><text><body><div><head>{ws}</head></div></body></text></TEI>"
 
@@ -49,8 +52,8 @@ def umgebung(worte, gsp="muos muos muos hecht", gsp_refs=None):
         (d / "tei" / "GSP.tei.xml").write_text(
             text(gsp, gsp_refs or {1: "lemma_2", 2: "lemma_2", 3: "lemma_2", 4: "lemma_4"}), encoding="utf-8")
         (d / "tei" / "DES2.tei.xml").write_text(text("nim"), encoding="utf-8")
-        for sigle in ("COR_M11", "COR_W1"):
-            (d / "cor" / f"{sigle}.tei.xml").write_text(text(worte), encoding="utf-8")
+        for sigle in lem.PILOT:
+            (d / "tei" / f"{sigle}.tei.xml").write_text(text(worte), encoding="utf-8")
         lem.REPO, lem.INGEST, lem.PHASE1 = d, d / "cor", d / "cor" / "phase1"
         lem.BATCHES, lem.ANTWORTEN = d / "batches", d / "antworten"
         lem.ANTWORTEN.mkdir()
@@ -88,7 +91,7 @@ def fehler(name, buch="m11", **kw):
 
 def refs(d, sigle="COR_M11"):
     return {w.get(ba.XML_ID): w.get("lemmaRef", "").split("#")[-1]
-            for w in ba.lies(d / "cor" / f"{sigle}.tei.xml").getroot().iter(ba.T + "w")}
+            for w in ba.lies(d / "tei" / f"{sigle}.tei.xml").getroot().iter(ba.T + "w")}
 
 
 def antwort(d, datei, kopf, *zeilen):
@@ -114,6 +117,58 @@ def test_ausschluss_teilweise_belegt():
         assert lem.nachschlagewerk(("GSP",))[0]["in"] == {"lemma_5": 3, "lemma_6": 2}
     with umgebung("in", gsp="in in in", gsp_refs={1: "lemma_6", 2: "lemma_6", 3: "lemma_6"}):
         assert "variants.xml ist nicht auf dem Stand" in fehler("assign")
+
+
+def test_die_vier_buecher_bestaetigen_sich_nicht():
+    """Nach dem Umzug stehen die eigenen Belege in variants.xml: sie duerfen nichts aendern."""
+    eigen = {1: "lemma_3", 2: "lemma_4"}
+    with umgebung("nim hecht muos") as d:
+        for buch, sigle in lem.BUECHER.items():
+            vorher = lem.nachschlagewerk(lem.AUSSCHLUSS[buch])[0]
+            for fremd in lem.PILOT:
+                (d / "tei" / f"{fremd}.tei.xml").write_text(text("nim hecht muos", eigen), encoding="utf-8")
+            ba.lade_varianten = lambda: ({n: {lid: k + (4 if (n, lid) in (("nim", "lemma_3"), ("hecht", "lemma_4")) else 0)
+                                              for lid, k in c.items()} for n, c in VARIANTEN.items()}, {})
+            assert lem.nachschlagewerk(lem.AUSSCHLUSS[buch])[0] == vorher, sigle
+            for fremd in lem.PILOT:
+                (d / "tei" / f"{fremd}.tei.xml").write_text(text("nim hecht muos"), encoding="utf-8")
+            ba.lade_varianten = lambda: ({n: dict(c) for n, c in VARIANTEN.items()}, {})
+
+
+def test_ausschluss_zaehlt_nur_mit_typ():
+    """variants.xml zaehlt ein Wort ohne @corresp nicht, also darf es auch nicht abgezogen werden."""
+    with umgebung("hecht") as d:
+        (d / "tei" / "COR_W1.tei.xml").write_text(text("hecht hecht", {1: "lemma_4", 2: "lemma_4"}, typ=False), encoding="utf-8")
+        assert lem.nachschlagewerk(lem.AUSSCHLUSS["w1"])[0]["hecht"] == {"lemma_4": 1}
+
+
+def test_neues_lemma_nimmt_den_typ_mit():
+    with umgebung("nim peter") as d:
+        (d / "tei" / "COR_W1.tei.xml").write_text(text("nim peter", {1: "lemma_3", 2: "lemma_9"}), encoding="utf-8")
+        antwort(d, "COR_W1-auto-01.tsv", K_AUTO, ("nim", "falsch", "x VRB y", "", "a"))
+        ba.lade_varianten = lambda: ({"nim": {"lemma_3": 10}, "peter": {"lemma_9": 22}}, {})
+        schritt("autopruefung", "w1")
+        korrektur(("nim", "lemma_5"))
+        schritt("assign", "w1")
+        ws = list(ba.lies(d / "tei" / "COR_W1.tei.xml").getroot().iter(ba.T + "w"))
+        assert [(w.get("lemmaRef"), w.get("corresp")) for w in ws] == [
+            ("lexicon.xml#lemma_5", None), ("lexicon.xml#lemma_9", "variants.xml#type_2")]
+
+
+def test_corresp():
+    ba.lade_varianten = lambda: ({}, {"nim": [("type_1", "lemma_3", "nim"), ("type_2", "lemma_3", "nîm")],
+                                      "in": [("type_3", "lemma_5", "in"), ("type_4", "lemma_5", "In"), ("type_5", "lemma_6", "in")],
+                                      "muos": [("type_6", "lemma_1", "muos")]})
+    typen = cor.lade_typen()
+    refs_ = {1: "lemma_3", 2: "lemma_5", 3: "lemma_6", 4: "lemma_2", 6: "lemma_1"}
+    baum = ba.etree.ElementTree(ba.etree.fromstring(text("Nim in in muos nim Muos", refs_, typ=False)))
+    ws = list(baum.getroot().iter(ba.T + "w"))
+    ws[3].set("corresp", "variants.xml#type_6")  # vom alten Lemma stehengeblieben
+    ws[5].set("corresp", "variants.xml#type_1")
+    z = cor.setze_typen(baum, typen)
+    assert [(w.get("corresp") or "").split("#")[-1] for w in ws] == ["type_1", "", "type_5", "", "", "type_6"], z
+    assert (z["gesetzt"], z["mehrere Typen"], z["kein Typ"], z["geaendert"]) == (3, 1, 1, 4), z
+    assert cor.setze_typen(baum, typen)["geaendert"] == 0, "zweiter Lauf aendert nichts"
 
 
 def test_assign_teilt_ein():
@@ -333,7 +388,7 @@ def annotationen(d, *zeilen, sigle="COR_W1"):
 
 def test_quellabgleich():
     with umgebung("nim nim hecht snit in peter nim nim nim") as d:
-        (d / "cor" / "COR_W1.tei.xml").write_text(
+        (d / "tei" / "COR_W1.tei.xml").write_text(
             text("nim nim hecht snit in peter nim nim nim", {1: "lemma_3", 2: "lemma_3", 3: "lemma_4", 5: "lemma_5", 6: "lemma_9"}),
             encoding="utf-8")
         q = "commodity=Q1 | en=fish"
@@ -341,7 +396,7 @@ def test_quellabgleich():
                   ("instruction", 6, 6, q), ("ingredient", 6, 6, "en=ohne Q-ID"), ("ingredient", 4, 5, "commodity=Q2 | en=x"),
                   ("ingredient", 3, 6, "commodity=Q3 | en=y"), ("ingredient", 1, 5, "commodity=Q4 | en=z")]
         annotationen(d, *zeilen)
-        vorher = {p: p.read_bytes() for p in (d / "cor").rglob("*") if p.is_file()}
+        vorher = {p: p.read_bytes() for p in d.rglob("*") if p.is_file()}
         aus = schritt("quellabgleich", "w1")
         assert "4 Auszeichnungen aus einem Wort, 3 davon mit Lemma, 1 Q-IDs; 2 aus 2 bis 4 Woertern, 1 laengere" in aus, aus
         kopf, belege = [x for x in aus.splitlines() if "lemma_4" in x and not x.startswith("lemma_4")]
@@ -350,7 +405,7 @@ def test_quellabgleich():
         assert "lemma_3 l3 [NOM] x_" not in aus, "das haeufigste Lemma steht ohne Belege"
         assert "lemma_5 l5 [NOM]: hecht snit [in] peter <y> x_5 / snit [in] <x> x_5" in aus, aus
         assert "<z>" not in aus
-        assert vorher == {p: p.read_bytes() for p in (d / "cor").rglob("*") if p.is_file()}, "schreibt nichts"
+        assert vorher == {p: p.read_bytes() for p in d.rglob("*") if p.is_file()}, "schreibt nichts"
         annotationen(d, ("ingredient", 99, 99, q))
         assert "x_99 bis x_99 nicht im TEI" in fehler("quellabgleich", "w1")
 

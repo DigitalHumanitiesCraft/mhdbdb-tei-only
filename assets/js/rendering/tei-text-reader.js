@@ -499,7 +499,7 @@ class TEITextReader {
      * Anker als nicht gefunden. doc-count-audit.py kennt diese Zahlen nicht.
      *
      * Und nicht nur die vier: an #358 hängt jede korpusweite div-Zahl im
-     * Repository. Der Nenner „5.428 typisierte divs" bei hasOwnHeading und
+     * Repository. Der Nenner „6.397 typisierte divs" bei hasOwnHeading und
      * in docs/FEATURES.md ist derselbe Fall und stand bis 2026-09-08 auf dem
      * Vor-#358-Stand. Wer nach einem Korpuszuwachs eine dieser Zahlen prüft,
      * sucht am besten nach der Bezugsgröße statt nach der Zahl.
@@ -532,22 +532,23 @@ class TEITextReader {
      *
      * Gebraucht wird das gegen die Doppelung aus #236: seit dort jeder Ton ein
      * <head> mit GA-Nummer und Tonnamen trägt, stand „Lied 5" über
-     * „V. Langer Ton". Korpusweit betrifft das 1.276 der 5.428 typisierten divs
-     * in 53 Texten (scripts/audit/count-editorial-notes-and-div-heads.py,
-     * Teil B, Stand 2026-12-12). Der Nenner hing an derselben Tatsache wie
+     * „V. Langer Ton". Korpusweit betrifft das 1.948 der 6.397 typisierten divs
+     * in 57 Texten (scripts/audit/count-editorial-notes-and-div-heads.py,
+     * Teil B, Stand 2026-12-17). Der Nenner hing an derselben Tatsache wie
      * die Verszählungs-Zahlen oben: er stand auf 4.676 und damit auf dem
      * Stand vor #358, der dem Willehalm 467 typisierte divs gebracht hat
-     * (4.676 + 467 = 5.143, + 236 = 5.379, + 49 = 5.428; die 236 section
-     * der Weingrüße (#147), die 49 number und song aus dem Abschnittsumbau
-     * von #358 am 2026-12-12). Zähler, Texte und Typaufschlüsselung sind davon
-     * unberührt, weil WH keinen einzigen <head> trägt.
+     * (4.676 + 467 = 5.143, + 236 = 5.379, + 49 = 5.428,
+     * + 969 = 6.397; die 236 section der Weingrüße (#147), die 49 number und
+     * song aus dem Abschnittsumbau von #358 am 2026-12-12, die 969 recipe und
+     * section der vier CoReMA-Bücher, #139). Der Willehalm ändert nur den
+     * Nenner, weil WH keinen einzigen <head> trägt.
      *
      * Das synthetische Label wird deshalb NICHT unterdrückt: von diesen
-     * 1.276 Fällen enthält der <head> die Nummer aus @n nur in 7 (einem
+     * 1.948 Fällen enthält der <head> die Nummer aus @n nur in 7 (einem
      * Zufallstreffer, BRE_MSCRM50 mit n="7" und einer Marginalie „7tr“ im
      * <head>, und sechs Nummern in MR1, n="5" bis "9" und "15", deren <head>
      * mit der Nummer beginnt, etwa „5 . dis ist ein sproch"), sonst nicht (AC1
-     * hat n="1" und „das i capitel", ABS n="1" und „basteten."), und 1111 davon
+     * hat n="1" und „das i capitel", ABS n="1" und „basteten."), und 1783 davon
      * haben ein @n. Unterdrücken hieße, die einzige sichtbare Zählung zu
      * entfernen. Ausnahme ist MR1: dort ist in 14 der 15 number-divs (n="2" bis
      * "15") das erste <w> die Nummer selbst, sechsmal im <head>, achtmal im
@@ -766,11 +767,13 @@ class TEITextReader {
                     }
                     // Anmerkungen der Transkription in nhd. Prosa (Bild- und Bleistift-
                     // beschreibungen, Druckvergleiche, aber auch Textkritisches wie
-                    // "Lesung unsicher" oder "von anderer Hand korrigiert"; nur in den
+                    // "Lesung unsicher" oder "von anderer Hand korrigiert"; in den
                     // Weingrüßen BRE_*, 62 Stellen, #147) stehen nicht im Lesetext
-                    // (Entscheidung KZW 27.11.2026). Sie bleiben im TEI und tragen
+                    // (Entscheidung KZW 27.11.2026). Die Anmerkungen der CoReMA-Edition
+                    // (COR_*, 37 Stellen, Sprache im Typ, #139) sind derselbe Fall und
+                    // werden ebenso behandelt. Alle bleiben im TEI und tragen
                     // kein <w>, die Wortzählung ändert sich also nicht.
-                    if (noteType === 'transcription' || noteType === 'editorial') return '';
+                    if (noteType === 'transcription' || noteType === 'editorial' || noteType === 'editorial-de' || noteType === 'editorial-en') return '';
                     return children();
                 }
                 case 'pb': {
