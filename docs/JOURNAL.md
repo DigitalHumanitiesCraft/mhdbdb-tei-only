@@ -6,12 +6,12 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ## 2026-12-17: Parallelrezepte, zweiter Teil: die älteren Kochbücher (#139)
 
-**Was:** 759 falsche Lemmata in 16 älteren Kochbüchern sind berichtigt, jede Stelle am Kontext gelesen (Liste in `ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv`). 11 unsichere Stellen stehen mit einer Frage in `kochbuecher-offen-2026-12-17.tsv`. `GSP` ist nicht angefasst. Corpus 4.4.2, Authority 1.11.2. Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Die älteren Kochbücher“.
+**Was:** 769 falsche Lemmata in 16 älteren Kochbüchern sind berichtigt, jede Stelle am Kontext gelesen (Liste in `ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv`). 11 unsichere Stellen stehen mit einer Frage in `kochbuecher-offen-2026-12-17.tsv`. `GSP` ist nicht angefasst. Corpus 4.4.2, Authority 1.11.2. Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Die älteren Kochbücher“.
 
 **Was über den Einzelfall hinausgilt:**
 - Die Fehler sind systematisch. Eine Form hängt in einem ganzen Text am häufigeren gleich geschriebenen Wort: `als` an *al*, `stoz` am Stoß, `czwe` (zu) an der Zahl. Wer einen Fall findet, sucht deshalb dieselbe Form im selben Lemma und liest alle Stellen.
-- Eine Korrektur am Korpus wirkt auf jede Lemmatisierung zurück, die das Korpus als Nachschlagewerk nimmt. In den vier CoReMA-Büchern waren danach 197 Stellen neu zu entscheiden, geändert hat sich ein Lemma.
-- 30 Schreibungen führen in der Suche jetzt zuerst zu einem anderen Lemma (`hawt` zur Haut, `reisch` zum Reis), alle nach der Belegzahl.
+- Eine Korrektur am Korpus wirkt auf jede Lemmatisierung zurück, die das Korpus als Nachschlagewerk nimmt. In den vier CoReMA-Büchern wurden Formen mehrdeutig, die vorher nur einen Kandidaten hatten. 197 Stellen ohne ausdrückliche Entscheidung waren nachzutragen, geändert hat sich ein Lemma.
+- 32 Schreibungen führen in der Suche jetzt zuerst zu einem anderen Lemma (`hawt` zur Haut, `reisch` zum Reis), alle nach der Belegzahl.
 
 **Offen:** ob eine Parallelansicht für Leser lohnt.
 

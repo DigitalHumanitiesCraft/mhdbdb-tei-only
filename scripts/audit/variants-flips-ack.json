@@ -1,6 +1,6 @@
 {
   "from": "1.11.1",
   "to": "1.11.2",
-  "flips": 30,
-  "reason": "#139: 759 falsche Lemmata in 16 älteren Kochbüchern berichtigt, jede Stelle am Kontext gelesen (ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv). 30 Schreibungen führen dadurch ein anderes Lemma an, weil ihre Belege gewandert sind: brat und brate brâten, buluer, pulueren und puluern pulvern, czwe zuo, dunnen dünne, gebeysset beiʒen, geschelten scheln, gwuercz würzen, haicz heiʒen, hawt hût, hayss und hayß heiʒ, hefen haven, kuchew kuoche, lasß lâʒen, meng mengen, pach bachen, reisch rîs, rost rôst, snyde und snyt snîden, steck stecken, stoß stôʒen, tus tuonz, tw und twe tuon, weinn wîn, weisses wîʒ. Liste aus data/authority-index.json.gz gegen origin/main. Wo das alte Lemma noch Belege hat, bleibt es als Kandidat in variantCandidates."
+  "flips": 32,
+  "reason": "#139: 769 falsche Lemmata in 16 älteren Kochbüchern berichtigt, jede Stelle am Kontext gelesen (ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv). 32 Schreibungen führen dadurch ein anderes Lemma an, weil ihre Belege gewandert sind: brat und brate brâten, buluer, pulueren und puluern pulvern, czwe zuo, dunnen dünne, gebeysset beiʒen, geschelten scheln, gwuercz würzen, haicz heiʒen, hawt hût, hayss und hayß heiʒ, hefen haven, kuchew kuoche, lasß lâʒen, meng mengen, pach bachen, pratenn brâten, reisch rîs, rost und roste rôst, snyde und snyt snîden, steck stecken, stoß stôʒen, tus tuonz, tw und twe tuon, weinn wîn, weisses wîʒ. Liste aus data/authority-index.json.gz gegen origin/main. Wo das alte Lemma noch Belege hat, bleibt es als Kandidat in variantCandidates."
 }

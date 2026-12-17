@@ -133,7 +133,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-12-17" who="#editor">#139: 21 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
+      <change when="2026-12-17" who="#editor">#139: 22 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (2723 von 3364 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Voll lemmatisiert aber nicht disambiguiert.&#34;</change>
     </revisionDesc>
@@ -4299,7 +4299,7 @@
           <w xml:id="ABS_430010_12" lemmaRef="lexicon.xml#lemma_23256" pos="NOM" ana="lexicon.xml#lemma_23256_sense_37673" corresp="variants.xml#type_130972">speck</w>
           <lb n="2"/>
           <w xml:id="ABS_430020_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="ABS_430020_1" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_269330">gewürcz</w>
+          <w xml:id="ABS_430020_1" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372902">gewürcz</w>
           <w xml:id="ABS_430020_2" pos="PRO">es</w>
           <w xml:id="ABS_430020_3" lemmaRef="lexicon.xml#lemma_1117" pos="CNJ" ana="lexicon.xml#lemma_1117_sense_1768" corresp="variants.xml#type_3499">denn</w>
           <w xml:id="ABS_430020_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
