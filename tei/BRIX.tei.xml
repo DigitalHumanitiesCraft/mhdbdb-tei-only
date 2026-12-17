@@ -133,6 +133,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-17" who="#editor">#139: 156 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (2673 von 3489 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;- Voll lemmatisiert aber nicht disambiguiert.&#34;</change>
     </revisionDesc>
@@ -170,7 +171,7 @@
             <w xml:id="BRIX_12301020_2">ein</w>
             <w xml:id="BRIX_12301020_3" lemmaRef="lexicon.xml#lemma_73848" pos="ADJ" ana="lexicon.xml#lemma_73848_sense_111902" corresp="variants.xml#type_357428">geribnew</w>
             <w xml:id="BRIX_12301020_4" lemmaRef="lexicon.xml#lemma_5393" pos="NOM" ana="lexicon.xml#lemma_5393_sense_8414" corresp="variants.xml#type_54293">semel</w>
-            <w xml:id="BRIX_12301020_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_12301020_5" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_12301020_6" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <pc xml:id="BRIX_12301020_7" join="left">,</pc>
             <w xml:id="BRIX_12301020_8" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -179,7 +180,7 @@
             <w xml:id="BRIX_12301020_11">werd</w>
             <pc xml:id="BRIX_12301020_12" join="left">.</pc>
             <w xml:id="BRIX_12301020_13" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_12301020_14" lemmaRef="lexicon.xml#lemma_4080" pos="NOM" ana="lexicon.xml#lemma_4080_sense_6408" corresp="variants.xml#type_65699">meng</w>
+            <w xml:id="BRIX_12301020_14" lemmaRef="lexicon.xml#lemma_4079" pos="VRB" ana="lexicon.xml#lemma_4079_sense_6407" corresp="variants.xml#type_372902">meng</w>
             <lb n="3"/>
             <w xml:id="BRIX_12301030_0" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_12301030_1" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3320">dan</w>
@@ -190,7 +191,7 @@
             <w xml:id="BRIX_12301030_6" lemmaRef="lexicon.xml#lemma_2552" pos="VRB" corresp="variants.xml#type_8563">güeten</w>
             <w xml:id="BRIX_12301030_7" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_105183">wurczen</w>
             <pc xml:id="BRIX_12301030_8" join="left">,</pc>
-            <w xml:id="BRIX_12301030_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_12301030_9" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_12301030_10" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <w xml:id="BRIX_12301030_11" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <w xml:id="BRIX_12301030_12" lemmaRef="lexicon.xml#lemma_2141" pos="ADJ ADV" ana="lexicon.xml#lemma_2141_sense_3333" corresp="variants.xml#type_150111">genüg</w>
@@ -274,7 +275,7 @@
             <w xml:id="BRIX_22301020_0" lemmaRef="lexicon.xml#lemma_2617" pos="ADJ ADV" corresp="variants.xml#type_50396">halb</w>
             <w xml:id="BRIX_22301020_1" lemmaRef="lexicon.xml#lemma_4661" pos="NOM" ana="lexicon.xml#lemma_4661_sense_7246" corresp="variants.xml#type_16070">phunt</w>
             <pc xml:id="BRIX_22301020_2" join="left">,</pc>
-            <w xml:id="BRIX_22301020_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_22301020_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_22301020_4" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <w xml:id="BRIX_22301020_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_22301020_6">wild</w>
@@ -291,7 +292,7 @@
             <lb n="3"/>
             <w xml:id="BRIX_22301030_0" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_101185">auz</w>
             <w xml:id="BRIX_22301030_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_22301030_2" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_20342">stoz</w>
+            <w xml:id="BRIX_22301030_2" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_372878">stoz</w>
             <w xml:id="BRIX_22301030_3">in</w>
             <w xml:id="BRIX_22301030_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44563">ainem</w>
             <w xml:id="BRIX_22301030_5" lemmaRef="lexicon.xml#lemma_26724" pos="NOM" ana="lexicon.xml#lemma_26724_sense_42539" corresp="variants.xml#type_269221">mörsär</w>
@@ -304,7 +305,7 @@
             <w xml:id="BRIX_22301040_0">ein</w>
             <w xml:id="BRIX_22301040_1" lemmaRef="lexicon.xml#lemma_6298" pos="NOM" ana="lexicon.xml#lemma_6298_sense_9923" corresp="variants.xml#type_158285">tüch</w>
             <pc xml:id="BRIX_22301040_2" join="left">,</pc>
-            <w xml:id="BRIX_22301040_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_22301040_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_22301040_4" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
             <w xml:id="BRIX_22301040_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_22301040_6" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_128548">mügst</w>
@@ -334,7 +335,7 @@
             <w xml:id="BRIX_22301060_0">in</w>
             <w xml:id="BRIX_22301060_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="BRIX_22301060_2" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
-            <w xml:id="BRIX_22301060_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_267">allz</w>
+            <w xml:id="BRIX_22301060_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372903">allz</w>
             <w xml:id="BRIX_22301060_4" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_22301060_5" lemmaRef="lexicon.xml#lemma_22558" pos="ADJ" ana="lexicon.xml#lemma_22558_sense_36699" corresp="variants.xml#type_107740">vorgenant</w>
             <w xml:id="BRIX_22301060_6" lemmaRef="lexicon.xml#lemma_1764" pos="VRB" ana="lexicon.xml#lemma_1764_sense_2754" corresp="variants.xml#type_6041">essen</w>
@@ -398,7 +399,7 @@
             <w xml:id="BRIX_32301040_7" lemmaRef="lexicon.xml#lemma_879" pos="NOM" ana="lexicon.xml#lemma_879_sense_1449" corresp="variants.xml#type_155931">prat</w>
             <w xml:id="BRIX_32301040_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_32301040_9" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="BRIX_32301040_10" lemmaRef="lexicon.xml#lemma_2923" pos="VRB" corresp="variants.xml#type_85987">hawt</w>
+            <w xml:id="BRIX_32301040_10" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_343771">hawt</w>
             <w xml:id="BRIX_32301040_11" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_46522">chlein</w>
             <lb n="5"/>
             <w xml:id="BRIX_32301050_0" lemmaRef="lexicon.xml#lemma_12459" pos="NOM VRB" corresp="variants.xml#type_146048">hakchen</w>
@@ -611,7 +612,7 @@
             <w xml:id="BRIX_52302020_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_52302020_6" lemmaRef="lexicon.xml#lemma_7419" pos="NOM" ana="lexicon.xml#lemma_7419_sense_12070" corresp="variants.xml#type_77434">wasser</w>
             <w xml:id="BRIX_52302020_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_52302020_8" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_52302020_8" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_52302020_9" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_52302020_10">in</w>
             <w xml:id="BRIX_52302020_11" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -648,7 +649,7 @@
             <w xml:id="BRIX_52302040_11">vischen</w>
             <lb n="5"/>
             <w xml:id="BRIX_52302050_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_52302050_1" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_52302050_1" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_52302050_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_52302050_3">in</w>
             <w xml:id="BRIX_52302050_4" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -685,7 +686,7 @@
             <w xml:id="BRIX_62302020_5">er</w>
             <lb n="3"/>
             <w xml:id="BRIX_62302030_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="BRIX_62302030_1" lemmaRef="lexicon.xml#lemma_2923" pos="VRB" corresp="variants.xml#type_85987">hawt</w>
+            <w xml:id="BRIX_62302030_1" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_343771">hawt</w>
             <w xml:id="BRIX_62302030_2" lemmaRef="lexicon.xml#lemma_29" pos="ADV PRP" ana="lexicon.xml#lemma_29_sense_39" corresp="variants.xml#type_86">ab</w>
             <w xml:id="BRIX_62302030_3" lemmaRef="lexicon.xml#lemma_2363" pos="VRB" corresp="variants.xml#type_8000">geziehen</w>
             <w xml:id="BRIX_62302030_4" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_45997">mug</w>
@@ -761,7 +762,7 @@
             <w xml:id="BRIX_62302080_0" lemmaRef="lexicon.xml#lemma_7861" pos="VRB" corresp="variants.xml#type_182703">zewch</w>
             <w xml:id="BRIX_62302080_1" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3322">dann</w>
             <w xml:id="BRIX_62302080_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="BRIX_62302080_3" lemmaRef="lexicon.xml#lemma_2923" pos="VRB" corresp="variants.xml#type_85987">hawt</w>
+            <w xml:id="BRIX_62302080_3" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_343771">hawt</w>
             <w xml:id="BRIX_62302080_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_62302080_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="BRIX_62302080_6" lemmaRef="lexicon.xml#lemma_2482" pos="NOM" corresp="variants.xml#type_73000">grat</w>
@@ -789,7 +790,7 @@
             <lb n="10"/>
             <w xml:id="BRIX_62302100_0" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
             <w xml:id="BRIX_62302100_1" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
-            <w xml:id="BRIX_62302100_2" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_199818">praten</w>
+            <w xml:id="BRIX_62302100_2" lemmaRef="lexicon.xml#lemma_829" pos="VRB" ana="lexicon.xml#lemma_829_sense_1349" corresp="variants.xml#type_372904">praten</w>
             <pc xml:id="BRIX_62302100_3" join="left">,</pc>
             <w xml:id="BRIX_62302100_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
             <w xml:id="BRIX_62302100_5" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
@@ -877,7 +878,7 @@
             <lb n="7"/>
             <w xml:id="BRIX_72302070_0" lemmaRef="lexicon.xml#lemma_26724" pos="NOM" ana="lexicon.xml#lemma_26724_sense_42539" corresp="variants.xml#type_269254">morsär</w>
             <w xml:id="BRIX_72302070_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_72302070_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_72302070_2" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_72302070_3" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_34489">smalz</w>
             <w xml:id="BRIX_72302070_4" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="BRIX_72302070_5">ein</w>
@@ -903,7 +904,7 @@
             <w xml:id="BRIX_72302080_10">nem</w>
             <w xml:id="BRIX_72302080_11" lemmaRef="lexicon.xml#lemma_1324" pos="NOM" corresp="variants.xml#type_83658">ayr</w>
             <pc xml:id="BRIX_72302080_12" join="left">,</pc>
-            <w xml:id="BRIX_72302080_13" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_72302080_13" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_72302080_14" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <w xml:id="BRIX_72302080_15">er</w>
             <lb n="9"/>
@@ -1073,7 +1074,7 @@
             <w xml:id="BRIX_82311080_3" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_84015">auss</w>
             <w xml:id="BRIX_82311080_4">ein</w>
             <w xml:id="BRIX_82311080_5" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_199818">praten</w>
-            <w xml:id="BRIX_82311080_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_82311080_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_82311080_7">er</w>
             <w xml:id="BRIX_82311080_8">dir</w>
             <w xml:id="BRIX_82311080_9" lemmaRef="lexicon.xml#lemma_2292" pos="NOM VRB" corresp="variants.xml#type_143679">gevall</w>
@@ -1104,14 +1105,14 @@
             <w xml:id="BRIX_82311100_5" lemmaRef="lexicon.xml#lemma_2156" pos="ADJ ADV" corresp="variants.xml#type_70093">gerecht</w>
             <w xml:id="BRIX_82311100_6">sey</w>
             <pc xml:id="BRIX_82311100_7" join="left">.</pc>
-            <w xml:id="BRIX_82311100_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_82311100_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_82311100_9">er</w>
             <w xml:id="BRIX_82311100_10" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3320">dan</w>
             <w xml:id="BRIX_82311100_11" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="BRIX_82311100_12" lemmaRef="lexicon.xml#lemma_5458" pos="VRB" ana="lexicon.xml#lemma_5458_sense_8511" corresp="variants.xml#type_129764">gesied</w>
             <pc xml:id="BRIX_82311100_13" join="left">,</pc>
             <w xml:id="BRIX_82311100_14" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="BRIX_82311100_15" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_20342">stoz</w>
+            <w xml:id="BRIX_82311100_15" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_372878">stoz</w>
             <lb n="11"/>
             <w xml:id="BRIX_82311110_0">in</w>
             <w xml:id="BRIX_82311110_1">an</w>
@@ -1147,7 +1148,7 @@
             <w xml:id="BRIX_82311130_3" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_143877">sneid</w>
             <w xml:id="BRIX_82311130_4" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_82311130_5" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_101292">chlain</w>
-            <w xml:id="BRIX_82311130_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_82311130_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_82311130_7">ein</w>
             <w xml:id="BRIX_82311130_8" lemmaRef="lexicon.xml#lemma_23256" pos="NOM" ana="lexicon.xml#lemma_23256_sense_37673" corresp="variants.xml#type_269274">spekch</w>
             <w xml:id="BRIX_82311130_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -1231,7 +1232,7 @@
             <w xml:id="BRIX_92311060_2">in</w>
             <w xml:id="BRIX_92311060_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="BRIX_92311060_4" lemmaRef="lexicon.xml#lemma_2881" pos="NOM" corresp="variants.xml#type_269280">hech</w>
-            <w xml:id="BRIX_92311060_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_92311060_5" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_92311060_6">ein</w>
             <w xml:id="BRIX_92311060_7" lemmaRef="lexicon.xml#lemma_5645" pos="NOM" ana="lexicon.xml#lemma_5645_sense_8833" corresp="variants.xml#type_149578">spann</w>
             <pc xml:id="BRIX_92311060_8" join="left">,</pc>
@@ -1271,7 +1272,7 @@
             <w xml:id="BRIX_92311080_11" lemmaRef="lexicon.xml#lemma_5045" pos="NOM" corresp="variants.xml#type_269283">sakchlein</w>
             <w xml:id="BRIX_92311080_12" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
             <w xml:id="BRIX_92311080_13" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_92311080_14" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_20342">stoz</w>
+            <w xml:id="BRIX_92311080_14" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_372878">stoz</w>
             <lb n="9"/>
             <w xml:id="BRIX_92311090_0" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_92311090_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
@@ -1293,7 +1294,7 @@
             <w xml:id="BRIX_92311100_1">herten</w>
             <w xml:id="BRIX_92311100_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_122249">weissen</w>
             <w xml:id="BRIX_92311100_3">ayern</w>
-            <w xml:id="BRIX_92311100_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_92311100_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_92311100_5">ein</w>
             <w xml:id="BRIX_92311100_6" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
             <w xml:id="BRIX_92311100_7" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_199818">praten</w>
@@ -1312,7 +1313,7 @@
               <w xml:id="BRIX_102311010_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             </hi>
             <w xml:id="BRIX_102311010_1" lemmaRef="lexicon.xml#lemma_13028" pos="NOM" corresp="variants.xml#type_269285">holär</w>
-            <w xml:id="BRIX_102311010_2" lemmaRef="lexicon.xml#lemma_4238" pos="VRB VEM" corresp="variants.xml#type_101387">müzz</w>
+            <w xml:id="BRIX_102311010_2" lemmaRef="lexicon.xml#lemma_4261" pos="NOM" ana="lexicon.xml#lemma_4261_sense_6666" corresp="variants.xml#type_372905">müzz</w>
             <w xml:id="BRIX_102311010_3">mach</w>
             <w xml:id="BRIX_102311010_4" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
             <lb n="2"/>
@@ -1391,7 +1392,7 @@
             <w xml:id="BRIX_112312040_9" lemmaRef="lexicon.xml#lemma_1053" pos="ADV" ana="lexicon.xml#lemma_1053_sense_1687" corresp="variants.xml#type_3249">damit</w>
             <w xml:id="BRIX_112312040_10">ein</w>
             <w xml:id="BRIX_112312040_11" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_129338">taig</w>
-            <w xml:id="BRIX_112312040_12" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_112312040_12" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_112312040_13" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <lb n="5"/>
             <w xml:id="BRIX_112312050_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -1400,14 +1401,14 @@
             <w xml:id="BRIX_112312050_3">in</w>
             <w xml:id="BRIX_112312050_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="BRIX_112312050_5" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
-            <w xml:id="BRIX_112312050_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_112312050_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_112312050_7">einen</w>
             <w xml:id="BRIX_112312050_8" lemmaRef="lexicon.xml#lemma_26324" pos="NOM" ana="lexicon.xml#lemma_26324_sense_42013" corresp="variants.xml#type_269292">chüchel</w>
             <w xml:id="BRIX_112312050_9" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_129338">taig</w>
             <pc xml:id="BRIX_112312050_10" join="left">,</pc>
             <lb n="6"/>
             <w xml:id="BRIX_112312060_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_112312060_1" lemmaRef="lexicon.xml#lemma_9214" pos="NOM" corresp="variants.xml#type_77019">stupp</w>
+            <w xml:id="BRIX_112312060_1" lemmaRef="lexicon.xml#lemma_28154" pos="VRB" ana="lexicon.xml#lemma_28154_sense_44605" corresp="variants.xml#type_372911">stupp</w>
             <w xml:id="BRIX_112312060_2">in</w>
             <w xml:id="BRIX_112312060_3" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
             <w xml:id="BRIX_112312060_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -1464,7 +1465,7 @@
             <w xml:id="BRIX_112312090_9" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_112312090_10" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_112312090_11" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_101292">chlain</w>
-            <w xml:id="BRIX_112312090_12" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_112312090_12" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_112312090_13" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_67142">dein</w>
             <lb n="10"/>
             <w xml:id="BRIX_112312100_0" lemmaRef="lexicon.xml#lemma_4134" pos="NOM ADJ ADV GRA" ana="lexicon.xml#lemma_4134_sense_6491" corresp="variants.xml#type_92117">minnisten</w>
@@ -1475,7 +1476,7 @@
             <w xml:id="BRIX_112312100_5" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3322">dann</w>
             <w xml:id="BRIX_112312100_6">in</w>
             <w xml:id="BRIX_112312100_7">ein</w>
-            <w xml:id="BRIX_112312100_8" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_140007">haizz</w>
+            <w xml:id="BRIX_112312100_8" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372912">haizz</w>
             <w xml:id="BRIX_112312100_9" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131038">smalcz</w>
             <w xml:id="BRIX_112312100_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_112312100_11" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_73012">lazz</w>
@@ -1516,7 +1517,7 @@
             <w xml:id="BRIX_112312130_7" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
             <w xml:id="BRIX_112312130_8">gib</w>
             <w xml:id="BRIX_112312130_9" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
-            <w xml:id="BRIX_112312130_10" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_112312130_10" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_112312130_11">ein</w>
             <w xml:id="BRIX_112312130_12" lemmaRef="lexicon.xml#lemma_6255" pos="ADJ" ana="lexicon.xml#lemma_6255_sense_9868" corresp="variants.xml#type_269298">truchens</w>
             <w xml:id="BRIX_112312130_13" lemmaRef="lexicon.xml#lemma_70172" pos="NOM ADJ" ana="lexicon.xml#lemma_70172_sense_107769" corresp="variants.xml#type_348858">pachens</w>
@@ -1614,7 +1615,7 @@
             <w xml:id="BRIX_122312040_7" lemmaRef="lexicon.xml#lemma_879" pos="NOM" ana="lexicon.xml#lemma_879_sense_1449" corresp="variants.xml#type_155931">prat</w>
             <w xml:id="BRIX_122312040_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_122312040_9" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="BRIX_122312040_10" lemmaRef="lexicon.xml#lemma_2923" pos="VRB" corresp="variants.xml#type_85987">hawt</w>
+            <w xml:id="BRIX_122312040_10" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_343771">hawt</w>
             <w xml:id="BRIX_122312040_11" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_85259">stossen</w>
             <lb n="5"/>
             <w xml:id="BRIX_122312050_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -1811,7 +1812,7 @@
             <pc xml:id="BRIX_132321020_1" join="left">,</pc>
             <w xml:id="BRIX_132321020_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_132321020_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="BRIX_132321020_4" lemmaRef="lexicon.xml#lemma_2923" pos="VRB" corresp="variants.xml#type_85987">hawt</w>
+            <w xml:id="BRIX_132321020_4" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_343771">hawt</w>
             <w xml:id="BRIX_132321020_5" lemmaRef="lexicon.xml#lemma_3022" pos="NOM ADJ" ana="lexicon.xml#lemma_3022_sense_4827" corresp="variants.xml#type_42908">icht</w>
             <w xml:id="BRIX_132321020_6" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
             <w xml:id="BRIX_132321020_7" lemmaRef="lexicon.xml#lemma_504" pos="VRB" ana="lexicon.xml#lemma_504_sense_722" corresp="variants.xml#type_102069">peleib</w>
@@ -1831,10 +1832,10 @@
             <w xml:id="BRIX_132321030_5" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="BRIX_132321030_6">her</w>
             <w xml:id="BRIX_132321030_7" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-            <w xml:id="BRIX_132321030_8" lemmaRef="lexicon.xml#lemma_9465" pos="ADJ ADV" corresp="variants.xml#type_269323">reisch</w>
+            <w xml:id="BRIX_132321030_8" lemmaRef="lexicon.xml#lemma_4882" pos="NOM" corresp="variants.xml#type_372913">reisch</w>
             <w xml:id="BRIX_132321030_9" lemmaRef="lexicon.xml#lemma_4067" pos="NOM" corresp="variants.xml#type_14185">mel</w>
             <w xml:id="BRIX_132321030_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_132321030_11" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_132321030_11" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_132321030_12" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_132321030_13" lemmaRef="lexicon.xml#lemma_1258" pos="PRP" ana="lexicon.xml#lemma_1258_sense_1977" corresp="variants.xml#type_124939">durich</w>
             <lb n="4"/>
@@ -1967,7 +1968,7 @@
             <lb n="6"/>
             <w xml:id="BRIX_142321060_0" lemmaRef="lexicon.xml#lemma_2141" pos="ADJ ADV" ana="lexicon.xml#lemma_2141_sense_3333" corresp="variants.xml#type_150111">genüg</w>
             <w xml:id="BRIX_142321060_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_142321060_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_142321060_2" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_142321060_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_142321060_4" lemmaRef="lexicon.xml#lemma_1258" pos="PRP" ana="lexicon.xml#lemma_1258_sense_1977" corresp="variants.xml#type_124939">durich</w>
             <w xml:id="BRIX_142321060_5">ein</w>
@@ -1986,7 +1987,7 @@
             <w xml:id="BRIX_142321070_4">sich</w>
             <w xml:id="BRIX_142321070_5" lemmaRef="lexicon.xml#lemma_2392" pos="VRB" corresp="variants.xml#type_68088">giessen</w>
             <w xml:id="BRIX_142321070_6">laz</w>
-            <w xml:id="BRIX_142321070_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_142321070_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_142321070_8">ein</w>
             <w xml:id="BRIX_142321070_9" lemmaRef="lexicon.xml#lemma_20991" pos="NOM" ana="lexicon.xml#lemma_20991_sense_34525" corresp="variants.xml#type_284430">latwarig</w>
             <w xml:id="BRIX_142321070_10" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
@@ -2063,7 +2064,7 @@
             <w xml:id="BRIX_152321040_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_152321040_10" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="BRIX_152321040_11">ein</w>
-            <w xml:id="BRIX_152321040_12" lemmaRef="lexicon.xml#lemma_5669" pos="NOM" ana="lexicon.xml#lemma_5669_sense_8870" corresp="variants.xml#type_35477">spis</w>
+            <w xml:id="BRIX_152321040_12" lemmaRef="lexicon.xml#lemma_5673" pos="NOM" corresp="variants.xml#type_372899">spis</w>
             <pc xml:id="BRIX_152321040_13" join="left">,</pc>
             <w xml:id="BRIX_152321040_14" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <lb n="5"/>
@@ -2073,9 +2074,9 @@
             <w xml:id="BRIX_152321050_3">ein</w>
             <w xml:id="BRIX_152321050_4" lemmaRef="lexicon.xml#lemma_5645" pos="NOM" ana="lexicon.xml#lemma_5645_sense_8833" corresp="variants.xml#type_149578">spann</w>
             <w xml:id="BRIX_152321050_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_152321050_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_152321050_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_152321050_7" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
-            <w xml:id="BRIX_152321050_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_152321050_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_152321050_9">ein</w>
             <w xml:id="BRIX_152321050_10" lemmaRef="lexicon.xml#lemma_48876" pos="NOM" ana="lexicon.xml#lemma_48876_sense_76723" corresp="variants.xml#type_269395">walgholz</w>
             <pc xml:id="BRIX_152321050_11" join="left">,</pc>
@@ -2121,9 +2122,9 @@
             <w xml:id="BRIX_152321080_11">vber</w>
             <w xml:id="BRIX_152321080_12" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
             <lb n="9"/>
-            <w xml:id="BRIX_152321090_0" lemmaRef="lexicon.xml#lemma_5669" pos="NOM" ana="lexicon.xml#lemma_5669_sense_8870" corresp="variants.xml#type_35477">spis</w>
+            <w xml:id="BRIX_152321090_0" lemmaRef="lexicon.xml#lemma_5673" pos="NOM" corresp="variants.xml#type_372899">spis</w>
             <pc xml:id="BRIX_152321090_1" join="left">,</pc>
-            <w xml:id="BRIX_152321090_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_152321090_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_152321090_3" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_152321090_4" lemmaRef="lexicon.xml#lemma_1251" pos="ADJ GRA" ana="lexicon.xml#lemma_1251_sense_1967" corresp="variants.xml#type_269547">dürrist</w>
             <w xml:id="BRIX_152321090_5" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_128548">mügst</w>
@@ -2137,7 +2138,7 @@
             <w xml:id="BRIX_152321090_13" lemmaRef="lexicon.xml#lemma_7108" pos="NOM" corresp="variants.xml#type_115362">fewer</w>
             <lb n="10"/>
             <w xml:id="BRIX_152321100_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_152321100_1" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_269391">pracz</w>
+            <w xml:id="BRIX_152321100_1" lemmaRef="lexicon.xml#lemma_68388" pos="PRO VRB" ana="lexicon.xml#lemma_68388_sense_105782" corresp="variants.xml#type_372906">pracz</w>
             <w xml:id="BRIX_152321100_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_152321100_3" lemmaRef="lexicon.xml#lemma_583" pos="VRB" corresp="variants.xml#type_269401">peslach</w>
             <w xml:id="BRIX_152321100_4" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
@@ -2158,7 +2159,7 @@
             <w xml:id="BRIX_152321110_5">in</w>
             <w xml:id="BRIX_152321110_6" lemmaRef="lexicon.xml#lemma_29" pos="ADV PRP" ana="lexicon.xml#lemma_29_sense_39" corresp="variants.xml#type_86">ab</w>
             <w xml:id="BRIX_152321110_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-            <w xml:id="BRIX_152321110_8" lemmaRef="lexicon.xml#lemma_5669" pos="NOM" ana="lexicon.xml#lemma_5669_sense_8870" corresp="variants.xml#type_35477">spis</w>
+            <w xml:id="BRIX_152321110_8" lemmaRef="lexicon.xml#lemma_5673" pos="NOM" corresp="variants.xml#type_372899">spis</w>
             <pc xml:id="BRIX_152321110_9" join="left">,</pc>
             <w xml:id="BRIX_152321110_10" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_152321110_11">er</w>
@@ -2186,7 +2187,7 @@
             <w xml:id="BRIX_152321130_3" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_152321130_4" lemmaRef="lexicon.xml#lemma_4623" pos="NOM" ana="lexicon.xml#lemma_4623_sense_7186" corresp="variants.xml#type_143948">phann</w>
             <pc xml:id="BRIX_152321130_5" join="left">,</pc>
-            <w xml:id="BRIX_152321130_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_152321130_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_152321130_7" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <w xml:id="BRIX_152321130_8" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_152321130_9">ir</w>
@@ -2223,7 +2224,7 @@
             <w xml:id="BRIX_152322150_11">nach</w>
             <pc xml:id="BRIX_152322150_12" join="left">,</pc>
             <lb n="16"/>
-            <w xml:id="BRIX_152322160_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_152322160_0" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_152322160_1" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_152322160_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_152322160_3">sein</w>
@@ -2337,7 +2338,7 @@
             <w xml:id="BRIX_162322060_4">in</w>
             <w xml:id="BRIX_162322060_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="BRIX_162322060_6" lemmaRef="lexicon.xml#lemma_3705" pos="NOM" corresp="variants.xml#type_70170">leng</w>
-            <w xml:id="BRIX_162322060_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_162322060_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_162322060_8">ein</w>
             <w xml:id="BRIX_162322060_9" lemmaRef="lexicon.xml#lemma_7083" pos="NOM" corresp="variants.xml#type_269418">vingär</w>
             <pc xml:id="BRIX_162322060_10" join="left">,</pc>
@@ -2348,7 +2349,7 @@
             <lb n="7"/>
             <w xml:id="BRIX_162322070_0" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_117911">payden</w>
             <w xml:id="BRIX_162322070_1" lemmaRef="lexicon.xml#lemma_4512" pos="VRB" corresp="variants.xml#type_15651">ortern</w>
-            <w xml:id="BRIX_162322070_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_162322070_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_162322070_3" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_162322070_4" lemmaRef="lexicon.xml#lemma_7765" pos="NOM" corresp="variants.xml#type_269419">zapphen</w>
             <w xml:id="BRIX_162322070_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -2360,7 +2361,7 @@
             <w xml:id="BRIX_162322070_11" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <lb n="8"/>
             <w xml:id="BRIX_162322080_0" lemmaRef="lexicon.xml#lemma_10166" pos="NOM" ana="lexicon.xml#lemma_10166_sense_16294" corresp="variants.xml#type_54061">lungel</w>
-            <w xml:id="BRIX_162322080_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_162322080_1" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_162322080_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_162322080_3" lemmaRef="lexicon.xml#lemma_597" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_597_sense_931" corresp="variants.xml#type_85287">pest</w>
             <w xml:id="BRIX_162322080_4" lemmaRef="lexicon.xml#lemma_3538" pos="VRB VEM" corresp="variants.xml#type_269421">chänst</w>
@@ -2370,7 +2371,7 @@
             <w xml:id="BRIX_162322080_8" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_162322080_9">sey</w>
             <w xml:id="BRIX_162322080_10" lemmaRef="lexicon.xml#lemma_11420" pos="VRB" ana="lexicon.xml#lemma_11420_sense_18208" corresp="variants.xml#type_41415">geformet</w>
-            <w xml:id="BRIX_162322080_11" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_162322080_11" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_162322080_12" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <lb n="9"/>
             <w xml:id="BRIX_162322090_0" lemmaRef="lexicon.xml#lemma_17391" pos="NOM" corresp="variants.xml#type_269417">mödel</w>
@@ -2420,14 +2421,14 @@
             <w xml:id="BRIX_162322110_12" lemmaRef="lexicon.xml#lemma_2049" pos="ADJ" ana="lexicon.xml#lemma_2049_sense_3166" corresp="variants.xml#type_6902">gel</w>
             <lb n="12"/>
             <w xml:id="BRIX_162322120_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_162322120_1" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_162322120_1" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_162322120_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="BRIX_162322120_3">ein</w>
             <w xml:id="BRIX_162322120_4" lemmaRef="lexicon.xml#lemma_24316" pos="NOM" ana="lexicon.xml#lemma_24316_sense_39167" corresp="variants.xml#type_155946">weinper</w>
             <w xml:id="BRIX_162322120_5">nach</w>
             <w xml:id="BRIX_162322120_6" lemmaRef="lexicon.xml#lemma_11184" pos="NOM" ana="lexicon.xml#lemma_11184_sense_17886" corresp="variants.xml#type_125227">mass</w>
             <pc xml:id="BRIX_162322120_7" join="left">,</pc>
-            <w xml:id="BRIX_162322120_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_162322120_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_162322120_9" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_162322120_10">haben</w>
             <w xml:id="BRIX_162322120_11">wild</w>
@@ -2505,7 +2506,7 @@
             <w xml:id="BRIX_172322020_1" lemmaRef="lexicon.xml#lemma_7861" pos="VRB" corresp="variants.xml#type_182703">zewch</w>
             <w xml:id="BRIX_172322020_2">im</w>
             <w xml:id="BRIX_172322020_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="BRIX_172322020_4" lemmaRef="lexicon.xml#lemma_2923" pos="VRB" corresp="variants.xml#type_85987">hawt</w>
+            <w xml:id="BRIX_172322020_4" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_343771">hawt</w>
             <lb n="3"/>
             <w xml:id="BRIX_172322030_0" lemmaRef="lexicon.xml#lemma_29" pos="ADV PRP" ana="lexicon.xml#lemma_29_sense_39" corresp="variants.xml#type_86">ab</w>
             <w xml:id="BRIX_172322030_1" lemmaRef="lexicon.xml#lemma_6687" pos="PRP" corresp="variants.xml#type_69675">uncz</w>
@@ -2519,7 +2520,7 @@
             <w xml:id="BRIX_172322030_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_172322030_10" lemmaRef="lexicon.xml#lemma_11841" pos="VRB" corresp="variants.xml#type_114380">verslach</w>
             <w xml:id="BRIX_172322030_11" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="BRIX_172322030_12" lemmaRef="lexicon.xml#lemma_2923" pos="VRB" corresp="variants.xml#type_85987">hawt</w>
+            <w xml:id="BRIX_172322030_12" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_343771">hawt</w>
             <w xml:id="BRIX_172322030_13">in</w>
             <lb n="4"/>
             <w xml:id="BRIX_172322040_0">ein</w>
@@ -2580,7 +2581,7 @@
             <lb n="8"/>
             <w xml:id="BRIX_172322080_0" lemmaRef="lexicon.xml#lemma_2482" pos="NOM" corresp="variants.xml#type_73000">grat</w>
             <pc xml:id="BRIX_172322080_1" join="left">,</pc>
-            <w xml:id="BRIX_172322080_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_172322080_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_172322080_3" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_172322080_4" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_25545">vor</w>
             <w xml:id="BRIX_172322080_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273209">gewesen</w>
@@ -2656,13 +2657,13 @@
             <hi rend="initial">
               <w xml:id="BRIX_182331020_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
             </hi>
-            <w xml:id="BRIX_182331020_1" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_182331020_1" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_182331020_2">in</w>
             <w xml:id="BRIX_182331020_3" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="BRIX_182331020_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
             <w xml:id="BRIX_182331020_5" lemmaRef="lexicon.xml#lemma_356" pos="NOM" corresp="variants.xml#type_197850">palg</w>
             <pc xml:id="BRIX_182331020_6" join="left">,</pc>
-            <w xml:id="BRIX_182331020_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_182331020_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_182331020_8" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="BRIX_182331020_9" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <w xml:id="BRIX_182331020_10" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_25545">vor</w>
@@ -2791,7 +2792,7 @@
             <w xml:id="BRIX_192331020_2">in</w>
             <w xml:id="BRIX_192331020_3">her</w>
             <w xml:id="BRIX_192331020_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_192331020_5" lemmaRef="lexicon.xml#lemma_345" pos="NOM" ana="lexicon.xml#lemma_345_sense_449" corresp="variants.xml#type_45742">pach</w>
+            <w xml:id="BRIX_192331020_5" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_372907">pach</w>
             <w xml:id="BRIX_192331020_6">in</w>
             <w xml:id="BRIX_192331020_7" lemmaRef="lexicon.xml#lemma_6422" pos="ADV PRP" corresp="variants.xml#type_44515">vmb</w>
             <w xml:id="BRIX_192331020_8" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -2851,7 +2852,7 @@
             <w xml:id="BRIX_192331060_5" lemmaRef="lexicon.xml#lemma_7929" pos="ADJ NUM" ana="lexicon.xml#lemma_7929_sense_13005" corresp="variants.xml#type_28804">zwen</w>
             <w xml:id="BRIX_192331060_6" lemmaRef="lexicon.xml#lemma_11848" pos="NOM" ana="lexicon.xml#lemma_11848_sense_18754" corresp="variants.xml#type_269478">ziegell</w>
             <w xml:id="BRIX_192331060_7" lemmaRef="lexicon.xml#lemma_5743" pos="NOM" ana="lexicon.xml#lemma_5743_sense_9025" corresp="variants.xml#type_46580">stain</w>
-            <w xml:id="BRIX_192331060_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_192331060_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_192331060_9" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_269548">vorr</w>
             <w xml:id="BRIX_192331060_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_192331060_11" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
@@ -2865,7 +2866,7 @@
             <w xml:id="BRIX_192331070_5" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="BRIX_192331070_6" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
             <w xml:id="BRIX_192331070_7" lemmaRef="lexicon.xml#lemma_4067" pos="NOM" corresp="variants.xml#type_131803">melb</w>
-            <w xml:id="BRIX_192331070_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_192331070_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_192331070_9" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
             <w xml:id="BRIX_192331070_10" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
             <w xml:id="BRIX_192331070_11" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_131753">pachen</w>
@@ -2875,7 +2876,7 @@
             <w xml:id="BRIX_192331080_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_192331080_1" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="BRIX_192331080_2">ein</w>
-            <w xml:id="BRIX_192331080_3" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_140007">haizz</w>
+            <w xml:id="BRIX_192331080_3" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372912">haizz</w>
             <w xml:id="BRIX_192331080_4" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131038">smalcz</w>
             <w xml:id="BRIX_192331080_5">in</w>
             <w xml:id="BRIX_192331080_6" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
@@ -2891,7 +2892,7 @@
             <w xml:id="BRIX_192331090_0" lemmaRef="lexicon.xml#lemma_6687" pos="PRP" corresp="variants.xml#type_95184">vncz</w>
             <w xml:id="BRIX_192331090_1">er</w>
             <w xml:id="BRIX_192331090_2">sich</w>
-            <w xml:id="BRIX_192331090_3" lemmaRef="lexicon.xml#lemma_345" pos="NOM" ana="lexicon.xml#lemma_345_sense_449" corresp="variants.xml#type_45742">pach</w>
+            <w xml:id="BRIX_192331090_3" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_372907">pach</w>
             <pc xml:id="BRIX_192331090_4" join="left">,</pc>
             <w xml:id="BRIX_192331090_5" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
             <w xml:id="BRIX_192331090_6" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
@@ -2919,7 +2920,7 @@
             <w xml:id="BRIX_202331010_1">mach</w>
             <w xml:id="BRIX_202331010_2">in</w>
             <w xml:id="BRIX_202331010_3" lemmaRef="lexicon.xml#lemma_542" pos="VRB" corresp="variants.xml#type_113592">bert</w>
-            <w xml:id="BRIX_202331010_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_202331010_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_202331010_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_110677">zw</w>
             <w xml:id="BRIX_202331010_6" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44563">ainem</w>
             <lb n="2"/>
@@ -2929,7 +2930,7 @@
             <w xml:id="BRIX_202331020_3">mach</w>
             <w xml:id="BRIX_202331020_4" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_61484">auch</w>
             <w xml:id="BRIX_202331020_5" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_106683">pleter</w>
-            <w xml:id="BRIX_202331020_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_202331020_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_202331020_7" lemmaRef="lexicon.xml#lemma_2703" pos="ADJ ADV" ana="lexicon.xml#lemma_2703_sense_4351" corresp="variants.xml#type_154645">haydnisch</w>
             <w xml:id="BRIX_202331020_8" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_106683">pleter</w>
             <w xml:id="BRIX_202331020_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -2942,7 +2943,7 @@
             <w xml:id="BRIX_202331030_5" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_202331030_6" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
             <w xml:id="BRIX_202331030_7">sein</w>
-            <w xml:id="BRIX_202331030_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_202331030_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_202331030_9">ein</w>
             <w xml:id="BRIX_202331030_10" lemmaRef="lexicon.xml#lemma_7083" pos="NOM" corresp="variants.xml#type_269418">vingär</w>
             <pc xml:id="BRIX_202331030_11" join="left">,</pc>
@@ -2972,7 +2973,7 @@
             <w xml:id="BRIX_202331050_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_202331050_6">secz</w>
             <w xml:id="BRIX_202331050_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="BRIX_202331050_8" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_140007">haizz</w>
+            <w xml:id="BRIX_202331050_8" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372912">haizz</w>
             <pc xml:id="BRIX_202331050_9" join="left">.</pc>
             <w xml:id="BRIX_202331050_10" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_202331050_11">er</w>
@@ -2994,7 +2995,7 @@
             <pc xml:id="BRIX_202331060_13" join="left">,</pc>
             <w xml:id="BRIX_202331060_14" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <lb n="7"/>
-            <w xml:id="BRIX_202331070_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_202331070_0" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_202331070_1" lemmaRef="lexicon.xml#lemma_2534" pos="ADJ" corresp="variants.xml#type_8496">groz</w>
             <w xml:id="BRIX_202331070_2">sey</w>
             <w xml:id="BRIX_202331070_3" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
@@ -3004,7 +3005,7 @@
             <w xml:id="BRIX_202331070_7" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_106683">pleter</w>
             <w xml:id="BRIX_202331070_8">an</w>
             <pc xml:id="BRIX_202331070_9" join="left">,</pc>
-            <w xml:id="BRIX_202331070_10" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_202331070_10" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_202331070_11" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_202331070_12" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_133384">sew</w>
             <w xml:id="BRIX_202331070_13" lemmaRef="lexicon.xml#lemma_5594" pos="VRB" corresp="variants.xml#type_19566">gesniten</w>
@@ -3061,7 +3062,7 @@
             <w xml:id="BRIX_202331110_0" lemmaRef="lexicon.xml#lemma_35" pos="ADV CNJ" ana="lexicon.xml#lemma_35_sense_48" corresp="variants.xml#type_98">aber</w>
             <w xml:id="BRIX_202331110_1" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_131753">pachen</w>
             <pc xml:id="BRIX_202331110_2" join="left">.</pc>
-            <w xml:id="BRIX_202331110_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_202331110_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_202331110_4">lang</w>
             <w xml:id="BRIX_202331110_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_202331110_6">wild</w>
@@ -3143,7 +3144,7 @@
             <w xml:id="BRIX_212332010_1" lemmaRef="lexicon.xml#lemma_2923" pos="NOM VRB" corresp="variants.xml#type_192143">haw</w>
             <w xml:id="BRIX_212332010_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_212332010_3" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_269261">geprät</w>
-            <w xml:id="BRIX_212332010_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_212332010_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_212332010_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_110677">zw</w>
             <w xml:id="BRIX_212332010_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
             <w xml:id="BRIX_212332010_7" lemmaRef="lexicon.xml#lemma_27012" pos="NOM" ana="lexicon.xml#lemma_27012_sense_42966" corresp="variants.xml#type_269381">holpraten</w>
@@ -3197,13 +3198,13 @@
             <w xml:id="BRIX_212332040_9" lemmaRef="lexicon.xml#lemma_26717" pos="NOM" ana="lexicon.xml#lemma_26717_sense_42517" corresp="variants.xml#type_269487">petersill</w>
             <w xml:id="BRIX_212332040_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <lb n="5"/>
-            <w xml:id="BRIX_212332050_0" lemmaRef="lexicon.xml#lemma_4080" pos="NOM" ana="lexicon.xml#lemma_4080_sense_6408" corresp="variants.xml#type_65699">meng</w>
+            <w xml:id="BRIX_212332050_0" lemmaRef="lexicon.xml#lemma_4079" pos="VRB" ana="lexicon.xml#lemma_4079_sense_6407" corresp="variants.xml#type_372902">meng</w>
             <w xml:id="BRIX_212332050_1">sie</w>
             <w xml:id="BRIX_212332050_2" lemmaRef="lexicon.xml#lemma_6471" pos="ADJ ADV PRP" ana="lexicon.xml#lemma_6471_sense_10240" corresp="variants.xml#type_89342">vnter</w>
             <w xml:id="BRIX_212332050_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_212332050_4" lemmaRef="lexicon.xml#lemma_25352" pos="NOM" ana="lexicon.xml#lemma_25352_sense_40613" corresp="variants.xml#type_130583">totern</w>
             <pc xml:id="BRIX_212332050_5" join="left">,</pc>
-            <w xml:id="BRIX_212332050_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_212332050_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_212332050_7" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_212332050_8" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <w xml:id="BRIX_212332050_9" lemmaRef="lexicon.xml#lemma_2141" pos="ADJ ADV" ana="lexicon.xml#lemma_2141_sense_3333" corresp="variants.xml#type_150111">genüg</w>
@@ -3213,7 +3214,7 @@
             <w xml:id="BRIX_212332050_13">drew</w>
             <pc xml:id="BRIX_212332050_14" join="left">,</pc>
             <lb n="6"/>
-            <w xml:id="BRIX_212332060_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_212332060_0" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_212332060_1">sy</w>
             <w xml:id="BRIX_212332060_2">werden</w>
             <w xml:id="BRIX_212332060_3" lemmaRef="lexicon.xml#lemma_2540" pos="ADJ" corresp="variants.xml#type_8513">grüen</w>
@@ -3224,7 +3225,7 @@
             <w xml:id="BRIX_212332060_8" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
             <w xml:id="BRIX_212332060_9" lemmaRef="lexicon.xml#lemma_25352" pos="NOM" ana="lexicon.xml#lemma_25352_sense_40613" corresp="variants.xml#type_130583">totern</w>
             <pc xml:id="BRIX_212332060_10" join="left">,</pc>
-            <w xml:id="BRIX_212332060_11" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_212332060_11" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_212332060_12" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_212332060_13" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <lb n="7"/>
@@ -3252,7 +3253,7 @@
             <w xml:id="BRIX_212332080_4">la</w>
             <w xml:id="BRIX_212332080_5">sy</w>
             <w xml:id="BRIX_212332080_6">werden</w>
-            <w xml:id="BRIX_212332080_7" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_140007">haizz</w>
+            <w xml:id="BRIX_212332080_7" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372912">haizz</w>
             <w xml:id="BRIX_212332080_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_212332080_9" lemmaRef="lexicon.xml#lemma_583" pos="VRB" corresp="variants.xml#type_269401">peslach</w>
             <w xml:id="BRIX_212332080_10" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3320">dan</w>
@@ -3315,7 +3316,7 @@
             <w xml:id="BRIX_222332020_11">eins</w>
             <w xml:id="BRIX_222332020_12" lemmaRef="lexicon.xml#lemma_7628" pos="NOM" ana="lexicon.xml#lemma_7628_sense_12502" corresp="variants.xml#type_269492">wilpräcz</w>
             <pc xml:id="BRIX_222332020_13" join="left">,</pc>
-            <w xml:id="BRIX_222332020_14" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_222332020_14" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <lb n="3"/>
             <w xml:id="BRIX_222332030_0" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_222332030_1" lemmaRef="lexicon.xml#lemma_597" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_597_sense_931" corresp="variants.xml#type_85287">pest</w>
@@ -3349,7 +3350,7 @@
             <w xml:id="BRIX_222332050_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_222332050_3" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_106683">pleter</w>
             <pc xml:id="BRIX_222332050_4" join="left">,</pc>
-            <w xml:id="BRIX_222332050_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_222332050_5" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_222332050_6" lemmaRef="lexicon.xml#lemma_846" pos="ADJ" corresp="variants.xml#type_101351">prait</w>
             <w xml:id="BRIX_222332050_7">sy</w>
             <w xml:id="BRIX_222332050_8">sein</w>
@@ -3362,7 +3363,7 @@
             <lb n="6"/>
             <w xml:id="BRIX_222332060_0">ein</w>
             <w xml:id="BRIX_222332060_1" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
-            <w xml:id="BRIX_222332060_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_222332060_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_222332060_3">ein</w>
             <w xml:id="BRIX_222332060_4">gewunten</w>
             <w xml:id="BRIX_222332060_5" lemmaRef="lexicon.xml#lemma_863" pos="NOM" ana="lexicon.xml#lemma_863_sense_1418" corresp="variants.xml#type_95401">prieff</w>
@@ -3400,7 +3401,7 @@
             <w xml:id="BRIX_222332090_1" lemmaRef="lexicon.xml#lemma_586" pos="VRB" corresp="variants.xml#type_269500">pesneid</w>
             <w xml:id="BRIX_222332090_2">sy</w>
             <pc xml:id="BRIX_222332090_3" join="left">,</pc>
-            <w xml:id="BRIX_222332090_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_222332090_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_222332090_5" lemmaRef="lexicon.xml#lemma_1245" pos="ADJ" ana="lexicon.xml#lemma_1245_sense_1961" corresp="variants.xml#type_63933">dünn</w>
             <w xml:id="BRIX_222332090_6" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_222332090_7" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_128548">mügst</w>
@@ -3420,7 +3421,7 @@
             <w xml:id="BRIX_222332100_7">innen</w>
             <w xml:id="BRIX_222332100_8" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_84015">auss</w>
             <pc xml:id="BRIX_222332100_9" join="left">,</pc>
-            <w xml:id="BRIX_222332100_10" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_222332100_10" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_222332100_11" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_222332100_12" lemmaRef="lexicon.xml#lemma_597" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_597_sense_931" corresp="variants.xml#type_85287">pest</w>
             <w xml:id="BRIX_222332100_13" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_128548">mügst</w>
@@ -3463,7 +3464,7 @@
             <w xml:id="BRIX_222332130_5" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
             <w xml:id="BRIX_222332130_6" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
             <w xml:id="BRIX_222332130_7" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_269501">taiglein</w>
-            <w xml:id="BRIX_222332130_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_222332130_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_222332130_9" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_222332130_10" lemmaRef="lexicon.xml#lemma_22558" pos="ADJ" ana="lexicon.xml#lemma_22558_sense_36699" corresp="variants.xml#type_107740">vorgenant</w>
             <w xml:id="BRIX_222332130_11" lemmaRef="lexicon.xml#lemma_1764" pos="VRB" ana="lexicon.xml#lemma_1764_sense_2754" corresp="variants.xml#type_6041">essen</w>
@@ -3512,7 +3513,7 @@
             <w xml:id="BRIX_232341020_10">sey</w>
             <w xml:id="BRIX_232341020_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <lb n="3"/>
-            <w xml:id="BRIX_232341030_0" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_269330">gewürcz</w>
+            <w xml:id="BRIX_232341030_0" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372908">gewürcz</w>
             <w xml:id="BRIX_232341030_1" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_232341030_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="BRIX_232341030_3" lemmaRef="lexicon.xml#lemma_10698" pos="NOM" ana="lexicon.xml#lemma_10698_sense_17140" corresp="variants.xml#type_129521">saffran</w>
@@ -3531,7 +3532,7 @@
             <pc xml:id="BRIX_232341040_3" join="left">,</pc>
             <w xml:id="BRIX_232341040_4">oder</w>
             <w xml:id="BRIX_232341040_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
-            <w xml:id="BRIX_232341040_6" lemmaRef="lexicon.xml#lemma_345" pos="NOM" ana="lexicon.xml#lemma_345_sense_449" corresp="variants.xml#type_45742">pach</w>
+            <w xml:id="BRIX_232341040_6" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_372907">pach</w>
             <w xml:id="BRIX_232341040_7" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_232341040_8" lemmaRef="lexicon.xml#lemma_5917" pos="ADV" ana="lexicon.xml#lemma_5917_sense_9370" corresp="variants.xml#type_140039">sünst</w>
             <pc xml:id="BRIX_232341040_9" join="left">,</pc>
@@ -3600,7 +3601,7 @@
             <w xml:id="BRIX_242341040_10" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131038">smalcz</w>
             <lb n="5"/>
             <w xml:id="BRIX_242341050_0" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_154287">gepachen</w>
-            <w xml:id="BRIX_242341050_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_242341050_1" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_242341050_2">einen</w>
             <w xml:id="BRIX_242341050_3" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
             <w xml:id="BRIX_242341050_4" lemmaRef="lexicon.xml#lemma_26324" pos="NOM" ana="lexicon.xml#lemma_26324_sense_42013" corresp="variants.xml#type_269509">küechen</w>
@@ -3642,7 +3643,7 @@
             <lb n="2"/>
             <w xml:id="BRIX_252341020_0" lemmaRef="lexicon.xml#lemma_11597" pos="NOM" corresp="variants.xml#type_269510">schüepen</w>
             <pc xml:id="BRIX_252341020_1" join="left">,</pc>
-            <w xml:id="BRIX_252341020_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_252341020_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_252341020_3" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_252341020_4" lemmaRef="lexicon.xml#lemma_4056" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_4056_sense_6368" corresp="variants.xml#type_44721">maist</w>
             <w xml:id="BRIX_252341020_5" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_128548">mügst</w>
@@ -3657,9 +3658,9 @@
             <w xml:id="BRIX_252341030_3" lemmaRef="lexicon.xml#lemma_5458" pos="VRB" ana="lexicon.xml#lemma_5458_sense_8511" corresp="variants.xml#type_269220">sewd</w>
             <w xml:id="BRIX_252341030_4">in</w>
             <w xml:id="BRIX_252341030_5" lemmaRef="lexicon.xml#lemma_7419" pos="NOM" ana="lexicon.xml#lemma_7419_sense_12070" corresp="variants.xml#type_26750">wazzer</w>
-            <w xml:id="BRIX_252341030_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_252341030_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_252341030_7" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
-            <w xml:id="BRIX_252341030_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_252341030_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_252341030_9" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
             <w xml:id="BRIX_252341030_10" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_252341030_11">herren</w>
@@ -3686,7 +3687,7 @@
             <w xml:id="BRIX_252341050_6" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_252341050_7" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3322">dann</w>
             <w xml:id="BRIX_252341050_8">gesten</w>
-            <w xml:id="BRIX_252341050_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_252341050_9" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_252341050_10" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_252341050_11" lemmaRef="lexicon.xml#lemma_24839" pos="NOM VRB" ana="lexicon.xml#lemma_24839_sense_39934" corresp="variants.xml#type_129931">sulz</w>
             <pc xml:id="BRIX_252341050_12" join="left">.</pc>
@@ -3701,7 +3702,7 @@
             <w xml:id="BRIX_252341060_5" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
             <w xml:id="BRIX_252341060_6" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_252341060_7" lemmaRef="lexicon.xml#lemma_5331" pos="NOM" ana="lexicon.xml#lemma_5331_sense_8327" corresp="variants.xml#type_131754">schussel</w>
-            <w xml:id="BRIX_252341060_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_252341060_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_252341060_9">ein</w>
             <w xml:id="BRIX_252341060_10">andre</w>
             <w xml:id="BRIX_252341060_11" lemmaRef="lexicon.xml#lemma_4923" pos="VRB" corresp="variants.xml#type_269511">gerunne</w>
@@ -3736,7 +3737,7 @@
             <w xml:id="BRIX_262341010_1">mach</w>
             <w xml:id="BRIX_262341010_2" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_262341010_3" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_129338">taig</w>
-            <w xml:id="BRIX_262341010_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262341010_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_262341010_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_110677">zw</w>
             <w xml:id="BRIX_262341010_6" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44563">ainem</w>
             <w xml:id="BRIX_262341010_7" lemmaRef="lexicon.xml#lemma_2703" pos="ADJ" ana="lexicon.xml#lemma_2703_sense_4351" corresp="variants.xml#type_115821">haydnischen</w>
@@ -3748,7 +3749,7 @@
             <w xml:id="BRIX_262341020_3" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_101185">auz</w>
             <w xml:id="BRIX_262341020_4" lemmaRef="lexicon.xml#lemma_3349" pos="NOM ADJ ADV" corresp="variants.xml#type_108868">chlaine</w>
             <w xml:id="BRIX_262341020_5" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_106683">pleter</w>
-            <w xml:id="BRIX_262341020_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262341020_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_262341020_7" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_262341020_8" lemmaRef="lexicon.xml#lemma_28221" pos="NOM" ana="lexicon.xml#lemma_28221_sense_44668" corresp="variants.xml#type_269525">phifferling</w>
             <w xml:id="BRIX_262341020_9">ains</w>
@@ -3777,7 +3778,7 @@
             <w xml:id="BRIX_262341040_4" lemmaRef="lexicon.xml#lemma_6359" pos="PRP" ana="lexicon.xml#lemma_6359_sense_10020" corresp="variants.xml#type_22554">über</w>
             <w xml:id="BRIX_262341040_5">ein</w>
             <w xml:id="BRIX_262341040_6" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131038">smalcz</w>
-            <w xml:id="BRIX_262341040_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262341040_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_262341040_8" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_110677">zw</w>
             <w xml:id="BRIX_262341040_9" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44563">ainem</w>
             <w xml:id="BRIX_262341040_10" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
@@ -3792,7 +3793,7 @@
             <w xml:id="BRIX_262341050_7" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
             <w xml:id="BRIX_262341050_8" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_269528">deynar</w>
             <w xml:id="BRIX_262341050_9">hant</w>
-            <w xml:id="BRIX_262341050_10" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262341050_10" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <lb n="6"/>
             <w xml:id="BRIX_262341060_0">ein</w>
             <w xml:id="BRIX_262341060_1" lemmaRef="lexicon.xml#lemma_3445" pos="NOM" corresp="variants.xml#type_269529">chrapphen</w>
@@ -3827,7 +3828,7 @@
             <w xml:id="BRIX_262341080_1">her</w>
             <w xml:id="BRIX_262341080_2" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_84015">auss</w>
             <pc xml:id="BRIX_262341080_3" join="left">,</pc>
-            <w xml:id="BRIX_262341080_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262341080_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_262341080_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <w xml:id="BRIX_262341080_6" lemmaRef="lexicon.xml#lemma_2141" pos="ADJ ADV" ana="lexicon.xml#lemma_2141_sense_3333" corresp="variants.xml#type_163821">gnüg</w>
             <pc xml:id="BRIX_262341080_7" join="left">,</pc>
@@ -3856,11 +3857,11 @@
             <w xml:id="BRIX_262342100_2" lemmaRef="lexicon.xml#lemma_2348" pos="VRB" corresp="variants.xml#type_58744">gewint</w>
             <w xml:id="BRIX_262342100_3" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_262342100_4" lemmaRef="lexicon.xml#lemma_15183" pos="NOM" corresp="variants.xml#type_67536">stingel</w>
-            <w xml:id="BRIX_262342100_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262342100_5" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_262342100_6">ein</w>
             <w xml:id="BRIX_262342100_7" lemmaRef="lexicon.xml#lemma_28221" pos="NOM" ana="lexicon.xml#lemma_28221_sense_44668" corresp="variants.xml#type_269525">phifferling</w>
             <pc xml:id="BRIX_262342100_8" join="left">.</pc>
-            <w xml:id="BRIX_262342100_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262342100_9" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_262342100_10" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_262342100_11" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3320">dan</w>
             <lb n="11"/>
@@ -3886,7 +3887,7 @@
             <w xml:id="BRIX_262342120_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_262342120_3" lemmaRef="lexicon.xml#lemma_24316" pos="NOM" ana="lexicon.xml#lemma_24316_sense_39167" corresp="variants.xml#type_155946">weinper</w>
             <pc xml:id="BRIX_262342120_4" join="left">,</pc>
-            <w xml:id="BRIX_262342120_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_262342120_5" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_262342120_6">vber</w>
             <w xml:id="BRIX_262342120_7" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_262342120_8" lemmaRef="lexicon.xml#lemma_207" pos="ADV" ana="lexicon.xml#lemma_207_sense_259" corresp="variants.xml#type_556">anders</w>
@@ -3928,7 +3929,7 @@
             <w xml:id="BRIX_272342020_10" lemmaRef="lexicon.xml#lemma_1245" pos="ADJ" ana="lexicon.xml#lemma_1245_sense_1961" corresp="variants.xml#type_3978">dünner</w>
             <w xml:id="BRIX_272342020_11">sey</w>
             <pc xml:id="BRIX_272342020_12" join="left">.</pc>
-            <w xml:id="BRIX_272342020_13" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_272342020_13" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_272342020_14" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <lb n="3"/>
             <w xml:id="BRIX_272342030_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
@@ -3943,7 +3944,7 @@
             <w xml:id="BRIX_272342030_9" lemmaRef="lexicon.xml#lemma_24316" pos="NOM" ana="lexicon.xml#lemma_24316_sense_39167" corresp="variants.xml#type_155946">weinper</w>
             <w xml:id="BRIX_272342030_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <lb n="4"/>
-            <w xml:id="BRIX_272342040_0" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_272342040_0" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_272342040_1" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="BRIX_272342040_2">an</w>
             <w xml:id="BRIX_272342040_3">ein</w>
@@ -3979,10 +3980,10 @@
             <w xml:id="BRIX_282342010_6" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_157767">haisser</w>
             <w xml:id="BRIX_282342010_7" lemmaRef="lexicon.xml#lemma_4123" pos="NOM" ana="lexicon.xml#lemma_4123_sense_6476" corresp="variants.xml#type_98989">milich</w>
             <w xml:id="BRIX_282342010_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_282342010_9" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_282342010_9" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_282342010_10">im</w>
             <pc xml:id="BRIX_282342010_11" join="left">,</pc>
-            <w xml:id="BRIX_282342010_12" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_282342010_12" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_282342010_13" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="BRIX_282342010_14" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <lb n="2"/>
@@ -3997,7 +3998,7 @@
             <w xml:id="BRIX_282342020_8" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="BRIX_282342020_9" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_110677">zw</w>
             <w xml:id="BRIX_282342020_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_282342020_11" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_269336">würcz</w>
+            <w xml:id="BRIX_282342020_11" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372909">würcz</w>
             <w xml:id="BRIX_282342020_12" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_282342020_13" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
             <lb n="3"/>
@@ -4008,7 +4009,7 @@
             <pc xml:id="BRIX_282342030_4" join="left">,</pc>
             <w xml:id="BRIX_282342030_5" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
             <w xml:id="BRIX_282342030_6" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="BRIX_282342030_7" lemmaRef="lexicon.xml#lemma_345" pos="NOM" ana="lexicon.xml#lemma_345_sense_449" corresp="variants.xml#type_45742">pach</w>
+            <w xml:id="BRIX_282342030_7" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_372907">pach</w>
             <w xml:id="BRIX_282342030_8" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_282342030_9" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_400">alt</w>
             <w xml:id="BRIX_282342030_10" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -4069,7 +4070,7 @@
             <w xml:id="BRIX_292342030_12" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
             <w xml:id="BRIX_292342030_13" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <lb n="4"/>
-            <w xml:id="BRIX_292342040_0" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_269336">würcz</w>
+            <w xml:id="BRIX_292342040_0" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372909">würcz</w>
             <w xml:id="BRIX_292342040_1" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_292342040_2" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
             <w xml:id="BRIX_292342040_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -4174,7 +4175,7 @@
             <w xml:id="BRIX_292342100_11" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_269556">smalct</w>
             <lb n="11"/>
             <w xml:id="BRIX_292342110_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_292342110_1" lemmaRef="lexicon.xml#lemma_345" pos="NOM" ana="lexicon.xml#lemma_345_sense_449" corresp="variants.xml#type_45742">pach</w>
+            <w xml:id="BRIX_292342110_1" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_372907">pach</w>
             <w xml:id="BRIX_292342110_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_292342110_3" lemmaRef="lexicon.xml#lemma_29" pos="ADV PRP" ana="lexicon.xml#lemma_29_sense_39" corresp="variants.xml#type_86">ab</w>
             <w xml:id="BRIX_292342110_4" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_400">alt</w>
@@ -4182,7 +4183,7 @@
             <w xml:id="BRIX_292342110_6" lemmaRef="lexicon.xml#lemma_207" pos="ADV" ana="lexicon.xml#lemma_207_sense_259" corresp="variants.xml#type_556">anders</w>
             <w xml:id="BRIX_292342110_7" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_131753">pachen</w>
             <w xml:id="BRIX_292342110_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_292342110_9" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_292342110_9" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_292342110_10" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_292342110_11" lemmaRef="lexicon.xml#lemma_7916" pos="NOM" ana="lexicon.xml#lemma_7916_sense_12990" corresp="variants.xml#type_269376">zukkär</w>
             <w xml:id="BRIX_292342110_12" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
@@ -4258,7 +4259,7 @@
             <w xml:id="BRIX_302351040_8" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131038">smalcz</w>
             <w xml:id="BRIX_302351040_9" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_400">alt</w>
             <w xml:id="BRIX_302351040_10" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-            <w xml:id="BRIX_302351040_11" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_302351040_11" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_302351040_12" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
             <w xml:id="BRIX_302351040_13">ein</w>
             <lb n="5"/>
@@ -4290,7 +4291,7 @@
             <w xml:id="BRIX_302351060_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_302351060_12" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_129498">füll</w>
             <w xml:id="BRIX_302351060_13" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
-            <w xml:id="BRIX_302351060_14" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_302351060_14" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <lb n="7"/>
             <w xml:id="BRIX_302351070_0">ein</w>
             <w xml:id="BRIX_302351070_1" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
@@ -4322,25 +4323,25 @@
             <w xml:id="BRIX_302351090_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
             <w xml:id="BRIX_302351090_2" lemmaRef="lexicon.xml#lemma_9961" pos="NOM VRB" corresp="variants.xml#type_253184">zewg</w>
             <pc xml:id="BRIX_302351090_3" join="left">,</pc>
-            <w xml:id="BRIX_302351090_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_302351090_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_302351090_5" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_302351090_6" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_302351090_7">hast</w>
             <pc xml:id="BRIX_302351090_8" join="left">.</pc>
-            <w xml:id="BRIX_302351090_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_302351090_9" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_302351090_10" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_302351090_11">sy</w>
             <w xml:id="BRIX_302351090_12" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3322">dann</w>
             <w xml:id="BRIX_302351090_13" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_269563">gemachst</w>
             <pc xml:id="BRIX_302351090_14" join="left">,</pc>
             <w xml:id="BRIX_302351090_15" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="BRIX_302351090_16" lemmaRef="lexicon.xml#lemma_345" pos="NOM" ana="lexicon.xml#lemma_345_sense_449" corresp="variants.xml#type_45742">pach</w>
+            <w xml:id="BRIX_302351090_16" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_372907">pach</w>
             <lb n="10"/>
             <w xml:id="BRIX_302351100_0">sy</w>
             <w xml:id="BRIX_302351100_1">in</w>
             <w xml:id="BRIX_302351100_2" lemmaRef="lexicon.xml#lemma_7179" pos="ADJ" ana="lexicon.xml#lemma_7179_sense_11638" corresp="variants.xml#type_149270">volligem</w>
             <w xml:id="BRIX_302351100_3" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131038">smalcz</w>
-            <w xml:id="BRIX_302351100_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_302351100_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_302351100_5" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
             <w xml:id="BRIX_302351100_6" lemmaRef="lexicon.xml#lemma_3445" pos="NOM" corresp="variants.xml#type_269529">chrapphen</w>
             <pc xml:id="BRIX_302351100_7" join="left">,</pc>
@@ -4406,7 +4407,7 @@
             <w xml:id="BRIX_312351030_11" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_312351030_12">in</w>
             <w xml:id="BRIX_312351030_13">ein</w>
-            <w xml:id="BRIX_312351030_14" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_165868">haisse</w>
+            <w xml:id="BRIX_312351030_14" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372914">haisse</w>
             <lb n="4"/>
             <w xml:id="BRIX_312351040_0" lemmaRef="lexicon.xml#lemma_4123" pos="NOM" ana="lexicon.xml#lemma_4123_sense_6476" corresp="variants.xml#type_98989">milich</w>
             <w xml:id="BRIX_312351040_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -4425,7 +4426,7 @@
             <w xml:id="BRIX_312351050_0" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_312351050_1" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
             <w xml:id="BRIX_312351050_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_312351050_3" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_312351050_3" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_312351050_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_312351050_5" lemmaRef="lexicon.xml#lemma_7916" pos="NOM" ana="lexicon.xml#lemma_7916_sense_12990" corresp="variants.xml#type_269564">zükkär</w>
             <w xml:id="BRIX_312351050_6" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
@@ -4461,7 +4462,7 @@
             <lb n="2"/>
             <w xml:id="BRIX_322351020_0" lemmaRef="lexicon.xml#lemma_4623" pos="NOM" ana="lexicon.xml#lemma_4623_sense_7186" corresp="variants.xml#type_143948">phann</w>
             <pc xml:id="BRIX_322351020_1" join="left">.</pc>
-            <w xml:id="BRIX_322351020_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_322351020_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_322351020_3" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_322351020_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_322351020_5" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_106683">pleter</w>
@@ -4471,7 +4472,7 @@
             <w xml:id="BRIX_322351020_9" lemmaRef="lexicon.xml#lemma_12459" pos="NOM VRB" corresp="variants.xml#type_269245">hakch</w>
             <w xml:id="BRIX_322351020_10">sy</w>
             <w xml:id="BRIX_322351020_11" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_101292">chlain</w>
-            <w xml:id="BRIX_322351020_12" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_322351020_12" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_322351020_13" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRIX_322351020_14" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_25545">vor</w>
             <lb n="3"/>
@@ -4508,7 +4509,7 @@
             <w xml:id="BRIX_322351050_4" lemmaRef="lexicon.xml#lemma_5458" pos="VRB" ana="lexicon.xml#lemma_5458_sense_8511" corresp="variants.xml#type_19061">sieden</w>
             <pc xml:id="BRIX_322351050_5" join="left">,</pc>
             <w xml:id="BRIX_322351050_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_322351050_7" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_269336">würcz</w>
+            <w xml:id="BRIX_322351050_7" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372909">würcz</w>
             <w xml:id="BRIX_322351050_8" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_322351050_9" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
             <w xml:id="BRIX_322351050_10" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -4586,7 +4587,7 @@
             <w xml:id="BRIX_332351040_14" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <lb n="5"/>
             <w xml:id="BRIX_332351050_0" lemmaRef="lexicon.xml#lemma_10698" pos="NOM" ana="lexicon.xml#lemma_10698_sense_17140" corresp="variants.xml#type_129521">saffran</w>
-            <w xml:id="BRIX_332351050_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_332351050_1" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_332351050_2">ein</w>
             <w xml:id="BRIX_332351050_3" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
             <w xml:id="BRIX_332351050_4" lemmaRef="lexicon.xml#lemma_4261" pos="NOM" ana="lexicon.xml#lemma_4261_sense_6666" corresp="variants.xml#type_185322">müesel</w>
@@ -4601,7 +4602,7 @@
             <w xml:id="BRIX_342351010_1" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="BRIX_342351010_2">eins</w>
             <w xml:id="BRIX_342351010_3" lemmaRef="lexicon.xml#lemma_26757" pos="NOM" ana="lexicon.xml#lemma_26757_sense_42598" corresp="variants.xml#type_269571">lebczelten</w>
-            <w xml:id="BRIX_342351010_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_342351010_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_342351010_5" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <w xml:id="BRIX_342351010_6" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <w xml:id="BRIX_342351010_7">sein</w>
@@ -4626,7 +4627,7 @@
             <lb n="3"/>
             <w xml:id="BRIX_342352030_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
             <w xml:id="BRIX_342352030_1" lemmaRef="lexicon.xml#lemma_7532" pos="NOM" ana="lexicon.xml#lemma_7532_sense_12297" corresp="variants.xml#type_67774">wein</w>
-            <w xml:id="BRIX_342352030_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_342352030_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_342352030_3" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
             <w xml:id="BRIX_342352030_4" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_342352030_5" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_128548">mügst</w>
@@ -4637,7 +4638,7 @@
             <w xml:id="BRIX_342352030_10" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_342352030_11" lemmaRef="lexicon.xml#lemma_6298" pos="NOM" ana="lexicon.xml#lemma_6298_sense_9923" corresp="variants.xml#type_158285">tüch</w>
             <lb n="4"/>
-            <w xml:id="BRIX_342352040_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_342352040_0" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_342352040_1" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
             <w xml:id="BRIX_342352040_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_342352040_3" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_61484">auch</w>
@@ -4663,7 +4664,7 @@
             <w xml:id="BRIX_342352050_8" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_342352050_9" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26916">wellest</w>
             <w xml:id="BRIX_342352050_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_342352050_11" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_342352050_11" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_342352050_12">ein</w>
             <w xml:id="BRIX_342352050_13" lemmaRef="lexicon.xml#lemma_7428" pos="ADJ ADV" corresp="variants.xml#type_44425">wenig</w>
             <lb n="6"/>
@@ -4725,7 +4726,7 @@
             <w xml:id="BRIX_352352020_0" lemmaRef="lexicon.xml#lemma_17931" pos="NOM" ana="lexicon.xml#lemma_17931_sense_30356" corresp="variants.xml#type_269577">piessen</w>
             <w xml:id="BRIX_352352020_1" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_106683">pleter</w>
             <pc xml:id="BRIX_352352020_2" join="left">,</pc>
-            <w xml:id="BRIX_352352020_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_352352020_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_352352020_4" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_352352020_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_352352020_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
@@ -4778,12 +4779,12 @@
             <w xml:id="BRIX_352352050_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
             <w xml:id="BRIX_352352050_8" lemmaRef="lexicon.xml#lemma_6154" pos="NOM" ana="lexicon.xml#lemma_6154_sense_9704" corresp="variants.xml#type_106928">taw</w>
             <pc xml:id="BRIX_352352050_9" join="left">,</pc>
-            <w xml:id="BRIX_352352050_10" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_352352050_10" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_352352050_11" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
             <w xml:id="BRIX_352352050_12" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_352352050_13" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_128548">mügst</w>
             <lb n="6"/>
-            <w xml:id="BRIX_352352060_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_352352060_0" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_352352060_1" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_352352060_2" lemmaRef="lexicon.xml#lemma_4630" pos="NOM" ana="lexicon.xml#lemma_4630_sense_7195" corresp="variants.xml#type_269296">pheffär</w>
             <pc xml:id="BRIX_352352060_3" join="left">,</pc>
@@ -4812,7 +4813,7 @@
             <w xml:id="BRIX_352352070_11" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_352352070_12" lemmaRef="lexicon.xml#lemma_6255" pos="ADJ ADV" ana="lexicon.xml#lemma_6255_sense_9868" corresp="variants.xml#type_269581">truckchen</w>
             <w xml:id="BRIX_352352070_13">werden</w>
-            <w xml:id="BRIX_352352070_14" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_352352070_14" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <lb n="8"/>
             <w xml:id="BRIX_352352080_0">ein</w>
             <w xml:id="BRIX_352352080_1" lemmaRef="lexicon.xml#lemma_5794" pos="NOM" corresp="variants.xml#type_269582">stüpp</w>
@@ -4841,7 +4842,7 @@
             <w xml:id="BRIX_352352090_6" lemmaRef="lexicon.xml#lemma_3096" pos="NOM" ana="lexicon.xml#lemma_3096_sense_4919" corresp="variants.xml#type_10638">jar</w>
             <pc xml:id="BRIX_352352090_7" join="left">,</pc>
             <w xml:id="BRIX_352352090_8" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="BRIX_352352090_9" lemmaRef="lexicon.xml#lemma_4339" pos="NOM" corresp="variants.xml#type_95246">necz</w>
+            <w xml:id="BRIX_352352090_9" lemmaRef="lexicon.xml#lemma_4340" pos="VRB" ana="lexicon.xml#lemma_4340_sense_6790" corresp="variants.xml#type_367859">necz</w>
             <w xml:id="BRIX_352352090_10" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_352352090_11" lemmaRef="lexicon.xml#lemma_29" pos="ADV PRP" ana="lexicon.xml#lemma_29_sense_39" corresp="variants.xml#type_86">ab</w>
             <w xml:id="BRIX_352352090_12" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -4850,7 +4851,7 @@
             <w xml:id="BRIX_352352090_15" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <lb n="10"/>
             <w xml:id="BRIX_352352100_0" lemmaRef="lexicon.xml#lemma_1765" pos="NOM" ana="lexicon.xml#lemma_1765_sense_2755" corresp="variants.xml#type_156926">esseich</w>
-            <w xml:id="BRIX_352352100_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_352352100_1" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_352352100_2">ein</w>
             <w xml:id="BRIX_352352100_3" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
             <w xml:id="BRIX_352352100_4" lemmaRef="lexicon.xml#lemma_5077" pos="NOM" ana="lexicon.xml#lemma_5077_sense_7908" corresp="variants.xml#type_17605">salsen</w>
@@ -4876,7 +4877,7 @@
             <w xml:id="BRIX_362352020_0" lemmaRef="lexicon.xml#lemma_853" pos="VRB" corresp="variants.xml#type_144246">prenn</w>
             <w xml:id="BRIX_362352020_1">in</w>
             <w xml:id="BRIX_362352020_2" lemmaRef="lexicon.xml#lemma_29" pos="ADV PRP" ana="lexicon.xml#lemma_29_sense_39" corresp="variants.xml#type_86">ab</w>
-            <w xml:id="BRIX_362352020_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_362352020_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_362352020_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_362352020_5" lemmaRef="lexicon.xml#lemma_4630" pos="NOM" ana="lexicon.xml#lemma_4630_sense_7195" corresp="variants.xml#type_269583">pheffar</w>
             <w xml:id="BRIX_362352020_6" lemmaRef="lexicon.xml#lemma_879" pos="NOM" ana="lexicon.xml#lemma_879_sense_1449" corresp="variants.xml#type_155931">prat</w>
@@ -4895,7 +4896,7 @@
             <w xml:id="BRIX_362352030_4" lemmaRef="lexicon.xml#lemma_1258" pos="PRP" ana="lexicon.xml#lemma_1258_sense_1977" corresp="variants.xml#type_124939">durich</w>
             <w xml:id="BRIX_362352030_5" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_362352030_6" lemmaRef="lexicon.xml#lemma_6298" pos="NOM" ana="lexicon.xml#lemma_6298_sense_9923" corresp="variants.xml#type_158285">tüch</w>
-            <w xml:id="BRIX_362352030_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_362352030_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_362352030_8" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_362352030_9" lemmaRef="lexicon.xml#lemma_4630" pos="NOM" ana="lexicon.xml#lemma_4630_sense_7195" corresp="variants.xml#type_269583">pheffar</w>
             <w xml:id="BRIX_362352030_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -4907,7 +4908,7 @@
             <w xml:id="BRIX_362352040_4" pos="">-</w>
             <w xml:id="BRIX_362352040_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_362352040_6" lemmaRef="lexicon.xml#lemma_14366" pos="NOM" ana="lexicon.xml#lemma_14366_sense_23811" corresp="variants.xml#type_145013">ingwer</w>
-            <w xml:id="BRIX_362352040_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_362352040_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_362352040_8" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <pc xml:id="BRIX_362352040_9" join="left">,</pc>
             <w xml:id="BRIX_362352040_10" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -4964,14 +4965,14 @@
             <w xml:id="BRIX_372352010_1" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
             <w xml:id="BRIX_372352010_2">mandel</w>
             <pc xml:id="BRIX_372352010_3" join="left">,</pc>
-            <w xml:id="BRIX_372352010_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_372352010_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_372352010_5" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_372352010_6" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_372352010_7">sein</w>
             <w xml:id="BRIX_372352010_8" lemmaRef="lexicon.xml#lemma_438" pos="VRB" ana="lexicon.xml#lemma_438_sense_598" corresp="variants.xml#type_269404">pedarft</w>
             <pc xml:id="BRIX_372352010_9" join="left">,</pc>
             <w xml:id="BRIX_372352010_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_372352010_11" lemmaRef="lexicon.xml#lemma_3266" pos="VRB" ana="lexicon.xml#lemma_3266_sense_5134" corresp="variants.xml#type_155805">chern</w>
+            <w xml:id="BRIX_372352010_11" lemmaRef="lexicon.xml#lemma_3288" pos="NOM" corresp="variants.xml#type_372915">chern</w>
             <w xml:id="BRIX_372352010_12" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_372352010_13" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <lb n="2"/>
@@ -4982,7 +4983,7 @@
             <w xml:id="BRIX_372352020_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_372352020_5" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_143877">sneid</w>
             <w xml:id="BRIX_372352020_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="BRIX_372352020_7" lemmaRef="lexicon.xml#lemma_3266" pos="VRB" ana="lexicon.xml#lemma_3266_sense_5134" corresp="variants.xml#type_155805">chern</w>
+            <w xml:id="BRIX_372352020_7" lemmaRef="lexicon.xml#lemma_3288" pos="NOM" corresp="variants.xml#type_372915">chern</w>
             <w xml:id="BRIX_372352020_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_372352020_9" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_130618">stozz</w>
             <w xml:id="BRIX_372352020_10" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
@@ -5002,9 +5003,9 @@
             <lb n="4"/>
             <w xml:id="BRIX_372361040_0" lemmaRef="lexicon.xml#lemma_1765" pos="NOM" ana="lexicon.xml#lemma_1765_sense_2755" corresp="variants.xml#type_156926">esseich</w>
             <pc xml:id="BRIX_372361040_1" join="left">,</pc>
-            <w xml:id="BRIX_372361040_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_372361040_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_372361040_3" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
-            <w xml:id="BRIX_372361040_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_372361040_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_372361040_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_372361040_6">wild</w>
             <pc xml:id="BRIX_372361040_7" join="left">,</pc>
@@ -5019,7 +5020,7 @@
             <w xml:id="BRIX_372361040_16" lemmaRef="lexicon.xml#lemma_6422" pos="ADV PRP" corresp="variants.xml#type_44515">vmb</w>
             <lb n="5"/>
             <w xml:id="BRIX_372361050_0">denn</w>
-            <w xml:id="BRIX_372361050_1" lemmaRef="lexicon.xml#lemma_3266" pos="VRB" ana="lexicon.xml#lemma_3266_sense_5134" corresp="variants.xml#type_155805">chern</w>
+            <w xml:id="BRIX_372361050_1" lemmaRef="lexicon.xml#lemma_3288" pos="NOM" corresp="variants.xml#type_372915">chern</w>
             <w xml:id="BRIX_372361050_2" lemmaRef="lexicon.xml#lemma_504" pos="VRB" ana="lexicon.xml#lemma_504_sense_722" corresp="variants.xml#type_269506">peleiben</w>
             <w xml:id="BRIX_372361050_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_372361050_4" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
@@ -5028,12 +5029,12 @@
             <w xml:id="BRIX_372361050_7" lemmaRef="lexicon.xml#lemma_20289" pos="NOM" ana="lexicon.xml#lemma_20289_sense_33756" corresp="variants.xml#type_269587">chnoblach</w>
             <w xml:id="BRIX_372361050_8">für</w>
             <w xml:id="BRIX_372361050_9" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="BRIX_372361050_10" lemmaRef="lexicon.xml#lemma_3266" pos="VRB" ana="lexicon.xml#lemma_3266_sense_5134" corresp="variants.xml#type_155805">chern</w>
+            <w xml:id="BRIX_372361050_10" lemmaRef="lexicon.xml#lemma_3288" pos="NOM" corresp="variants.xml#type_372915">chern</w>
             <lb n="6"/>
             <w xml:id="BRIX_372361060_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_372361060_1" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_372361060_1" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <pc xml:id="BRIX_372361060_2" join="left">,</pc>
-            <w xml:id="BRIX_372361060_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_372361060_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_372361060_4" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="BRIX_372361060_5" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_25545">vor</w>
             <w xml:id="BRIX_372361060_6" lemmaRef="lexicon.xml#lemma_3715" pos="VRB" ana="lexicon.xml#lemma_3715_sense_5880" corresp="variants.xml#type_12898">gelernt</w>
@@ -5173,7 +5174,7 @@
             <w xml:id="BRIX_392361040_2">ein</w>
             <w xml:id="BRIX_392361040_3" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
             <w xml:id="BRIX_392361040_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_392361040_5" lemmaRef="lexicon.xml#lemma_9214" pos="NOM" corresp="variants.xml#type_77019">stupp</w>
+            <w xml:id="BRIX_392361040_5" lemmaRef="lexicon.xml#lemma_28154" pos="VRB" ana="lexicon.xml#lemma_28154_sense_44605" corresp="variants.xml#type_372911">stupp</w>
             <w xml:id="BRIX_392361040_6" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <w xml:id="BRIX_392361040_7" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
             <w xml:id="BRIX_392361040_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -5202,7 +5203,7 @@
             <w xml:id="BRIX_392361060_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_392361060_1" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ" corresp="variants.xml#type_200441">chlains</w>
             <w xml:id="BRIX_392361060_2" lemmaRef="lexicon.xml#lemma_2895" pos="NOM" corresp="variants.xml#type_269601">holczel</w>
-            <w xml:id="BRIX_392361060_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_392361060_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_392361060_4">ein</w>
             <w xml:id="BRIX_392361060_5" lemmaRef="lexicon.xml#lemma_10745" pos="NOM" ana="lexicon.xml#lemma_10745_sense_17217" corresp="variants.xml#type_200625">spindel</w>
             <pc xml:id="BRIX_392361060_6" join="left">,</pc>
@@ -5233,7 +5234,7 @@
             <w xml:id="BRIX_392361080_4" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="BRIX_392361080_5" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_67481">auff</w>
             <pc xml:id="BRIX_392361080_6" join="left">,</pc>
-            <w xml:id="BRIX_392361080_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_392361080_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_392361080_8" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
             <w xml:id="BRIX_392361080_9" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_392361080_10">scheiben</w>
@@ -5254,10 +5255,10 @@
             <w xml:id="BRIX_392361090_10" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="BRIX_392361090_11" lemmaRef="lexicon.xml#lemma_7948" pos="PRP" corresp="variants.xml#type_136120">czwischen</w>
             <lb n="10"/>
-            <w xml:id="BRIX_392361100_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_392361100_0" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_392361100_1" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <pc xml:id="BRIX_392361100_2" join="left">,</pc>
-            <w xml:id="BRIX_392361100_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_392361100_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_392361100_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_392361100_5">weit</w>
             <w xml:id="BRIX_392361100_6">haben</w>
@@ -5290,7 +5291,7 @@
             <w xml:id="BRIX_392361120_2">in</w>
             <w xml:id="BRIX_392361120_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="BRIX_392361120_4" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
-            <w xml:id="BRIX_392361120_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_392361120_5" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_392361120_6">ein</w>
             <w xml:id="BRIX_392361120_7" lemmaRef="lexicon.xml#lemma_48888" pos="ADJ" ana="lexicon.xml#lemma_48888_sense_83696" corresp="variants.xml#type_269503">sträwben</w>
             <w xml:id="BRIX_392361120_8" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_129338">taig</w>
@@ -5369,7 +5370,7 @@
             <w xml:id="BRIX_402361010_6">mach</w>
             <w xml:id="BRIX_402361010_7" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
             <pc xml:id="BRIX_402361010_8" join="left">,</pc>
-            <w xml:id="BRIX_402361010_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_402361010_9" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_402361010_10" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="BRIX_402361010_11" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <w xml:id="BRIX_402361010_12" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_25545">vor</w>
@@ -5411,7 +5412,7 @@
             <w xml:id="BRIX_402361040_5" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="BRIX_402361040_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
             <w xml:id="BRIX_402361040_7" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_129338">taig</w>
-            <w xml:id="BRIX_402361040_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_402361040_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_402361040_9" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
             <w xml:id="BRIX_402361040_10" lemmaRef="lexicon.xml#lemma_261" pos="NOM" corresp="variants.xml#type_158142">opphel</w>
             <pc xml:id="BRIX_402361040_11" join="left">,</pc>
@@ -5452,7 +5453,7 @@
             <w xml:id="BRIX_412361010_9" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_101509">dikch</w>
             <w xml:id="BRIX_412361010_10" lemmaRef="lexicon.xml#lemma_48900" pos="NOM" ana="lexicon.xml#lemma_48900_sense_76770" corresp="variants.xml#type_269668">hawblät</w>
             <pc xml:id="BRIX_412361010_11" join="left">,</pc>
-            <w xml:id="BRIX_412361010_12" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_412361010_12" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_412361010_13" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_412361010_14" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <lb n="2"/>
@@ -5462,7 +5463,7 @@
             <w xml:id="BRIX_412361020_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_412361020_4" lemmaRef="lexicon.xml#lemma_670" pos="VRB" corresp="variants.xml#type_269604">pezewch</w>
             <w xml:id="BRIX_412361020_5">sy</w>
-            <w xml:id="BRIX_412361020_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_412361020_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_412361020_7" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_412361020_8" lemmaRef="lexicon.xml#lemma_22558" pos="ADJ" ana="lexicon.xml#lemma_22558_sense_36699" corresp="variants.xml#type_102709">vorgenanten</w>
             <w xml:id="BRIX_412361020_9" lemmaRef="lexicon.xml#lemma_261" pos="NOM" corresp="variants.xml#type_158142">opphel</w>
@@ -5505,7 +5506,7 @@
             <w xml:id="BRIX_412361050_1" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3322">dann</w>
             <w xml:id="BRIX_412361050_2" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_101185">auz</w>
             <w xml:id="BRIX_412361050_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_412361050_4" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_412361050_4" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_412361050_5" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="BRIX_412361050_6" lemmaRef="lexicon.xml#lemma_7916" pos="NOM" ana="lexicon.xml#lemma_7916_sense_12990" corresp="variants.xml#type_269670">zukkar</w>
             <w xml:id="BRIX_412361050_7" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
@@ -5542,7 +5543,7 @@
             <lb n="2"/>
             <w xml:id="BRIX_422361020_0" lemmaRef="lexicon.xml#lemma_737" pos="NOM" corresp="variants.xml#type_234878">plätlein</w>
             <pc xml:id="BRIX_422361020_1" join="left">,</pc>
-            <w xml:id="BRIX_422361020_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_422361020_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_422361020_3" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <w xml:id="BRIX_422361020_4" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <w xml:id="BRIX_422361020_5">wild</w>
@@ -5563,7 +5564,7 @@
             <w xml:id="BRIX_422361030_5" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44563">ainem</w>
             <w xml:id="BRIX_422361030_6" lemmaRef="lexicon.xml#lemma_4111" pos="NOM" ana="lexicon.xml#lemma_4111_sense_6460" corresp="variants.xml#type_60735">messer</w>
             <pc xml:id="BRIX_422361030_7" join="left">,</pc>
-            <w xml:id="BRIX_422361030_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_422361030_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_422361030_9" lemmaRef="lexicon.xml#lemma_2879" pos="ADJ ADV" ana="lexicon.xml#lemma_2879_sense_4618" corresp="variants.xml#type_269673">hübschleich</w>
             <w xml:id="BRIX_422361030_10" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_156168">dw</w>
             <lb n="4"/>
@@ -5611,7 +5612,7 @@
             <w xml:id="BRIX_422361070_5" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
             <w xml:id="BRIX_422361070_6">er</w>
             <w xml:id="BRIX_422361070_7" lemmaRef="lexicon.xml#lemma_1912" pos="ADJ" ana="lexicon.xml#lemma_1912_sense_2937" corresp="variants.xml#type_43784">gancz</w>
-            <w xml:id="BRIX_422361070_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_422361070_8" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_422361070_9" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_25545">vor</w>
             <pc xml:id="BRIX_422361070_10" join="left">.</pc>
             <w xml:id="BRIX_422361070_11">wann</w>
@@ -5630,9 +5631,9 @@
             <w xml:id="BRIX_422361080_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="BRIX_422361080_9">la</w>
             <w xml:id="BRIX_422361080_10">sy</w>
-            <w xml:id="BRIX_422361080_11" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_199818">praten</w>
+            <w xml:id="BRIX_422361080_11" lemmaRef="lexicon.xml#lemma_829" pos="VRB" ana="lexicon.xml#lemma_829_sense_1349" corresp="variants.xml#type_372904">praten</w>
             <pc xml:id="BRIX_422361080_12" join="left">,</pc>
-            <w xml:id="BRIX_422361080_13" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_268">alz</w>
+            <w xml:id="BRIX_422361080_13" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
             <w xml:id="BRIX_422361080_14" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
             <w xml:id="BRIX_422361080_15" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
             <lb n="9"/>
@@ -5707,7 +5708,7 @@
             <w xml:id="BRIX_432361030_7">prest</w>
             <pc xml:id="BRIX_432361030_8" join="left">,</pc>
             <w xml:id="BRIX_432361030_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_432361030_10" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_110730">tw</w>
+            <w xml:id="BRIX_432361030_10" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_372910">tw</w>
             <w xml:id="BRIX_432361030_11" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="BRIX_432361030_12" lemmaRef="lexicon.xml#lemma_22558" pos="ADJ" ana="lexicon.xml#lemma_22558_sense_36699" corresp="variants.xml#type_102709">vorgenanten</w>
             <w xml:id="BRIX_432361030_13" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_129498">füll</w>
@@ -5740,7 +5741,7 @@
             <w xml:id="BRIX_432361050_9">ainen</w>
             <w xml:id="BRIX_432361050_10" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_129338">taig</w>
             <w xml:id="BRIX_432361050_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="BRIX_432361050_12" lemmaRef="lexicon.xml#lemma_345" pos="NOM" ana="lexicon.xml#lemma_345_sense_449" corresp="variants.xml#type_45742">pach</w>
+            <w xml:id="BRIX_432361050_12" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_372907">pach</w>
             <w xml:id="BRIX_432361050_13">in</w>
             <lb n="6"/>
             <w xml:id="BRIX_432361060_0" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>

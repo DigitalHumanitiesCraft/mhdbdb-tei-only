@@ -996,7 +996,7 @@ Earlier errors (all fixed by migration):
 | File | Entries | Validation |
 |-------|----------|-------------|
 | lexicon.xml | 43,713 lemmata (+4 WZB 2026-05-08, +125 #115 stubs 2026-07-02, -1 hasenblâse #363 2026-09-10, -165 #228 2026-09-24, -3 #228 digits 2026-10-01, +1 briech #554 2026-10-15, +1 Minne #216 2026-11-08, +1 gesprinc #147 2026-11-27) | tei_all ✓ · mhdbdb-authority ✓ |
-| variants.xml | 42,459 variant entries (256,996 forms) | tei_all ✓ · mhdbdb-authority ✓ |
+| variants.xml | 42,460 variant entries (257,072 forms) | tei_all ✓ · mhdbdb-authority ✓ |
 | persons.xml | 211 persons | tei_all ✓ · mhdbdb-authority ✓ |
 | works.xml | 609 works (+1 work_WZB, +1 work_WLK #237 2026-09-24, +21 work_BRE_* #147 2026-11-27, +3 work_COR_* #139 2026-12-17) | tei_all ✓ · mhdbdb-authority ✓ |
 | concepts.xml | 568 categories | tei_all ✓ · mhdbdb-authority ✓ |
@@ -1039,8 +1039,8 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 |----------|---------|-------|
 | this document | 1.0.0 | 2026-04-10 |
 | POS tagset | 1.0 (19 tags) | 2026-03 |
-| Corpus Index | 4.4.1 | 2026-12-17 |
-| Authority Index | 1.11.1 | 2026-12-17 |
+| Corpus Index | 4.4.2 | 2026-12-17 |
+| Authority Index | 1.11.2 | 2026-12-17 |
 
 The two schemas (`schema/mhdbdb.rnc`, `schema/mhdbdb-authority.rnc`) carry no version number; their history is `git log schema/`. Until 2026-11-30 this table listed versions for them (1.0.0 and 1.2.0) that no file carried and nobody maintained, which is why "authority schema 1.2.0" still appears next to #378 elsewhere.
 

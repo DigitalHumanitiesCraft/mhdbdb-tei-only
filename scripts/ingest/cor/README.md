@@ -160,8 +160,8 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 949 |
-| mehrdeutig, am Kontext entschieden | 6 475 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 10 839 |
+| mehrdeutig, am Kontext entschieden | 6 585 |
 | ohne Treffer, nachgetragen | 1 121 |
 | **mit `@lemmaRef`** | **18 545 (99,0 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 65 |
@@ -179,8 +179,8 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 15 095 |
-| mehrdeutig, am Kontext entschieden | 7 626 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 849 |
+| mehrdeutig, am Kontext entschieden | 7 872 |
 | ohne Treffer, nachgetragen | 1 128 |
 | **mit `@lemmaRef`** | **23 849 (99,2 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 59 |
@@ -200,8 +200,8 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 244 |
-| mehrdeutig, am Kontext entschieden | 8 337 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 14 059 |
+| mehrdeutig, am Kontext entschieden | 8 522 |
 | ohne Treffer, nachgetragen | 1 529 |
 | **mit `@lemmaRef`** | **24 110 (99,2 %)** |
 | mehrdeutig, Hapax, zurückgestellt | 50 |
@@ -219,12 +219,12 @@ Für W1, BS1 und GR1 bleiben `GSP` und `DES2` im Nachschlagewerk, Küchenformen 
 
 ### M11
 
-**Abdeckung** (8 048 `<w>`, Ausgabe von `assign` und `apply`, 16.12.2026):
+**Abdeckung** (8 048 `<w>`, Ausgabe von `assign` und `apply`, 17.12.2026):
 
 | | Wörter |
 |---|---:|
-| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 4 399 |
-| mehrdeutig, am Kontext entschieden | 2 999 |
+| ein Kandidat oder Zahlzeichen, nach Prüfung und Korrektur | 4 360 |
+| mehrdeutig, am Kontext entschieden | 3 038 |
 | ohne Treffer, nachgetragen | 640 |
 | **mit `@lemmaRef`** | **8 038 (99,9 %)** |
 | mehrdeutig, abstain | 2 |
@@ -243,16 +243,24 @@ Weil das Nachschlagewerk das Korpus liest, haben einige Formen in W1, BS1 und GR
 
 Viele Rezepte stehen in mehreren Büchern. Die Session hat die Rezepte der vier Bücher untereinander und mit den anderen Kochbüchern des Korpus über die Schreibung ausgerichtet, nicht über das Lemma, und alle Stellen gelesen, an denen zwei Fassungen desselben Rezepts verschiedene Lemmata tragen oder nur eine davon eines hat. 181 Wörter sind danach geändert: 120 hatten kein Lemma, 61 ein anderes (W1 78, BS1 52, GR1 51). Beispiele sind `kol reis` (*colris*), `seud es mare` (mürb) und `mach tu` für „magst du“ in W1.
 
-**Eine Parallele belegt ein Lemma nur, wenn beide Stellen dasselbe Wort haben.** Schreibt ein Buch ein anderes, lesbares Wort (`pieren essach` statt Bieressig), bleibt dessen Lemma stehen, und die Parallelstelle steht daneben im Prüfpaket. Insgesamt stehen 38 Wörter so im Prüfpaket, auch solche ohne Lemma, und die Begründung nennt die andere Fassung. Die älteren Kochbücher sind keine Vorlage: Auch dort stehen falsche Lemmata, sie sind hier nicht geändert.
+**Eine Parallele belegt ein Lemma nur, wenn beide Stellen dasselbe Wort haben.** Schreibt ein Buch ein anderes, lesbares Wort (`pieren essach` statt Bieressig), bleibt dessen Lemma stehen, und die Parallelstelle steht daneben im Prüfpaket. Insgesamt stehen 38 Wörter so im Prüfpaket, auch solche ohne Lemma, und die Begründung nennt die andere Fassung. Die älteren Kochbücher sind keine Vorlage: Auch dort standen falsche Lemmata (nächster Abschnitt).
 
 `machstu` steht unter *machtestu*, wie KZW es für die Weingrüße entschieden hat (#147), und unter *magstu*, wo ein Infinitiv dazu gehört (`machstu machen`).
+
+### Die älteren Kochbücher
+
+Dieselbe Ausrichtung zeigte auch, wo die älteren Texte falsch lemmatisiert sind. Die Session (Claude Fable 5.2) hat die Verdachtsfälle an allen Stellen dieser Texte gelesen und 759 Wörter in 16 Dateien korrigiert (BRIX 156, DES2 129, SUB1 84, HUB3 67, MBS2 56, HUB1 48 und zehn weitere). Die Form ist dort meist an ein häufigeres gleich geschriebenes Wort geraten: `als` (wie) an *al* (123), `stoz` (stoßen) an den Stoß (82), `hawt` (Haut) an *houwen*, `spis` (Bratspieß) an die Speise, `reisch` (Reis) an *rische*, `czwe` (zu) an die Zahl. Mit dem Lemma sind `@pos`, `@corresp` und, wenn das Lemma nur eine Bedeutung hat, `@ana` neu gesetzt. Die Liste steht in `ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv`. `GSP` ist hier nicht angefasst.
+
+11 Stellen sind unsicher und unverändert, sie stehen mit einer Frage in `ingest/cor/kochbuecher-offen-2026-12-17.tsv`. Vollständig durchgesehen sind die 16 Texte damit nicht: Gelesen ist nur, was im Vergleich mit einer Parallele auffiel, und die gleichen Formen dazu.
+
+Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern weitere Formen mehrdeutig geworden. Ihre Stellen (197) sind gelesen und stehen in den Korrekturdateien, die überholten Urteile in `lemma-auto.tsv` sind entfernt. Ein Lemma hat sich dabei geändert: `gewuertz` in `COR_M11_165v_285` („wol abe gewuertz“) ist das Partizip von *würzen*. 351 Wörter der vier Bücher haben jetzt einen anderen oder erstmals einen Variantentyp.
 
 ## Umzug nach `tei/` (17.12.2026)
 
 - **Werke:** `work_COR_BS1`, `work_COR_W1` und `work_COR_GR1` sind neu in `works.xml`, `COR_M11` hängt als weitere Sigle an `work_205` (Buch von guter Speise, dort auch `GSP` und `DES2`). Die Titel stehen in `WERKE` in `01`.
 - **Mundart:** die Angaben aus `quellen.tsv` stehen im Header unter `<language>`, die Sprachstufe bleibt `gmh`.
 - **Vermerk zur maschinellen Annotation** (chsteiner, 17.12.2026, KZW kann den Wortlaut ändern): bei der Quellenangabe (`note[@type="fidelity"]`) steht, was schon in der Quelle von Sprachmodellen stammt, in der `revisionDesc`, dass die Lemmata von Claude Sonnet 5.5 und Claude Fable 5.2 stammen und nicht von Menschen geprüft sind.
-- **`@corresp`:** gesetzt an 68 017 von 74 542 Wörtern mit Lemma (91,2 %: BS1 21 853, GR1 21 634, M11 7 764, W1 16 766). Für die übrigen 6 525 gibt es zu Lemma und Schreibung noch keinen Typ. Neue Typen sind nicht angelegt, weil sie auf ungeprüften Lemmata stünden. Folge: Eine Schreibung, die nur hier vorkommt (`czuker`), findet die Suche noch nicht über ihre Form, wohl aber über das Lemma (*zucker*).
+- **`@corresp`:** gesetzt an 68 366 von 74 542 Wörtern mit Lemma (91,7 %: BS1 21 955, GR1 21 760, M11 7 767, W1 16 884). Für die übrigen 6 176 gibt es zu Lemma und Schreibung noch keinen Typ. Neue Typen sind nicht angelegt, weil sie auf ungeprüften Lemmata stünden. Folge: Eine Schreibung, die nur hier vorkommt (`czuker`), findet die Suche noch nicht über ihre Form, wohl aber über das Lemma (*zucker*).
 - **Stufe 1 der Schemaprüfung (`tei_all`)** bestehen die vier Dateien nicht, weil der Text eines Elternrezepts nach dem Unterrezept weiterläuft. Die Segmentierung bleibt wie in der Quelle, deshalb stehen sie in der Baseline ([TEI-MODEL.md §10](../../../docs/TEI-MODEL.md)).
 - **Leseansicht:** die editorischen Notizen der Quelle (37) bleiben im TEI und stehen nicht im Lesetext, wie bei den Weingrüßen.
 - **Noch offen:** neue Variantentypen, Wortart (`@pos`) und Bedeutung (`@ana`, mit der Anbindung an `concepts.xml`).

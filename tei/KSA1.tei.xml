@@ -139,6 +139,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-17" who="#editor">#139: 11 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 1 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
       <change when="2026-10-08" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (2059 von 2664 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;&#34;</change>
@@ -329,7 +330,7 @@
             <w xml:id="KSA1_1402_9" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="KSA1_1402_10" lemmaRef="lexicon.xml#lemma_3039" pos="ADV" corresp="variants.xml#type_139189">innin</w>
             <pc xml:id="KSA1_1402_11" join="left">.</pc>
-            <w xml:id="KSA1_1402_12" lemmaRef="lexicon.xml#lemma_1100" pos="NOM" corresp="variants.xml#type_175160">tech</w>
+            <w xml:id="KSA1_1402_12" lemmaRef="lexicon.xml#lemma_1102" pos="VRB" corresp="variants.xml#type_372961">tech</w>
             <w xml:id="KSA1_1402_13">si</w>
             <w xml:id="KSA1_1402_14" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
             <lb n="3"/>
@@ -719,7 +720,7 @@
             <w xml:id="KSA1_3204_6" lemmaRef="lexicon.xml#lemma_6298" pos="NOM" ana="lexicon.xml#lemma_6298_sense_9923" corresp="variants.xml#type_22273">tuoch</w>
             <w xml:id="KSA1_3204_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_263">alles</w>
             <w xml:id="KSA1_3204_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="KSA1_3204_9" lemmaRef="lexicon.xml#lemma_4080" pos="NOM" ana="lexicon.xml#lemma_4080_sense_6408" corresp="variants.xml#type_65699">meng</w>
+            <w xml:id="KSA1_3204_9" lemmaRef="lexicon.xml#lemma_4079" pos="VRB" ana="lexicon.xml#lemma_4079_sense_6407" corresp="variants.xml#type_372902">meng</w>
             <w xml:id="KSA1_3204_10">es</w>
             <w xml:id="KSA1_3204_11" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="KSA1_3204_12" lemmaRef="lexicon.xml#lemma_7532" pos="NOM" ana="lexicon.xml#lemma_7532_sense_12297" corresp="variants.xml#type_27258">win</w>
@@ -1038,7 +1039,7 @@
             <w xml:id="KSA1_5201_0" lemmaRef="lexicon.xml#lemma_9050" pos="PRO VEM" corresp="variants.xml#type_30688">wiltu</w>
             <w xml:id="KSA1_5201_1">ainen</w>
             <w xml:id="KSA1_5201_2" lemmaRef="lexicon.xml#lemma_7100" pos="NOM" ana="lexicon.xml#lemma_7100_sense_11499" corresp="variants.xml#type_65436">fisch</w>
-            <w xml:id="KSA1_5201_3" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_129657">bratten</w>
+            <w xml:id="KSA1_5201_3" lemmaRef="lexicon.xml#lemma_829" pos="VRB" ana="lexicon.xml#lemma_829_sense_1349" corresp="variants.xml#type_372959">bratten</w>
             <pc xml:id="KSA1_5201_4" join="left">,</pc>
             <w xml:id="KSA1_5201_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="KSA1_5201_6" lemmaRef="lexicon.xml#lemma_1912" pos="ADJ" ana="lexicon.xml#lemma_1912_sense_2937" corresp="variants.xml#type_43784">gancz</w>
@@ -1177,7 +1178,7 @@
             <w xml:id="KSA1_5210_9" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_272205">läss</w>
             <w xml:id="KSA1_5210_10">sich</w>
             <lb n="11"/>
-            <w xml:id="KSA1_5211_0" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_129657">bratten</w>
+            <w xml:id="KSA1_5211_0" lemmaRef="lexicon.xml#lemma_829" pos="VRB" ana="lexicon.xml#lemma_829_sense_1349" corresp="variants.xml#type_372959">bratten</w>
             <pc xml:id="KSA1_5211_1" join="left">.</pc>
           </p>
         </div>
@@ -1880,7 +1881,7 @@
             <w xml:id="KSA1_8107_2" lemmaRef="lexicon.xml#lemma_1765" pos="NOM" ana="lexicon.xml#lemma_1765_sense_2755" corresp="variants.xml#type_129416">essich</w>
             <pc xml:id="KSA1_8107_3" join="left">,</pc>
             <w xml:id="KSA1_8107_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="KSA1_8107_5" lemmaRef="lexicon.xml#lemma_4755" pos="NOM" corresp="variants.xml#type_273497">bülfer</w>
+            <w xml:id="KSA1_8107_5" lemmaRef="lexicon.xml#lemma_59349" pos="VRB" corresp="variants.xml#type_372962">bülfer</w>
             <w xml:id="KSA1_8107_6">es</w>
             <w xml:id="KSA1_8107_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
             <pc xml:id="KSA1_8107_8" join="left">,</pc>
@@ -2234,7 +2235,7 @@
             <w xml:id="KSA1_9110_9" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="KSA1_9110_10" lemmaRef="lexicon.xml#lemma_5673" pos="NOM" corresp="variants.xml#type_129664">spislin</w>
             <w xml:id="KSA1_9110_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="KSA1_9110_12" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_65531">brat</w>
+            <w xml:id="KSA1_9110_12" lemmaRef="lexicon.xml#lemma_829" pos="VRB" ana="lexicon.xml#lemma_829_sense_1349" corresp="variants.xml#type_343761">brat</w>
             <w xml:id="KSA1_9110_13">es</w>
             <w xml:id="KSA1_9110_14" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_77506">vf</w>
             <w xml:id="KSA1_9110_15" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44563">ainem</w>
@@ -2244,7 +2245,7 @@
             <w xml:id="KSA1_9111_2">salcz</w>
             <w xml:id="KSA1_9111_3">es</w>
             <w xml:id="KSA1_9111_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="KSA1_9111_5" lemmaRef="lexicon.xml#lemma_4755" pos="NOM" corresp="variants.xml#type_273497">bülfer</w>
+            <w xml:id="KSA1_9111_5" lemmaRef="lexicon.xml#lemma_59349" pos="VRB" corresp="variants.xml#type_372962">bülfer</w>
             <w xml:id="KSA1_9111_6">es</w>
             <w xml:id="KSA1_9111_7" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="KSA1_9111_8" lemmaRef="lexicon.xml#lemma_4755" pos="NOM" corresp="variants.xml#type_273497">bülfer</w>
@@ -2263,7 +2264,7 @@
             <w xml:id="KSA1_9201_0">wilt</w>
             <w xml:id="KSA1_9201_1" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_13685">machen</w>
             <w xml:id="KSA1_9201_2" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
-            <w xml:id="KSA1_9201_3" lemmaRef="lexicon.xml#lemma_4238" pos="VRB VEM" corresp="variants.xml#type_14728">muos</w>
+            <w xml:id="KSA1_9201_3" lemmaRef="lexicon.xml#lemma_4261" pos="NOM" ana="lexicon.xml#lemma_4261_sense_6666" corresp="variants.xml#type_299039">muos</w>
             <w xml:id="KSA1_9201_4" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
             <w xml:id="KSA1_9201_5" lemmaRef="lexicon.xml#lemma_2178" pos="NOM ADJ" ana="lexicon.xml#lemma_2178_sense_3412" corresp="variants.xml#type_7398">gersten</w>
             <pc xml:id="KSA1_9201_6" join="left">,</pc>
@@ -2500,7 +2501,7 @@
             <w xml:id="KSA1_10201_0" lemmaRef="lexicon.xml#lemma_9050" pos="PRO VEM" corresp="variants.xml#type_30688">wiltu</w>
             <w xml:id="KSA1_10201_1" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
             <w xml:id="KSA1_10201_2" lemmaRef="lexicon.xml#lemma_2961" pos="NOM" ana="lexicon.xml#lemma_2961_sense_4753" corresp="variants.xml#type_273741">hünlin</w>
-            <w xml:id="KSA1_10201_3" lemmaRef="lexicon.xml#lemma_828" pos="NOM" corresp="variants.xml#type_129657">bratten</w>
+            <w xml:id="KSA1_10201_3" lemmaRef="lexicon.xml#lemma_829" pos="VRB" ana="lexicon.xml#lemma_829_sense_1349" corresp="variants.xml#type_372959">bratten</w>
             <w xml:id="KSA1_10201_4">in</w>
             <w xml:id="KSA1_10201_5" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44563">ainem</w>
             <w xml:id="KSA1_10201_6">wat</w>
@@ -2556,7 +2557,7 @@
             <w xml:id="KSA1_10205_1" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131680">schmalcz</w>
             <pc xml:id="KSA1_10205_2" join="left">.</pc>
             <w xml:id="KSA1_10205_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-            <w xml:id="KSA1_10205_4" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_273751">haicz</w>
+            <w xml:id="KSA1_10205_4" lemmaRef="lexicon.xml#lemma_18885" pos="VRB" ana="lexicon.xml#lemma_18885_sense_31723" corresp="variants.xml#type_372963">haicz</w>
             <w xml:id="KSA1_10205_5">ainen</w>
             <w xml:id="KSA1_10205_6" lemmaRef="lexicon.xml#lemma_15311" pos="NOM" ana="lexicon.xml#lemma_15311_sense_25293" corresp="variants.xml#type_189187">kisling</w>
             <w xml:id="KSA1_10205_7">in</w>
@@ -2667,7 +2668,7 @@
             <w xml:id="KSA1_10402_10" lemmaRef="lexicon.xml#lemma_2174" pos="VRB" corresp="variants.xml#type_244403">gerüt</w>
             <pc xml:id="KSA1_10402_11" join="left">.</pc>
             <w xml:id="KSA1_10402_12" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3687">dis</w>
-            <w xml:id="KSA1_10402_13" lemmaRef="lexicon.xml#lemma_7314" pos="NOM" corresp="variants.xml#type_142618">füge</w>
+            <w xml:id="KSA1_10402_13" lemmaRef="lexicon.xml#lemma_7282" pos="VRB" corresp="variants.xml#type_372927">füge</w>
             <lb n="3"/>
             <w xml:id="KSA1_10403_0" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_263">alles</w>
             <w xml:id="KSA1_10403_1" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>

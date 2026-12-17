@@ -4,6 +4,19 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-17: Parallelrezepte, zweiter Teil: die älteren Kochbücher (#139)
+
+**Was:** 759 falsche Lemmata in 16 älteren Kochbüchern sind berichtigt, jede Stelle am Kontext gelesen (Liste in `ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv`). 11 unsichere Stellen stehen mit einer Frage in `kochbuecher-offen-2026-12-17.tsv`. `GSP` ist nicht angefasst. Corpus 4.4.2, Authority 1.11.2. Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Die älteren Kochbücher“.
+
+**Was über den Einzelfall hinausgilt:**
+- Die Fehler sind systematisch. Eine Form hängt in einem ganzen Text am häufigeren gleich geschriebenen Wort: `als` an *al*, `stoz` am Stoß, `czwe` (zu) an der Zahl. Wer einen Fall findet, sucht deshalb dieselbe Form im selben Lemma und liest alle Stellen.
+- Eine Korrektur am Korpus wirkt auf jede Lemmatisierung zurück, die das Korpus als Nachschlagewerk nimmt. In den vier CoReMA-Büchern waren danach 197 Stellen neu zu entscheiden, geändert hat sich ein Lemma.
+- 30 Schreibungen führen in der Suche jetzt zuerst zu einem anderen Lemma (`hawt` zur Haut, `reisch` zum Reis), alle nach der Belegzahl.
+
+**Offen:** ob eine Parallelansicht für Leser lohnt.
+
+---
+
 ## 2026-12-17: CoReMA-Pilot (#139), Parallelrezepte
 
 **Was:** Viele Rezepte stehen in mehreren der vier Bücher oder auch in den älteren Kochbüchern des Korpus. Die Fassungen sind über die Schreibung nebeneinandergelegt, und die Stellen mit verschiedenem oder fehlendem Lemma sind gelesen. 181 Wörter sind geändert (120 hatten kein Lemma, 61 ein anderes), 38 unsichere stehen mit der anderen Fassung in den Prüfpaketen. `@lemmaRef` steht damit an 74 542 von 75 108 Wörtern (Corpus 4.4.1, Authority 1.11.1). Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Parallelrezepte“.
@@ -14,7 +27,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 - Bei kurzen Formen genügt ein Beleg, damit eine Suche kippt: `wind` führt jetzt zuerst zu *winden* (12 zu 12 Belege), der Wind bleibt als Kandidat.
 - Eine Korrektur an der `xml:id` lässt die Geschwister stehen. Das Review fand vier Wörter derselben Form im selben Buch, die weiter ohne Lemma im Prüfpaket lagen.
 
-**Offen:** die Fehler der älteren Kochbücher und die Frage, ob eine Parallelansicht für Leser lohnt.
+**Offen:** die Fehler der älteren Kochbücher (erledigt im Eintrag darüber) und die Frage, ob eine Parallelansicht für Leser lohnt.
 
 ---
 

@@ -138,6 +138,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-17" who="#editor">#139: 36 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-10" who="#editor">#363 Hausenblase: 3 Tokens der Konstruktion hûsenblâter (zusammen- und getrennt geschrieben) auf lemma_49714 hûsenblâter vereinheitlicht (lemmaRef/pos/ana/corresp; Mehrwort-Einheit nach TEI-MODEL.md §4.1a; editorische Entscheidung KZW in #363; Provenienz-Log: ingest/pos-disambig/363-hausenblase/).</change>
       <change when="2026-09-21" who="#editor">#366 fyndling-Beitrag: 4 unlemmatisierte Tokens annotiert (lemmaRef/pos/corresp; editorische Entscheidungen KZW vom 11.09. und 17.09.2026; je Schreibung ein neu gepraegter Variantentyp nach der Regel aus #367; kein @ana, weil die Sense-Zuordnung kuratorisch ist; Provenienz-Log: ingest/pos-disambig/366-fyndling/).</change>
@@ -170,7 +171,7 @@
           <w xml:id="KDO_119010100_5">eir</w>
           <pc xml:id="KDO_119010100_6" join="left">,</pc>
           <w xml:id="KDO_119010100_7" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="KDO_119010100_8" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_119010100_8" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_119010100_9">in</w>
           <w xml:id="KDO_119010100_10" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
           <w xml:id="KDO_119010100_11" lemmaRef="lexicon.xml#lemma_27018" pos="NOM" ana="lexicon.xml#lemma_27018_sense_42977" corresp="variants.xml#type_131029">morsterstein</w>
@@ -259,7 +260,7 @@
           <w xml:id="KDO_119020200_1" lemmaRef="lexicon.xml#lemma_1245" pos="ADJ" ana="lexicon.xml#lemma_1245_sense_1961" corresp="variants.xml#type_131049">dunnenn</w>
           <w xml:id="KDO_119020200_2" lemmaRef="lexicon.xml#lemma_26784" pos="NOM" ana="lexicon.xml#lemma_26784_sense_42640" corresp="variants.xml#type_131050">eirtagk</w>
           <pc xml:id="KDO_119020200_3" join="left">,</pc>
-          <w xml:id="KDO_119020200_4" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_119020200_4" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_119020200_5" lemmaRef="lexicon.xml#lemma_10698" pos="NOM" ana="lexicon.xml#lemma_10698_sense_17140" corresp="variants.xml#type_131051">saffrann</w>
           <w xml:id="KDO_119020200_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <supplied>
@@ -273,7 +274,7 @@
           <supplied>
             <w xml:id="KDO_119020300_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           </supplied>
-          <w xml:id="KDO_119020300_1" lemmaRef="lexicon.xml#lemma_4080" pos="NOM" ana="lexicon.xml#lemma_4080_sense_6408" corresp="variants.xml#type_14217">menge</w>
+          <w xml:id="KDO_119020300_1" lemmaRef="lexicon.xml#lemma_4079" pos="VRB" ana="lexicon.xml#lemma_4079_sense_6407" corresp="variants.xml#type_372874">menge</w>
           <w xml:id="KDO_119020300_2">es</w>
           <w xml:id="KDO_119020300_3" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
           <w xml:id="KDO_119020300_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
@@ -291,7 +292,7 @@
             <w xml:id="KDO_119020400_0" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131055">smalltz</w>
           </hi>
           <w xml:id="KDO_119020400_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_119020400_2" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_119020400_2" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_119020400_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
           <w xml:id="KDO_119020400_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="KDO_119020400_5" lemmaRef="lexicon.xml#lemma_24292" pos="NOM" ana="lexicon.xml#lemma_24292_sense_39138" corresp="variants.xml#type_113251">mulle</w>
@@ -304,7 +305,7 @@
           <w xml:id="KDO_119020400_12" lemmaRef="lexicon.xml#lemma_26878" pos="NOM" ana="lexicon.xml#lemma_26878_sense_42777" corresp="variants.xml#type_131057">kellenn</w>
           <lb n="5"/>
           <w xml:id="KDO_119020500_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_119020500_1" lemmaRef="lexicon.xml#lemma_1100" pos="NOM" corresp="variants.xml#type_3409">deck</w>
+          <w xml:id="KDO_119020500_1" lemmaRef="lexicon.xml#lemma_1102" pos="VRB" corresp="variants.xml#type_372923">deck</w>
           <w xml:id="KDO_119020500_2">es</w>
           <w xml:id="KDO_119020500_3">mitt</w>
           <w xml:id="KDO_119020500_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4323">einer</w>
@@ -325,7 +326,7 @@
           <w xml:id="KDO_119020600_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_130624">daß</w>
           <w xml:id="KDO_119020600_3">er</w>
           <w xml:id="KDO_119020600_4" lemmaRef="lexicon.xml#lemma_2065" pos="ADJ ADV" corresp="variants.xml#type_64362">gliche</w>
-          <w xml:id="KDO_119020600_5" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_64614">heiß</w>
+          <w xml:id="KDO_119020600_5" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372926">heiß</w>
           <w xml:id="KDO_119020600_6">werde</w>
           <w xml:id="KDO_119020600_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="KDO_119020600_8">richt</w>
@@ -377,7 +378,7 @@
           <w xml:id="KDO_119030200_10" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
           <w xml:id="KDO_119030200_11" lemmaRef="lexicon.xml#lemma_2482" pos="NOM" ana="lexicon.xml#lemma_2482_sense_3980" corresp="variants.xml#type_267709">grett</w>
           <pc xml:id="KDO_119030200_12" join="left">,</pc>
-          <w xml:id="KDO_119030200_13" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" ana="lexicon.xml#lemma_5782_sense_9106" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_119030200_13" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_119030200_14">in</w>
           <lb n="3"/>
           <w xml:id="KDO_119030300_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
@@ -411,7 +412,7 @@
           <w xml:id="KDO_119030400_12">ein</w>
           <lb n="5"/>
           <hi rend="initial">
-            <w xml:id="KDO_119030500_0" lemmaRef="lexicon.xml#lemma_4977" pos="NOM" ana="lexicon.xml#lemma_4977_sense_7734" corresp="variants.xml#type_17198">rost</w>
+            <w xml:id="KDO_119030500_0" lemmaRef="lexicon.xml#lemma_4953" pos="NOM" corresp="variants.xml#type_272210">rost</w>
           </hi>
           <w xml:id="KDO_119030500_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="KDO_119030500_2" lemmaRef="lexicon.xml#lemma_879" pos="NOM" ana="lexicon.xml#lemma_879_sense_1449" corresp="variants.xml#type_48488">brott</w>
@@ -421,7 +422,7 @@
           <w xml:id="KDO_119030500_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="KDO_119030500_7" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15283">nicht</w>
           <w xml:id="KDO_119030500_8" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
-          <w xml:id="KDO_119030500_9" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_64614">heiß</w>
+          <w xml:id="KDO_119030500_9" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372926">heiß</w>
           <pc xml:id="KDO_119030500_10" join="left">.</pc>
           <w xml:id="KDO_119030500_11" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_61484">auch</w>
           <supplied>
@@ -490,7 +491,7 @@
           <w xml:id="KDO_119040300_9" lemmaRef="lexicon.xml#lemma_13181" pos="ADJ" ana="lexicon.xml#lemma_13181_sense_20858" corresp="variants.xml#type_131089">yede</w>
           <w xml:id="KDO_119040300_10" lemmaRef="lexicon.xml#lemma_6764" pos="NOM ADJ" ana="lexicon.xml#lemma_6764_sense_10759" corresp="variants.xml#type_44636">farb</w>
           <w xml:id="KDO_119040300_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_119040300_12" lemmaRef="lexicon.xml#lemma_5734" pos="NOM" ana="lexicon.xml#lemma_5734_sense_9006" corresp="variants.xml#type_115316">steck</w>
+          <w xml:id="KDO_119040300_12" lemmaRef="lexicon.xml#lemma_5738" pos="VRB" corresp="variants.xml#type_372891">steck</w>
           <lb n="4"/>
           <w xml:id="KDO_119040400_0" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_65245">sye</w>
           <w xml:id="KDO_119040400_1">an</w>
@@ -709,7 +710,7 @@
           <w xml:id="KDO_120060500_5" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3322">dann</w>
           <w xml:id="KDO_120060500_6" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_43643">uff</w>
           <w xml:id="KDO_120060500_7">ein</w>
-          <w xml:id="KDO_120060500_8" lemmaRef="lexicon.xml#lemma_4977" pos="NOM" ana="lexicon.xml#lemma_4977_sense_7734" corresp="variants.xml#type_17198">rost</w>
+          <w xml:id="KDO_120060500_8" lemmaRef="lexicon.xml#lemma_4953" pos="NOM" corresp="variants.xml#type_272210">rost</w>
           <w xml:id="KDO_120060500_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="KDO_120060500_10" lemmaRef="lexicon.xml#lemma_26940" pos="PRO VRB" corresp="variants.xml#type_131122">beschlags</w>
           <w xml:id="KDO_120060500_11" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_131053">mytt</w>
@@ -782,7 +783,7 @@
           <w xml:id="KDO_120070300_12">es</w>
           <w xml:id="KDO_120070300_13" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="KDO_120070300_14">gestalt</w>
-          <w xml:id="KDO_120070300_15" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_72663">alls</w>
+          <w xml:id="KDO_120070300_15" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_207207">alls</w>
           <lb n="4"/>
           <hi rend="initial">
             <w xml:id="KDO_120070400_0" lemmaRef="lexicon.xml#lemma_7628" pos="NOM" ana="lexicon.xml#lemma_7628_sense_12502" corresp="variants.xml#type_131124">wilpratt</w>
@@ -807,7 +808,7 @@
             <w xml:id="KDO_120070500_4" lemmaRef="lexicon.xml#lemma_27003" pos="VRB" ana="lexicon.xml#lemma_27003_sense_42949" corresp="variants.xml#type_131132">ballenn</w>
           </supplied>
           <w xml:id="KDO_120070500_5" lemmaRef="lexicon.xml#lemma_1090" pos="ADV PRP" ana="lexicon.xml#lemma_1090_sense_1734" corresp="variants.xml#type_131133">darauß</w>
-          <w xml:id="KDO_120070500_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_72663">alls</w>
+          <w xml:id="KDO_120070500_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_207207">alls</w>
           <w xml:id="KDO_120070500_7" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="KDO_120070500_8" lemmaRef="lexicon.xml#lemma_12343" pos="NOM ADJ" corresp="variants.xml#type_108367">veist</w>
           <w xml:id="KDO_120070500_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -821,7 +822,7 @@
           <w xml:id="KDO_120070600_3" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_131095">schneidt</w>
           <w xml:id="KDO_120070600_4">es</w>
           <w xml:id="KDO_120070600_5" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_11514">klein</w>
-          <w xml:id="KDO_120070600_6" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_72663">alls</w>
+          <w xml:id="KDO_120070600_6" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_207207">alls</w>
           <w xml:id="KDO_120070600_7" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
           <w xml:id="KDO_120070600_8" lemmaRef="lexicon.xml#lemma_7628" pos="NOM" ana="lexicon.xml#lemma_7628_sense_12502" corresp="variants.xml#type_131124">wilpratt</w>
           <w xml:id="KDO_120070600_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -831,7 +832,7 @@
           <w xml:id="KDO_120070700_1" lemmaRef="lexicon.xml#lemma_4630" pos="NOM" ana="lexicon.xml#lemma_4630_sense_7195" corresp="variants.xml#type_131066">peffer</w>
           <w xml:id="KDO_120070700_2" lemmaRef="lexicon.xml#lemma_1095" pos="PRP" ana="lexicon.xml#lemma_1095_sense_1739" corresp="variants.xml#type_44084">darzu</w>
           <w xml:id="KDO_120070700_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_120070700_4" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_100144">würz</w>
+          <w xml:id="KDO_120070700_4" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372945">würz</w>
           <w xml:id="KDO_120070700_5">es</w>
           <w xml:id="KDO_120070700_6" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
           <w xml:id="KDO_120070700_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -941,7 +942,7 @@
           <w xml:id="KDO_120090100_8" lemmaRef="lexicon.xml#lemma_1327" pos="ADJ" ana="lexicon.xml#lemma_1327_sense_2061" corresp="variants.xml#type_131208">eigenenn</w>
           <w xml:id="KDO_120090100_9" lemmaRef="lexicon.xml#lemma_876" pos="VRB" corresp="variants.xml#type_130146">brue</w>
           <w xml:id="KDO_120090100_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_120090100_11" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_120090100_11" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <lb n="2"/>
           <hi rend="initial">
             <w xml:id="KDO_120090200_0" lemmaRef="lexicon.xml#lemma_26717" pos="NOM" ana="lexicon.xml#lemma_26717_sense_42517" corresp="variants.xml#type_131209">pettersylgenn</w>
@@ -961,7 +962,7 @@
             <w xml:id="KDO_120090300_0" lemmaRef="lexicon.xml#lemma_24839" pos="NOM VRB" ana="lexicon.xml#lemma_24839_sense_39934" corresp="variants.xml#type_131213">sulznn</w>
           </hi>
           <w xml:id="KDO_120090300_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_120090300_2" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_95192">wurcz</w>
+          <w xml:id="KDO_120090300_2" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372943">wurcz</w>
           <w xml:id="KDO_120090300_3">sie</w>
           <w xml:id="KDO_120090300_4" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
           <pc xml:id="KDO_120090300_5" join="left">,</pc>
@@ -1093,12 +1094,12 @@
           <w xml:id="KDO_120120100_7" lemmaRef="lexicon.xml#lemma_5937" pos="ADJ" corresp="variants.xml#type_20928">swarz</w>
           <w xml:id="KDO_120120100_8">wer</w>
           <pc xml:id="KDO_120120100_9" join="left">,</pc>
-          <w xml:id="KDO_120120100_10" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_72663">alls</w>
+          <w xml:id="KDO_120120100_10" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_207207">alls</w>
           <w xml:id="KDO_120120100_11">ein</w>
           <w xml:id="KDO_120120100_12">pfefferbrott</w>
           <lb n="2"/>
           <w xml:id="KDO_120120200_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_120120200_1" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_120120200_1" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_120120200_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
           <w xml:id="KDO_120120200_3" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_11508">clein</w>
           <w xml:id="KDO_120120200_4">in</w>
@@ -1180,7 +1181,7 @@
           <w xml:id="KDO_120130300_3" lemmaRef="lexicon.xml#lemma_26724" pos="NOM" ana="lexicon.xml#lemma_26724_sense_42539" corresp="variants.xml#type_131064">morsser</w>
           <pc xml:id="KDO_120130300_4" join="left">,</pc>
           <w xml:id="KDO_120130300_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="KDO_120130300_6" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_64614">heiß</w>
+          <w xml:id="KDO_120130300_6" lemmaRef="lexicon.xml#lemma_2730" pos="ADJ" corresp="variants.xml#type_372926">heiß</w>
           <w xml:id="KDO_120130300_7" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_71790">sey</w>
           <pc xml:id="KDO_120130300_8" join="left">,</pc>
           <w xml:id="KDO_120130300_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -1300,7 +1301,7 @@
           <w xml:id="KDO_121150010_2">ein</w>
           <w xml:id="KDO_121150010_3" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_131147">guettenn</w>
           <w xml:id="KDO_121150010_4" lemmaRef="lexicon.xml#lemma_7475" pos="ADJ" ana="lexicon.xml#lemma_7475_sense_14295" corresp="variants.xml#type_131272">weyschen</w>
-          <w xml:id="KDO_121150010_5" lemmaRef="lexicon.xml#lemma_3495" pos="NOM" ana="lexicon.xml#lemma_3495_sense_5542" corresp="variants.xml#type_12081">kuchen</w>
+          <w xml:id="KDO_121150010_5" lemmaRef="lexicon.xml#lemma_26324" pos="NOM" ana="lexicon.xml#lemma_26324_sense_42013" corresp="variants.xml#type_372916">kuchen</w>
           <pc xml:id="KDO_121150010_6" join="left">:</pc>
         </head>
         <p>
@@ -1387,7 +1388,7 @@
           <w xml:id="KDO_121160100_1" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="KDO_121160100_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="KDO_121160100_3" lemmaRef="lexicon.xml#lemma_7857" pos="NOM" ana="lexicon.xml#lemma_7857_sense_12879" corresp="variants.xml#type_131290">zeytt</w>
-          <w xml:id="KDO_121160100_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_72663">alls</w>
+          <w xml:id="KDO_121160100_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_207207">alls</w>
           <w xml:id="KDO_121160100_5">es</w>
           <w xml:id="KDO_121160100_6" lemmaRef="lexicon.xml#lemma_7447" pos="ADJ ADV" corresp="variants.xml#type_131291">weig</w>
           <w xml:id="KDO_121160100_7" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
@@ -1408,7 +1409,7 @@
           <w xml:id="KDO_121160200_6" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
           <w xml:id="KDO_121160200_7" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="KDO_121160200_8" lemmaRef="lexicon.xml#lemma_27017" pos="NOM" corresp="variants.xml#type_131295">scheinenn</w>
-          <w xml:id="KDO_121160200_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_72663">alls</w>
+          <w xml:id="KDO_121160200_9" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_207207">alls</w>
           <w xml:id="KDO_121160200_10" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_129639">vill</w>
           <w xml:id="KDO_121160200_11">du</w>
           <w xml:id="KDO_121160200_12" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_131041">wilst</w>
@@ -1452,7 +1453,7 @@
           <w xml:id="KDO_121160500_9" lemmaRef="lexicon.xml#lemma_12459" pos="NOM VRB" corresp="variants.xml#type_49423">hacke</w>
           <w xml:id="KDO_121160500_10" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="KDO_121160500_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_121160500_12" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_121160500_12" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_121160500_13" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <lb n="6"/>
           <w xml:id="KDO_121160600_0" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_11508">clein</w>
@@ -1653,7 +1654,7 @@
           <w xml:id="KDO_121171000_14" lemmaRef="lexicon.xml#lemma_10651" pos="ADV" corresp="variants.xml#type_90408">biß</w>
           <lb n="11"/>
           <w xml:id="KDO_121171100_0">es</w>
-          <w xml:id="KDO_121171100_1" lemmaRef="lexicon.xml#lemma_13697" pos="NOM" corresp="variants.xml#type_117678">hertt</w>
+          <w xml:id="KDO_121171100_1" lemmaRef="lexicon.xml#lemma_2787" pos="ADJ" corresp="variants.xml#type_367624">hertt</w>
           <w xml:id="KDO_121171100_2" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_84034">wirtt</w>
           <w xml:id="KDO_121171100_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="KDO_121171100_4">habe</w>
@@ -1893,7 +1894,7 @@
           <w xml:id="KDO_122190500_9" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
           <w xml:id="KDO_122190500_10" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_43643">uff</w>
           <w xml:id="KDO_122190500_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_122190500_12" lemmaRef="lexicon.xml#lemma_1100" pos="NOM" corresp="variants.xml#type_3409">deck</w>
+          <w xml:id="KDO_122190500_12" lemmaRef="lexicon.xml#lemma_1102" pos="VRB" corresp="variants.xml#type_372923">deck</w>
           <w xml:id="KDO_122190500_13">es</w>
           <lb n="6"/>
           <w xml:id="KDO_122190600_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_131053">mytt</w>
@@ -2053,7 +2054,7 @@
           <w xml:id="KDO_122210100_11" lemmaRef="lexicon.xml#lemma_2049" pos="ADJ" ana="lexicon.xml#lemma_2049_sense_3166" corresp="variants.xml#type_131492">gell</w>
           <w xml:id="KDO_122210100_12" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <lb n="2"/>
-          <w xml:id="KDO_122210200_0" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_65884">wurtz</w>
+          <w xml:id="KDO_122210200_0" lemmaRef="lexicon.xml#lemma_26712" pos="VRB" ana="lexicon.xml#lemma_26712_sense_42512" corresp="variants.xml#type_372932">wurtz</w>
           <w xml:id="KDO_122210200_1">es</w>
           <w xml:id="KDO_122210200_2" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_42694">woll</w>
           <w xml:id="KDO_122210200_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -2117,7 +2118,7 @@
           <w xml:id="KDO_122220100_5" lemmaRef="lexicon.xml#lemma_27058" pos="PRP VRB" ana="lexicon.xml#lemma_27058_sense_43031" corresp="variants.xml#type_131559">überseydt</w>
           <w xml:id="KDO_122220100_6" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="KDO_122220100_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_122220100_8" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_122220100_8" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_122220100_9" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="KDO_122220100_10" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_11508">clein</w>
           <w xml:id="KDO_122220100_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -2404,7 +2405,7 @@
           <w xml:id="KDO_123240100_7" lemmaRef="lexicon.xml#lemma_27064" pos="NOM" ana="lexicon.xml#lemma_27064_sense_43037" corresp="variants.xml#type_131610">schölle</w>
           <w xml:id="KDO_123240100_8" lemmaRef="lexicon.xml#lemma_5280" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_5280_sense_8229" corresp="variants.xml#type_31440">schone</w>
           <w xml:id="KDO_123240100_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_123240100_10" lemmaRef="lexicon.xml#lemma_4080" pos="NOM" ana="lexicon.xml#lemma_4080_sense_6408" corresp="variants.xml#type_14217">menge</w>
+          <w xml:id="KDO_123240100_10" lemmaRef="lexicon.xml#lemma_4079" pos="VRB" ana="lexicon.xml#lemma_4079_sense_6407" corresp="variants.xml#type_372874">menge</w>
           <lb n="2"/>
           <w xml:id="KDO_123240200_0" lemmaRef="lexicon.xml#lemma_5367" pos="NUM" ana="lexicon.xml#lemma_5367_sense_8383" corresp="variants.xml#type_32975">sechs</w>
           <w xml:id="KDO_123240200_1">eir</w>
@@ -2475,7 +2476,7 @@
           <w xml:id="KDO_123250100_1" lemmaRef="lexicon.xml#lemma_24316" pos="NOM" ana="lexicon.xml#lemma_24316_sense_39167" corresp="variants.xml#type_131115">weinber</w>
           <pc xml:id="KDO_123250100_2" join="left">,</pc>
           <w xml:id="KDO_123250100_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="KDO_123250100_4" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_123250100_4" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_123250100_5" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_11508">clein</w>
           <w xml:id="KDO_123250100_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="KDO_123250100_7" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
@@ -2565,12 +2566,12 @@
           <w xml:id="KDO_123280100_1" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
           <w xml:id="KDO_123280100_2" lemmaRef="lexicon.xml#lemma_26946" pos="NOM" ana="lexicon.xml#lemma_26946_sense_42863" corresp="variants.xml#type_131626">asschlauch</w>
           <w xml:id="KDO_123280100_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_123280100_4" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_123280100_4" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_123280100_5" lemmaRef="lexicon.xml#lemma_1117" pos="CNJ" ana="lexicon.xml#lemma_1117_sense_1768" corresp="variants.xml#type_3499">denn</w>
           <w xml:id="KDO_123280100_6" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_131053">mytt</w>
           <w xml:id="KDO_123280100_7" lemmaRef="lexicon.xml#lemma_5081" pos="NOM" ana="lexicon.xml#lemma_5081_sense_7912" corresp="variants.xml#type_95190">salcz</w>
           <w xml:id="KDO_123280100_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_123280100_9" lemmaRef="lexicon.xml#lemma_4080" pos="NOM" ana="lexicon.xml#lemma_4080_sense_6408" corresp="variants.xml#type_65699">meng</w>
+          <w xml:id="KDO_123280100_9" lemmaRef="lexicon.xml#lemma_4079" pos="VRB" ana="lexicon.xml#lemma_4079_sense_6407" corresp="variants.xml#type_372902">meng</w>
           <w xml:id="KDO_123280100_10">inn</w>
           <w xml:id="KDO_123280100_11" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
           <lb n="2"/>
@@ -2617,7 +2618,7 @@
           <w xml:id="KDO_123290100_1" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_131546">schneid</w>
           <w xml:id="KDO_123290100_2">in</w>
           <w xml:id="KDO_123290100_3">din</w>
-          <w xml:id="KDO_123290100_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_72663">alls</w>
+          <w xml:id="KDO_123290100_4" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_207207">alls</w>
           <w xml:id="KDO_123290100_5">ein</w>
           <w xml:id="KDO_123290100_6" lemmaRef="lexicon.xml#lemma_26734" pos="NOM" ana="lexicon.xml#lemma_26734_sense_42551" corresp="variants.xml#type_131639">pefferprott</w>
           <w xml:id="KDO_123290100_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -2685,12 +2686,12 @@
           <w xml:id="KDO_123300100_4" lemmaRef="lexicon.xml#lemma_5858" pos="NOM ADJ ADV" corresp="variants.xml#type_121509">sauer</w>
           <w xml:id="KDO_123300100_5" lemmaRef="lexicon.xml#lemma_261" pos="NOM" corresp="variants.xml#type_131646">oppffel</w>
           <w xml:id="KDO_123300100_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="KDO_123300100_7" lemmaRef="lexicon.xml#lemma_5782" pos="NOM" corresp="variants.xml#type_71869">stoß</w>
+          <w xml:id="KDO_123300100_7" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_293473">stoß</w>
           <w xml:id="KDO_123300100_8">es</w>
           <w xml:id="KDO_123300100_9" lemmaRef="lexicon.xml#lemma_7847" pos="ADV" ana="lexicon.xml#lemma_7847_sense_12865" corresp="variants.xml#type_44379">zusammen</w>
           <pc xml:id="KDO_123300100_10" join="left">,</pc>
           <lb n="2"/>
-          <w xml:id="KDO_123300200_0" lemmaRef="lexicon.xml#lemma_4080" pos="NOM" ana="lexicon.xml#lemma_4080_sense_6408" corresp="variants.xml#type_65699">meng</w>
+          <w xml:id="KDO_123300200_0" lemmaRef="lexicon.xml#lemma_4079" pos="VRB" ana="lexicon.xml#lemma_4079_sense_6407" corresp="variants.xml#type_372902">meng</w>
           <w xml:id="KDO_123300200_1" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_95536">eß</w>
           <w xml:id="KDO_123300200_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_131053">mytt</w>
           <w xml:id="KDO_123300200_3" lemmaRef="lexicon.xml#lemma_7532" pos="NOM" ana="lexicon.xml#lemma_7532_sense_12297" corresp="variants.xml#type_131647">weynn</w>
@@ -2851,7 +2852,7 @@
           <w xml:id="KDO_124320400_3">es</w>
           <w xml:id="KDO_124320400_4" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_131681">nytt</w>
           <w xml:id="KDO_124320400_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
-          <w xml:id="KDO_124320400_6" lemmaRef="lexicon.xml#lemma_13697" pos="NOM" corresp="variants.xml#type_117678">hertt</w>
+          <w xml:id="KDO_124320400_6" lemmaRef="lexicon.xml#lemma_2787" pos="ADJ" corresp="variants.xml#type_367624">hertt</w>
           <w xml:id="KDO_124320400_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="KDO_124320400_8" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_131683">full</w>
           <w xml:id="KDO_124320400_9">es</w>
