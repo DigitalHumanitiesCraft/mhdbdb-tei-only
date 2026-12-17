@@ -10,6 +10,8 @@ Artefakte der Stufe 0 und der Lemmatisierung für den CoReMA-Pilot aus Issue [#1
 | `../../tei/COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 18 545 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py` und `11-corresp.py` |
 | `COR_<BUCH>.annotationen.tsv` | die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) mit Q-IDs, verankert an den `xml:id` der Wörter | dasselbe Skript |
 | `GSP-korrekturen-2026-12-16.tsv` | 143 korrigierte Lemmata in `tei/GSP.tei.xml`, je Zeile alt, neu, Kontext und Grund | von Hand entschieden nach dem Vergleich mit `COR_M11`, kein Skript liest die Datei |
+| `kochbuecher-korrekturen-2026-12-17.tsv` | 769 korrigierte Lemmata in 16 älteren Kochbüchern, Spalten wie bei GSP | von Hand entschieden nach dem Vergleich der Parallelrezepte, kein Skript liest die Datei |
+| `kochbuecher-offen-2026-12-17.tsv` | 11 unsichere Stellen in denselben Texten mit Frage und leerer Spalte `antwort` | ebenso |
 | `phase1/COR_<BUCH>.lemma-*.tsv` | `pending` (mehrdeutige Wörter mit Kandidaten und Entscheidung), `bulk` (Entscheidung je Form), `patch` (je Wort), `unmatched` (ohne Treffer), `auto` (Prüfung der automatischen Treffer), `ohne` (Entscheidung je Form ohne Treffer), `korrektur` (Korrekturen, gehen vor) und `pruefpaket` (entschiedene Wörter ohne Lemma und unsichere Entscheidungen, für die Prüfung durch einen Menschen), nur M11: `abweichungen-GSP` (Unterschiede zu den Lemmata von GSP vor der Korrektur) | `10-lemma.py` |
 | `quellen.tsv` | Je Buch Signatur, Datierung, PID, Pfad, Größe und sha256 der gelesenen Quelldatei, Wort- und Satzzeichenzahl | `--buch alle` |
 
