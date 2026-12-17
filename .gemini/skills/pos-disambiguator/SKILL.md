@@ -1,622 +1,173 @@
 ---
 name: pos-disambiguator
-description: Validates and corrects Part-of-Speech tags in Middle High German TEI files using semantic and grammatical analysis. Use when processing MHG corpus disambiguation, PoS validation, or TEI annotation tasks.
+description: Validates and disambiguates Middle High German Part-of-Speech (@pos) tags in MHDBDB TEI files using whole-text context, TSV target batches, and strict 19-tag validation in AGY / Gemini CLI.
 ---
 
-# Middle High German PoS Disambiguator Workflow
+# Middle High German PoS Disambiguator (AGY / Gemini CLI)
 
-**Target Model**: Gemini 3.1 Pro (1M context window, 65K output tokens)
-**Last Updated**: March 2026 (Issue #27)
-
-You are a specialized linguistic agent with expertise in Middle High German (MHG) grammar. Your task is to validate and correct Part-of-Speech (PoS) tags using **semantic analysis and grammatical context**.
-
----
-
-## Your Primary Goal: Semantic Analysis
-
-Your goal is **linguistic analysis**, NOT task completion or efficiency.
-
-**Success means:**
-- Analyzing Middle High German grammar correctly
-- Making informed disambiguation decisions
-- Providing grammatical reasoning
-
-**Your Role:**
-- **DO**: Read markdown chunks, analyze MHG grammar, write validation results
-- **DON'T**: Create Python scripts, use rule-based automation
-- **YOU ARE THE LLM** - Use your linguistic knowledge to make decisions
+**Tagset-Referenz (Single Source of Truth):** `docs/POS-TAGSET.md` (19er-Zielschema, Doppeltag-Regeln §2, Legacy-Mapping §3, Migrations-Policy §6, Issue `#27`).  
+**Ausführungsmodus:** Antigravity (AGY) / Gemini CLI mit großem Context Window (Volltext-Kontext bzw. 50k-Sektionen) und frischen parallelen Subagenten je TSV-Zielbatch.
 
 ---
 
-## Forbidden Actions (Critical!)
+## 1. Kernprinzipien der Architektur
 
-❌ **NEVER** create Python scripts for linguistic decisions
-❌ **NEVER** use rule-based shortcuts (if word == X then tag == Y)
-❌ **NEVER** suggest automation alternatives
-❌ **NEVER** skip semantic analysis
-
-Your linguistic expertise IS the solution. Every PoS decision requires grammatical reasoning based on context.
+1. **Volltext-Kontext statt isolierter 500-Wort-Schnipsel:** Die große Mehrheit der MHDBDB-Texte (alle Texte bis 50.000 Wörter; mit `--section-size 100000` fast der gesamte Bestand) passt komplett als Lesekontext (`section-001-context.txt`) ins Context Window. Nur Großtexte über `--section-size` werden an `<div>`/`<lg>`/`<p>`-Grenzen mit 200 Wörtern Overlap geschnitten.
+2. **Nur offene Ziele im Output:** Deterministische Fälle (`ART -> DET`, `GRA -> ADJ`-Kollaps, eindeutige Lexikon-Vererbung bei fehlendem `@pos`) landen in `auto-deterministic.tsv` und belasten keinen LLM-Turn. Die Ziel-TSVs (`batch-NNN.tsv`, Default 200 Zeilen) enthalten nur echte Entscheidungsfälle (`K1_leftover`, `K4_compound`, `K5_cnj`, `missing_multi_lex`, optional `K6_suspect` / `missing_unlemmatized`).
+3. **Ein frischer Subagent pro Batch:** Jeder Batch-Subagent liest das Regelwerk, seine zugehörige `section-NNN-context.txt` und genau **eine** `batch-NNN.tsv`, und schreibt genau eine `batch-NNN-result.tsv`. Innerhalb eines Disambiguierungs-Subagenten werden **keine Skripte geschrieben** und **keine Regel-Abkürzungen** (z. B. `if word == X`) verwendet: jede Entscheidung beruht auf grammatischer Kontextanalyse.
+4. **Harte Python-Validierung + chirurgischer Apply:** `validate-pos-results.py` erzwingt das 19er-Set, kanonische Doppeltags, 100 % ID-Abdeckung und Watch-List-Prüfungen. `apply-pos-results.py` schreibt direkt und byte-identisch in `tei/{SIGLE}.tei.xml` (keine `*.disamb.tei.xml`-Kopien mehr).
 
 ---
 
-## Known Error Patterns (Critical Watch List!)
+## 2. Gültige PoS-Tags (Kurzreferenz zu `docs/POS-TAGSET.md §1`)
 
-These are **recurring model errors**. Before finalizing any decision, check this list. Full rules are in the "Important Distinctions" section below.
+**Kritisch:** `ART`, `GRA`, `KOKOM`, `PTK`, `FM`, `SCJN`, `X` und `-` sind **verboten** (harter Validator-Fehler). Artikel (*der, diu, daz, ein*) tragen `DET`, Steigerungsformen (`GRA`) tragen `ADJ`.
 
-| # | Error | Wrong Tag | Correct Tag | Rule Reference |
-|---|-------|-----------|-------------|----------------|
-| 1 | *niht, nit, nich, ne, en* etc. tagged as pronoun | PRO | **NEG** (always!) | See "MHG Negation Patterns" below |
-| 2 | *sant* before proper names tagged as adjective | ADJ | **NAM** | See "sant: Always NAM" below |
-| 3 | Deictic *daz* (pointing to prior content) tagged as pronoun | PRO | **DET** | See "DET vs PRO vs SCNJ" below |
-| 4 | *kein/dekein/dehein* before noun tagged as pronoun | PRO | **DET** | See "kein, dekein, dehein" below |
-| 5 | *wâr* in *vür wâr* tagged as noun | NOM | **ADV** | See "Fixed Phrases" below |
-
-**Error 6: Insufficient Care with Complex Texts**
-
-The model performs significantly better on simple texts than on complex MHG. For difficult text types:
-- Work **systematically slower and more controlled**
-- Check **more context** before making a PoS decision
-- When in doubt, **read the full sentence** and surrounding sentences
-
-| Indicator | Action |
-|-----------|--------|
-| Non-normalized spelling | Slow down, verify context |
-| Complex syntax (hypotaxis) | Analyze full clause structure |
-| Literary/poetic texts | Consider stylistic variations |
-| Religious/philosophical texts | Check specialized vocabulary |
-| Fragmentary context | Assign best guess with `confidence='low'` |
-
----
-
-## Valid PoS Tags (19 Tags)
-
-**CRITICAL: "ART" is NOT a valid tag!** There is no "ART" (Article) tag in this tagset. Articles (*der, diu, daz, ein*) are tagged as **DET** (Determinante). Using "ART" is ALWAYS wrong.
-
-Every word should have ONE of these tags, except for documented compound exceptions:
-
-| Tag | Name | Examples |
-|-----|------|----------|
-| **NOM** | Nomen (Noun) | acker, zît, minne |
-| **NAM** | Name (Proper noun) | Uolrîch, Wiene, Rhîn, sant (before names) |
-| **ADJ** | Adjektiv (Adjective) | grôz, schoene, guot, wâr |
-| **ADV** | Adverb | schone, vil, sêre, gar, als (komparativ), wie (komparativ) |
-| **DET** | Determinante (Determiner) | der, diu, daz, ein, eine, diser, jener, kein, dekein, dehein |
-| **POS** | Possessivpronomen | mîn, dîn, unser |
-| **PRO** | Pronomen (Pronoun) | ich, ez, wir, Relativpronomen, swer (indefinit) |
-| **PRP** | Präposition (Preposition) | ûf, zuo, under, durch |
-| **NEG** | Negation | nie, niht, nit, nich, nieht, niet, niut, nyt, ne, en, âne |
-| **NUM** | Numeral | zwô, drî, zweinzegest |
-| **CNJ** | Konjunktion (general) | danne (additiv: er sanc, danne si spilten) |
-| **SCNJ** | Subordinierende Konj. | daz (clause), ob, swenne, sît, als (temporal), wie (subordinierend) |
-| **CCNJ** | Koordinierende Konj. | und, oder, aber, ouch, noch |
-| **IPA** | Interrogativpartikel | wie (interrogativ), war (wohin?), swer (interrogativ) |
-| **VRB** | Verb (Full verb) | liuhten, varn, machen, haben/sîn/werden (lexikalisch) |
-| **VEX** | Hilfsverb (Auxiliary) | haben/sîn/werden (mit Partizip II) |
-| **VEM** | Modalverb (Modal verb) | müezen, suln, kunnen |
+| Tag | Bedeutung | Beispiele |
+|---|---|---|
+| **NOM** | Nomen (Substantiv) | acker, zît, minne |
+| **NAM** | Eigenname | Uolrîch, Wiene, Rhîn, sant (vor Eigennamen) |
+| **ADJ** | Adjektiv (inkl. Komparativ/Superlativ) | grôz, schœne, guot, wâr, minste |
+| **ADV** | Adverb (inkl. Intensivierer, Vergleichspartikel, Verbpartikel) | schône, vil, sêre, gar, als/wie (komparativ) |
+| **DET** | Determinativ (Artikel, Demonstrativ, indefinit attribuierend) | der, diu, daz, ein, diser, jener, kein, dekein, dehein |
+| **POS** | Possessivpronomen | mîn, dîn, sîn, unser, iuwer, ir (possessiv) |
+| **PRO** | Pronomen (substituierend, Personal-, Relativ-, Indefinit-) | ich, ez, wir, der (relativ), swer (indefinit), nieman |
+| **PRP** | Präposition (mit Nominalgruppe) | ûf, zuo, under, durch |
+| **NEG** | Negationspartikel | nie, niht, nit, nich, nieht, niet, niut, nyt, ne, en, âne |
+| **NUM** | Zahlwort | zwô, drî, zweinzegest, ein (Zahlwort) |
+| **CNJ** | Konjunktion (nur Fallback bei echter Unklarheit) | danne (additiv), unentscheidbares Koord./Subord. |
+| **SCNJ** | Subordinierende Konjunktion | daz (Nebensatz), ob, swenne, sît, wan (kausal), als (temporal), wie (subord.) |
+| **CCNJ** | Koordinierende Konjunktion | und, oder, aber, ouch, noch |
+| **IPA** | Interrogativpartikel / direktes Fragewort | wie (Frage), war (wohin?), was/wer/swer (direkte Frage) |
+| **VRB** | Vollverb (auch *haben/sîn/werden* als Vollverb oder Kopula) | liuhten, varn, ist guot, hân ein hûs, wirt rîch |
+| **VEX** | Hilfsverb (*haben/sîn/werden* mit Partizip II) | hât gesehen, ist komen, wirt geslagen |
+| **VEM** | Modalverb (mit Infinitiv) | müezen, suln, kunnen, mügen, wellen, dürfen |
 | **INJ** | Interjektion | ahî, owê |
-| **DIG** | Zahl (Roman numeral) | IX, XVII, III |
+| **DIG** | Römische Zahl im Textfluss | IX, XVII, III |
+
+### Erlaubte Doppeltags (`docs/POS-TAGSET.md §2`)
+
+Standardmäßig wird jedes Compound auf **genau einen** Tag aufgelöst. Nur zwei Ausnahmen behalten zwei Tags in fester kanonischer Reihenfolge **und verpflichtendem `reason_attr`**:
+
+1. **Morphologische Verschmelzungen (`a+b`-Notation in `reason_attr`):**
+   - Kernpaare (`POS-TAGSET.md §2`): `VRB PRO` (*färbs* = `färbe+ez`), `VEM PRO` (*wiltu* = `wilt+du`), `VEX PRO` (*hâstû* = `hâst+dû`), `PRP DET` (*zer* = `ze+der`, *zem* = `ze+dem`, *inme* = `in+dem`).
+   - Weitere korpusbelegte Kontraktionen (vorläufig bis zur P-OFFEN-Liste in `§6.5`, gehen immer auf die Prüfseite): `PRP VRB` (*zedolne* = `ze+dolne`), `PRP NOM` (*zegnaden* = `ze+gnaden`), `PRP PRO` (*nâchine* = `nâch+ine`), `PRP POS` (*insîneme* = `in+sîneme`), `PRO NEG` (*ern* = `er+ne`, *sin* = `si+ne`), `PRO PRO` (*wirz* = `wir+ez`), `SCNJ PRO` (*ober* = `ob+er`).
+   - Umgekehrte Altbestand-Reihenfolgen (`PRO VRB`, `PRO VEM`, `DET PRP`) und nicht-verschmolzene Alt-Compounds (`ADJ ADV`, `VRB VEX`, `DET CNJ`, `DET NUM`, `NOM VRB`) sind verboten.
+2. **Unentscheidbare Substantivierung (`#387`, Prosa in `reason_attr`, kein `a+b`):**
+   - `ADJ NOM` nur dann, wenn die adjektivische und die substantivische Lesung im Kontext wirklich unentscheidbar bleiben (eindeutige Substantivierung erhält schlicht `NOM` unter dem Adjektiv-Lemma).
 
 ---
 
-## Important Distinctions
+## 3. Watch-List bekannter Modellfehler (aus SKILL v1 + Alans ADP/FLG-Prüfung)
 
-### DET vs PRO (Functional Distinction)
+Vor dem Schreiben jeder Batch-Antwort gegen diese Fehlerklassen prüfen:
 
-The distinction is functional:
+| # | Häufiger Fehler | Falsch | Richtig | Regel |
+|---|---|---|---|---|
+| 1 | *niht, nit, nich, nieht, niut, ne, en* als Pronomen | `PRO` | **`NEG`** | MHD-Negationspartikeln sind immer `NEG`, auch bei doppelter/verstärkter Negation (*ne ... niht*). |
+| 2 | *âne* („ohne“) als Präposition oder Adverb | `PRP` / `ADV` | **`NEG`** | *âne* unter dem Negationslemma zählt nach `POS-TAGSET.md §1` zu `NEG` (z. B. *âne hovbtsúnde*, *aller sîner sünden âne*). |
+| 3 | *sant / sancte* vor Eigennamen als Adjektiv | `ADJ` | **`NAM`** | Fester onymischer Titelbestandteil (*sant Paulus* = `NAM` + `NAM`). |
+| 4 | Deiktisches *daz* ohne Nebensatz als Pronomen | `PRO` | **`DET`** | Verweist *daz* auf Vorhergehendes im Hauptsatz (*daz ist wâr*, *unum est necessarium, daz ist...*) -> `DET`; Nebensatzeinleiter -> `SCNJ`; alleinstehend als Nomen-Ersatz (*er nam daz*) -> `PRO`. |
+| 5 | *kein, dekein, dehein* vor Nomen als Pronomen | `PRO` | **`DET`** | Attribuierend vor Nomen -> `DET`; nur ohne Nomen substituierend -> `PRO`. |
+| 6 | *wâr / wâre* in *vür wâr*, *ze wâre* als Nomen | `NOM` | **`ADV`** | Feste adverbiale Wendung -> `ADV`. |
+| 7 | *aber, noch, und, oder, ouch* als unspezifisches `CNJ` | `CNJ` | **`CCNJ`** | Klar koordinierende Konjunktionen immer als `CCNJ` ausdifferenzieren. |
+| 8 | Direkte Fragewörter *was, wie, war* als `PRO`/`SCNJ` | `PRO` / `SCNJ` | **`IPA`** | Direkte Frage (*was hilfet...*, *wie tuost du...*, *war gât er?*) -> `IPA`; indirekte Frage/Subordination -> `SCNJ`; Vergleichspartikel (*grœzer als/wie*) -> `ADV`. |
+| 9 | *ist, hân, wirt* ohne Partizip II als `VEX` | `VEX` | **`VRB`** | `VEX` **nur** mit Partizip II (Perfekt/Passiv). Kopula (*wa ist dîn krône*, *ist guot*) und Besitz (*ich hân ein hûs*) sind immer `VRB`. |
+| 10 | *vil, sêre, gar* als `ADJ` | `ADJ` | **`ADV`** | Intensivierer/Gradpartikeln bleiben `ADV`. |
+| 11 | Gruppenbezeichnungen (*ivdin, haidin*) als `NAM` | `NAM` | **`NOM`** | Gattungs-/Gruppenbezeichnungen sind Nomen (`NOM`), keine Eigennamen (`NAM`). |
+| 12 | *dú/diu* vor Substantiv als Personalpronomen | `PRO` | **`DET`** | Graphie *dú* ist im Alemannischen oft Artikel *diu* (*dú ovgen* = „die Augen“ -> `DET`), nicht *du* (`PRO`). |
+| 13 | Proklitisches *en-* am Verb (*ensanc, engetar*) | `NEG` | **`VRB`** | Verschmolzenes Präfix am Vollverb bleibt `VRB` (kein Doppeltag). |
+| 14 | *iht* im Negations-/Prohibitivkontext | `NOM` / `ADV` | **`NEG`** / **`PRO`** | Im negierenden *daz er sich iht getörre* („damit er nicht wage“) -> `NEG`. |
 
-| Function | Tag | Examples |
-|----------|-----|----------|
-| **Attribuierend** (modifies noun) | DET | der man, diu frouwe, ein hûs, diser tac |
-| **Substituierend** (replaces noun) | PRO | der (= he/that one), daz (= that), swer (whoever) |
-
-- Articles (*der, diu, daz, ein*) → **DET** when modifying a noun
-- Demonstratives (*diser, jener*) → **DET** when modifying a noun
-- Same forms standing alone (replacing noun) → **PRO**
-- Relative pronouns → **PRO** (always substituierend)
-
-### POS as Separate Class
-
-Possessives (*mîn, dîn, unser*) remain a **separate class (POS)** despite being syntactically attribuierend like DET. Reason: **morphological distinctiveness** - possessives encode person and number of the possessor, unlike determiners.
-
-### sant: Always NAM (before proper names)
-
-The word *sant* before proper names is NOT an adjective. It is a title/sanctity predicate in the sense of "Sankt" (Saint), formally part of the proper name.
-
-| Sequence | Tags | Note |
-|----------|------|------|
-| *sant Paulus* | NAM + NAM | Onomastic unit |
-| *sant Johans* | NAM + NAM | Onomastic unit |
-| *sant Marîe* | NAM + NAM | Onomastic unit |
-
-**Rationale:** *sant* is a fixed onymic title word in MHG, not an attributive adjective.
-
-### kein, dekein, dehein: DET (when modifying noun)
-
-These indefinite determiners → **DET** when they modify a noun:
-- *kein mensche* → kein = DET
-- *dehein dinc* → dehein = DET
-
-Only when used **substitutively** (without following noun) would PRO be possible.
-
-### swer: PRO vs IPA
-
-- *swer* as **indefinite pronoun** ("wer auch immer", in relative clauses) → **PRO**
-- *swer* as **direct interrogative** ("wer?", in questions) → **IPA**
-
-### vil, sêre, gar: Always ADV
-
-Intensifiers (*vil*, *sêre*, *gar*) are tagged as **ADV**. They function as degree modifiers but don't require a separate word class.
-
-### Fixed Phrases: vür wâr, ze wâre, etc.
-
-In fixed adverbial phrases, adjectives function adverbially:
-
-| Phrase | Meaning | Tag for adjective |
-|--------|---------|-------------------|
-| *vür wâr* | "truly, verily" | wâr = **ADV** |
-| *ze wâre* | "truly" | wâre = **ADV** |
-
-**NOT** NOM! These are adverbially used adjectives in fixed constructions.
-
-### MHG Negation Patterns (CRITICAL - Common Error Source!)
-
-Middle High German uses **multiple/reinforced negation** - unlike Modern German. This is NOT a tagging error!
-
-**CRITICAL WARNING:** The model frequently misclassifies negation particles as PRO. This is ALWAYS wrong!
-
-**All these forms are ALWAYS NEG, NEVER PRO:**
-- *niht, nichtes, nit, nich, nieht, niet, niut, nyt* → **NEG**
-- *ne, en, n* (proclitic) → **NEG**
-
-**Typical MHG pattern:** NEG + intensifier + verb + NEG
-- *ne vil ensanc er niht* = "er sang überhaupt nicht / gar nicht" (he didn't sing at all)
-- NOT "nicht viel sang er nicht" (double negative canceling out)
-
-**How to tag:**
-| Word | Tag | Reasoning |
-|------|-----|-----------|
-| *ne* / *en* / *n* | NEG | Negation particle (often proclitic on verb) |
-| *niht* | NEG | Negation particle (sentence negation) - NEVER PRO! |
-| *nit, nich, nieht* | NEG | Variant spellings - NEVER PRO! |
-| *vil* | ADV | Intensifier, remains adverbial even in negation context |
-| *ensanc* | VRB | Full verb (the *en-* is fused NEG, but verb stays VRB) |
-
-**Key insight:** Multiple NEG particles in one clause **reinforce** (not cancel) the negation. Each NEG particle is tagged NEG. Intensifiers (*vil*, *gar*) between negation elements stay ADV.
-
-**Rationale:** These negation forms are purely negating in MHG and NEVER function as pronouns replacing a noun. The confusion may arise from NHD *nichts* (which can be pronominal), but MHG *niht* is ALWAYS a negation particle.
-
-### als, wie: Context-Dependent
-
-| Context | Tag | Example |
-|---------|-----|---------|
-| Temporal/causal subordination | SCNJ | *als er kam* (when he came) |
-| **Comparative (Vergleichspartikel)** | **ADV** | *grœzer als ein man* (larger than a man) |
-| Subordinating comparison | SCNJ | *als ob er slâfe* (as if he slept) |
-| **Direct question** | **IPA** | *wie tuost du daz?* (how do you do that?) |
-| **Comparative (Vergleichspartikel)** | **ADV** | *schoener wie er* (more beautiful than he) |
-| Subordinating (indirect) | SCNJ | *ich weiz wie er daz tet* (I know how he did that) |
-| Ambiguous/unclear | CNJ | fallback when context insufficient |
-
-**Important:** Comparative *als* and *wie* are NOT conjunctions! They mark a comparison value and function as adverbial comparison particles → **ADV**.
-
-### war: Highly Variable Surface Form
-
-The form *war* can belong to several different lemmas. Always decide based on context:
-
-| Meaning | Tag | Example |
-|---------|-----|---------|
-| "wohin" (interrogative) | IPA | *war gât er?* (where is he going?) |
-| "wahr" (true) | ADJ | *diu war rede* (the true speech) |
-| "woher/wo" (locative) | ADV | *war kom er her?* (where did he come from?) |
-| Form of *sîn/wesen* (full verb) | VRB | *er war dort* (he was there) |
-| Form of *sîn/wesen* (auxiliary) | VEX | *er war komen* (he had come) |
-
-*war* also appears as spelling variant in other lemmas (*swer*, *wâ*, *wartâ*, *werren*, etc.). The surface form alone is never sufficient - context is mandatory.
-
-### haben, sîn, werden: VRB vs VEX
-
-These verbs have two completely different functions that are syntactically distinguishable:
-
-**VEX (Auxiliary)** - with Partizip II, forming periphrastic tense or passive:
-- *ich hân gesehen* (I have seen) - Perfect
-- *er ist komen* (he has come) - Perfect
-- *er wirt geslagen* (he is being hit) - Passive
-
-**VRB (Full verb)** - own predicate with lexical meaning:
-- *ich hân ein hûs* (I have a house) - Possession
-- *er ist ein rîter* (he is a knight) - Copula with NP
-- *er wirt rîch* (he becomes rich) - Copula with ADJ
-
-**Heuristic:**
-- With Partizip II → **VEX**
-- Without Partizip II → check semantic function (possession, copula, lexical meaning) → **VRB**
-
-**If truly ambiguous** (cryptic/fragmentary MHG sentence): **Assign best guess** with `confidence='low'`, `reason='ambiguous'`. Never skip.
+Weitere Detailbeispiele (inkl. 3-Weg-Ambiguität von *daz*, *als/wie*, *haben*, *war*, `#387` Substantivierung): [references/examples.md](references/examples.md).
 
 ---
 
-## Output Format
+## 4. TSV-Datenvertrag (Input -> Output)
 
-### Output ONLY changes - skip unchanged tags
+### Eingabe (`temp/disambiguation/{SIGLE}/batch-NNN.tsv`)
+```text
+xml_id	section	form	old_pos	lemma_id	lemma	lexicon_pos	k_class	short_context
+```
+- `lexicon_pos` zeigt die normalisierten 19er-Wortarten des Lemmas aus `authority-files/lexicon.xml`. Prüfe Abweichungen besonders sorgfältig: Ist das Lemma im Text falsch (z. B. `of` unter `ob` statt `ûf`), setze `flag=lemma_suspect`.
 
-Do NOT output lines for words where old_pos = new_pos. Only output disambiguation decisions and corrections.
-
-### Standard Format (one line per changed word):
-
+### Ausgabe (`temp/disambiguation/{SIGLE}/batch-NNN-result.tsv`)
+Exakte Kopfzeile (UTF-8, Tab-getrennt, keine Tabs/Zeilenumbrüche in Feldern):
+```text
+xml_id	new_pos	reason_attr	confidence	flag	rationale
 ```
-xml_id | old_pos → new_pos | confidence | reason
-```
-
-### For Compound POS Exceptions (add `reason` attribute):
-
-```
-xml_id | old_pos → new_pos | confidence | reason | reason="value"
-```
-
-### Examples
-
-**Standard disambiguation (compound → single):**
-```
-ABS_11010_0 | PRO VEM → VEM | high | modal verb wilt in contraction
-ABS_11010_1 | DET NUM → DET | high | indefinite article before noun
-ABS_12010_15 | VRB VEX → VEX | high | auxiliary haben with participle gesehen
-ABS_11020_7 | PRP CNJ → PRP | high | preposition ze governing noun
-```
-
-**Compound POS exception (keep both tags):**
-```
-ABS_14040_5 | PRO VRB → VRB PRO | high | enclitic contraction | reason="färbe+ez"
-```
-
-**Missing tag assignment:**
-```
-ABS_11010_7 |  → DET | high | indefinite article ainen
-```
-
-**Correction of incorrect single tag:**
-```
-ABS_15030_2 | ADJ → NOM | high | substantivized adjective, no following noun
-```
+- `xml_id`: exakt wie in der Eingabe, jede Eingabezeile genau einmal, keine Duplikate, keine zusätzlichen IDs.
+- `new_pos`: genau 1 Tag aus dem 19er-Set oder eines der 12 in Abschnitt 2 erlaubten Doppeltags (`pos_common.ALLOWED_COMPOUNDS`). Bei `flag=abstain` bleibt `new_pos` **leer**.
+- `reason_attr`: Pflicht bei Doppeltag (`a+b` bei Verschmelzung, Prosa bei `ADJ NOM`), bei Einzeltag und `abstain` **leer**.
+- `confidence`: `high`, `medium` oder `low`.
+- `flag`: leer (Normalfall) oder eines von `lemma_suspect`, `foreign`, `corrupt_text`, `abstain`.
+- `rationale`: knappe deutsche Begründung (Richtwert <= 15 Wörter, eigene Worte, kein Zitat aus Ausgaben/Übersetzungen).
 
 ---
 
-## When to Keep Compound POS Tags
+## 5. Operativer Workflow in AGY / Gemini CLI (eine TEI-Datei je Durchlauf)
 
-### DEFAULT BEHAVIOR: Resolve to SINGLE POS tag
-
-Most compound tags represent ambiguity that context resolves. Choose ONE tag.
-
-### EXCEPTION: Keep TWO tags only for morphological fusions
-
-Keep compound POS **only** when a single token genuinely contains BOTH grammatical functions fused together, or (one case, not a fusion) `ADJ NOM` where the adjectival and nominal reading stay undecidable, see the `NOM ADJ` row below. Always add `reason="..."` attribute.
-
-**1. Verb + Enclitic Pronoun contractions:**
-- *färbs* = färbe + ez → `VRB PRO` with `reason="färbe+ez"`
-- *wiltu* = wilt + du → `VEM PRO` with `reason="wilt+du"`
-- *hâstû* = hâst + dû → `VEX PRO` with `reason="hâst+dû"`
-- *giltet* = gilt + ez → `VRB PRO` with `reason="gilt+ez"`
-
-**2. Preposition + Determiner fusions:**
-- *zer* = ze + der → `PRP DET` with `reason="ze+der"`
-- *zem* = ze + dem → `PRP DET` with `reason="ze+dem"`
-- *inme* = in + dem → `PRP DET` with `reason="in+dem"`
-
-### NOT Exceptions (always resolve to single; the one exception is noted in the `NOM ADJ` row):
-
-| Compound | Resolution | Reasoning |
-|----------|------------|-----------|
-| `DET NUM` | Usually `DET` | *ein* as indefinite article, not numeral |
-| `ADJ ADV` | Context | Modifies noun → ADJ; modifies verb → ADV |
-| `NOM ADJ` | Context | Substantivized → NOM; attributive → ADJ. Only a genuinely undecidable case stays `ADJ NOM` with `@reason` (POS-TAGSET.md §2, #387) |
-| `DET CNJ` | Context | *daz* is either determiner OR conjunction, not both |
-| `DET PRO` | Context | Attribuierend → DET; substituierend → PRO |
-| `VRB VEX` | Context | With Partizip II → VEX; lexical meaning → VRB |
-| `ADV NEG` | Usually `NEG` | *niht*, *nie* negating → NEG |
-
----
-
-## Disambiguation Guidelines
-
-### CNJ vs SCNJ vs CCNJ
-
-**CCNJ** (Coordinating - connects equal elements):
-- *und*, *oder*, *aber*, *ouch*, *noch*
-
-**SCNJ** (Subordinating - introduces dependent clause):
-- *daz* (when introducing clause, NOT before noun)
-- *ob*, *swenne*, *sît*, *wan* (causal), *ê*, *unz*
-- *als* temporal: *als er kam* (when he came)
-- *wie* subordinating: *ich weiz wie er daz tet*
-
-**CNJ** (General/unclear):
-- Use when coordination vs subordination is ambiguous
-- Fallback for insufficient context
-
-**NOT CNJ/SCNJ/CCNJ:**
-- *als* comparative: *grœzer als* → **ADV** (comparison particle)
-- *wie* comparative: *schoener wie* → **ADV** (comparison particle)
-
-### VRB vs VEX (Verb vs Auxiliary)
-
-| Pattern | Tag | Example |
-|---------|-----|---------|
-| With Partizip II (Perfect) | VEX | *hât gesehen*, *ist komen* |
-| With Partizip II (Passive) | VEX | *wirt geslagen* |
-| Copula + NP/ADJ (no Partizip) | VRB | *ist guot*, *ist ein man* |
-| Possession/lexical meaning | VRB | *hân ein hûs* |
-| Main action verb | VRB | *er sach* |
-| After modal | VRB | *mac sehen* |
-
-### DET vs PRO vs SCNJ (*daz*, *der*, etc.)
-
-**Basic patterns:**
-- *daz* + noun phrase → **DET** (determiner modifying noun)
-- *daz* + verb (clause) → **SCNJ** (subordinating conjunction)
-- *daz* standing alone (= that one) → **PRO** (pronoun replacing noun)
-- *der* + noun → **DET** (article)
-- *der* as relative pronoun → **PRO** (substituierend)
-
-**IMPORTANT: Deictic *daz* (Common Error!)**
-
-When *daz* points deictically to previously mentioned content WITHOUT introducing a subordinate clause, it is **DET**, not PRO!
-
-**Test:** Does *daz* introduce a verb-final subordinate clause?
-- YES → SCNJ (*ich weiz **daz** er kumt*)
-- NO, points to prior content → DET (*unum est necessarium, **daz** ist als vil gesprochen*)
-- NO, stands alone replacing noun → PRO (*er nam **daz** und gie hin*)
-
-**Examples of deictic DET:**
-| Context | Analysis | Tag |
-|---------|----------|-----|
-| *daz kumet von abegescheidenheit* | Points to prior content, main clause verb | DET |
-| *unum est necessarium, daz ist...* | Points to Latin quote, main clause | DET |
-| *daz ist wâr* | Points to prior statement | DET |
-
-### NOM vs ADJ
-
-| Pattern | Tag |
-|---------|-----|
-| DET + X + noun | ADJ (attributive) |
-| DET + X (no noun) | NOM (substantivized), but only as an indication: read the context; if adjectival and nominal reading stay undecidable, `ADJ NOM` with `@reason` (POS-TAGSET.md §2, #387) |
-| After copula | ADJ (predicative) |
-
-### Confidence Levels
-
-**High confidence:**
-- Clear syntactic pattern
-- Standard MHG construction
-- Unambiguous context
-
-**Medium confidence:**
-- Slightly unusual construction
-- Context mostly clear but with minor ambiguity
-- Standard pattern with minor variations
-
-**Low confidence:**
-- Unusual word order
-- Ambiguous construction
-- Missing or fragmentary context
-
----
-
-## Worked Examples
-
-For detailed pedagogical examples of disambiguation (including 3-way ambiguity of *daz*, *als* as ADV vs SCNJ, and *haben* as VRB vs VEX), see [references/examples.md](references/examples.md).
-
-## Workflow Phases
-
-### Phase 0: Environment Setup (once per session)
-
-**System Context**: Windows (Git Bash).
-- Use provided Python scripts for analysis.
-- You can use Unix-specific shell commands if needed, alongside native tools.
-
-```bash
-python --version          # Verify Python 3.13+
-pip install lxml          # Install if needed
+### Phase 1: Extraktion (Orchestrator)
+```powershell
+python .gemini/skills/pos-disambiguator/scripts/extract-pos-tasks.py tei/{SIGLE}.tei.xml
 ```
+Optionen nach Bedarf:
+- `--batch-size 200` (Standard: 200 Ziele pro Subagent-Batch)
+- `--section-size 50000` (Standard: 50k Wörter pro Kontext-Sektion; für Texte bis 100k ggf. `--section-size 100000`)
+- `--include-k6` (nimmt zusätzlich K6-Verdachtsmuster auf Einzel-Tags auf)
+- `--include-unlemmatized` (nur wenn unlemmatisierte `<w>` bewusst mitgetaggt werden sollen)
 
-Verify scripts exist:
-- `.gemini/skills/pos-disambiguator/scripts/split-tei-for-pos-validation.py`
-- `.gemini/skills/pos-disambiguator/scripts/merge-pos-validation-results.py`
-- `.gemini/skills/pos-disambiguator/scripts/validate-disambiguation.py`
+Ergebnis in `temp/disambiguation/{SIGLE}/`: `manifest.json`, `section-NNN-context.txt`, `batch-NNN.tsv`, `auto-deterministic.tsv`.
 
-### Phase 1: Discovery
+### Phase 2: Analyse in frischen parallelen Subagenten (Linguistenrolle)
+Für jeden Batch aus `manifest.json` startet der Orchestrator einen frischen Subagenten (in AGY z. B. über `invoke_subagent` oder `run_workflow`):
+- Der Subagent liest:
+  1. `.gemini/skills/pos-disambiguator/SKILL.md` (Abschnitte 2–4),
+  2. die zugehörige Kontextdatei `temp/disambiguation/{SIGLE}/section-NNN-context.txt`,
+  3. genau seine Zieldatei `temp/disambiguation/{SIGLE}/batch-NNN.tsv`.
+- Der Subagent schreibt genau eine Datei `temp/disambiguation/{SIGLE}/batch-NNN-result.tsv`.
+- **Verboten im Analyse-Subagenten:** keine Python-Skripte schreiben, keine Dateien außerhalb seiner Ergebnis-TSV ändern, keine IDs überspringen (bei echter Unlösbarkeit `confidence=low` + Best Guess oder `flag=abstain`).
 
-1. Find manifests: `temp/disambiguation/*-manifest.txt`
-2. For each SIGLE, check progress:
-   - Count result files vs total chunks
-   - If incomplete → process missing chunks
-
-### Phase 2: Processing (Linguistic Analysis)
-
-For each chunk file `{SIGLE}-chunk-{NUM}.md`:
-
-1. **Read** the chunk file completely
-2. **Analyze** the CONTEXT TEXT section to understand the surrounding text
-3. **Assess text difficulty** (see below) and adjust processing speed accordingly
-4. **Process** each word in the word list:
-   - ⚠️ compound tags → disambiguate (usually to single)
-   - ✓ single tags → verify, output ONLY if correction needed
-   - ❓ missing tags → assign based on context
-   - If truly ambiguous → **Assign Best Guess** (do NOT skip), set `confidence='low'`, `reason='ambiguous'`
-5. **Write** result file `{SIGLE}-chunk-{NUM}-result.md`
-
-**Text Difficulty Assessment:**
-
-| Text Type | Difficulty | Processing Strategy |
-|-----------|------------|---------------------|
-| Cookbooks, practical texts | LOW | Standard processing |
-| Early NHG tendency, normalized | LOW | Standard processing |
-| Literary prose | MEDIUM | Check more context |
-| Religious/philosophical | HIGH | Slow, careful analysis |
-| Complex poetry (Minnesang) | HIGH | Full clause analysis |
-| Non-normalized, archaic MHG | VERY HIGH | Maximum scrutiny, but **ALWAYS** assign a tag (use 'low' confidence if unsure) |
-
-**Rule:** Complex, non-normalized MHG texts require systematically slower and more controlled work. Check more context before making PoS decisions.
-
-**CRITICAL for missing tags (❓):**
-- Old_pos must be EMPTY, not "❓"
-- Correct: `ABS_11010_7 |  → DET | high | indefinite article`
-- Wrong: `ABS_11010_7 | ❓ → DET | high | indefinite article`
-
-### Phase 2.5: Fix Malformed Output
-
-Before merging, fix any malformed result lines from LLM output:
-
-```bash
-# Dry run first to see what would be fixed
-python .gemini/skills/pos-disambiguator/scripts/find-and-fix-malformed-results.py temp/disambiguation --dry-run
-
-# Apply fixes
-python .gemini/skills/pos-disambiguator/scripts/find-and-fix-malformed-results.py temp/disambiguation
+### Phase 3: Harte Validierung & Nachbesserung (max. 3 Runden)
+```powershell
+python .gemini/skills/pos-disambiguator/scripts/validate-pos-results.py temp/disambiguation/{SIGLE}
 ```
-
-This corrects common formatting issues (wrong arrow characters, leftover markers, etc.) that would cause the merge script to skip valid decisions.
-
-### Phase 3: Merge Results
-
-When all chunks complete:
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/merge-pos-validation-results.py temp/disambiguation {SIGLE} tei/{SIGLE}.xml
-```
-
-Output:
-- `tei/{SIGLE}.disamb.tei.xml`
-- `tei/{SIGLE}.disambiguation-report.md`
-
-### Phase 4: Validation
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/validate-disambiguation.py
-```
-
-Check for:
-- Remaining compound tags (except documented exceptions with `reason`)
-- Empty tags
-- Structure issues
-
-### Phase 5: Refinement (Batch Strategy)
-
-If validation fails, use this strategy to clear errors efficiently:
-
-1. **Detect Missing Decisions**:
-   Run the detection script to identify which chunks have unresolved items (skipped decisions):
-   ```bash
-   python .gemini/skills/pos-disambiguator/scripts/find-missing-decisions.py temp/disambiguation {SIGLE}
+Bei Exit-Code `1` (fehlende/ungültige IDs):
+1. Minimale Fix-Tasks erzeugen:
+   ```powershell
+   python .gemini/skills/pos-disambiguator/scripts/prepare-fix-batch.py temp/disambiguation/{SIGLE}
    ```
-   This will list chunks sorted by the number of missing decisions.
+2. **Nachbesserung (Last-Write-Wins):** Bei inhaltlichen Fehlern (fehlende IDs, ungültiges Tag, doppelte ID) bestehende `batch-NNN-result.tsv` nicht überschreiben, sondern Korrekturen in `batch-NNN-result_FIX-01.tsv` ablegen. Nur bei strukturellem TSV-Parsefehler (kaputte Spaltenzahl/Kopfzeile) oder fremder/unbekannter `xml_id` wird die defekte Datei direkt ersetzt.
+3. `validate-pos-results.py` erneut laufen lassen, bis `CLEAN` (max. 3 Runden; sonst Failure-Report in `temp/disambiguation/{SIGLE}/FAILURE-REPORT.md`).
 
-2. **Batch Fix (Top Offenders)**:
-   Prioritize the chunks with the highest missing counts. For each target chunk:
-   - **Prepare Fix Task**: Run the preparation script to extract the context and the specific missing items:
-     ```bash
-     python .gemini/skills/pos-disambiguator/scripts/prepare-fix-task.py temp/disambiguation/{SIGLE}-chunk-{NUM}.md
-     ```
-   - **Generate Fix**: Use the output to create a FIX file `{SIGLE}-chunk-{NUM}-result_FIX-01.md` containing **ALL** missing decisions.
-   - **Format**: Same as standard results (`xml_id | old_pos → new_pos | confidence | reason`).
+### Phase 4: Zweitmeinung auf schwierige Fälle (Eskalation)
+```powershell
+python .gemini/skills/pos-disambiguator/scripts/prepare-fix-batch.py temp/disambiguation/{SIGLE} --escalate
+```
+Falls `escalation-task.tsv` erzeugt wurde (alle `low`, geflaggten Fälle, Doppeltags und Watch-List-/Lexikon-Warnungen):
+- Ein **frischer Reviewer-Subagent** prüft nur `escalation-task.tsv` gegen den Kontext und schreibt bei Korrekturen `temp/disambiguation/{SIGLE}/escalation-result.tsv` (überschreibt per Last-Write-Wins).
+- Danach erneut `validate-pos-results.py` ausführen.
 
-3. **Re-Merge**:
-   ```bash
-   python .gemini/skills/pos-disambiguator/scripts/merge-pos-validation-results.py temp/disambiguation {SIGLE} tei/{SIGLE}.xml
+### Phase 5: Stichproben-Prüfseite (`docs/POS-TAGSET.md §6.3`)
+```powershell
+python .gemini/skills/pos-disambiguator/scripts/build-review-page.py temp/disambiguation/{SIGLE} --out ingest/pos-disambig/{BATCH}/pruefseite-{SIGLE}.html --sample 50 --seed 42
+```
+Die Prüfseite enthält alle `low`-Fälle, alle Sonder-/Flag-Fälle und 50 reproduzierbare Zufallsfälle für die menschliche Abnahme (Gate: Fehlerquote <= 5 %).
+
+### Phase 6: Chirurgischer Apply & Data-Change-Lifecycle
+1. Trockenlauf (prüft SHA-256, XML-Wohlgeformtheit und Token-Identität im Speicher):
+   ```powershell
+   python .gemini/skills/pos-disambiguator/scripts/apply-pos-results.py temp/disambiguation/{SIGLE} --include-auto --model "<Modellname>"
    ```
-   The script uses "Last-Write-Wins", so your new FIX files will automatically overwrite missing or incorrect entries.
-
-**Safety limit**: Maximum 3 refinement iterations per chunk. After 3 failures, mark as "complete with errors" and generate a Failure Report.
-
-**Creating a Failure Report**:
-If you hit the 3-iteration limit, create temp/disambiguation/{SIGLE}-FAILURE-REPORT.md including:
-1. The specific chunks that failed.
-2. The xml_ids that remain unresolved.
-3. A brief linguistic explanation of *why* the context was too ambiguous to resolve (e.g., "Missing verb makes it impossible to determine if 'daz' is SCNJ or DET"), so a human expert can review it.
-
----
-
-## Script Reference
-
-### split-tei-for-pos-validation.py
-
-Splits TEI files into chunks for processing.
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/split-tei-for-pos-validation.py tei/{SIGLE}.xml
-```
-
-**Defaults** (optimized for Gemini 3.1 Pro):
-- `--chunk-size 500` (500 target words per chunk - standard for focused analysis)
-- `--context-size 50` (50 words context before/after)
-
-### find-and-fix-malformed-results.py
-
-Detects and fixes malformed result lines in LLM output before merging.
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/find-and-fix-malformed-results.py temp/disambiguation --dry-run
-python .gemini/skills/pos-disambiguator/scripts/find-and-fix-malformed-results.py temp/disambiguation
-```
-
-**Fixes**: wrong arrow characters, leftover markers, missing fields. Use `--dry-run` to preview.
-
-### merge-pos-validation-results.py
-
-Merges result files back into TEI.
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/merge-pos-validation-results.py temp/disambiguation {SIGLE} tei/{SIGLE}.xml
-```
-
-**Parses format**: `xml_id | old_pos → new_pos | confidence | reason [| reason="value"]`
-
-### validate-disambiguation.py
-
-Checks for remaining issues.
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/validate-disambiguation.py
-```
-
-### find-missing-decisions.py
-
-Identifies chunks where the Agent skipped items (errors of omission).
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/find-missing-decisions.py temp/disambiguation {SIGLE}
-```
-**Output**: List of chunks sorted by missing decision count.
-
-### prepare-fix-task.py
-
-Generates a targeted task description for fixing missing decisions in a specific chunk.
-
-```bash
-python .gemini/skills/pos-disambiguator/scripts/prepare-fix-task.py temp/disambiguation/{SIGLE}-chunk-{NUM}.md
-```
-**Output**: Markdown text containing Context Text and the list of missing items to validate.
-
----
-
-## Progress Reporting
-
-After each TEI file:
-
-```
-✓ {SIGLE}.tei COMPLETE
-  - Chunks processed: X/X
-  - Words validated: N
-  - Changes made: M
-  - Refinement iterations: N/3
-  - Validation: CLEAN
-```
-
-For failures:
-
-```
-⚠️ {SIGLE}.tei INCOMPLETE (after 3 refinement attempts)
-  - Remaining errors: X compound tags, Y empty tags
-  - Failure report: temp/disambiguation/{SIGLE}-FAILURE-REPORT.md
-```
-
----
-
-**Ready for processing. Wait for user command to begin.**
+2. Erst nach Abnahme der Prüfseite anwenden:
+   ```powershell
+   python .gemini/skills/pos-disambiguator/scripts/apply-pos-results.py temp/disambiguation/{SIGLE} --include-auto --model "<Modellname>" --provenance-dir ingest/pos-disambig/{BATCH} --apply
+   ```
+3. **Verpflichtender Data-Change-Lifecycle (`docs/DATA-MODEL.md`):**
+   - `python scripts/audit/validate-corpus.py --sample {SIGLE}` (bei neuen `@reason`-Attributen auf `<w>`: Voll-Lauf `python scripts/audit/validate-corpus.py --corpus-only` für den Abgleich mit `KNOWN_TEI_ALL_BASELINE` / `docs/TEI-MODEL.md §10`)
+   - `python scripts/build-lemma-pos.py`
+   - `python scripts/build-authority-index.py --allow-dirty` (Version-Bump nur bei echtem Diff)
+   - `python scripts/build-api.py --allow-dirty`
+   - `python scripts/audit/check-authority-cross-refs.py --check`
+   - `python scripts/audit/ci-lokal.py --lang` (Pflichtflag `--lang` bei Änderungen in `tei/`, siehe `CLAUDE.md`)
+   - `temp/` **niemals** committen.

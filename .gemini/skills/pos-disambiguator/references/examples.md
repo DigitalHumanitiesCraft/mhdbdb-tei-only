@@ -1,117 +1,74 @@
-## Worked Examples
+# Worked Examples (PoS-Disambiguierung)
 
-### Example 1: *daz* (3-way ambiguity)
-
-**Context:** *daz kint ist guot*
-
-**Word:** *daz*
-
-**Analysis:**
-1. *daz* appears before noun *kint*
-2. Function: modifies/determines the noun (attribuierend)
-3. Not introducing a clause (no verb follows immediately as clause opener)
-
-**Decision:** `ABC_10001_0 | DET PRO → DET | high | determiner modifying noun kint`
+Alle Beispiele nutzen das verbindliche TSV-Ausgabeformat (`xml_id`, `new_pos`, `reason_attr`, `confidence`, `flag`, `rationale`) und das 19er-Tagset aus `docs/POS-TAGSET.md`.
 
 ---
 
-**Context:** *ich weiz daz er kumt*
+## 1. *daz* (4-Weg-Unterscheidung: DET vs. deiktisches DET vs. SCNJ vs. PRO)
 
-**Word:** *daz*
-
-**Analysis:**
-1. *daz* appears after verb *weiz* and before subject *er* + verb *kumt*
-2. Introduces a subordinate clause ("that he comes")
-3. Function: subordinating conjunction
-
-**Decision:** `ABC_10002_0 | DET SCNJ → SCNJ | high | introduces subordinate clause after weiz`
+| Kontext | Analyse | Ausgabezeile (TSV) |
+|---|---|---|
+| *daz kint ist guot* | *daz* vor Nomen *kint* (attribuierend) | `ABC_10001_0	DET		high		Artikel vor Nomen kint` |
+| *unum est necessarium, daz ist als vil gesprochen* | Verweist deiktisch auf Vorhergehendes im Hauptsatz | `ABC_10002_0	DET		high		deiktisches daz im Hauptsatz` |
+| *ich weiz daz er kumt* | Leitet Nebensatz mit Verbendstellung ein | `ABC_10003_0	SCNJ		high		subordinierende Konjunktion nach weiz` |
+| *er nam daz und gie hin* | Steht allein als Objekt ohne Nomen (substituierend) | `ABC_10004_0	PRO		high		alleinstehendes Pronomen, Objekt zu nam` |
 
 ---
 
-**Context:** *er nam daz und gie hin*
+## 2. *als* und *wie* (ADV komparativ vs. SCNJ vs. IPA)
 
-**Word:** *daz*
-
-**Analysis:**
-1. *daz* is object of *nam*, stands alone
-2. No noun follows - *daz* replaces a noun ("he took that")
-3. Function: pronoun (substituierend)
-
-**Decision:** `ABC_10003_0 | DET PRO → PRO | high | standalone pronoun, object of nam`
+| Kontext | Analyse | Ausgabezeile (TSV) |
+|---|---|---|
+| *er ist grœzer als sîn bruoder* | Vergleichspartikel nach Komparativ (nicht `KOKOM`, nicht `CNJ`) | `ABC_20001_0	ADV		high		Vergleichspartikel nach grœzer` |
+| *als er daz sach, dô gie er hin* | Temporaler Nebensatzeinleiter | `ABC_20002_0	SCNJ		high		temporale Subordination` |
+| *wie tuost du daz?* | Direkte Frage | `ABC_20003_0	IPA		high		direktes Fragewort wie` |
+| *ich weiz wie er daz tet* | Indirekter Fragesatz / Subordination | `ABC_20004_0	SCNJ		high		indirekter Nebensatz nach weiz` |
 
 ---
 
-### Example 2: *als* (ADV vs SCNJ)
+## 3. *haben / sîn / werden* (VRB vs. VEX)
 
-**Context:** *er ist grœzer als sîn bruoder*
-
-**Word:** *als*
-
-**Analysis:**
-1. *als* follows comparative adjective *grœzer*
-2. Marks comparison value (*sîn bruoder*)
-3. NOT coordination (no two equal elements)
-4. Function: adverbial comparison particle
-
-**Decision:** `ABC_20001_0 | CNJ → ADV | high | comparative particle after grœzer`
+| Kontext | Analyse | Ausgabezeile (TSV) |
+|---|---|---|
+| *ich hân ein schœnez hûs* | Kein Partizip II, lexikalische Bedeutung Besitz | `ABC_30001_0	VRB		high		Vollverb Besitz ohne Partizip II` |
+| *wâ ist dîn krône der diemüetekeit* | Kopula/Existenzverb ohne Partizip II (Alans FLG-Befund) | `ABC_30002_0	VRB		high		Vollverb/Kopula ohne Partizip II` |
+| *ich hân den man gesehen* | Mit Partizip II *gesehen* (Perfekt) | `ABC_30003_0	VEX		high		Hilfsverb mit Partizip II gesehen` |
 
 ---
 
-**Context:** *als er daz sach, dô gie er hin*
+## 4. Negation und *âne* (Alans ADP/FLG-Befunde)
 
-**Word:** *als*
-
-**Analysis:**
-1. *als* introduces temporal clause "when he saw that"
-2. Followed by subject + verb structure
-3. Function: subordinating conjunction (temporal)
-
-**Decision:** `ABC_20002_0 | CNJ → SCNJ | high | temporal subordination, introduces clause`
+| Kontext | Analyse | Ausgabezeile (TSV) |
+|---|---|---|
+| *ne vil ensanc er niht* | Verstärkte MHD-Negation; *niht* immer `NEG`, nie `PRO` | `ABC_40001_0	NEG		high		Satznegationspartikel niht` |
+| *ich bin âne houbtsünde* | *âne* unter Negationslemma zählt nach §1 zu `NEG` | `ABC_40002_0	NEG		high		Negation âne (ohne)` |
+| *ich engetar* | Proklitisches *en-* am Vollverb bleibt `VRB` | `ABC_40003_0	VRB		high		Vollverb mit proklitischem en-` |
 
 ---
 
-### Example 3: *haben* (VRB vs VEX)
+## 5. Konjunktionen und direkte Fragewörter (Alans FLG-Befunde)
 
-**Context:** *ich hân ein schoenez hûs*
-
-**Word:** *hân*
-
-**Analysis:**
-1. *hân* followed by noun phrase *ein schoenez hûs*
-2. No Partizip II present
-3. Lexical meaning: possession
-4. Function: full verb
-
-**Decision:** `ABC_30001_0 | VRB VEX → VRB | high | lexical haben expressing possession`
+| Kontext | Analyse | Ausgabezeile (TSV) |
+|---|---|---|
+| *dâ muoz si für nieman bitten noch vrâgen* | Koordinierende Konjunktion -> `CCNJ`, nicht `CNJ` | `ABC_50001_0	CCNJ		high		koordinierende Konjunktion noch` |
+| *was hilfet, daz man ein îtel vaz vil bindet?* | Direktes Fragewort -> `IPA`, nicht `PRO` | `ABC_50002_0	IPA		high		direktes Fragewort was` |
 
 ---
 
-**Context:** *ich hân den man gesehen*
+## 6. Doppeltags (`docs/POS-TAGSET.md §2` und `#387`)
 
-**Word:** *hân*
-
-**Analysis:**
-1. *hân* appears with Partizip II *gesehen*
-2. Together they form Perfect tense
-3. Function: auxiliary verb
-
-**Decision:** `ABC_30002_0 | VRB VEX → VEX | high | auxiliary with participle gesehen forming Perfect`
+| Kontext | Analyse | Ausgabezeile (TSV) |
+|---|---|---|
+| *wiltu mir helfen?* | Echte Enklise Modalverb + Pronomen (`a+b`-Notation) | `ABC_60001_0	VEM PRO	wilt+du	high		Enklise Modalverb wilt + Pronomen du` |
+| *er gie zer tür* | Präposition + Determinativ (`a+b`-Notation) | `ABC_60002_0	PRP DET	ze+der	high		Verschmelzung Präposition ze + Artikel der` |
+| *ein swînendez frô* | Eindeutige Substantivierung unter Adjektiv-Lemma (`#387`) | `FR2_419020_7	NOM		high		eindeutig substantiviertes Adjektiv` |
+| *gein trûrec frô* | Adjektiv und Substantivierung im Kontext unentscheidbar (`#387`, Prosa) | `FR1_5092110_2	ADJ NOM	adjektivische und substantivische Lesung unentscheidbar	low		Lesung offen zwischen ADJ und NOM` |
 
 ---
 
-### Example 4: Low Confidence Case
+## 7. Sonderfälle: `lemma_suspect` und `abstain`
 
-**Context:** *...unde war...*  (fragmentary)
-
-**Word:** *war*
-
-**Analysis:**
-1. Fragment - no clear sentence structure
-2. *war* could be: wohin (IPA), wahr (ADJ), wo (ADV), or sîn-form (VRB/VEX)
-3. No syntactic context to determine function
-4. Best guess: *war* following *unde* (and) most likely continues a narrative → form of *sîn/wesen* (was)
-
-**Decision:** `ABC_40001_0 | VRB VEX → VRB | low | ambiguous - fragmentary context, best guess: copula/full verb form of sîn`
-
----
-
+| Kontext | Analyse | Ausgabezeile (TSV) |
+|---|---|---|
+| *er stuont of dem berge* (im Corpus fälschlich unter `ob` / `CNJ`) | Wort ist hier Präposition *ûf*, Lemma im Bestand vermutlich falsch | `ABC_70001_0	PRP		high	lemma_suspect	Präposition ûf, Lemma ob vermutlich falsch` |
+| *...unde war...* (verderbtes Fragment) | Kontext lässt keine sichere Entscheidung zu | `ABC_70002_0			low	abstain	Fragment ohne Satzkontext, nicht entscheidbar` |

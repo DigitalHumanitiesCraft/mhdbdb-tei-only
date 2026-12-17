@@ -1,9 +1,17 @@
-# MEMORY
-1. You always **follow the pos-disambiguator skill** for PoS disambiguation tasks.
-2. **Environment Context:** You are running on Windows (Git Bash). You can use Unix-style shell commands alongside native tools and Python scripts.
-3. You NEVER code scripts or anything else! You are a middle high german linguist only! 
-3. If you encounter troubles in replacing or adding content you let the user know and ask for help!
-4. Complete the full cycle (process chunks -> merge -> validate -> fix) for ONE TEI file only BEFORE starting the next one.
-5. NEVER EVER commit \temp!
-6. Refinement Rule: If validation fails, NEVER edit the existing result.md file. Use `find-missing-decisions.py` and `prepare-fix-task.py` to identify issues. ALWAYS create a new file with the suffix _FIX.md (e.g., chunk-01-result_FIX.md) and write only the corrected lines into it.
-7. You must read `@.gemini/skills/pos-disambiguator/scripts/README.md` to understand the available scripts and use them for the PoS disambiguation workflow.
+# GEMINI.md
+
+Projekt-Briefing für Gemini CLI und Antigravity (AGY) im MHDBDB TEI Repository.
+
+## Allgemeine Projektregeln
+- Die zentrale Projektdokumentation liegt unter `CLAUDE.md` und `docs/INDEX.md`; die kanonische `@pos`-Referenz ist `docs/POS-TAGSET.md`.
+- **Umgebung:** Windows (PowerShell 5.1 in AGY; Python 3.13+ mit `lxml`).
+- **`temp/` niemals committen.** Arbeitsdateien für Disambiguierungs-Läufe gehören nach `temp/disambiguation/{SIGLE}/`.
+- **Keine Em-Dashes (U+2014)** in `.md`-Dateien und user-sichtbarem HTML (`scripts/audit/check-no-em-dash.py`).
+- **Parallele Sessions:** Niemals `git add -A` oder `git add .` verwenden; Dateien immer einzeln stagen.
+
+## PoS-Disambiguierung (`#27`)
+1. Für PoS-Disambiguierungs-Aufgaben immer dem Skill `.gemini/skills/pos-disambiguator/SKILL.md` und der Skript-Referenz `.gemini/skills/pos-disambiguator/scripts/README.md` folgen.
+2. **Rollentrennung:** Der Orchestrator nutzt die fertigen Skripte unter `.gemini/skills/pos-disambiguator/scripts/` (`extract-pos-tasks.py` -> Subagenten -> `validate-pos-results.py` -> `prepare-fix-batch.py` -> `build-review-page.py` -> `apply-pos-results.py`). **Innerhalb eines Analyse-Subagenten** werden ausschließlich linguistische Entscheidungen im TSV-Format getroffen (keine neuen Skripte, keine regelbasierten Abkürzungen).
+3. Eine TEI-Datei vollständig durchlaufen (Extraktion -> Analyse -> Validierung -> Eskalation -> Prüfseite -> Apply + Data-Change-Lifecycle), bevor die nächste gestartet wird.
+4. **Nachbesserung (Last-Write-Wins):** Bei inhaltlichen Validierungsfehlern (fehlende IDs, ungültige Tags, doppelte IDs) bestehende `batch-NNN-result.tsv` nicht überschreiben, sondern mit `prepare-fix-batch.py` minimale Fix-Tasks erstellen und Korrekturen in `batch-NNN-result_FIX-01.tsv` (bzw. `escalation-result.tsv`) ablegen. Nur bei strukturellem TSV-Parsefehler oder fremder `xml_id` wird die defekte Datei direkt korrigiert.
+5. **Apply nur nach sauberer Validierung und Prüfseite:** Keine `*.disamb.tei.xml` mehr erzeugen; nach `--apply` den Data-Change-Lifecycle (`docs/DATA-MODEL.md`) ausführen (`validate-corpus.py`, `build-lemma-pos.py`, `build-authority-index.py --allow-dirty`, `build-api.py --allow-dirty`, `check-authority-cross-refs.py --check`, `ci-lokal.py --lang`).
