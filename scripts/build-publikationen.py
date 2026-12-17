@@ -97,8 +97,8 @@ def jahr(datum):
 
 
 # Die Rollen, die die Autorenzeile zeigt; der Teamfilter und verdeckte_team zaehlen nur sie. Eine Regel fuer
-# alle vier: sonst stuende ein gefilterter Eintrag ohne sichtbaren Namen da. Vortragende (presenter) sind die einzige
-# Personenrolle der Zotero-Vortraege; ohne sie hatte ein Vortrag keine Autorenzeile.
+# alle vier: sonst stuende ein gefilterter Eintrag ohne sichtbaren Namen da. Im Stand tragen die Zotero-Vortraege
+# nur die Rolle presenter (Stand 17.12.2026); ohne sie hatten alle fuenf keine Autorenzeile.
 ROLLEN = ("author", "editor", "contributor", "presenter")
 
 
@@ -110,7 +110,7 @@ def autoren(creators):
     return ", ".join(namen)
 
 
-PARTIKEL = {"van", "von", "de", "der", "den", "zu", "zur", "vom", "ten", "ter", "du", "la", "le"}
+PARTIKEL = {"van", "von", "de", "der", "den", "zu", "zur", "vom", "ten", "ter", "du", "la", "le", "auf"}
 
 
 def namensfelder(creator, melden=False):
@@ -124,7 +124,7 @@ def namensfelder(creator, melden=False):
     partikel = []
     while teile and teile[-1].casefold() in PARTIKEL:
         partikel.insert(0, teile.pop())
-    if partikel and nach.split()[0].casefold() not in PARTIKEL:
+    if partikel and nach and nach.split()[0].casefold() not in PARTIKEL:
         nach = " ".join(partikel + [nach])
         vor = " ".join(teile)
     if melden and re.search(r"\bund\b|&|;", vor):
@@ -143,7 +143,7 @@ def normalisieren(eintrag):
         "jahr": jahr(d.get("date")),
         "doi": doi,
         "url": (d.get("url") or "").strip(),
-        # Alle Personen wie in Zotero, fuer den Teamfilter (autoren oben ist auf drei gekuerzt)
+        # Alle Personen (Namensfelder wie in namensfelder()), fuer den Teamfilter (autoren oben ist auf drei gekuerzt)
         "personen": [[*namensfelder(c, melden=True), c.get("creatorType") or ""] for c in d.get("creators", [])],
     }
 
@@ -360,7 +360,7 @@ def filter_bauen(stand, team):
         '<button type="button" id="pub-zurueck">Zurücksetzen</button>\n'
         '</div>\n'
         '<p id="pub-status" class="pub-status" role="status" aria-live="polite"></p>\n'
-        '<p class="pub-filter-hinweis">Das Teammitglied steht unter den Autorinnen und Autoren, Herausgeberinnen und Herausgebern oder Mitwirkenden eines Eintrags '
+        '<p class="pub-filter-hinweis">Das Teammitglied steht unter den Autorinnen und Autoren, Herausgeberinnen und Herausgebern, Mitwirkenden oder Vortragenden eines Eintrags '
         '(Register der Mitwirkenden der MHDBDB). Bei gesetztem Jahresfilter entfallen Einträge ohne Jahr.</p>\n'
         '</form>')
 
