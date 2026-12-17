@@ -1481,3 +1481,17 @@ Auto-Mode-Classifier abgelehnt, und die Blockade ging an Christian.
 **Kein neuer Mechanismus:** Die begründete Aussetzung für diese Gruppe (#64) gilt.
 
 **Modell:** Claude Opus 5.5 (Aussagen), gefunden und berichtigt von Claude Fable 5.2 nach einem Modellwechsel in derselben Session.
+
+### Fehler 169 (rot), 17.12.2026: PR #827 mit dem Commit-Text von #825 gemergt (17.12.2026, #139).
+
+**Rot.** Der Text für den Squash sollte in eine Datei im Scratchpad, die noch den Text des vorigen Merges enthielt. Das Schreiben und der Merge gingen als parallele Calls hinaus. Das Schreiben wurde abgelehnt, weil die vorhandene Datei nicht gelesen war, der Merge lief mit dem alten Inhalt. Auf `main` beschreibt `9381468ec` deshalb den Umzug der vier Kochbücher statt der 181 geänderten Lemmata.
+
+**Welche Lehre nicht gegriffen hat:** `quellen-und-zahlen.md`: Die Stelle in Reichweite wird geöffnet, bevor etwas auf ihr aufbaut. Der Text wurde vor dem Merge nicht noch einmal gelesen.
+
+**Letzte Zeile zu derselben Lehre:** Fehler 168, Gruppe L1a.
+
+**Was es getragen hat:** eine falsche Commit Message auf `main`, die ohne Force-Push nicht zu ändern ist. Berichtigt ist sie mit einem Kommentar am Commit und im Text des Commits, der diese Zeile bringt.
+
+**Kein neuer Mechanismus:** Die begründete Aussetzung für diese Gruppe (#64) gilt. Für den Ablauf folgt daraus: Der Merge ist ein eigener Schritt nach dem Schreiben, und die Datei trägt die PR-Nummer im Namen.
+
+**Modell:** Claude Fable 5.2.
