@@ -171,6 +171,19 @@ def test_corresp():
     assert cor.setze_typen(baum, typen)["geaendert"] == 0, "zweiter Lauf aendert nichts"
 
 
+def test_neue_typen():
+    ba.lade_varianten = lambda: ({}, {"nim": [("type_7", "lemma_3", "nim")]})
+    typen = cor.lade_typen()
+    refs_ = {1: "lemma_3", 2: "lemma_5", 3: "lemma_5", 4: "lemma_20", 5: "lemma_4", 6: "lemma_4", 7: "lemma_8", 8: "lemma_8"}
+    baum = ba.etree.ElementTree(ba.etree.fromstring(text("nim er wallen czuker Muosz muosz da da snit", refs_, typ=False)))
+    z, hoechste = cor.neue_typen([baum], typen, {("da", "lemma_8")})
+    assert hoechste == 7 and (z["neu"], z["neu Belege"], z["unsicher"], z["Wortteil"]) == (2, 3, 1, 2), z
+    cor.setze_typen(baum, typen)
+    assert [(w.get("corresp") or "").split("#")[-1] for w in baum.getroot().iter(ba.T + "w")] == [
+        "type_7", "", "", "type_9", "type_8", "type_8", "", "", ""]
+    assert cor.neue_typen([baum], typen, {("da", "lemma_8")})[0]["neu"] == 0, "zweiter Lauf legt nichts an"
+
+
 def test_assign_teilt_ein():
     with umgebung("nim muos hecht IX in in in snit snit lauch") as d:
         schritt("assign")
