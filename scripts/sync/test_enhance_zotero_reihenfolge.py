@@ -37,7 +37,8 @@ GEMISCHT = (
     '<TEI xmlns="http://www.tei-c.org/ns/1.0"><listBibl><bibl xml:id="work_1">'
     '<idno type="sigle">XX</idno><idno type="sigle">YY</idno>'
     + _rel('YY', 'Handeintrag') + _rel('XX', 'veraltet, aus Zotero', ' corresp="http://zotero.org/x"')
-    + _rel('XX', 'veraltet, von Hand') + '</bibl></listBibl></TEI>'
+    + _rel('XX', 'veraltet, von Hand')
+    + _rel('ZZ', 'veraltet, Item nicht mehr in Zotero', ' corresp="http://zotero.org/z"') + '</bibl></listBibl></TEI>'
 )
 
 
@@ -71,7 +72,8 @@ def main():
     print("OK: drei Eingabereihenfolgen, ein Ergebnis")
 
     # Werk mit einer Zotero-Sigle (XX) und einer ohne (YY): der Handeintrag zu YY bleibt,
-    # die Eintraege zu XX werden ersetzt, auch einer ohne @corresp (#139)
+    # die Eintraege zu XX werden ersetzt, auch einer ohne @corresp. Ein Block mit Zotero-
+    # @corresp faellt auch dann, wenn Zotero seine Sigle (ZZ) nicht mehr kennt (#139)
     tree = etree.ElementTree(etree.fromstring(GEMISCHT))
     enh.replace_editions_with_biblstructs(tree, enh.extract_zotero_data([a, FLG]))
     keys = [b.get('key') for b in tree.iter('{*}biblStruct')]
