@@ -12,7 +12,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 **Was über den Einzelfall hinausgilt:**
 - Teile getrennt geschriebener Wörter (`er wallen`) bekommen keinen neuen Typ. Sie tragen das Lemma des ganzen Worts, aber `er` ist keine Schreibung von *erwallen* und stünde sonst bei jeder späteren Lemmatisierung als Kandidat da.
-- 90 Schreibungen führen in der Suche jetzt zuerst zu einem anderen Lemma, weil die Kochbücher die meisten Belege stellen (`ymber` zum Ingwer statt zu *iemer*).
+- 90 Schreibungen führen in der Suche jetzt zuerst zu einem anderen Lemma: 61, weil es jetzt mehr Belege hat (`ymber` zum Ingwer statt zu *iemer*), 29 bei gleich vielen Belegen.
 
 ---
 
