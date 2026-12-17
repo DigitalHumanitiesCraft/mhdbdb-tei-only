@@ -5,7 +5,8 @@ description: Validates and disambiguates Middle High German Part-of-Speech (@pos
 
 # Middle High German PoS Disambiguator (AGY / Gemini CLI)
 
-**Tagset-Referenz (Single Source of Truth):** `docs/POS-TAGSET.md` (19er-Zielschema, Doppeltag-Regeln §2, Legacy-Mapping §3, Migrations-Policy §6, Issue `#27`).  
+**Tagset-Referenz (Single Source of Truth):** `docs/POS-TAGSET.md` (19er-Zielschema, Doppeltag-Regeln §2, Legacy-Mapping §3, Migrations-Policy §6, Issue `#27`).
+
 **Ausführungsmodus:** Antigravity (AGY) / Gemini CLI mit großem Context Window (Volltext-Kontext bzw. 50k-Sektionen) und frischen parallelen Subagenten je TSV-Zielbatch.
 
 ---

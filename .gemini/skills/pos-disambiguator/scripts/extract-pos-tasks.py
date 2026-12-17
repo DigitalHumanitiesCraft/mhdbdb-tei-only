@@ -266,7 +266,8 @@ def is_k6_suspect(words: list[dict], idx: int, lex_entry: dict | None) -> bool:
 
     if form_n in pc.NEG_FORMS and pos == "PRO":
         return True
-    if form_n in pc.ANE_FORMS and lemma_n == "ane" and pos in ("PRP", "ADV"):
+    # ane/âne als PRP/ADV: bei Lemma 'ane' oder fehlendem Lemma (Alans ADP/FLG-Befund)
+    if form_n in ("ane", "aen") and (lemma_n in ("ane", "")) and pos in ("PRP", "ADV"):
         return True
     if form_n in pc.SANT_FORMS and pos == "ADJ":
         if idx + 1 < len(words) and (
@@ -276,6 +277,12 @@ def is_k6_suspect(words: list[dict], idx: int, lex_entry: dict | None) -> bool:
     if form_n in pc.WAR_FORMS and pos == "NOM":
         if idx > 0 and pc.norm_word(words[idx - 1]["form"]) in pc.PRE_WAR_FORMS:
             return True
+    # Intensivierer vil/sere/gar als ADJ (SKILL.md §3 #10, Alans FLG-Befund)
+    if form_n in pc.INTENSIFIER_FORMS and pos == "ADJ":
+        return True
+    # Gruppenbezeichnungen ivdin/haidin als NAM (SKILL.md §3 #11, Alans ADP-Befund)
+    if form_n in pc.GROUP_NOM_FORMS and pos == "NAM":
+        return True
     return False
 
 

@@ -112,6 +112,14 @@ SANT_FORMS = frozenset({"sant", "sante", "sanct", "sancte", "sent", "sente"})
 WAR_FORMS = frozenset({"war", "wâr", "ware", "wâre"})
 PRE_WAR_FORMS = frozenset({"vur", "vür", "für", "fur", "fúr", "vúr", "ze"})
 CCNJ_CORE_FORMS = frozenset({"aber", "noch", "und", "unde", "vnde", "oder", "ouch"})
+# Intensivierer (SKILL.md §3 #10) und Gruppenbezeichnungen (#11) fuer K6-Audit
+INTENSIFIER_FORMS = frozenset({"vil", "vile", "sere", "gar", "gare"})
+GROUP_NOM_FORMS = frozenset({"ivdin", "iudin", "iuden", "juden", "haidin", "haiden", "heiden", "heidin"})
+# Lemmata, fuer die das Alt-Lexikon oft nur CNJ fuehrt, das 19er-Tagset aber
+# explizit ADV (Vergleichspartikel / Konjunktionaladverb) zulaesst
+CNJ_TO_ADV_LEMMAS = frozenset({
+    "als", "alse", "also", "denne", "danne", "doch", "wie", "wan", "wande", "so", "do", "nu",
+})
 
 # MHG-Grundnormalisierung fuer Watch-List-Vergleiche (ohne externe Abhaengigkeit)
 _NORM_TRANS = str.maketrans({
@@ -343,10 +351,13 @@ def validate_decision_row(row: dict, target: dict) -> tuple[list[str], list[str]
     lex_pos_str = target.get("lexicon_pos", "").strip()
     if lex_pos_str and flag != "lemma_suspect" and new_pos not in FUSION_COMPOUNDS:
         lex_set = {t.strip() for t in lex_pos_str.split("|") if t.strip()}
-        # CCNJ/SCNJ gelten als kompatibel mit CNJ im Lexikon
+        # CCNJ/SCNJ gelten als kompatibel mit CNJ im Lexikon; fuer bekannte
+        # Vergleichspartikeln/Konjunktionaladverbien (als, denne, doch, ...) ist auch ADV regelkonform
         allowed_from_lex = set(lex_set)
         if "CNJ" in lex_set:
             allowed_from_lex.update({"CCNJ", "SCNJ"})
+            if lemma_norm in CNJ_TO_ADV_LEMMAS or form_norm in CNJ_TO_ADV_LEMMAS:
+                allowed_from_lex.add("ADV")
         # Substantiviertes Adjektiv (#387): NOM oder ADJ NOM unter ADJ-Lemma ist regelkonform
         if "ADJ" in lex_set:
             allowed_from_lex.update({"NOM", "ADJ NOM"})

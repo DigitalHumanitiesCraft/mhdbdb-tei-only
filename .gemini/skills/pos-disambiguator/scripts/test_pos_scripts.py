@@ -409,3 +409,44 @@ def test_review_regressions_a1_a3_a4_a5_a6_b2(tmp_path):
     assert validate_mod.main([str(out)]) == 0
 
 
+def test_pilot_refinements_cnj_adv_and_extended_k6(tmp_path):
+    # Pilot-Feinschliff 1: als/denne/doch -> ADV unter CNJ-Lexikon erzeugt KEINE Lexikon-Warnung,
+    # waehrend echte Abweichung (wande -> VRB) weiterhin warnt
+    e1, w1 = pc.validate_decision_row(
+        {"xml_id": "P_1", "new_pos": "ADV", "reason_attr": "", "confidence": "high", "flag": "", "rationale": "Vergleichspartikel"},
+        {"form": "als", "lemma": "als", "lemma_id": "lemma_148", "lexicon_pos": "CNJ", "short_context": "groezer [als] er"},
+    )
+    assert not e1 and not w1
+
+    e2, w2 = pc.validate_decision_row(
+        {"xml_id": "P_2", "new_pos": "VRB", "reason_attr": "", "confidence": "high", "flag": "", "rationale": "1. Sg. Praet. waenen"},
+        {"form": "wande", "lemma": "wande", "lemma_id": "lemma_7387", "lexicon_pos": "CNJ", "short_context": "ich [wande] daz"},
+    )
+    assert not e2 and any("nicht in Lexikon-POS" in w for w in w2)
+
+    # Pilot-Feinschliff 2: K6 erfasst vil->ADJ, ane->PRP ohne Lemma und ivdin->NAM
+    tei_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="K6T">\n'
+        '<teiHeader><fileDesc><titleStmt><title>K6</title></titleStmt>'
+        '<publicationStmt><p>x</p></publicationStmt>'
+        '<sourceDesc><msDesc><msIdentifier corresp="works.xml#w"><idno type="sigle">K6T</idno></msIdentifier></msDesc></sourceDesc>'
+        '</fileDesc><revisionDesc><change when="2026-01-01" who="#editor">init</change></revisionDesc></teiHeader>\n'
+        '<text><body><p>\n'
+        '  <w xml:id="K6_1" pos="ADJ">vil</w>\n'
+        '  <w xml:id="K6_2" pos="PRP">ane</w>\n'
+        '  <w xml:id="K6_3" pos="NAM">ivdin</w>\n'
+        '  <w xml:id="K6_4" pos="NOM">man</w>\n'
+        '</p></body></text></TEI>\n'
+    )
+    tei = tmp_path / "K6T.tei.xml"
+    lex = tmp_path / "lex.xml"
+    out = tmp_path / "out"
+    tei.write_text(tei_xml, encoding="utf-8")
+    lex.write_text(SAMPLE_LEXICON, encoding="utf-8")
+
+    assert extract_mod.main([str(tei), "--lexicon", str(lex), "--out-dir", str(out), "--include-k6"]) == 0
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert m["counts"]["by_category"].get("K6_suspect") == 3
+    b1 = pc.read_tsv(out / "batch-001.tsv", pc.BATCH_FIELDS)
+    assert [r["xml_id"] for r in b1] == ["K6_1", "K6_2", "K6_3"]
