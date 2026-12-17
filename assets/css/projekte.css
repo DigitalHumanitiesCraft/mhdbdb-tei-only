@@ -1,0 +1,28 @@
+/* Projektkarten (projekte.html). Eigenes CSS statt Tailwind-Klassen: tailwind-output.css ist vorgebaut. */
+.pj-einleitung a { color: rgb(30, 74, 160); text-decoration: underline; }
+.pj-einleitung a:hover { color: rgb(23, 58, 125); }
+.pj-gruppe { margin-bottom: 3rem; }
+.pj-gruppe > h2 { font-size: 1.5rem; font-weight: 700; color: rgb(15, 23, 42); margin-bottom: 1.25rem; }
+.pj-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: 1.5rem; }
+.pj-karte { background: #fff; border: 1px solid rgb(226, 232, 240); border-radius: 0.75rem; overflow: hidden; display: flex; flex-direction: column; }
+.pj-karte:target { outline: 2px solid rgb(30, 74, 160); outline-offset: 2px; }
+.pj-bild { margin: 0; background: rgb(241, 245, 249); }
+.pj-bild img { display: block; width: 100%; height: 11rem; object-fit: cover; }
+.pj-bild-voll img { height: auto; }
+.pj-bild figcaption { font-size: 0.7rem; color: rgb(100, 116, 139); padding: 0.25rem 0.75rem; }
+.pj-text { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+.pj-text h3 { font-size: 1.25rem; font-weight: 700; color: rgb(15, 23, 42); margin: 0; }
+.pj-status { align-self: flex-start; font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.6rem; border-radius: 999px; margin: 0; background: rgb(241, 245, 249); color: rgb(51, 65, 85); }
+.pj-status-laufend { background: rgb(220, 252, 231); color: rgb(22, 101, 52); }
+.pj-status-geplant { background: rgb(254, 243, 199); color: rgb(120, 53, 15); }
+.pj-titel { font-size: 0.9rem; font-style: italic; color: rgb(71, 85, 105); margin: 0; }
+.pj-beschreibung { font-size: 0.95rem; line-height: 1.6; color: rgb(51, 65, 85); margin: 0; }
+.pj-meta { display: grid; gap: 0.35rem; font-size: 0.85rem; margin: 0.25rem 0 0; }
+.pj-meta > div { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem; }
+.pj-meta dt { color: rgb(100, 116, 139); }
+.pj-meta dd { margin: 0; color: rgb(15, 23, 42); }
+.pj-team { font-size: 0.85rem; color: rgb(71, 85, 105); margin: 0; }
+.pj-links { list-style: none; margin: auto 0 0; padding: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; border-top: 1px solid rgb(226, 232, 240); font-size: 0.85rem; }
+.pj-links a, .pj-karte a { color: rgb(30, 74, 160); text-decoration: underline; }
+.pj-links a:hover { color: rgb(23, 58, 125); }
+@media (max-width: 640px) { .pj-raster { grid-template-columns: 1fr; } .pj-meta > div { grid-template-columns: 1fr; gap: 0; } }
