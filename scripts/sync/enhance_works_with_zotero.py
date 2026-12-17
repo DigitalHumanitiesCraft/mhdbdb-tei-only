@@ -15,8 +15,9 @@ Workflow:
 4. Replace/update <biblStruct> elements with editor metadata
 5. Handle xml:id conflicts automatically
 
-The script can be run multiple times safely - it removes any existing biblStruct
-elements before adding new ones, preventing duplicates.
+The script can be run multiple times safely - it removes the existing biblStruct
+elements of a work before adding new ones, preventing duplicates. A hand-written
+biblStruct stays: one without @corresp whose sigle Zotero does not know (#139).
 
 Chain direction (#486): Zotero -> works.xml -> TEI header. The biblStruct in the
 header is a copy; corrections to an edition start in Zotero. Two named
@@ -777,7 +778,12 @@ def replace_editions_with_biblstructs(works_tree, zotero_data, dry_run=False):
         # (before creating new ones). This frees up their xml:ids for reuse.
         # Note: biblStruct lives inside <relatedItem> per TEI model (2026-04-09).
         if has_zotero_match:
-            existing_related = work.xpath('.//tei:relatedItem[tei:biblStruct]', namespaces=ns)
+            # Ein biblStruct ohne Zotero-@corresp, dessen Sigle Zotero nicht kennt, kam nie
+            # aus Zotero und bleibt stehen (COR_M11 an work_205 neben GSP und DES2, #139).
+            existing_related = [
+                ri for ri in work.xpath('.//tei:relatedItem[tei:biblStruct]', namespaces=ns)
+                if any(bs.get('corresp') or bs.get('key') in zotero_data
+                       for bs in ri.xpath('tei:biblStruct', namespaces=ns))]
             if existing_related:
                 logger.debug(f"Removing {len(existing_related)} existing relatedItem/biblStruct from {work_id}")
                 for ri in existing_related:

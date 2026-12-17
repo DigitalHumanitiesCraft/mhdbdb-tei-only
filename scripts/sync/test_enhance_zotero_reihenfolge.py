@@ -4,7 +4,8 @@ Ergebnis in works.xml nicht beeinflussen (#649).
 
 Zwei Items mit derselben callNumber (wie HZ, KVM, FB) in beiden Reihenfolgen
 durch extract_zotero_data und replace_editions_with_biblstructs. Die
-biblStruct-Reihenfolge und die xml:id-Suffixe muessen gleich sein.
+biblStruct-Reihenfolge und die xml:id-Suffixe muessen gleich sein. Dazu: ein
+Handeintrag zu einer Sigle, die Zotero nicht kennt, ueberlebt den Sync (#139).
 
 Aufruf: python -P -E scripts/sync/test_enhance_zotero_reihenfolge.py
 """
@@ -23,6 +24,20 @@ WORKS = (
     '<TEI xmlns="http://www.tei-c.org/ns/1.0"><listBibl>'
     '<bibl xml:id="work_1"><idno type="sigle">XX</idno>'
     '<bibl type="edition">alt</bibl></bibl></listBibl></TEI>'
+)
+
+
+
+def _rel(key, titel, corresp=''):
+    return (f'<relatedItem><biblStruct key="{key}"{corresp}><monogr><title>{titel}</title>'
+            '</monogr></biblStruct></relatedItem>')
+
+
+GEMISCHT = (
+    '<TEI xmlns="http://www.tei-c.org/ns/1.0"><listBibl><bibl xml:id="work_1">'
+    '<idno type="sigle">XX</idno><idno type="sigle">YY</idno>'
+    + _rel('YY', 'Handeintrag') + _rel('XX', 'veraltet, aus Zotero', ' corresp="http://zotero.org/x"')
+    + _rel('XX', 'veraltet, von Hand') + '</bibl></listBibl></TEI>'
 )
 
 
@@ -54,6 +69,16 @@ def main():
     # Die Reihenfolge ist die nach Key, mit Suffix-Kette in dieser Reihenfolge
     assert vor.index('Erste') < vor.index('Zweite') < vor.index('Dritte'), vor
     print("OK: drei Eingabereihenfolgen, ein Ergebnis")
+
+    # Werk mit einer Zotero-Sigle (XX) und einer ohne (YY): der Handeintrag zu YY bleibt,
+    # die Eintraege zu XX werden ersetzt, auch einer ohne @corresp (#139)
+    tree = etree.ElementTree(etree.fromstring(GEMISCHT))
+    enh.replace_editions_with_biblstructs(tree, enh.extract_zotero_data([a, FLG]))
+    keys = [b.get('key') for b in tree.iter('{*}biblStruct')]
+    text = etree.tostring(tree, encoding='unicode')
+    assert keys == ['YY', 'XX'], keys
+    assert 'Handeintrag' in text and 'Erste Ausgabe' in text and 'veraltet' not in text, text
+    print("OK: Handeintrag neben einer Zotero-Sigle bleibt stehen")
 
 
 if __name__ == "__main__":

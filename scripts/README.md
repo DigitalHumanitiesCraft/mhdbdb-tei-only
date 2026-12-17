@@ -116,7 +116,7 @@ scripts/
 │   ├── extract-variants.py      # Korpus → variants.xml regenerieren (#44/#115)
 │   ├── find-mentions.py         # Erwähnende Publikationen suchen → Zotero „Zu prüfen"
 │   ├── sync_tei_headers.py      # Authority Files → TEI-Header
-│   ├── test_enhance_zotero_reihenfolge.py  # Test: Item-Reihenfolge schlägt nicht auf works.xml durch (#649)
+│   ├── test_enhance_zotero_reihenfolge.py  # Test: Item-Reihenfolge schlägt nicht auf works.xml durch (#649), Handeinträge bleiben stehen (#139)
 │   ├── test_extract_variants.py # Test: sense/@ana ergänzen und bereinigen (#753)
 │   └── zotero-zu-zenodo.py      # Zotero „Eigene Publikationen" → Zenodo-Entwürfe (Vollzitat)
 │
