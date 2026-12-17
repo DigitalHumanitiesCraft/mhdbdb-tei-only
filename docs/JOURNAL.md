@@ -6,12 +6,13 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ## 2026-12-17: CoReMA-Pilot (#139), Parallelrezepte
 
-**Was:** Viele Rezepte stehen in mehreren der vier Bücher oder auch in den älteren Kochbüchern des Korpus. Die Fassungen sind über die Schreibung nebeneinandergelegt, und die Stellen mit verschiedenem oder fehlendem Lemma sind gelesen. 178 Wörter sind geändert (117 hatten kein Lemma, 61 ein anderes), 36 unsichere stehen mit der anderen Fassung in den Prüfpaketen. `@lemmaRef` steht damit an 74 539 von 75 108 Wörtern (Corpus 4.4.1, Authority 1.11.1). Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Parallelrezepte“.
+**Was:** Viele Rezepte stehen in mehreren der vier Bücher oder auch in den älteren Kochbüchern des Korpus. Die Fassungen sind über die Schreibung nebeneinandergelegt, und die Stellen mit verschiedenem oder fehlendem Lemma sind gelesen. 181 Wörter sind geändert (120 hatten kein Lemma, 61 ein anderes), 38 unsichere stehen mit der anderen Fassung in den Prüfpaketen. `@lemmaRef` steht damit an 74 542 von 75 108 Wörtern (Corpus 4.4.1, Authority 1.11.1). Einzelheiten in `scripts/ingest/cor/README.md`, Abschnitt „Parallelrezepte“.
 
 **Was über den Einzelfall hinausgilt:**
 - Eine Parallele zeigt, wo zu lesen ist, sie entscheidet nicht. Hat der Schreiber ein anderes Wort geschrieben (`pieren essach` statt Bieressig), behält die Stelle ihr eigenes Lemma.
 - Auch die lemmatisierten älteren Kochbücher tragen Fehler (`wine` als Geliebte, `snit` als Substantiv). Wer ihre Lemmata übernimmt, übernimmt die mit. Sie sind hier nicht geändert.
 - Bei kurzen Formen genügt ein Beleg, damit eine Suche kippt: `wind` führt jetzt zuerst zu *winden* (12 zu 12 Belege), der Wind bleibt als Kandidat.
+- Eine Korrektur an der `xml:id` lässt die Geschwister stehen. Das Review fand vier Wörter derselben Form im selben Buch, die weiter als „fehlt im Lexikon“ im Prüfpaket lagen.
 
 **Offen:** die Fehler der älteren Kochbücher und die Frage, ob eine Parallelansicht für Leser lohnt.
 
