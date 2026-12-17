@@ -12,7 +12,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 - Eine Parallele zeigt, wo zu lesen ist, sie entscheidet nicht. Hat der Schreiber ein anderes Wort geschrieben (`pieren essach` statt Bieressig), behält die Stelle ihr eigenes Lemma.
 - Auch die lemmatisierten älteren Kochbücher tragen Fehler (`wine` als Geliebte, `snit` als Substantiv). Wer ihre Lemmata übernimmt, übernimmt die mit. Sie sind hier nicht geändert.
 - Bei kurzen Formen genügt ein Beleg, damit eine Suche kippt: `wind` führt jetzt zuerst zu *winden* (12 zu 12 Belege), der Wind bleibt als Kandidat.
-- Eine Korrektur an der `xml:id` lässt die Geschwister stehen. Das Review fand vier Wörter derselben Form im selben Buch, die weiter als „fehlt im Lexikon“ im Prüfpaket lagen.
+- Eine Korrektur an der `xml:id` lässt die Geschwister stehen. Das Review fand vier Wörter derselben Form im selben Buch, die weiter ohne Lemma im Prüfpaket lagen.
 
 **Offen:** die Fehler der älteren Kochbücher und die Frage, ob eine Parallelansicht für Leser lohnt.
 
