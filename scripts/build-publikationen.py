@@ -48,6 +48,7 @@ MARKE_AN = "<!-- PUBLIKATIONEN:START -->"
 MARKE_AUS = "<!-- PUBLIKATIONEN:END -->"
 
 GRUPPE = "5043625"
+ZENODO = "https://zenodo.org/communities/mhdbdb/records"
 ABSCHNITTE = [
     ("WB4HTUGC", "Eigene Publikationen",
      "Veröffentlichungen aus dem Projekt und seinem Umfeld."),
@@ -96,17 +97,39 @@ def jahr(datum):
 
 
 # Die Rollen, die die Autorenzeile zeigt; der Teamfilter und verdeckte_team zaehlen nur sie. Eine Regel fuer
-# alle drei: sonst stuende ein gefilterter Eintrag ohne sichtbaren Namen da (Vortragende, Programmierende).
-ROLLEN = ("author", "editor", "contributor")
+# alle vier: sonst stuende ein gefilterter Eintrag ohne sichtbaren Namen da. Im Stand tragen die Zotero-Vortraege
+# nur die Rolle presenter (Stand 17.12.2026); ohne sie hatten alle fuenf keine Autorenzeile.
+ROLLEN = ("author", "editor", "contributor", "presenter")
 
 
 def autoren(creators):
-    namen = [c.get("lastName") or c.get("name") or "" for c in creators
-             if c.get("creatorType") in ROLLEN]
+    namen = [namensfelder(c)[0] for c in creators if c.get("creatorType") in ROLLEN]
     namen = [n for n in namen if n]
     if len(namen) > 3:
         return ", ".join(namen[:3]) + " u. a."
     return ", ".join(namen)
+
+
+PARTIKEL = {"van", "von", "de", "der", "den", "zu", "zur", "vom", "ten", "ter", "du", "la", "le", "auf"}
+
+
+def namensfelder(creator, melden=False):
+    """(Nachname, Vorname) eines Zotero-Creators. Ein Partikel am Ende des Vornamenfelds ('Beek', 'Alan van')
+    gehoert zum Nachnamen ('van Beek', 'Alan'): so steht es in Zotero oft, und so soll es auf der Seite stehen.
+    Ein Feld, das mehrere Personen traegt ('Alan van Beek und Julia Hintersteiner' als Vorname), laesst sich
+    nicht sicher zerlegen: es wird gemeldet und muss in Zotero korrigiert werden."""
+    nach = (creator.get("lastName") or creator.get("name") or "").strip()
+    vor = (creator.get("firstName") or "").strip()
+    teile = vor.split()
+    partikel = []
+    while teile and teile[-1].casefold() in PARTIKEL:
+        partikel.insert(0, teile.pop())
+    if partikel and nach and nach.split()[0].casefold() not in PARTIKEL:
+        nach = " ".join(partikel + [nach])
+        vor = " ".join(teile)
+    if melden and re.search(r"\bund\b|&|;", vor):
+        print(f"::warning::Zotero-Creator mit mehreren Personen im Vornamenfeld: {nach!r} / {vor!r}")
+    return nach, vor
 
 
 def normalisieren(eintrag):
@@ -120,9 +143,8 @@ def normalisieren(eintrag):
         "jahr": jahr(d.get("date")),
         "doi": doi,
         "url": (d.get("url") or "").strip(),
-        # Alle Personen wie in Zotero, fuer den Teamfilter (autoren oben ist auf drei gekuerzt)
-        "personen": [[c.get("lastName") or c.get("name") or "", c.get("firstName") or "", c.get("creatorType") or ""]
-                     for c in d.get("creators", [])],
+        # Alle Personen (Namensfelder wie in namensfelder()), fuer den Teamfilter (autoren oben ist auf drei gekuerzt)
+        "personen": [[*namensfelder(c, melden=True), c.get("creatorType") or ""] for c in d.get("creators", [])],
     }
 
 
@@ -293,9 +315,14 @@ ICON_EXTERN = ('<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="
 def zotero_kasten(stand):
     return (
         '<div class="pub-zotero">\n'
-        '<p>Alle Einträge mit Abstracts und Schlagwörtern liegen in der Zotero-Bibliothek der MHDBDB.</p>\n'
+        '<p>Alle Einträge mit Abstracts und Schlagwörtern liegen in der Zotero-Bibliothek der MHDBDB. '
+        'Die Zenodo-Community der MHDBDB bündelt Veröffentlichungen und Daten des Projekts mit DOI.</p>\n'
+        '<div class="pub-zotero-links">\n'
         f'<a href="{e(stand.get("quelle", ""))}" class="pub-zotero-link" target="_blank" rel="noopener">'
         f'Zotero-Bibliothek öffnen {ICON_EXTERN}</a>\n'
+        f'<a href="{e(ZENODO)}" class="pub-zotero-link" target="_blank" rel="noopener">'
+        f'Zenodo-Community öffnen {ICON_EXTERN}</a>\n'
+        '</div>\n'
         '</div>')
 
 
@@ -311,7 +338,8 @@ def filter_bauen(stand, team):
         for x in abschnitt["eintraege"]:
             for kid in team_treffer(x, team):
                 zaehler[kid] = zaehler.get(kid, 0) + 1
-    optionen = sorted(zaehler, key=lambda k: falten(namen[k].split()[-1] + " " + namen[k]))
+    # Absteigend nach Zahl der Eintraege; bei Gleichstand nach Nachname (Partikel zaehlen nicht mit: 'van Beek' unter B)
+    optionen = sorted(zaehler, key=lambda k: (-zaehler[k], falten(nachname(namen[k]).split()[-1]), falten(namen[k])))
     teamoptionen = "\n".join(f'<option value="{e(k)}">{e(namen[k])} ({zaehler[k]})</option>' for k in optionen)
     jahre = [x["jahr"] for a in stand.get("abschnitte", {}).values() for x in a["eintraege"] if x["jahr"]]
     # Ein leerer Stand (alle Abschnitte ausgefallen, noch nie abgerufen) hat keine Jahre: dann keine Grenzen.
@@ -332,7 +360,7 @@ def filter_bauen(stand, team):
         '<button type="button" id="pub-zurueck">Zurücksetzen</button>\n'
         '</div>\n'
         '<p id="pub-status" class="pub-status" role="status" aria-live="polite"></p>\n'
-        '<p class="pub-filter-hinweis">Das Teammitglied steht unter den Autorinnen und Autoren, Herausgeberinnen und Herausgebern oder Mitwirkenden eines Eintrags '
+        '<p class="pub-filter-hinweis">Das Teammitglied steht unter den Autorinnen und Autoren, Herausgeberinnen und Herausgebern, Mitwirkenden oder Vortragenden eines Eintrags '
         '(Register der Mitwirkenden der MHDBDB). Bei gesetztem Jahresfilter entfallen Einträge ohne Jahr.</p>\n'
         '</form>')
 

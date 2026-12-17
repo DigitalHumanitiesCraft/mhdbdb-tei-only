@@ -24,7 +24,7 @@ const ALLE = [...EIGENE, ...ERWAEHNENDE];
 
 // Unabhängige, bewusst einfache Zählung: Nachname als Teilwort und Vorname als Wort derselben Person,
 // nur in den Rollen, die die Autorenzeile zeigt (wie ROLLEN in build-publikationen.py)
-const ROLLEN = ['author', 'editor', 'contributor'];
+const ROLLEN = ['author', 'editor', 'contributor', 'presenter'];
 const person = (x, nach, vor) => x.personen.some(([n, v, typ]) => {
     if (!ROLLEN.includes(typ)) return false;
     const text = `${v} ${n}`.toLowerCase();
@@ -39,9 +39,10 @@ const sichtbar = (page, id) => page.locator(`#${id} li[data-jahr]:not([hidden])`
 test.describe('Publikationen: Filter und Hinweise', () => {
     test('Zotero-Link steht oben, vor dem ersten Abschnitt', async ({ page }) => {
         await page.goto('/hilfe-publikationen.html');
-        const link = page.locator('.pub-zotero a');
+        const link = page.locator(`.pub-zotero a[href="${stand.quelle}"]`);
         await expect(link).toBeVisible();
-        await expect(link).toHaveAttribute('href', stand.quelle);
+        // daneben die Zenodo-Community
+        await expect(page.locator('.pub-zotero a[href="https://zenodo.org/communities/mhdbdb/records"]')).toBeVisible();
         const yLink = (await link.boundingBox()).y;
         const yAbschnitt = (await page.locator('#wb4htugc h2').boundingBox()).y;
         expect(yLink).toBeLessThan(yAbschnitt);
@@ -72,6 +73,9 @@ test.describe('Publikationen: Filter und Hinweise', () => {
         // fällt er weg, wird diese Zeile rot statt still nichts mehr zu prüfen.
         const mitNachnameSchmidt = ALLE.filter((x) => x.personen.some(([n, , typ]) => ROLLEN.includes(typ) && /\bschmidt/i.test(n))).length;
         expect(klaus).toBeLessThan(mitNachnameSchmidt);
+        // Die Auswahl steht nach Zahl der Einträge, absteigend
+        const zahlen = optionen.slice(1).map((o) => Number(o.match(/\((\d+)\)$/)[1]));
+        expect(zahlen).toEqual([...zahlen].sort((a, b) => b - a));
         // Jede Option außer "Alle" nennt mindestens einen Treffer.
         expect(optionen.length - 1).toBeGreaterThan(5);
         for (const o of optionen.slice(1)) {
