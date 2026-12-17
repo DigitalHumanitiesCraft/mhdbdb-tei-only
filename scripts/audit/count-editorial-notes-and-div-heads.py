@@ -47,7 +47,8 @@ Teil C misst, für wie viele der Teil-B-Fälle das gilt.
 TEIL D, <w> in einer Note, die der Reader samt Kindern ueberspringt
 -------------------------------------------------------------------
 Seit #760 gibt der Reader fuer <note type="transcription"> und
-<note type="editorial"> '' zurueck. Python (extract_word_data) und KWIC zaehlen
+<note type="editorial"> '' zurueck, seit #139 auch fuer editorial-de und
+editorial-en (CoReMA). Python (extract_word_data) und KWIC zaehlen
 dagegen jedes <w> mit @lemmaRef und Text im <body> als Position, und KWIC
 zeigt auch ein <w> ohne @lemmaRef im Kontext: stuende ein annotiertes <w> in so
 einer Note, verschoeben sich alle Reader-Positionen dahinter still, ein
@@ -59,7 +60,8 @@ rot.
 Parität zu assets/js/rendering/tei-text-reader.js:
 
   SKIPPED_NOTE_TYPES      -> extractAndFormatBody, case 'note'
-                             (noteType === 'transcription' || 'editorial')
+                             (noteType === 'transcription' || 'editorial' ||
+                             'editorial-de' || 'editorial-en')
   Python-Seite            -> extract_word_data in scripts/build-corpus-index.py
                              (jedes <w> mit @lemmaRef und Text im <body>)
   KWIC-Seite              -> collectPositionTokens in kwic-service.js
@@ -84,8 +86,8 @@ XML_LANG = '{http://www.w3.org/XML/1998/namespace}lang'
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 
 # Parität: extractAndFormatBody in tei-text-reader.js, case 'note'
-# (noteType === 'transcription' || noteType === 'editorial' -> '')
-SKIPPED_NOTE_TYPES = ('transcription', 'editorial')
+# (noteType === einer dieser Typen -> '')
+SKIPPED_NOTE_TYPES = ('transcription', 'editorial', 'editorial-de', 'editorial-en')
 
 # Parität: EDITORIAL_DECL_BOILERPLATE_PREFIXES in tei-text-reader.js
 BOILERPLATE_PREFIXES = ('Lokale Dateireferenzen', 'Local file references')

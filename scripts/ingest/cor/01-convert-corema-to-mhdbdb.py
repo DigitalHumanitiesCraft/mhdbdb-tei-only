@@ -3,7 +3,8 @@
 
 Konvertiert die Rezeptebene ("annotated", normalisierter Lesetext mit
 semantischer Annotation) von Bs1, GR1, M11 und W1 aus dem lokalen
-CoReMA-Datenrepository in das MHDBDB-Schema: ingest/cor/<SIGLE>.tei.xml.
+CoReMA-Datenrepository in das MHDBDB-Schema: tei/<SIGLE>.tei.xml, die Tabellen nach
+ingest/cor/ (mit --ausgabe-dir beides in den genannten Ordner).
 Die Quelle wird nicht veraendert und nicht ins Repository kopiert.
 
 Mechanisch; in Wortgrenzen greift nur die Liste WORTTRENNUNG ein (zwei Stellen in M11):
@@ -27,7 +28,8 @@ Validiert wird gegen schema/mhdbdb.rng (im Speicher und nach dem Schreiben aus
 der Datei). Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder Schemafehler.
 
 Aufruf (--corema-dir: Wurzel des Repositoriums corema, Vorgabe ../corema;
-eine schon annotierte Datei ersetzt das Skript nur mit --ueberschreiben):
+eine schon annotierte Datei ersetzt das Skript nur mit --ueberschreiben, danach sind 10-lemma.py
+assign und apply, 11-corresp.py und sync_tei_headers.py --works neu zu fahren):
   python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch w1 --corema-dir <pfad>
   python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch alle --corema-dir <pfad> --trocken
 """
@@ -49,9 +51,22 @@ XML_NS = "http://www.w3.org/XML/1998/namespace"
 REPO = Path(__file__).resolve().parents[3]
 SCHEMA_RNG = REPO / "schema" / "mhdbdb.rng"
 INGEST_DIR = REPO / "ingest" / "cor"
+TEI_DIR = REPO / "tei"
 
 # Editionssigle -> MHDBDB-Sigle (Entscheidung chsteiner 05.11.2026, #139)
 BUECHER = {"bs1": "COR_BS1", "gr1": "COR_GR1", "m11": "COR_M11", "w1": "COR_W1"}
+
+# Werk in authority-files/works.xml und Titel wie dort. M11 ist die Handschrift, nach der auch GSP
+# ediert ist, und gehoert zu deren Werk (chsteiner, #139), die anderen drei sind je ein eigenes.
+WERKE = {
+    "COR_BS1": ("work_COR_BS1", ["Kochbuch des Meister Hans (Basel, UB, AN V 12)"]),
+    "COR_GR1": ("work_COR_GR1", ["Mondseer Koch- und Haushaltsbuch (Graz, UB, Ms. 1609)"]),
+    "COR_M11": ("work_205", ["Das Buch von guter Speise", "Daz buoch von guoter spîse"]),
+    "COR_W1": ("work_COR_W1", ["Kochrezepte (Wien, ÖNB, Cod. 2897)"]),
+}
+# Mundartangabe der Quelle (textLang/lang[@ana='main']) -> Wortlaut im Header
+MUNDART = {"Bavarian-Alemannic": "bairisch-alemannisch", "Early New High German": "frühneuhochdeutsch",
+           "East Franconian": "ostfränkisch", "Bavarian": "bairisch"}
 
 # Elemente, die zu einer Zeile in annotationen.tsv werden (Text bleibt im Fluss).
 # Wert: erlaubte Attribute (lokale Namen; xml:lang als "xml:lang").
@@ -566,7 +581,7 @@ def baue_body(einheiten, z):
 HEADER_TEMPLATE = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
     <fileDesc>
       <titleStmt>
-        <title xml:lang="de">{title_de}</title>
+{titel_zeilen}
         <author ref="#person_anonym">Anonym</author>
         <respStmt>
           <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
@@ -608,13 +623,13 @@ HEADER_TEMPLATE = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
       </publicationStmt>
       <sourceDesc>
         <msDesc>
-          <msIdentifier corresp="works.xml#work_TBD">
+          <msIdentifier corresp="works.xml#{werk}">
             <idno type="sigle">{sigle}</idno>
-            <msName xml:lang="de">{title_de}</msName>
+            <msName xml:lang="de">{msname}</msName>
           </msIdentifier>
           <additional>
             <listBibl>
-              <bibl type="digitalIntermediary" xml:id="{sigle}_corema_gams" corresp="#{sigle}_TBD">
+              <bibl type="digitalIntermediary" xml:id="{sigle}_corema_gams">
                 <title>CoReMA. Cooking Recipes of the Middle Ages (ZIM-ACDH, Universität Graz)</title>
                 <respStmt>
                   <resp>Elektronische Bereitstellung, Transkription und semantische Annotation</resp>
@@ -622,7 +637,7 @@ HEADER_TEMPLATE = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
                 </respStmt>
                 <ref target="{source_url}"/>
                 <note type="provenance">Rezeptebene (normalisierter Lesetext mit semantischer Annotation) aus dem CoReMA-Datenrepository, Datei {quelldatei}, sha256 {sha256}. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/cor/01-convert-corema-to-mhdbdb.py, {heute}).</note>
-                <note type="fidelity">Mechanische Konversion{eingriff}. Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/{sigle}.annotationen.tsv, verankert an den xml:id der Wörter.</note>
+                <note type="fidelity">Mechanische Konversion{eingriff}. Die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) steht verlustfrei in ingest/cor/{sigle}.annotationen.tsv, verankert an den xml:id der Wörter. Teile dieser Auszeichnung sind schon in der Quelle von Sprachmodellen entschieden, vor allem die Einordnung der Zeitangaben und einzelne englische Titel (Attribut resp) sowie Korrekturen an Q-IDs.</note>
               </bibl>
             </listBibl>
           </additional>
@@ -657,7 +672,7 @@ HEADER_TEMPLATE = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
     </encodingDesc>
     <profileDesc>
       <langUsage>
-        <language ident="gmh">Mittelhochdeutsch</language>
+        <language ident="gmh">Mittelhochdeutsch (pauschale Angabe des Korpus; laut CoReMA {mundart})</language>
       </langUsage>
       <particDesc>
         <listPerson>
@@ -723,8 +738,12 @@ def baue_kopf(sigle, meta, quelldatei, sha, heute, getrennt=()):
         stellen = ", ".join(f"{li}{re_} als {li} {re_} ({e})" for e, li, re_ in getrennt)
         eingriff = f", in Wortgrenzen eingegriffen nur an {len(getrennt)} Stellen: {stellen}"
     attr = lambda s: escape(s, {'"': "&quot;"})  # noqa: E731
+    werk, titel_werk = WERKE[sigle]
+    if meta["sprache"] not in MUNDART:
+        raise HarterFehler(f"Mundartangabe {meta['sprache']!r} fehlt in MUNDART")
     return etree.fromstring(HEADER_TEMPLATE.format(
-        sigle=sigle, title_de=escape(titel), resp_extra=resp,
+        sigle=sigle, msname=escape(titel), resp_extra=resp, werk=werk, mundart=MUNDART[meta["sprache"]],
+        titel_zeilen="\n".join(f'        <title xml:lang="de">{escape(t)}</title>' for t in titel_werk),
         funder=escape(meta["funder"] or "nicht angegeben"),
         source_url=attr(f"https://gams.uni-graz.at/{meta['pid']}"),
         quelldatei=escape(quelldatei), sha256=sha, heute=heute,
@@ -758,7 +777,7 @@ def text_ausserhalb(text):
     return [str(k) for k in knoten if k.strip()]
 
 
-def konvertiere(buch, corema_dir, ausgabe_dir, trocken, heute, rng):
+def konvertiere(buch, corema_dir, tei_dir, ausgabe_dir, trocken, heute, rng):
     sigle = BUECHER[buch]
     rel = f"data/published/annotated/{buch}.recipes.xml"
     quelle = corema_dir / rel
@@ -836,7 +855,7 @@ def konvertiere(buch, corema_dir, ausgabe_dir, trocken, heute, rng):
         probleme.append(f"{n_dateline} Datumszeilen gegen {quell_dateline}")
     ok, fehler = schema_pruefen(tei, rng)
 
-    pfad = ausgabe_dir / f"{sigle}.tei.xml"
+    pfad = tei_dir / f"{sigle}.tei.xml"
     tsv = ausgabe_dir / f"{sigle}.annotationen.tsv"
     ok_datei = None
     if not trocken and not probleme:
@@ -914,13 +933,13 @@ def schreibe_quellen(ausgabe_dir, ergebnisse):
     (ausgabe_dir / "quellen.tsv").write_text("\n".join(zeilen) + "\n", encoding="utf-8", newline="\n")
 
 
-def sperre(buecher, ausgabe_dir, ueberschreiben):
+def sperre(buecher, tei_dir, ueberschreiben):
     """Annotierte Dateien (10-lemma.py) nicht still durch die rohe Konversion ersetzen."""
-    belegt = [BUECHER[b] for b in buecher if (ausgabe_dir / f"{BUECHER[b]}.tei.xml").is_file()
-              and b" lemmaRef=" in (ausgabe_dir / f"{BUECHER[b]}.tei.xml").read_bytes()]
+    belegt = [BUECHER[b] for b in buecher if (tei_dir / f"{BUECHER[b]}.tei.xml").is_file()
+              and b" lemmaRef=" in (tei_dir / f"{BUECHER[b]}.tei.xml").read_bytes()]
     if belegt and not ueberschreiben:
         raise HarterFehler(f"schon annotiert: {', '.join(belegt)}; --ueberschreiben verwirft die Annotation, "
-                           "10-lemma.py assign und apply setzen sie aus ingest/cor/phase1/ neu")
+                           "10-lemma.py assign und apply und 11-corresp.py setzen sie aus ingest/cor/phase1/ neu")
 
 
 def main():
@@ -929,7 +948,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--buch", required=True, help="bs1, gr1, m11, w1 oder alle")
     ap.add_argument("--corema-dir", type=Path, default=REPO.parent / "corema")
-    ap.add_argument("--ausgabe-dir", type=Path, default=INGEST_DIR)
+    ap.add_argument("--ausgabe-dir", type=Path, help="TEI und Tabellen hierher (Vorgabe: tei/ und ingest/cor/)")
     ap.add_argument("--trocken", action="store_true", help="nichts schreiben")
     ap.add_argument("--datum", default=datetime.date.today().isoformat(),
                     help="Datum fuer revisionDesc, JJJJ-MM-TT (Vorgabe: heute)")
@@ -942,9 +961,10 @@ def main():
     if a.buch != "alle" and a.buch not in BUECHER:
         ap.error(f"--buch {a.buch!r} unbekannt")
     buecher = list(BUECHER) if a.buch == "alle" else [a.buch]
+    tei_dir, tab_dir = (a.ausgabe_dir or TEI_DIR), (a.ausgabe_dir or INGEST_DIR)
     if not a.trocken:
         try:
-            sperre(buecher, a.ausgabe_dir, a.ueberschreiben)
+            sperre(buecher, tei_dir, a.ueberschreiben)
         except HarterFehler as e:
             print(f"FEHLER: {e}", file=sys.stderr)
             return 1
@@ -952,13 +972,13 @@ def main():
     rc, ergebnisse = 0, []
     for b in buecher:
         try:
-            ergebnisse.append(konvertiere(b, a.corema_dir, a.ausgabe_dir, a.trocken, a.datum, rng))
+            ergebnisse.append(konvertiere(b, a.corema_dir, tei_dir, tab_dir, a.trocken, a.datum, rng))
         except HarterFehler as e:
             print(f"FEHLER ({b}): {e}", file=sys.stderr)
             print(f"== {b}: HARTER FEHLER, siehe stderr")
             rc = 1
     if ergebnisse and not a.trocken and rc == 0 and a.buch == "alle":
-        schreibe_quellen(a.ausgabe_dir, ergebnisse)
+        schreibe_quellen(tab_dir, ergebnisse)
     if any(not e["valide"] for e in ergebnisse):
         rc = 1
     print("VERDICT: " + ("; ".join(f"{e['sigle']} {e['w']} w, {'valide' if e['valide'] else 'NICHT valide'}"

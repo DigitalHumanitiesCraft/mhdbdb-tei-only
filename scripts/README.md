@@ -41,7 +41,7 @@ scripts/
 ├── ingest/                      # Korpus-Ingest je Vorhaben
 │   ├── ari/                     # ARITHMETIC, 6 Rechenbuch-Handschriften (#92)
 │   ├── bre/                     # Weingrüße aus dem Brevitas-Wiki (Silvan Wagner): Abruf, Segmentierung, Stage 0 (#147)
-│   ├── cor/                     # CoReMA-Pilot (Bs1, GR1, M11, W1): Stage 0 aus dem lokalen Datenrepository (#139)
+│   ├── cor/                     # CoReMA-Pilot (Bs1, GR1, M11, W1): Stage 0 aus dem lokalen Datenrepository, Lemmata, @corresp (#139)
 │   ├── datierung-118/           # Handschriftencensus-Abruf und Normalisierung der Handschriftendatierungen zu Werk-Datierungen (terminus ante quem) (#118)
 │   ├── entannotate-228/         # Modernen Apparat und nhd. Inhaltsangaben entannotieren, hängende sense/@ana-Verweise entfernen (#228)
 │   ├── frauenlob/               # Frauenlob-Revision (#236)
@@ -116,7 +116,7 @@ scripts/
 │   ├── extract-variants.py      # Korpus → variants.xml regenerieren (#44/#115)
 │   ├── find-mentions.py         # Erwähnende Publikationen suchen → Zotero „Zu prüfen"
 │   ├── sync_tei_headers.py      # Authority Files → TEI-Header
-│   ├── test_enhance_zotero_reihenfolge.py  # Test: Item-Reihenfolge schlägt nicht auf works.xml durch (#649)
+│   ├── test_enhance_zotero_reihenfolge.py  # Test: Item-Reihenfolge schlägt nicht auf works.xml durch (#649), Handeinträge bleiben stehen (#139)
 │   ├── test_extract_variants.py # Test: sense/@ana ergänzen und bereinigen (#753)
 │   └── zotero-zu-zenodo.py      # Zotero „Eigene Publikationen" → Zenodo-Entwürfe (Vollzitat)
 │
@@ -239,7 +239,7 @@ Legt für Einträge der Zotero-Sammlung „Eigene Publikationen" (`WB4HTUGC`) **
 - **Exit-Status:** 0 nur, wenn nichts offen blieb. `PROBLEME` (Zotero oder Zenodo nicht erreichbar, Gesamtzahl passt nicht), zurückgehaltene Einträge und die Kappung durch `MAX_NEU` machen den Lauf rot. `--write` verweigert die Arbeit bei unvollständiger Abgleichsbasis, denn gegen eine kurze Basis gilt Vorhandenes als neu.
 
 ### `sync_tei_headers.py`
-Spiegelt aus `works.xml` in die TEI-Header (688 Dateien): die Werk-Identifier im `msIdentifier` und seit #486 den Editionsnachweis im `biblStruct` der `listBibl` (Kette Zotero → `works.xml` → Header, CONTRACTS.md F.4a). Gespiegelt werden `handschriftencensus`, `GND` und `wikidata`; `sigle` und `mwb-sigle` bleiben header-eigen (CONTRACTS.md F.4). Aufgelöst wird über das `@corresp` des Headers, nicht über die Sigle: TRO trägt zwei `works.xml`-Einträge, und die Sigle ist dort mehrdeutig (#395).
+Spiegelt aus `works.xml` in die TEI-Header (692 Dateien): die Werk-Identifier im `msIdentifier` und seit #486 den Editionsnachweis im `biblStruct` der `listBibl` (Kette Zotero → `works.xml` → Header, CONTRACTS.md F.4a). Gespiegelt werden `handschriftencensus`, `GND` und `wikidata`; `sigle` und `mwb-sigle` bleiben header-eigen (CONTRACTS.md F.4). Aufgelöst wird über das `@corresp` des Headers, nicht über die Sigle: TRO trägt zwei `works.xml`-Einträge, und die Sigle ist dort mehrdeutig (#395).
 
 - `--works` schreibt **chirurgisch**, also per Textersetzung im `msIdentifier`-Block und innerhalb des `biblStruct` je `@corresp`, und lässt alles andere byteweise stehen, Zeilenenden eingeschlossen. Beim `biblStruct` ersetzt es geänderte Blattelemente und setzt fehlende Elemente ein; Zusatzelemente im Header (AK, #134) und die Kindreihenfolge bleiben stehen. Ein aus `works.xml` verschwundenes Element bleibt im Header stehen; `--works` löscht nie, meldet es aber, und das Gate wird rot.
 - `--works --check` ist das CI-Gate (#399, #486, `data-integrity.yml`): prüft die Identifier im `msIdentifier` auf Gleichheit und den Editionsnachweis auf Enthaltensein (jedes Element des `works.xml`-`biblStruct` steht im Header; was nur im Header steht, ist nur erlaubt, wenn es in `ERLAUBTE_ZUSAETZE` steht; ein Header-Block mit Zotero-`@corresp`, den `works.xml` nicht führt, ist rot). Es vergleicht Inhalte statt Formatierung, schreibt nichts, Exit 1 bei Abweichung, rund eine Sekunde über alle 667 Dateien (gemessen 08.09.2026). Rot wird es auch, wenn eine Datei gar keinen lesbaren `msIdentifier` mehr hat (fehlender Block oder nicht parsebares XML). Das war bis zur Bot-Runde vom 07.09. nur eine Warnung, und damit konnte der ganze Block verschwinden, ohne dass das Gate anschlug.

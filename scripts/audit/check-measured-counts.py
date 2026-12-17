@@ -24,7 +24,7 @@ ersetzt (#451).
 
 Dazu eine harte Pruefung ohne Fundstellensatz (Teil D in
 count-editorial-notes-and-div-heads.py): steht im Korpus ein <w> in einer Note,
-die der Reader ueberspringt (transcription, editorial), wird das Gate rot, mit
+die der Reader ueberspringt (SKIPPED_NOTE_TYPES), wird das Gate rot, mit
 Datei und xml:id. Notes- und Dateizahl werden nur ausgegeben. Den Wortlaut der
 Reader-Bedingung haelt ein Anker in CLAIMS (Codezeile im Reader) und
 check_skipped_types() (liest die Typen aus der Reader-Zeile und vergleicht sie
@@ -113,7 +113,7 @@ def measure():
                               'parallel', 'colophon'))
     # Spitzentexte der Kopfzaehlung
     tops = dict(h['top_texts'])
-    for sigle in ('NEI', 'NEIC', 'WZB', 'KBL4', 'SUB1'):
+    for sigle in ('COR_BS1', 'COR_W1', 'NEI', 'NEIC', 'COR_M11', 'WZB', 'KBL4', 'SUB1'):
         m['top_' + sigle] = tops.get(sigle, 0)
     return m
 
@@ -171,7 +171,7 @@ CLAIMS = [
      'Korpusweit betrifft das {with_head:de} der {labelled_total:de} '
      'typisierten divs in {texts_with_head} Texten'),
     (TR, 'hasOwnHeading: Herleitung des Nenners',
-     '(4.676 + 467 = 5.143, + 236 = 5.379, + 49 = {labelled_total:de}'),
+     '(4.676 + 467 = 5.143, + 236 = 5.379, + 49 = 5.428, + 969 = {labelled_total:de}'),
     (TR, 'hasOwnHeading: Nummer im head',
      'von diesen {with_head:de} Fällen enthält der <head> die Nummer aus @n nur in {carries}'),
     (TR, 'hasOwnHeading: davon mit @n',
@@ -192,7 +192,8 @@ CLAIMS = [
     # streift, und eine zweite Skip-Bedingung in anderer Schreibweise
     # (gemessen in der Review, 30.11.)
     (TR, 'case note: uebersprungene Typen (Teil D)',
-     "if (noteType === 'transcription' || noteType === 'editorial') return '';"),
+     "if (noteType === 'transcription' || noteType === 'editorial' || "
+     "noteType === 'editorial-de' || noteType === 'editorial-en') return '';"),
 
     # --- docs/FEATURES.md ---
     (FE, 'Verse numbering: Grundgesamtheit',
@@ -216,7 +217,8 @@ CLAIMS = [
      '{texts_with_head} texts ({h_song} `song`, {h_chapter} `chapter`, '
      '{h_recipe} `recipe`, {h_number} `number`, {h_section} `section`)'),
     (FE, 'Section label: führende Texte',
-     'led by NEI and NEIC ({top_NEI} each), WZB ({top_WZB}) and KBL4/SUB1 '
+     'led by COR_BS1 ({top_COR_BS1}), COR_W1 ({top_COR_W1}), NEI and NEIC '
+     '({top_NEI} each), COR_M11 ({top_COR_M11}), WZB ({top_WZB}) and KBL4/SUB1 '
      '({top_KBL4} each)'),
     (FE, 'Section label: Divs mit @n',
      'and {has_n} of the divs have an `@n`'),
@@ -264,7 +266,7 @@ def loose_pattern(template):
 
 # Die Bedingung des Readers, die eine Note ueberspringt (case 'note').
 READER_SKIP = re.compile(
-    r"if \((noteType === '\w+'(?: \|\| noteType === '\w+')*)\) return '';")
+    r"if \((noteType === '[\w-]+'(?: \|\| noteType === '[\w-]+')*)\) return '';")
 
 
 def check_skipped_types():
@@ -281,7 +283,7 @@ def check_skipped_types():
                  f'erwartet genau eine Zeile "if (noteType === ... ) return \'\';", '
                  f'gefunden {len(hits)}: die Reader-Bedingung wurde umgebaut, '
                  f'Teil D und diese Pruefung muessen nachgezogen werden')]
-    reader = set(re.findall(r"noteType === '(\w+)'", hits[0]))
+    reader = set(re.findall(r"noteType === '([\w-]+)'", hits[0]))
     const = set(load_module('count-editorial-notes-and-div-heads.py').SKIPPED_NOTE_TYPES)
     if reader != const:
         return [(TR, name,
@@ -315,8 +317,8 @@ def check(m):
     for sig, xid in m.get('skipped_note_w_where', []):
         problems.append((TR, 'Teil D: <w> in uebersprungener Note',
                          f'{sig}.tei.xml, <w xml:id="{xid}"> steht in einer Note, die '
-                         f'der Reader ueberspringt (case \'note\': transcription, '
-                         f'editorial); mit @lemmaRef zaehlen Python und KWIC es '
+                         f'der Reader ueberspringt (case \'note\', '
+                         f'SKIPPED_NOTE_TYPES); mit @lemmaRef zaehlen Python und KWIC es '
                          f'als Position und die Reader-Positionen dahinter '
                          f'verschieben sich, ohne steht es nur im KWIC-Kontext'))
     if m.get('skipped_note_w', 0) and not m.get('skipped_note_w_where'):

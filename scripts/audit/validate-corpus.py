@@ -91,7 +91,7 @@ SCHEMA_TEI_ALL = str(REPO / 'schema' / 'tei_all.rng')
 SCHEMA_MHDBDB = str(REPO / 'schema' / 'mhdbdb.rng')
 SCHEMA_MHDBDB_AUTH = str(REPO / 'schema' / 'mhdbdb-authority.rng')
 
-# Known #30-baseline: 35 corpus files that are intentionally not
+# Known baseline (#30, since #139 with the four COR_* files): 39 corpus files that are intentionally not
 # strict-tei_all-valid because they contain patterns documented as
 # GAPs in mhdbdb.rnc. They are listed in TEI-MODEL.md §10 with the
 # GAP-Kategorie they fall under. Keep this set in sync with that doc.
@@ -112,8 +112,11 @@ KNOWN_TEI_ALL_BASELINE = frozenset({
     'LZT.tei.xml',
     # <head> fehlend/unerwartet
     'TKR.tei.xml', 'VOR.tei.xml',
+    # <p>, <ab> oder <head> nach einem verschachtelten <div> (#139): das Elternrezept
+    # laeuft nach dem Unterrezept weiter; die Segmentierung bleibt wie in der Quelle
+    'COR_BS1.tei.xml', 'COR_GR1.tei.xml', 'COR_M11.tei.xml', 'COR_W1.tei.xml',
 })
-KNOWN_TEI_ALL_BASELINE_COUNT = len(KNOWN_TEI_ALL_BASELINE)  # 35
+KNOWN_TEI_ALL_BASELINE_COUNT = len(KNOWN_TEI_ALL_BASELINE)  # 39
 
 
 def load_schemas():

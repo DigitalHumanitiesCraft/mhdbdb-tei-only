@@ -1083,6 +1083,7 @@
         <bibl xml:id="work_205">
           <title xml:lang="de">Das Buch von guter Speise</title>
           <title xml:lang="de">Daz buoch von guoter spîse</title>
+          <idno type="sigle">COR_M11</idno>
           <idno type="sigle">DES2</idno>
           <idno type="sigle">GSP</idno>
           <idno type="wikidata">http://www.wikidata.org/entity/Q81969</idno>
@@ -1090,6 +1091,22 @@
           <idno type="GND">https://d-nb.info/gnd/4280362-7</idno>
           <ptr target="genres.xml#genre_dd3d7dd7"/>
           <author ref="persons.xml#person_anonym">Anonym</author>
+          <relatedItem>
+            <biblStruct type="web" xml:id="COR_M11_COR_M11" key="COR_M11">
+              <monogr>
+                <title level="m">CoReMA: Das Buch von guter Speise (München, UB, Cim. 4)</title>
+                <idno type="url">https://gams.uni-graz.at/o:corema.m11.recipes</idno>
+                <editor>
+                  <forename>Helmut W.</forename>
+                  <surname>Klug</surname>
+                </editor>
+                <imprint>
+                  <publisher>CoReMA. Cooking Recipes of the Middle Ages (ZIM-ACDH, Universität Graz)</publisher>
+                </imprint>
+              </monogr>
+              <note>Rezeptebene der CoReMA-Edition nach der Handschrift München, Universitätsbibl., Cim. 4 (= 2° Cod. ms. 731), aus dem CoReMA-Datenrepository, CC BY 4.0.</note>
+            </biblStruct>
+          </relatedItem>
           <relatedItem>
             <biblStruct type="book" xml:id="DES2_DES2" corresp="http://zotero.org/groups/5043625/items/YNLE4MF6" key="DES2">
               <monogr>
@@ -14065,6 +14082,28 @@
             </biblStruct>
           </relatedItem>
         </bibl>
+        <bibl xml:id="work_COR_BS1">
+          <title xml:lang="de">Kochbuch des Meister Hans (Basel, UB, AN V 12)</title>
+          <idno type="sigle">COR_BS1</idno>
+          <ptr target="genres.xml#genre_dd3d7dd7"/>
+          <author ref="persons.xml#person_anonym">Anonym</author>
+          <relatedItem>
+            <biblStruct type="web" xml:id="COR_BS1_COR_BS1" key="COR_BS1">
+              <monogr>
+                <title level="m">CoReMA: Kochbuch des Meister Hans (Basel, UB, AN V 12)</title>
+                <idno type="url">https://gams.uni-graz.at/o:corema.bs1.recipes</idno>
+                <editor>
+                  <forename>Helmut W.</forename>
+                  <surname>Klug</surname>
+                </editor>
+                <imprint>
+                  <publisher>CoReMA. Cooking Recipes of the Middle Ages (ZIM-ACDH, Universität Graz)</publisher>
+                </imprint>
+              </monogr>
+              <note>Rezeptebene der CoReMA-Edition nach der Handschrift Basel, UB Basel, AN V 12, aus dem CoReMA-Datenrepository, CC BY 4.0.</note>
+            </biblStruct>
+          </relatedItem>
+        </bibl>
         <bibl xml:id="work_584">
           <title xml:lang="de">Kochbuch; Heidelberg, Universitätsbibliothek, Cpg. 551, 186r-196v
             (H2)</title>
@@ -14134,6 +14173,28 @@
                 <title level="s">Würzburger Medizinhistorische Forschungen</title>
               </series>
               <note>Sorbello Staub, Alessandra: Die Basler Rezeptsammlung. Studien zu spätmittelalterlichen deutschen Kochbüchern. Würzburg: Königshausen &amp; Neumann 2002. (Würzburger medizinhistorische Forschungen, 71). [Vorher. Würzburg, Univ., Diss. 2001.]</note>
+            </biblStruct>
+          </relatedItem>
+        </bibl>
+        <bibl xml:id="work_COR_W1">
+          <title xml:lang="de">Kochrezepte (Wien, ÖNB, Cod. 2897)</title>
+          <idno type="sigle">COR_W1</idno>
+          <ptr target="genres.xml#genre_dd3d7dd7"/>
+          <author ref="persons.xml#person_anonym">Anonym</author>
+          <relatedItem>
+            <biblStruct type="web" xml:id="COR_W1_COR_W1" key="COR_W1">
+              <monogr>
+                <title level="m">CoReMA: Kochrezepte (Wien, ÖNB, Cod. 2897)</title>
+                <idno type="url">https://gams.uni-graz.at/o:corema.w1.recipes</idno>
+                <editor>
+                  <forename>Helmut W.</forename>
+                  <surname>Klug</surname>
+                </editor>
+                <imprint>
+                  <publisher>CoReMA. Cooking Recipes of the Middle Ages (ZIM-ACDH, Universität Graz)</publisher>
+                </imprint>
+              </monogr>
+              <note>Rezeptebene der CoReMA-Edition nach der Handschrift Wien, Österr. Nationalbibl., Cod. 2897, aus dem CoReMA-Datenrepository, CC BY 4.0.</note>
             </biblStruct>
           </relatedItem>
         </bibl>
@@ -20226,6 +20287,28 @@
                 <title level="s">Mittelhochdeutsche Minnereden</title>
               </series>
               <note>Mittelhochdeutsche Minnereden. Band II, Hrsg. Wilhelm Brauns, Gerhard Thiele, Berlin 1938.(Deutsche Texte des Mittelalters, Bd. 41) Digitale Version nach einer Ausgabe auf den Seiten der University of Virginia, die nicht mehr im Netz ist</note>
+            </biblStruct>
+          </relatedItem>
+        </bibl>
+        <bibl xml:id="work_COR_GR1">
+          <title xml:lang="de">Mondseer Koch- und Haushaltsbuch (Graz, UB, Ms. 1609)</title>
+          <idno type="sigle">COR_GR1</idno>
+          <ptr target="genres.xml#genre_dd3d7dd7"/>
+          <author ref="persons.xml#person_anonym">Anonym</author>
+          <relatedItem>
+            <biblStruct type="web" xml:id="COR_GR1_COR_GR1" key="COR_GR1">
+              <monogr>
+                <title level="m">CoReMA: Mondseer Koch- und Haushaltsbuch (Graz, UB, Ms. 1609)</title>
+                <idno type="url">https://gams.uni-graz.at/o:corema.gr1.recipes</idno>
+                <editor>
+                  <forename>Helmut W.</forename>
+                  <surname>Klug</surname>
+                </editor>
+                <imprint>
+                  <publisher>CoReMA. Cooking Recipes of the Middle Ages (ZIM-ACDH, Universität Graz)</publisher>
+                </imprint>
+              </monogr>
+              <note>Rezeptebene der CoReMA-Edition nach der Handschrift Graz, Universitätsbibliothek, Ms. 1609, aus dem CoReMA-Datenrepository, CC BY 4.0.</note>
             </biblStruct>
           </relatedItem>
         </bibl>
