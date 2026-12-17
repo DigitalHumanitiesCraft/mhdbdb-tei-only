@@ -74,6 +74,7 @@ mhdbdb-tei-only/
 ├── hilfe-schema.html      # Normative TEI schema + Prism examples (#78)
 ├── hilfe-publikationen.html # Publications from the Zotero group, built from data/zotero-publikationen.json (#417)
 ├── hilfe-demnaechst.html  # Planned ingests from the open `ingest` issues (#537)
+├── projekte.html          # Project cards (running, starting soon, completed), own stylesheet assets/css/projekte.css
 └── 404.html               # Lemma-page redirect (GitHub-Pages-Workaround)
 ```
 
