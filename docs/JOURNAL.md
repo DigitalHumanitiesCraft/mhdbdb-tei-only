@@ -14,7 +14,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 **Was über den Einzelfall hinausgilt:**
 - Der Audit nannte fünf Labels falsch, am Thread stimmte das nur für #18 und #443. Eine Audit-Tabelle sagt, wo nachzusehen ist. Geändert wird erst nach dem Lesen des Threads.
-- `position-parity.spec.js` (OVG) braucht allein 34 bis 36 Sekunden, auf `main` ebenso wie auf dem Branch, bei einem Limit von 60. In allen drei Gesamtläufen des Tages lief er in den Timeout. Ein rotes OVG im Gesamtlauf wird deshalb allein wiederholt und mit `main` verglichen, bevor jemand einen Datenfehler sucht.
+- `position-parity.spec.js` (OVG) lief in drei Gesamtläufen in den Timeout von 60 Sekunden, während auf dem Rechner Benchmarks liefen. Auf ruhigem Rechner braucht er im Gesamtlauf 24,9 Sekunden (#837, geschlossen). Vor der Suche nach einem Datenfehler wird ein Timeout deshalb auf ruhigem Rechner wiederholt.
 
 **Offen:**
 - Katharinas Antworten auf den Sammelkommentar in #44 müssen in die zehn Tickets übertragen werden: #486, #537, #807, #460, #762, #419, #251, #58, #453, #109. Bis dahin stehen die Fragen dort weiter einzeln.
@@ -22,7 +22,6 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 - #371: Offen ist, wer die Blindstichproben zu *stat* geprüft hat, ein Mensch oder ein Modell (Frage an chsteiner).
 - #802 liegt bei chsteiner.
 - #195: Von den zwei graphDB-Exporten vom Februar 2025 liegt einer seit 18.12. im Drive (`export_20250220.nt.gz`, Prüfsumme im Inventar), der andere fehlt. Die letzte Frage im Ticket bittet noch um `Oracle_XML_Export`, den Katharina am 15.12. hochgeladen hat. Die alte MHDBDB soll zum Jahresende abgeschaltet werden.
-- Das Zeitlimit für den OVG-Test hat noch kein Issue.
 
 ---
 
