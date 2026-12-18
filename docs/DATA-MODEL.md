@@ -341,7 +341,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
                                      // neither adapter nor rejected (4.2.31, #452)
                                      // since #308 (WZB used to write "persons.xml#person_anonym")
     workRef: "works.xml#work_89",    // verbatim from msIdentifier/@corresp, with file prefix
-    wordCount: 2955,                 // lemmatized tokens only (<w> with @lemmaRef), NOT all <w>
+    wordCount: 2996,                 // lemmatized tokens only (<w> with @lemmaRef), NOT all <w>
     words: ["lemma_879", ...],       // lemma IDs in document order; index = position
     lemmata: {                       // reverse map per text: lemma → positions
       "lemma_879": [0, 12, 47],
