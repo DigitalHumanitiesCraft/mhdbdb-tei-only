@@ -3,7 +3,7 @@ layout: post
 title: "Mittelhochdeutsch taggen mit Frontier-LLMs: Lehren aus zwölf Benchmark-Läufen auf historischen Handschriften"
 author: "Christian Steiner"
 date: 2026-12-18
-published: true
+published: false
 
 # Spezifische Metadaten für diesen Post
 citation:
