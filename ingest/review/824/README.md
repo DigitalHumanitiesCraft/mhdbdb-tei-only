@@ -8,14 +8,14 @@ Auftrag aus [#824](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/iss
 |---|---|
 | `lemma-korrekturen-2026-12-18.tsv` | 2.533 korrigierte Wörter in 152 Texten, 250 verschiedene Paare aus altem und neuem Lemma. Spalten: `xml_id`, Form, altes und neues Lemma, Wortart, Kontext, Grund |
 | `lemma-offen-2026-12-18.tsv` | 208 Wörter, bei denen die Korrektur nicht eindeutig ist. Am Korpus unverändert, mit einer Frage je Zeile. Die Spalte `antwort` ist leer und für KZW |
-| `lemma-andere-issues-2026-12-18.tsv` | 64 Wörter, die beim Lesen auffielen, aber zu einem eigenen Issue gehören: GSP (#139) 35, *minne* (#216) 14, *stat* (#371) 6, dazu 9 in den Weingrüßen. Am Korpus unverändert |
+| `lemma-andere-issues-2026-12-18.tsv` | 64 Wörter, die beim Lesen auffielen, aber zu einem eigenen Issue gehören: GSP (#139) 35, *minne* (#216) 14, *stat* (#371) 6, Weingrüße (#788) 9. Am Korpus unverändert |
 
 ## Verfahren
 
 1. `scripts/review/parallelstellen-824.py` sucht gleiche Wortfolgen aus verschiedenen Texten, in denen ein Wort verschiedene Lemmata hat, hier mit zwei Wörtern davor und danach (`--fenster 2`, 858 Wortfolgen). Die Parallele zeigt, wo zu lesen ist, sie entscheidet nicht.
 2. Jede dieser Wortfolgen ist am Kontext gelesen (Claude Opus 5.5, Vorschläge aus Subagenten, jede Korrektur von der Session gegengelesen), mit den Bedeutungen in `lexicon.xml`.
 3. Wo eine Form in einem Text systematisch falsch hängt, sind auch ihre übrigen Stellen unter demselben Lemma gelesen. Daher stammt der größere Teil der Liste: Nur 561 der 2.533 Wörter standen im Suchergebnis selbst.
-4. Korrigiert ist nur, was eindeutig ist (Regel in `CLAUDE.md`, Abschnitt „Asking“). Alles andere steht in der offenen Liste.
+4. Korrigiert ist nur, was eindeutig ist (Regel in `CLAUDE.md`, Abschnitt „Asking“). Alles andere steht in der offenen Liste oder, wenn es zu einem eigenen Issue gehört, in der dritten Datei.
 5. `scripts/review/korrigiere-lemmata-824.py` trägt die Liste ein: `@lemmaRef`, `@pos`, `@corresp` und, wenn das neue Lemma nur eine Bedeutung hat, `@ana`. Sonst entfällt `@ana`, weil die alte Bedeutung zum alten Lemma gehörte.
 
 Kein Mensch hat die Korrekturen geprüft.
