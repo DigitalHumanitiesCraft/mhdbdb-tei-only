@@ -65,9 +65,9 @@ The header is already largely standardized across the corpus. This section docum
     <msDesc>
       <msIdentifier corresp="works.xml#work_{id}">
         <idno type="sigle">{SIGLE}</idno>
-        <idno type="handschriftencensus">{HC no.}</idno>  <!-- optional, 355 texts (2026-10-05) -->
-        <idno type="GND">{GND no.}</idno>                 <!-- optional, 217 texts -->
-        <idno type="wikidata">{Q no.}</idno>              <!-- optional, 131 texts, work level -->
+        <idno type="handschriftencensus">{HC no.}</idno>  <!-- optional, 356 texts (2026-12-18) -->
+        <idno type="GND">{GND no.}</idno>                 <!-- optional, 218 texts (2026-12-18) -->
+        <idno type="wikidata">{Q no.}</idno>              <!-- optional, 132 texts (2026-12-18), work level -->
         <idno type="mwb-sigle">{MWB short sigle}</idno>   <!-- optional, 19 texts -->
         <msName xml:lang="de">{work title}</msName>
       </msIdentifier>
@@ -342,7 +342,7 @@ Texts with both verse and prose sections use nested `<div>` elements:
 
 ### 3.5 `div/@type` values (audit)
 
-The old database export brought 15 distinct values, as 1:1 translations (Julia's TEI documentation, June 2024). After the consolidation the corpus carries 7 (recounted on 2026-10-05, same figures as the table below).
+The old database export brought 15 distinct values, as 1:1 translations (Julia's TEI documentation, June 2024). After the consolidation the corpus carries 7 (see the table below).
 
 For the full list of accepted values see the table "All div/@type decisions in full" below.
 
@@ -352,7 +352,7 @@ Middle High German lyric scholarship distinguishes between Lied, Spruch and Leic
 
 1. **Unstable in the discipline:** the triad Lied/Spruch/Leich is a modern scholarly categorization, not a medieval self-description. The boundaries are contested in German studies: texts move between forms, assignments depend on the state of research (Hugo von Montfort, for example, is "Lied" or "Rede" depending on the edition).
 2. **The information already has a better place:** the genre typology in `<classDecl>` holds 600+ genre labels. Minnelied, Spruchdichtung and Leich can be distinguished finely there as genre categories. `div/@type` marks the **structural unit** (= numbered lyric unit), not the genre.
-3. **Consistency beats precision:** 1,406 existing `song` units would have to be reclassified (not scriptable, it needs philological case-by-case decisions). Every future ingest would have to be judged text by text.
+3. **Consistency beats precision:** The existing `song` units would have to be reclassified (not scriptable, it needs philological case-by-case decisions). Every future ingest would have to be judged text by text.
 
 In the MHDBDB model `song` means **"numbered lyric unit"**, deliberately broader than the scholarly terminology. Finer distinctions are made through the genre taxonomy in the header.
 
@@ -494,9 +494,9 @@ The `<w>` element is the central unit of annotation. In the target model all its
 | `@ana` | **standard** (att.global.analytic) | no | ~5.9M (migrated from `@meaningRef`, phase B1) | keep |
 | `@corresp` | **standard** (att.global) | no | ~7.5M (migrated from `@wordRef`, phase B2; URI → `variants.xml`) | keep |
 
-Corpus at the time of the audit (#32, 2026-04, before WZB): 9,282,982 `<w>` elements in 666 files; 20.4% without `@lemmaRef` (unannotated words, skipped by the corpus index, see CONTRACTS.md sec. B). Current state: 692 files, 9,542,080 `<w>`, of which 7,653,216 with `@lemmaRef` and 1,888,864 without (19.80%), measured 2026-12-17 with `scripts/audit/quantify-unannotated-tokens.py` (on 2026-12-07, before the four CoReMA books of #139: 9,466,972, 7,578,794 and 1,888,178; on 2026-10-05, over 667 files before the 21 Weingrüße witnesses of #147: 9,431,311, 7,545,736 and 1,885,575; on 2026-07-31: 9,431,294, 7,532,982 and 1,898,312). The figure 9,432,130 from 2026-06-10 (Code4Lib article, #142) predates the token removals from #138 and #236.
+Corpus at the time of the audit (#32, 2026-04, before WZB): 9,282,982 `<w>` elements in 666 files; 20.4% without `@lemmaRef` (unannotated words, skipped by the corpus index, see CONTRACTS.md sec. B). Current state: 692 files, 9,542,080 `<w>`, of which 7,653,496 with `@lemmaRef` and 1,888,584 without (19.79%), measured 2026-12-18 with `scripts/audit/quantify-unannotated-tokens.py` (on 2026-12-07, before the four CoReMA books of #139: 9,466,972, 7,578,794 and 1,888,178; on 2026-10-05, over 667 files before the 21 Weingrüße witnesses of #147: 9,431,311, 7,545,736 and 1,885,575; on 2026-07-31: 9,431,294, 7,532,982 and 1,898,312). The figure 9,432,130 from 2026-06-10 (Code4Lib article, #142) predates the token removals from #138 and #236.
 
-> **Important:** `@lemmaRef` has been a standard attribute of the class `att.linguistic` since TEI P5 3.3.0 and did **not** have to be migrated. `@meaningRef` and `@wordRef` **were** the validation blockers (not TEI standard attributes); they were migrated corpus-wide to `@ana` and `@corresp` respectively (phase B1/B2, completed, 0 remaining occurrences, every file with `@ana`).
+> **Important:** `@lemmaRef` has been a standard attribute of the class `att.linguistic` since TEI P5 3.3.0 and did **not** have to be migrated. `@meaningRef` and `@wordRef` **were** the validation blockers (not TEI standard attributes); they were migrated corpus-wide to `@ana` and `@corresp` respectively (phase B1/B2, completed, 0 remaining occurrences).
 
 ### 4.1a Multi-word lemma units (#425)
 
@@ -509,25 +509,25 @@ Corpus at the time of the audit (#32, 2026-04, before WZB): 9,282,982 `<w>` elem
 <w xml:id="ER_800200_4" lemmaRef="lexicon.xml#lemma_3141" pos="NAM" ana="lexicon.xml#lemma_3141_sense_4974" corresp="variants.xml#type_371959">curt</w>
 ```
 
-`lemma_3141` is *Joie de la Court*, the Erec place name. Known cases, measured on 2026-09-10 after #363:
+`lemma_3141` is *Joie de la Court*, the Erec place name. Known cases, measured on 2026-12-18:
 
 | Lemma | Headword | Tokens | Texts |
 |---|---|--:|--:|
 | `lemma_20598` | Dolorose Garte | 92 | 4 |
-| `lemma_49714` | hûsenblâter | 32 | 7 |
+| `lemma_49714` | hûsenblâter | 112 | 10 |
 | `lemma_9250` | Schastel Marveile | 30 | 6 |
 | `lemma_3141` | Joie de la Court | 12 | 4 |
 | `lemma_9251` | Lît Marveile | 4 | 3 |
 
-**The class is not restricted to proper names.** Until #363 all four known cases were multi-word names, which made the pattern look like a naming convention. `lemma_49714` *hûsenblâter* (the swim bladder of the sturgeon, the raw material of isinglass) is a common-noun compound, split across two `<w>` thirteen times, in eleven cookbook recipes. It entered the class by an editorial decision (KZW in #363: every spelling of this construction belongs to the fish bladder), not by a rule about names. Whether a construction is one lemma is decided philologically; the encoding then follows from this section.
+**The class is not restricted to proper names.** Until #363 all four known cases were multi-word names, which made the pattern look like a naming convention. `lemma_49714` *hûsenblâter* (the swim bladder of the sturgeon, the raw material of isinglass) is a common-noun compound, split across two `<w>` 52 times, in 35 cookbook recipes (2026-12-18). It entered the class by an editorial decision (KZW in #363: every spelling of this construction belongs to the fish bladder), not by a rule about names. Whether a construction is one lemma is decided philologically; the encoding then follows from this section.
 
-**The same lemma carries the split and the univerbated spelling.** `lemma_9250` appears as two tokens in `CRO`, `JT`, `MNB`, `PZ` and `RVBR`, and as one token in `LGR` (`schahtelmarveil`) and again in `RVBR` (`schahtelmarveile`, `RVBR_16665_1`). `RVBR` is the one text that carries both spellings by itself, and `lemma_49714` does the same in `KDO`, `MBS5` and `SUB1`. Both are correct; the encoding follows the manuscript, not the lemma.
+**The same lemma carries the split and the univerbated spelling.** `lemma_9250` appears as two tokens in `CRO`, `JT`, `MNB`, `PZ` and `RVBR`, and as one token in `LGR` (`schahtelmarveil`) and again in `RVBR` (`schahtelmarveile`, `RVBR_16665_1`). `RVBR` is the one text that carries both spellings by itself, and `lemma_49714` does the same in `KDO`, `MBS5` and `SUB1`. The two one-token mentions in `COR_W1` are the bare `plater`, a shortened back-reference and not a second spelling. Both are correct; the encoding follows the manuscript, not the lemma.
 
 **The tokens of a unit need not be siblings.** `RVBR_8923_1` sits inside a `<hi rend="upper_case_first_letter">` and `RVBR_8923_2` does not. "Consecutive `<w>` with the same `@lemmaRef`" holds in document order; an XPath on `l/w` misses this case.
 
 **There is no wrapper element and none is planned.** The unit is expressed by the shared `@lemmaRef`, not by a `<seg>` or `<phr>` around the tokens. Anyone who wants the unit reads consecutive `<w>` with the same `@lemmaRef`.
 
-**Consequence for counting:** a mention of a split unit counts as several tokens. `lemma_9250` has 30 tokens for 16 mentions, `lemma_49714` has 32 for 19. The position-counting contract is untouched by this (see [CONTRACTS.md sec. B](CONTRACTS.md#b-position-counting-contract)), but a frequency list is not: it overstates these lemmata.
+**Consequence for counting:** a mention of a split unit counts as several tokens. `lemma_9250` has 30 tokens for 16 mentions, `lemma_49714` has 112 for 60 (2026-12-18). The position-counting contract is untouched by this (see [CONTRACTS.md sec. B](CONTRACTS.md#b-position-counting-contract)), but a frequency list is not: it overstates these lemmata.
 
 ### 4.2 `@xml:id` format
 
@@ -560,7 +560,7 @@ The format varies for historical reasons. New texts should use a consistent sche
 **`@lemma` deliberately not implemented:** TEI P5 allows `@lemma` (att.linguistic) as a human-readable base form directly on the word. We do not set it. Reasons:
 
 - **Denormalization.** The source of truth for the base form is `lexicon.xml` → `<form type="lemma"><orth>`. `@lemma` would be a redundant copy next to `@lemmaRef`. That contradicts the principle from [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md) sec. 2.2 ("bidirectional links: one direction is master, the other one is derived"), which holds for the authority files and is carried through here.
-- **Data volume.** ~9.3M `<w>` elements × ~10 bytes → around 90 MB of additional raw XML across the corpus with no functional gain.
+- **Data volume.** ~9.5M `<w>` elements × ~10 bytes → around 95 MB of additional raw XML across the corpus with no functional gain.
 - **No consumer.** Neither `build-corpus-index.py` (which reads only `@lemmaRef` and extracts the ID) nor the JS renderer (`tei-text-reader.js`) reads `@lemma`. Displaying the base form happens in the browser through the authority index.
 - **Sync risk.** Every orthographic correction in the lexicon would have to propagate into every corpus file, otherwise they drift apart.
 
@@ -991,7 +991,7 @@ Earlier errors (all fixed by migration):
 
 `mhdbdb.rnc` is **not a strict subset** of `tei_all.rng`: it is stricter on some points (enumerated `@type` values, more restrictive child elements) and more permissive on others (the GAPs). The two stages check different properties and are complementary, not redundant.
 
-### Authority files status (8 files, entries counted 2026-11-30)
+### Authority files status (8 files, entries counted 2026-12-18)
 
 | File | Entries | Validation |
 |-------|----------|-------------|
@@ -1024,6 +1024,7 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 | schema GAPs 1 to 9 and 11 (`schema/mhdbdb.rnc`) | 39 corpus files (category table above) | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; every GAP is commented in the schema |
 | ARI/PD-001 domain elements | 6 ARITHMETIC manuscripts (not yet in the corpus) | 12 non-schema element classes + 24 `div/@type` + 7 `hi/@rend` values from Carina's arithmetic books; without PD-001 they would fail stage-2 validation | decided 2026-05-08: domain tags go into the schema (DECISIONS.md § PD-001); the schema extension is on `main` since `b59350bb5` and the six converted files lie in `ingest/ari/`; only the ingest is pending, waiting on Carina's metadata → #92 |
 | lexicon.xml backfill | remaining 396 dangling refs / 109 IDs (category B: sense curation, category C: typos/homographs) | the WZB forward ingest stamped lemma IDs into the corpus only; category A (125 entries) was stubbed on 2026-07-02 via `backfill-lexicon.py` | open → #115 (B/C curatorial, KZW/Julia) |
+| CoReMA annotation | COR_BS1, COR_GR1, COR_M11, COR_W1 | ingested with lemmata only: no `@pos`, no `@ana`, 988 lemmatized words without `@corresp` (2026-12-18) | open → #139 |
 | WVV stanza anchors | WVV, 23 stanzas | unusual Linecode template, anchors missing (#23 follow-up) | **solved** 2026-07-08 (#110): the 4 open places contained 11 header-separated verse blocks, each is now an `<lg type="stanza">` of its own; WVV has 489 stanzas, token stream byte-identical |
 | editorial `<div>` shell | HUG, KLA, PL1-PL3, MBS series | follow-up from the manual TEI review (#30) | **closed** 2026-11-13 (#138): VUS and RUR stay without a shell (KZW, 2026-11-11); the rest continues in #139 (MBS) and #470 (stanza numbers in the verse text) |
 | prose policy `<l>` vs. `<lb/>` | 3 texts (APO, HMT, HH) | phase C2 converted 18 texts, for the remaining candidates the policy was unclear | **solved** 2026-07-03 (#143): the 3 are converted, the other candidates are verified verse composition and keep `<l>` (§8.1) |

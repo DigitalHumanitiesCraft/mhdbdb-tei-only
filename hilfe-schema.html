@@ -627,8 +627,8 @@
   ...</code></pre>
             <p class="text-sm text-slate-600 leading-relaxed mb-6">
                 Damit prüft Ihr Editor live gegen das MHDBDB-Schema (Stufe&nbsp;2). Die
-                TEI-P5-Validation (Stufe&nbsp;1) bleibt der CI vorbehalten, weil 30
-                Korpus-Files bewusst gegen TEI-Standard sind (GAPs 1–11 im Schema-Header).
+                TEI-P5-Validation (Stufe&nbsp;1) bleibt der CI vorbehalten, weil 39
+                Korpus-Files (Stand 18.12.2026) bewusst vom TEI-Standard abweichen (GAP-Kommentare im Schema).
             </p>
 
             <h3 class="text-lg font-semibold text-slate-800 mb-2">Vor dem Einreichen (Python)</h3>
@@ -682,7 +682,7 @@ print('MHDBDB:', 'VALID' if mhdbdb.validate(tree)  else mhdbdb.error_log)
 
             <h3 class="text-lg font-semibold text-slate-800 mb-2">Was wir vom Beitrag wissen müssen</h3>
             <ul class="space-y-2 text-sm text-slate-700 mb-4 ml-4 list-disc list-inside">
-                <li><strong>Sigle</strong> – ein 2–5 Buchstaben langer Werk-Identifier (z.&nbsp;B. <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">ABG</code>, <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">ARI1</code>)</li>
+                <li><strong>Sigle</strong> – ein Kürzel für den Text aus drei bis fünf Großbuchstaben (z.&nbsp;B. <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">ABG</code>), abgesprochen mit dem Kernteam</li>
                 <li><strong>Werk-Metadaten</strong> – Titel, Autor (mit GND/Wikidata wenn vorhanden), Entstehungszeit, Gattung</li>
                 <li><strong>Quellangabe</strong> – Edition oder Handschrift, auf der die Auszeichnung basiert</li>
                 <li><strong>Lizenz</strong> – idealerweise CC&nbsp;BY-NC-SA 4.0, kompatibel mit dem MHDBDB-Korpus</li>

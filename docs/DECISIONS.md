@@ -779,7 +779,7 @@ Two concrete cases forced the decision on 2026-04-15:
 
 ### Decision
 
-**Approach B** is the project default for all future schema/data conflicts. Schema relaxation is only acceptable as a documented `GAP` comment in the RNC source when a data migration would be disproportionately expensive or semantically dangerous (e.g., the 35 corpus files currently covered by GAPs 1 to 9 and 11, which represent intentional encoding choices for specific text genres).
+**Approach B** is the project default for all future schema/data conflicts. Schema relaxation is only acceptable as a documented `GAP` comment in the RNC source when a data migration would be disproportionately expensive or semantically dangerous (e.g., GAPs 1 to 9 and 11, which represent intentional encoding choices for specific text genres).
 
 The policy is codified in `CLAUDE.md` under "Hard Constraints":
 
@@ -814,7 +814,7 @@ This ADR retroactively describes a policy that was already applied in Phase A–
 
 ### Documented exception (2026-05-08, PD-001): nested `<hi>` allowed again
 
-The original flatten migration (143 files, 36,924 instances) has not been reverted: the entire legacy stock stays flat. But since PD-001 the schema pattern `hi.content.model` permits recursive `<hi>` again, because the ARITHMETIC domain contains structures that cannot be flattened without losing meaning (struck-through fractions: `<hi rend="line-through"><hi rend="superscript">2</hi>/<hi rend="subscript">3</hi></hi>`). This compound semantics cannot be collapsed into `<hi rend="line-through superscript">`, because numerator and denominator need different rends. Performance is unremarkable (currently 2 occurrences in WIEN5206). For the schema discussion and the resolution see **PD-001** (further down in this file).
+The original flatten migration (143 files, 36,924 instances) has not been reverted: the entire legacy stock stays flat. But since PD-001 the schema pattern `hi.content.model` permits recursive `<hi>` again, because the ARITHMETIC domain contains structures that cannot be flattened without losing meaning (struck-through fractions: `<hi rend="line-through"><hi rend="superscript">2</hi>/<hi rend="subscript">3</hi></hi>`). This compound semantics cannot be collapsed into `<hi rend="line-through superscript">`, because numerator and denominator need different rends. Performance is unremarkable (2026-12-18: 2 fractions in WIEN5206 under `ingest/ari/`, 18 nested `<hi>` in the two Weingrüße files BRE_GEORG1508 and BRE_MS1590). For the schema discussion and the resolution see **PD-001** (further down in this file).
 
 The data-before-schema default stands. This exception is justified explicitly as "semantically dangerous, if one transformed the domain semantics away" (see ADR-013 §Decision: schema relaxation "only when the data migration would be disproportionately expensive or semantically dangerous").
 
