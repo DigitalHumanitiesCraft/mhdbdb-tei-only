@@ -55,24 +55,24 @@ Alle zwölf Läufe arbeiteten auf denselben acht festen ReM-Texten mit 7.531 aus
 
 Zur Einordnung der Namen: Bei Gemini 4 stehen `hydrogen`, `carbon` und `neon` für klein, mittel und groß. Die Zusätze `-low`, `-medium` und `-high` regeln die *Thinking-Stufe*, also wie viele interne Zwischenschritte das LLM vor der Antwort durchrechnet (andere Anbieter nennen das auch häufig *Reasoning*, und der Fachterminus dafür lautet *Test-Time Compute*[^9]). Dazu kommen zwei OpenAI-LLMs (`gpt-6.2-sol`, `gpt-6.3-astra`), zwei Anthropic-LLMs (`claude-fable-5-2`, `claude-opus-5-5-high`) und meine gespeicherte Referenz `gemini-3.1-pro-preview` vom März 2026.
 
-Um die elf neuen Läufe ohne hohe API-Einzelabrechnung durchzuführen, habe ich die LLMs über bestehende Kommandozeilen-Abos (*Abo-CLIs* wie Claude Code, Codex und Antigravity) angesprochen. Die Spalte `CLI-Route` in Tabelle 1 hält fest, über welches dieser Werkzeuge ein Modell jeweils lief (warum das methodisch wichtig ist, zeige ich weiter unten).
+Um die elf neuen Läufe ohne hohe API-Einzelabrechnung durchzuführen, habe ich die LLMs über bestehende Kommandozeilen-Abos (*Abo-CLIs* wie Claude Code, Codex und Antigravity) angesprochen. Die Spalte `CLI` in Tabelle 1 hält fest, über welches dieser Werkzeuge ein Modell jeweils lief (warum das methodisch wichtig ist, zeige ich weiter unten).
 
-| Rang | Modell | Abschnittslänge | CLI-Route | Genauigkeit | Macro-F1 | Ohne Hilfsverb-Konflikt | Laufzeit |
-|---:|---|---:|---|---:|---:|---:|---:|
-| 1 | `gemini-4-carbon-low` | Volltext (bis 2.000) | `antigravity` | **92,46 %** | **0,8907** | **95,31 %** | 26m 41s |
-| 2 | `gemini-4-neon-medium` | Volltext (bis 2.000) | `antigravity` | 92,18 % | 0,8875 | 95,05 % | 20m 55s |
-| 3 | `gemini-4-neon-medium` | 200 Wort-Tokens | `antigravity` | 92,09 % | 0,8863 | 94,94 % | 54m 04s |
-| 4 | `gemini-4-carbon-low` | 200 Wort-Tokens | `antigravity` | 92,01 % | 0,8868 | 94,89 % | **8m 56s** |
-| 5 | `gpt-6.3-astra` | Volltext (bis 2.000) | `codex` | 91,87 % | 0,8773 | 94,78 % | **8m 56s** |
-| 6 | `gemini-4-neon-low` | 200 Wort-Tokens | `antigravity` | 91,74 % | 0,8790 | 94,60 % | 22m 53s |
-| 7 | `gpt-6.3-astra` | 200 Wort-Tokens | `codex` | 91,29 % | 0,8730 | 94,18 % | 14m 27s |
-| 8 | `claude-fable-5-2` | 200 Wort-Tokens | `claude` | 91,16 % | 0,8681 | 94,06 % | 16m 42s |
-| 9 | `gpt-6.2-sol` | 200 Wort-Tokens | `codex` | 90,65 % | 0,8632 | 93,53 % | 36m 08s |
-| 10 | `gemini-4-hydrogen-low` | 200 Wort-Tokens | `antigravity` | 90,61 % | 0,8623 | 93,51 % | 11m 43s |
-| 11 | `gemini-3.1-pro-preview` | 200 Wort-Tokens | gecacht (März 2026) | 90,08 % | 0,8604 | 92,96 % | gecacht |
-| 12 | `claude-opus-5-5-high` | 200 Wort-Tokens | `antigravity` | 89,99 % | 0,8534 | 92,86 % | 21m 42s |
+| # | Modell | Kontext | CLI | Roh | F1 | Bereinigt | Zeit |
+|---:|---|---|---|---|---:|---:|---:|
+| 1 | `gemini-4-carbon-low` | Volltext | `antigravity` | **92,46 %** | **0,8907** | **95,31 %** | 26m 41s |
+| 2 | `gemini-4-neon-medium` | Volltext | `antigravity` | 92,18 % | 0,8875 | 95,05 % | 20m 55s |
+| 3 | `gemini-4-neon-medium` | 200 | `antigravity` | 92,09 % | 0,8863 | 94,94 % | 54m 04s |
+| 4 | `gemini-4-carbon-low` | 200 | `antigravity` | 92,01 % | 0,8868 | 94,89 % | **8m 56s** |
+| 5 | `gpt-6.3-astra` | Volltext | `codex` | 91,87 % | 0,8773 | 94,78 % | **8m 56s** |
+| 6 | `gemini-4-neon-low` | 200 | `antigravity` | 91,74 % | 0,8790 | 94,60 % | 22m 53s |
+| 7 | `gpt-6.3-astra` | 200 | `codex` | 91,29 % | 0,8730 | 94,18 % | 14m 27s |
+| 8 | `claude-fable-5-2` | 200 | `claude` | 91,16 % | 0,8681 | 94,06 % | 16m 42s |
+| 9 | `gpt-6.2-sol` | 200 | `codex` | 90,65 % | 0,8632 | 93,53 % | 36m 08s |
+| 10 | `gemini-4-hydrogen-low` | 200 | `antigravity` | 90,61 % | 0,8623 | 93,51 % | 11m 43s |
+| 11 | `gemini-3.1-pro-preview` | 200 | gecacht | 90,08 % | 0,8604 | 92,96 % | gecacht |
+| 12 | `claude-opus-5-5-high` | 200 | `antigravity` | 89,99 % | 0,8534 | 92,86 % | 21m 42s |
 
-*Tabelle 1: Alle zwölf Läufe auf denselben acht ReM-Texten (7.531 Wort-Tokens, Mehrheitsklassen-Baseline blind als Substantiv: 18,97 %). `Macro-F1` gewichtet alle 16 Wortarten gleich. `CLI-Route` nennt das verwendete Kommandozeilen-Werkzeug (`gecacht`: gespeicherte März-Vorhersagen ohne neue Laufzeitmessung). „Ohne Hilfsverb-Konflikt“ rechnet pauschal alle `VEX`-gegen-`VRB`-Abweichungen heraus (Maximalwert).*
+*Tabelle 1: Alle zwölf Läufe auf denselben acht ReM-Texten (7.531 Wort-Tokens, Mehrheitsklassen-Baseline blind als Substantiv: 18,97 %). `Kontext`: 200 Wort-Tokens pro Aufruf oder Volltext (bis 2.000). `CLI`: verwendetes Kommandozeilen-Werkzeug (`gecacht`: gespeicherte März-2026-Vorhersagen ohne Laufzeitmessung). `Roh`: Rohgenauigkeit, `F1`: Macro-F1 gleichgewichtet über alle 16 Wortarten, `Bereinigt`: Maximalwert ohne den Hilfsverb-Konflikt (`VEX` gegen `VRB`).*
 
 <figure>
 <img src="img/mhd-pos-results.svg" alt="Zweipanel-Diagramm: Links Genauigkeit mit 95-Prozent-Wilson-Konfidenzintervallen für alle zwölf Läufe, rechts gemessene Gesamtlaufzeit gegen Genauigkeit mit Pareto-Front">
