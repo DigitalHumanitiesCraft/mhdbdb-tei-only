@@ -280,6 +280,12 @@ nicht aus dem Archiv, der dritte ist eine Kopie daraus. Der vierte ist eine Kopi
 am 23.10.2026 geschickt, `docling/` ist deren Umwandlung (`sources/README.md`). Der fünfte sind
 Dumps der MHDBDB old, als Kopien im Drive: zwei Archive und ein Ordner mit XML-Dateien. Der sechste ist ein Paket, das KZW selbst hochgeladen hat, daneben ihre Bestandsaufnahme dazu, vom office-Konto hochgeladen. Das Paket stammt aus ihrem OneDrive (`Softwareentwicklung/`), nicht aus der Archivwurzel `MHDBDB_Inhaltliches/Texte/`. Anders als die übrigen fünf liegt es nicht nur außerhalb des Repositoriums: 664 seiner 666 Dateien stehen auch in `sources/linecode-export/`. Im Drive liegt es als vollständiges Paket mit MAI und NEI.
 
+**Ordnung seit 18.12.2026:** In `extern/` liegt eine `INDEX.md`, die jeden Bestand beschreibt. Wer dort etwas ablegt oder verschiebt, trägt es in ihr nach. Die Dateinamen sind unverändert, die Tabelle unten nennt sie ohne die neuen Ordner:
+
+- `alte-mhdbdb/datenbank-sicherung-2025/`: die Dump-Zeile, auch KZWs Ordner `SQL Dump März 2025/`. Dazu `Ontologie.zip` (dhPLUS-Ontologien, 750.163 Bytes, SHA-256 `72836e3f5410eaa7e3dfbf190a54c2609a651caf236edd53faa3dcac8e36855d`, an der lokalen Vorlage gemessen), am 18.12.2026 von chsteiner hochgeladen.
+- `alte-mhdbdb/linecode-export-2026/`: die txtLc-Zeile.
+- `quellen-dritter/`: `findebuch-trier-1998/` (darin `woerterbuchnetz2015/` und das Original-Zip), `hugo-von-montfort/`, `hesler-apokalypse-2002/` und `weingruesse-wagner-2023/` (bis dahin `weingruesse/`).
+
 | Bestand | Umfang | Lizenz | gebraucht von |
 |---|---|---|---|
 | `woerterbuchnetz2015/FindeB/P5/` (Trierer Findebuch, von KZW am 30.07.2026 geliefert) plus das Original-Zip | 22 XML, 27.106.707 Bytes | Copyright 1998 Universität Trier, **keine offene Lizenz** ([#259](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/259)) | `scripts/audit/compare-findebuch-resolution-259.py`, lokale Arbeitskopie unter `~/.cache/mhdbdb/` |
