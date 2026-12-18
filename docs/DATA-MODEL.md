@@ -329,7 +329,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
 {
   version: "4.x.x",
   totalTexts: 692,
-  totalLemmata: 42462,
+  totalLemmata: 42474,
 
   texts: [{
     id: "ABG",                       // sigle (primary identifier, used in URLs)
