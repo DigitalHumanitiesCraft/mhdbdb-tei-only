@@ -616,11 +616,11 @@
                 Wenn die Pipeline (§6) Wortformen findet, deren Lemma noch nicht in
                 <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">lexicon.xml</code>
                 existiert (~43.750 Einträge Stand 2026-05), werden neue Lemmata mit dem Skript
-                <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">scripts/wzb-add-lemma.py</code> angelegt.
+                <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">scripts/ingest/wzb/wzb-add-lemma.py</code> angelegt.
                 Es vergibt automatisch die nächste freie ID (Konvention: max. vorhandene ID + 20)
                 und führt danach den Pre-flight-Check durch:
             </p>
-            <pre class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs overflow-x-auto mb-3"><code>python scripts/wzb-add-lemma.py \
+            <pre class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs overflow-x-auto mb-3"><code>python scripts/ingest/wzb/wzb-add-lemma.py \
   --orth weise --pos NOM \
   --concept concept_23112700   # concept_ID aus concepts.xml</code></pre>
             <p class="text-sm text-slate-600 leading-relaxed">
@@ -977,7 +977,7 @@ print('Stage 2 (MHDBDB):  ', 'PASS' if mhdbdb.validate(doc) else mhdbdb.error_lo
             <ul class="space-y-2 text-sm text-slate-700 mb-6 ml-4 list-disc list-inside">
                 <li><code class="px-2 py-0.5 bg-slate-100 rounded text-sm">scripts/audit/validate-corpus.py</code>: Voll-Validierung des Korpus + Authority-Files</li>
                 <li><code class="px-2 py-0.5 bg-slate-100 rounded text-sm">scripts/audit/check-lexicon-senses.py</code>: Pre-flight-Check – prüft, dass alle<code class="px-2 py-0.5 bg-slate-100 rounded text-sm">lexicon.xml</code>-Einträge mindestens ein <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">&lt;sense&gt;</code> haben</li>
-                <li><code class="px-2 py-0.5 bg-slate-100 rounded text-sm">scripts/wzb-add-lemma.py</code>: Neues Lemma in <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">lexicon.xml</code> anlegen (auto-ID, auto-sense, Pre-flight-Check)</li>
+                <li><code class="px-2 py-0.5 bg-slate-100 rounded text-sm">scripts/ingest/wzb/wzb-add-lemma.py</code>: Neues Lemma in <code class="px-2 py-0.5 bg-slate-100 rounded text-sm">lexicon.xml</code> anlegen (auto-ID, auto-sense, Pre-flight-Check)</li>
                 <li><code class="px-2 py-0.5 bg-slate-100 rounded text-sm">scripts/ingest/wzb/</code>: Pipeline-Skripte (Auto-Match, Bulk-Resolve, POS-Apply); pro neuem Text adaptieren</li>
                 <li><a href="https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/blob/main/.gemini/skills/pos-disambiguator/SKILL.md" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener"><code>SKILL.md</code></a>: POS-Tagset-Reference + Disambiguierungs-Regeln</li>
             </ul>
