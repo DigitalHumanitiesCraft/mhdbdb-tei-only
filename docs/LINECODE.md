@@ -181,7 +181,7 @@ in-repo Linecode source**: the diagnosis recipes above no longer require a file 
 those 199 texts. Not normative, never indexed, never edited – see
 [`sources/README.md`](../sources/README.md).
 
-For the 468 sigles it does not cover, the routes below still apply.
+For the sigles it does not cover, the routes below still apply.
 [`sources/INVENTAR-ARCHIV.md`](../sources/INVENTAR-ARCHIV.md) records what else the archive holds,
 names four sigles (`OVW`, `OSW`, `MSG`, `MSW`) whose coded source survives only as a Word file, and
 flags the `FnhdC/` folder as licence-blocked. The Word template that *produced* the Linecodes is
