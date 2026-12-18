@@ -50,7 +50,7 @@ Alle zwölf Läufe arbeiteten auf denselben acht festen ReM-Texten mit 7.531 aus
 
 <figure style="margin:1.5rem 0;">
 <img src="img/mhd-pos-pipeline.svg" alt="Pipeline des MHD-POS-Tagging-Benchmarks von ReM v2.1 CorA-XML über die HiTS-zu-MHDBDB-Zuordnung und CLI-Aufrufe bis zur Auswertung">
-<figcaption>Abbildung 1: Aufbau der Benchmark-Pipeline von den diplomatischen ReM-v2.1-Daten über die deterministische Tagset-Zuordnung und CLI-Aufrufe (vollständig isoliert nur bei Claude Code) bis zur statistischen Auswertung.</figcaption>
+<figcaption class="image-caption">Abbildung 1: Aufbau der Benchmark-Pipeline von den diplomatischen ReM-v2.1-Daten über die deterministische Tagset-Zuordnung und CLI-Aufrufe (vollständig isoliert nur bei Claude Code) bis zur statistischen Auswertung.</figcaption>
 </figure>
 
 ## Was die zwölf Läufe zeigen
@@ -81,11 +81,11 @@ Um die elf neuen Läufe ohne hohe API-Einzelabrechnung durchzuführen, habe ich 
 | `gemini-4-neon-medium` | `antigravity` | 92,18&nbsp;% | 0,8875 | 94,83&nbsp;% | 20m&nbsp;55s |
 | `gpt-6.3-astra` | `codex` | 91,87&nbsp;% | 0,8773 | 94,56&nbsp;% | **8m&nbsp;56s** |
 
-*Tabelle 1: Alle zwölf Läufe auf denselben acht ReM-Texten (7.531 Wort-Tokens, Mehrheitsklassen-Baseline blind als Substantiv: 18,97 %). `CLI`: verwendetes Kommandozeilen-Werkzeug (`gecacht`: gespeicherte März-2026-Vorhersagen ohne Laufzeitmessung). `Roh`: Rohgenauigkeit, `F1`: Macro-F1 gleichgewichtet über alle 16 Wortarten, `Ohne Hilfsverb`: annahmefreie Genauigkeit auf den 7.221 Wort-Tokens ohne die 310 Hilfsverb-Formen des Korpus. Die Zeiten stammen aus den Protokollen der Auswertungssitzung (zweimal exakt 8m 56s ist belegt, künftige Läufe schreiben automatisch eine `run_metadata.json`).*
+<p class="image-caption" style="margin-top:0.5rem;text-align:left;">Tabelle 1: Alle zwölf Läufe auf denselben acht ReM-Texten (7.531 Wort-Tokens, Mehrheitsklassen-Baseline blind als Substantiv: 18,97 %). <code>CLI</code>: verwendetes Kommandozeilen-Werkzeug (<code>gecacht</code>: gespeicherte März-2026-Vorhersagen ohne Laufzeitmessung). <code>Roh</code>: Rohgenauigkeit, <code>F1</code>: Macro-F1 gleichgewichtet über alle 16 Wortarten, <code>Ohne Hilfsverb</code>: annahmefreie Genauigkeit auf den 7.221 Wort-Tokens ohne die 310 Hilfsverb-Formen des Korpus. Die Zeiten stammen aus den Protokollen der Auswertungssitzung (zweimal exakt 8m 56s ist belegt, künftige Läufe schreiben automatisch eine <code>run_metadata.json</code>).</p>
 
 <figure style="margin:1.5rem 0;">
 <img src="img/mhd-pos-results.svg" alt="Zweipanel-Diagramm: Oben Genauigkeit mit 95-Prozent-Wilson-Konfidenzintervallen für alle zwölf Läufe, unten gemessene Gesamtlaufzeit gegen Genauigkeit mit Pareto-Front">
-<figcaption>Abbildung 2: Genauigkeit mit 95-%-Wilson-Konfidenzintervallen (oben, gestrichelte Linie = März-Referenz 90,08 %) und gemessene Gesamtlaufzeit gegen Genauigkeit (unten). Kreise = 200-Token-Abschnitte, Rauten = Volltext.</figcaption>
+<figcaption class="image-caption">Abbildung 2: Genauigkeit mit 95-%-Wilson-Konfidenzintervallen (oben, gestrichelte Linie = März-Referenz 90,08 %) und gemessene Gesamtlaufzeit gegen Genauigkeit (unten). Kreise = 200-Token-Abschnitte, Rauten = Volltext.</figcaption>
 </figure>
 
 Für eine strengere statistische Einordnung wurden alle Paarvergleiche nicht nur auf einzelnen Wort-Tokens (McNemar-Test), sondern auch per gepaartem Satz-Bootstrap (756 ReM-Sätze, 10.000 Resamples) und mit Holm-Bonferroni-Korrektur für Mehrfachtests geprüft[^10]. Im 200-Token-Modus überstehen 22 von 31 ursprünglich signifikanten Paaren beide Korrekturen. Das ergibt ein klareres Bild als rohe Rangzahlen: Die drei mittleren und großen Gemini-4-Läufe (`neon-medium`, `carbon-low`, `neon-low`) sind untereinander nicht belastbar unterscheidbar. Gegenüber `gpt-6.3-astra` und `claude-fable-5-2` (die untereinander gleichauf liegen, *p* = 0,54) halten nur die Vorsprünge von `neon-medium` und `carbon-low`, nicht der von `neon-low`. Im unteren Feld (`gpt-6.2-sol`, `gemini-4-hydrogen-low`, `gemini-3.1-pro-preview`, `claude-opus-5-5-high`) übersteht kein einziger Abstand die Korrektur. Gegenüber dem Vorgängermodell `gemini-3.1-pro-preview` gewinnt `gemini-4-carbon-low` im 200-Token-Modus knapp zwei Prozentpunkte (+1,93 Prozentpunkte).
@@ -115,7 +115,7 @@ Im besten Lauf (`gemini-4-carbon-low`, Volltext) weichen 568 von 7.531 Wort-Toke
 
 <figure style="margin:1.5rem 0;">
 <img src="img/mhd-pos-errors.svg" alt="Gestapelter Balken zur Aufteilung der 568 Fehler von gemini-4-carbon-low im Volltext-Modus: 268 Regelkonflikte laut Heuristik (47,2 Prozent) gegenüber 300 sprachlichen Fehlern und Übrigen (52,8 Prozent)">
-<figcaption>Abbildung 3: Zerlegung aller 568 Abweichungen im Spitzenlauf (<code>gemini-4-carbon-low</code>, Volltext). Laut Satz-Heuristik entsteht knapp die Hälfte (47,2 %) aus dokumentierten Regelunterschieden zwischen HiTS und MHDBDB.</figcaption>
+<figcaption class="image-caption">Abbildung 3: Zerlegung aller 568 Abweichungen im Spitzenlauf (<code>gemini-4-carbon-low</code>, Volltext). Laut Satz-Heuristik entsteht knapp die Hälfte (47,2 %) aus dokumentierten Regelunterschieden zwischen HiTS und MHDBDB.</figcaption>
 </figure>
 
 Der größte Fehlerblock in jedem einzelnen Lauf ist Hilfsverb (`VEX`) als Vollverb (`VRB`) getaggt: 215 Wort-Tokens bei `gemini-4-carbon-low` (37,9 % aller Abweichungen) und 215 bis 219 bei allen übrigen LLMs. Ein Satzpaar erklärt das Muster:
