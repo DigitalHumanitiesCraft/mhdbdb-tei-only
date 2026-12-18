@@ -6,14 +6,14 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ## 2026-12-18: Gleiche Wortfolge, verschiedenes Lemma (#824)
 
-**Was:** 2.536 falsche Lemmata in 153 Texten sind berichtigt, jede Stelle am Kontext gelesen. 269 weitere stehen mit einer Frage in der offenen Liste und sind unverändert. Listen und Verfahren in `ingest/review/824/`. Corpus 4.4.4, Authority 1.11.4.
+**Was:** 2.533 falsche Lemmata in 152 Texten sind berichtigt, jede Stelle am Kontext gelesen. 260 weitere stehen mit einer Frage in der offenen Liste und sind unverändert. Listen und Verfahren in `ingest/review/824/`. Corpus 4.4.4, Authority 1.11.4.
 
 **Was über den Einzelfall hinausgilt:**
-- Der Vergleich gleicher Wortfolgen findet nur den Einstieg. Der größere Teil der Korrekturen kam aus der Nachlese: dieselbe Form unter demselben Lemma, alle Stellen gelesen. Allein *rat* stand 724-mal beim Rad statt beim Rat.
+- Der Vergleich gleicher Wortfolgen findet nur den Einstieg. Der größere Teil der Korrekturen kam aus der Nachlese: dieselbe Form unter demselben Lemma in denselben Texten. Allein *rat* stand 723-mal beim Rad statt beim Rat.
 - Wie viele Fehler übrig sind, zeigt die Suche nicht. Eine Stichprobe von 600 Wörtern aus sechs Texten (von einem Modell gelesen, nicht von Menschen) hatte 3 eindeutige und 4 mögliche Fehler.
 - An den CoReMA-Büchern ändert sich kein Lemma: Zwei Stellen wurden mehrdeutig, beide waren schon entschieden. Zwei Wörter haben dadurch einen Typ-Verweis bekommen.
 
-**Offen:** die 269 Fragen an KZW, die Suche mit engerem Fenster (3.862 Wortfolgen) und der Vergleich der Fassungen desselben Werks.
+**Offen:** die 260 Fragen an KZW, die Nachlese von *kume*, *nit* und *wan* in den übrigen Texten, die Suche mit engerem Fenster (3.862 Wortfolgen) und der Vergleich der Fassungen desselben Werks.
 
 ---
 
