@@ -8,7 +8,7 @@ This is the **single source of truth** for the `@pos` values. The operational di
 
 ## 1. The 19-tag target schema
 
-Every annotated `<w>` element carries exactly one tag from this set (exceptions: documented morphological fusions and the undecidable substantivized adjectives, both in §2).
+In the target schema every annotated `<w>` element carries exactly one tag from this set (exceptions: documented morphological fusions and the undecidable substantivized adjectives, both in §2).
 
 > **Note:** `ART` is **not** a valid tag. Articles (*der, diu, daz, ein*) are tagged `DET`. `ART` in the stock is legacy and is being migrated (see §3).
 
