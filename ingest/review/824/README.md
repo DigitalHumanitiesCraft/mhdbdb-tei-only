@@ -7,8 +7,8 @@ Auftrag aus [#824](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/iss
 | Datei | Inhalt |
 |---|---|
 | `lemma-korrekturen-2026-12-18.tsv` | 2.533 korrigierte Wörter in 152 Texten, 250 verschiedene Paare aus altem und neuem Lemma. Spalten: `xml_id`, Form, altes und neues Lemma, Wortart, Kontext, Grund |
-| `lemma-offen-2026-12-18.tsv` | 260 Wörter, bei denen die Korrektur nicht eindeutig ist. Am Korpus unverändert, mit einer Frage je Zeile. Die Spalte `antwort` ist leer und für KZW |
-| `lemma-andere-issues-2026-12-18.tsv` | 12 Wörter, die beim Lesen auffielen, aber zu einem eigenen Issue gehören: *stat* (#371), *minne* (#216), GSP (#139), dazu ein Wort in den Weingrüßen. Am Korpus unverändert |
+| `lemma-offen-2026-12-18.tsv` | 208 Wörter, bei denen die Korrektur nicht eindeutig ist. Am Korpus unverändert, mit einer Frage je Zeile. Die Spalte `antwort` ist leer und für KZW |
+| `lemma-andere-issues-2026-12-18.tsv` | 64 Wörter, die beim Lesen auffielen, aber zu einem eigenen Issue gehören: GSP (#139) 35, *minne* (#216) 14, *stat* (#371) 6, dazu 9 in den Weingrüßen. Am Korpus unverändert |
 
 ## Verfahren
 
