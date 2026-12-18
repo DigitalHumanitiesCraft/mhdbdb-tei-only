@@ -126,6 +126,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-10-08" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (729 von 1000 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;&#34;</change>
     </revisionDesc>
@@ -175,7 +176,7 @@
         </l>
         <l n="5">
           <hi rend="initial">
-            <w xml:id="SRK_101050_0" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_56265">dâz</w>
+            <w xml:id="SRK_101050_0" lemmaRef="lexicon.xml#lemma_1097" pos="PRO" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375430">dâz</w>
           </hi>
           <w xml:id="SRK_101050_1" lemmaRef="lexicon.xml#lemma_876" pos="VRB" corresp="variants.xml#type_79383">briuwent</w>
           <w xml:id="SRK_101050_2">beide</w>
@@ -273,7 +274,7 @@
         </l>
         <l n="5">
           <hi rend="initial">
-            <w xml:id="SRK_102050_0" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_56265">dâz</w>
+            <w xml:id="SRK_102050_0" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375430">dâz</w>
           </hi>
           <w xml:id="SRK_102050_1">solde</w>
           <w xml:id="SRK_102050_2">ringen</w>
@@ -1377,7 +1378,7 @@
           <w xml:id="SRK_503030_2">es</w>
           <w xml:id="SRK_503030_3" lemmaRef="lexicon.xml#lemma_7857" pos="NOM" ana="lexicon.xml#lemma_7857_sense_12879" corresp="variants.xml#type_28466">zît</w>
           <pc xml:id="SRK_503030_4" join="left">,</pc>
-          <w xml:id="SRK_503030_5" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_56265">dâz</w>
+          <w xml:id="SRK_503030_5" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375430">dâz</w>
           <w xml:id="SRK_503030_6">du</w>
           <w xml:id="SRK_503030_7" lemmaRef="lexicon.xml#lemma_5608" pos="VRB VEM" corresp="variants.xml#type_19655">soldest</w>
           <w xml:id="SRK_503030_8" lemmaRef="lexicon.xml#lemma_3656" pos="VRB" ana="lexicon.xml#lemma_3656_sense_5771" corresp="variants.xml#type_12684">lêren</w>
@@ -2065,7 +2066,7 @@
         </l>
         <l n="4">
           <hi rend="initial">
-            <w xml:id="SRK_802040_0" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_56265">dâz</w>
+            <w xml:id="SRK_802040_0" lemmaRef="lexicon.xml#lemma_1097" pos="PRO" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375430">dâz</w>
           </hi>
           <w xml:id="SRK_802040_1" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8723">hât</w>
           <w xml:id="SRK_802040_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>

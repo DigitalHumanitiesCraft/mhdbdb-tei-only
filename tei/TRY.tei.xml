@@ -130,6 +130,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 176 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 60 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 5 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 179 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 14 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
@@ -1355,7 +1356,7 @@
           <w xml:id="TRY_131_1" lemmaRef="lexicon.xml#lemma_6280" pos="NOM" corresp="variants.xml#type_22201">tugende</w>
           <w xml:id="TRY_131_2" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_43056">mochte</w>
           <w xml:id="TRY_131_3" lemmaRef="lexicon.xml#lemma_7505" pos="NOM VRB" corresp="variants.xml#type_27174">wesen</w>
-          <w xml:id="TRY_131_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_131_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="132">
           <hi rend="initial">
@@ -1483,7 +1484,7 @@
             <w xml:id="TRY_147_0" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           </hi>
           <w xml:id="TRY_147_1" lemmaRef="lexicon.xml#lemma_4840" pos="ADJ" corresp="variants.xml#type_44607">rechter</w>
-          <w xml:id="TRY_147_2" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+          <w xml:id="TRY_147_2" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
           <w xml:id="TRY_147_3" lemmaRef="lexicon.xml#lemma_4127" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_4127_sense_6480" corresp="variants.xml#type_14364">milde</w>
         </l>
         <l n="148">
@@ -3319,7 +3320,7 @@
           <w xml:id="TRY_353_2" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
           <w xml:id="TRY_353_3">in</w>
           <w xml:id="TRY_353_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
-          <w xml:id="TRY_353_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_353_5" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="354">
           <hi rend="initial">
@@ -3514,7 +3515,7 @@
           <w xml:id="TRY_375_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="TRY_375_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_375_5" lemmaRef="lexicon.xml#lemma_5903" pos="VRB" corresp="variants.xml#type_41032">suchte</w>
-          <w xml:id="TRY_375_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_375_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="376">
           <hi rend="initial">
@@ -5498,7 +5499,7 @@
           </hi>
           <w xml:id="TRY_602_1">ir</w>
           <w xml:id="TRY_602_2" lemmaRef="lexicon.xml#lemma_6764" pos="NOM ADJ" ana="lexicon.xml#lemma_6764_sense_10759" corresp="variants.xml#type_64371">farwe</w>
-          <w xml:id="TRY_602_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_602_3" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_602_4" lemmaRef="lexicon.xml#lemma_4954" pos="NOM ADJ" corresp="variants.xml#type_17119">rot</w>
           <w xml:id="TRY_602_5" lemmaRef="lexicon.xml#lemma_6761" pos="VRB" corresp="variants.xml#type_45624">far</w>
         </l>
@@ -5507,7 +5508,7 @@
             <w xml:id="TRY_603_0" lemmaRef="lexicon.xml#lemma_4415" pos="ADV NEG CNJ" corresp="variants.xml#type_15400">noch</w>
           </hi>
           <w xml:id="TRY_603_1" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ" corresp="variants.xml#type_16636">rechte</w>
-          <w xml:id="TRY_603_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_603_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_603_3" lemmaRef="lexicon.xml#lemma_4415" pos="ADV NEG CNJ" corresp="variants.xml#type_15400">noch</w>
           <w xml:id="TRY_603_4" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ" corresp="variants.xml#type_16636">rechte</w>
           <w xml:id="TRY_603_5" lemmaRef="lexicon.xml#lemma_4954" pos="NOM ADJ" corresp="variants.xml#type_17119">rot</w>
@@ -5527,7 +5528,7 @@
           <hi rend="initial">
             <w xml:id="TRY_605_0" lemmaRef="lexicon.xml#lemma_4415" pos="ADV NEG CNJ" corresp="variants.xml#type_15400">noch</w>
           </hi>
-          <w xml:id="TRY_605_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_605_1" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_605_2" lemmaRef="lexicon.xml#lemma_4415" pos="ADV NEG CNJ" corresp="variants.xml#type_15400">noch</w>
           <w xml:id="TRY_605_3" lemmaRef="lexicon.xml#lemma_4954" pos="NOM ADJ" corresp="variants.xml#type_17119">rot</w>
           <w xml:id="TRY_605_4" lemmaRef="lexicon.xml#lemma_1082" pos="ADV" ana="lexicon.xml#lemma_1082_sense_1725" corresp="variants.xml#type_3349">darinne</w>
@@ -7069,7 +7070,7 @@
           <w xml:id="TRY_775_2" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           <w xml:id="TRY_775_3">gebet</w>
           <w xml:id="TRY_775_4" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
-          <w xml:id="TRY_775_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_775_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="776">
           <hi rend="initial">
@@ -8095,7 +8096,7 @@
           <w xml:id="TRY_888_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="TRY_888_3" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3323">danne</w>
           <w xml:id="TRY_888_4" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
-          <w xml:id="TRY_888_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_888_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="889">
           <hi rend="initial">
@@ -8433,7 +8434,7 @@
           <w xml:id="TRY_926_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6020">es</w>
           <w xml:id="TRY_926_3" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305363">uch</w>
           <w xml:id="TRY_926_4" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10232">minen</w>
-          <w xml:id="TRY_926_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_926_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_926_6" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6623">geben</w>
         </l>
         <l n="927">
@@ -8974,7 +8975,7 @@
           <w xml:id="TRY_984_1" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5021">sime</w>
           <w xml:id="TRY_984_2" lemmaRef="lexicon.xml#lemma_7534" pos="NOM" corresp="variants.xml#type_27266">wibe</w>
           <w xml:id="TRY_984_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-          <w xml:id="TRY_984_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_984_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_984_5">nam</w>
         </l>
         <l n="985">
@@ -9002,7 +9003,7 @@
           <w xml:id="TRY_987_1" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6619">gap</w>
           <w xml:id="TRY_987_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
           <w xml:id="TRY_987_3" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42002">guten</w>
-          <w xml:id="TRY_987_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_987_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="988">
           <hi rend="initial">
@@ -9532,7 +9533,7 @@
             <w xml:id="TRY_1045_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
           </hi>
           <w xml:id="TRY_1045_1" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3688">dise</w>
-          <w xml:id="TRY_1045_2" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+          <w xml:id="TRY_1045_2" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
           <w xml:id="TRY_1045_3" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
           <w xml:id="TRY_1045_4" lemmaRef="lexicon.xml#lemma_2199" pos="VRB" ana="lexicon.xml#lemma_2199_sense_3477" corresp="variants.xml#type_7451">geschah</w>
         </l>
@@ -11436,7 +11437,7 @@
           <w xml:id="TRY_1255_1" lemmaRef="lexicon.xml#lemma_7163" pos="ADJ ADV" corresp="variants.xml#type_25421">vollen</w>
           <w xml:id="TRY_1255_2" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11734">quam</w>
           <w xml:id="TRY_1255_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="TRY_1255_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_1255_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="1256">
           <hi rend="initial">
@@ -11596,7 +11597,7 @@
           </hi>
           <w xml:id="TRY_1273_1" lemmaRef="lexicon.xml#lemma_3830" pos="VRB" corresp="variants.xml#type_13383">lobete</w>
           <w xml:id="TRY_1273_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_1273_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_1273_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="1274">
           <hi rend="initial">
@@ -15118,7 +15119,7 @@
           </hi>
           <w xml:id="TRY_1672_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRY_1672_2">was</w>
-          <w xml:id="TRY_1672_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_1672_3" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="1673">
           <hi rend="initial">
@@ -16444,7 +16445,7 @@
           <hi rend="initial">
             <w xml:id="TRY_1827_0" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ" corresp="variants.xml#type_16636">rechte</w>
           </hi>
-          <w xml:id="TRY_1827_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_1827_1" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_1827_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="TRY_1827_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRY_1827_4" lemmaRef="lexicon.xml#lemma_5583" pos="NOM" ana="lexicon.xml#lemma_5583_sense_8729" corresp="variants.xml#type_19520">sne</w>
@@ -17157,7 +17158,7 @@
           <w xml:id="TRY_1909_1">gebet</w>
           <w xml:id="TRY_1909_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="TRY_1909_3" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305431">uwern</w>
-          <w xml:id="TRY_1909_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_1909_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="1910">
           <hi rend="initial">
@@ -19155,7 +19156,7 @@
             <w xml:id="TRY_2131_0" lemmaRef="lexicon.xml#lemma_5952" pos="ADJ" ana="lexicon.xml#lemma_5952_sense_9432" corresp="variants.xml#type_39730">swelich</w>
           </hi>
           <w xml:id="TRY_2131_1" lemmaRef="lexicon.xml#lemma_4886" pos="NOM" ana="lexicon.xml#lemma_4886_sense_7584" corresp="variants.xml#type_16870">ritter</w>
-          <w xml:id="TRY_2131_2" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+          <w xml:id="TRY_2131_2" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
           <w xml:id="TRY_2131_3" lemmaRef="lexicon.xml#lemma_2174" pos="VRB" ana="lexicon.xml#lemma_2174_sense_3404" corresp="variants.xml#type_368883">gart</w>
         </l>
         <l n="2132">
@@ -19978,7 +19979,7 @@
           <w xml:id="TRY_2225_2" lemmaRef="lexicon.xml#lemma_3691" pos="NOM ADJ ADV" corresp="variants.xml#type_12841">leider</w>
           <w xml:id="TRY_2225_3" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           <w xml:id="TRY_2225_4" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
-          <w xml:id="TRY_2225_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_2225_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="2226">
           <hi rend="initial">
@@ -20005,7 +20006,7 @@
           <w xml:id="TRY_2228_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRY_2228_4" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="TRY_2228_5">min</w>
-          <w xml:id="TRY_2228_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_2228_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="2229">
           <hi rend="initial">
@@ -20510,10 +20511,10 @@
           <hi rend="initial">
             <w xml:id="TRY_2287_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           </hi>
-          <w xml:id="TRY_2287_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_2287_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_2287_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_2287_3" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3691">disen</w>
-          <w xml:id="TRY_2287_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_2287_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="2288">
           <hi rend="initial">
@@ -20925,7 +20926,7 @@
           <w xml:id="TRY_2334_1" lemmaRef="lexicon.xml#lemma_1164" pos="NOM" corresp="variants.xml#type_3665">dinc</w>
           <w xml:id="TRY_2334_2" lemmaRef="lexicon.xml#lemma_5153" pos="VRB" corresp="variants.xml#type_17840">geschaffet</w>
           <w xml:id="TRY_2334_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_2334_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_2334_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="2335">
           <hi rend="initial">
@@ -22288,7 +22289,7 @@
           <hi rend="initial">
             <w xml:id="TRY_2498_0" lemmaRef="lexicon.xml#lemma_4848" pos="ADJ" corresp="variants.xml#type_16666">rein</w>
           </hi>
-          <w xml:id="TRY_2498_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_2498_1" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_2498_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="TRY_2498_3" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           <w xml:id="TRY_2498_4" lemmaRef="lexicon.xml#lemma_3775" pos="NOM" ana="lexicon.xml#lemma_3775_sense_5965" corresp="variants.xml#type_113079">liligen</w>
@@ -23014,7 +23015,7 @@
           </hi>
           <w xml:id="TRY_2582_1" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305363">uch</w>
           <w xml:id="TRY_2582_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="TRY_2582_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_2582_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_2582_4" lemmaRef="lexicon.xml#lemma_2292" pos="VRB" corresp="variants.xml#type_64320">gefalle</w>
         </l>
         <l n="2583">
@@ -23042,7 +23043,7 @@
           <w xml:id="TRY_2585_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="TRY_2585_4" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_2585_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_2585_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_2585_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="2586">
           <hi rend="initial">
@@ -23869,7 +23870,7 @@
           <w xml:id="TRY_2680_3" lemmaRef="lexicon.xml#lemma_2879" pos="ADJ" ana="lexicon.xml#lemma_2879_sense_4618" corresp="variants.xml#type_146868">hubeis</w>
           <w xml:id="TRY_2680_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_2680_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
-          <w xml:id="TRY_2680_6" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_2680_6" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="2681">
           <hi rend="initial">
@@ -24854,7 +24855,7 @@
           </hi>
           <w xml:id="TRY_2794_1" lemmaRef="lexicon.xml#lemma_2885" pos="VRB" corresp="variants.xml#type_45967">horet</w>
           <w xml:id="TRY_2794_2" lemmaRef="lexicon.xml#lemma_7246" pos="NOM" ana="lexicon.xml#lemma_7246_sense_15237" corresp="variants.xml#type_141183">frunde</w>
-          <w xml:id="TRY_2794_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_2794_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="2795">
           <hi rend="initial">
@@ -26292,7 +26293,7 @@
         </l>
         <l n="2957">
           <hi rend="initial">
-            <w xml:id="TRY_2957_0" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+            <w xml:id="TRY_2957_0" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           </hi>
           <w xml:id="TRY_2957_1" lemmaRef="lexicon.xml#lemma_53889" pos="ADJ" corresp="variants.xml#type_297544">hutic</w>
           <w xml:id="TRY_2957_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -26841,7 +26842,7 @@
           <w xml:id="TRY_3023_1" lemmaRef="lexicon.xml#lemma_2315" pos="VRB" corresp="variants.xml#type_114815">gefuge</w>
           <w xml:id="TRY_3023_2">in</w>
           <w xml:id="TRY_3023_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
-          <w xml:id="TRY_3023_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_3023_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="3024">
           <hi rend="initial">
@@ -26850,7 +26851,7 @@
           <w xml:id="TRY_3024_1">was</w>
           <w xml:id="TRY_3024_2" lemmaRef="lexicon.xml#lemma_6345" pos="ADJ ADV" ana="lexicon.xml#lemma_6345_sense_10001" corresp="variants.xml#type_68567">uzzer</w>
           <w xml:id="TRY_3024_3" lemmaRef="lexicon.xml#lemma_3914" pos="VRB" corresp="variants.xml#type_13670">mazen</w>
-          <w xml:id="TRY_3024_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_3024_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="3025">
           <hi rend="initial">
@@ -27156,7 +27157,7 @@
           </hi>
           <w xml:id="TRY_3061_1" lemmaRef="lexicon.xml#lemma_2739" pos="NOM VRB" ana="lexicon.xml#lemma_2739_sense_4421" corresp="variants.xml#type_9281">hulfe</w>
           <w xml:id="TRY_3061_2" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42002">guten</w>
-          <w xml:id="TRY_3061_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_3061_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="3062">
           <hi rend="initial">
@@ -27175,7 +27176,7 @@
           </hi>
           <w xml:id="TRY_3063_1" lemmaRef="lexicon.xml#lemma_2224" pos="NOM" corresp="variants.xml#type_65613">gesichte</w>
           <w xml:id="TRY_3063_2">har</w>
-          <w xml:id="TRY_3063_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_3063_3" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
         </l>
         <l n="3064">
           <hi rend="initial">
@@ -27392,7 +27393,7 @@
             <w xml:id="TRY_3089_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           </hi>
           <w xml:id="TRY_3089_1" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8901">hende</w>
-          <w xml:id="TRY_3089_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_3089_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_3089_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_3089_4" lemmaRef="lexicon.xml#lemma_735" pos="ADJ" ana="lexicon.xml#lemma_735_sense_1204" corresp="variants.xml#type_2292">blanc</w>
         </l>
@@ -27552,7 +27553,7 @@
           </hi>
           <w xml:id="TRY_3108_1" lemmaRef="lexicon.xml#lemma_2244" pos="VRB" ana="lexicon.xml#lemma_2244_sense_3574" corresp="variants.xml#type_7581">gespreche</w>
           <w xml:id="TRY_3108_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="TRY_3108_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_3108_3" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="3109">
           <hi rend="initial">
@@ -28804,7 +28805,7 @@
         </l>
         <l n="3253">
           <hi rend="initial">
-            <w xml:id="TRY_3253_0" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+            <w xml:id="TRY_3253_0" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           </hi>
           <w xml:id="TRY_3253_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_3253_2" lemmaRef="lexicon.xml#lemma_3330" pos="NOM ADJ" corresp="variants.xml#type_11368">clare</w>
@@ -29410,7 +29411,7 @@
           </hi>
           <w xml:id="TRY_3323_1">gesellen</w>
           <w xml:id="TRY_3323_2" lemmaRef="lexicon.xml#lemma_2787" pos="ADJ ADV" corresp="variants.xml#type_9417">harte</w>
-          <w xml:id="TRY_3323_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_3323_3" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="3324">
           <hi rend="initial">
@@ -30547,7 +30548,7 @@
           <w xml:id="TRY_3461_1" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6623">geben</w>
           <w xml:id="TRY_3461_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="TRY_3461_3" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3691">disen</w>
-          <w xml:id="TRY_3461_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_3461_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="3462">
           <hi rend="initial">
@@ -31002,7 +31003,7 @@
             <w xml:id="TRY_3513_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           </hi>
           <w xml:id="TRY_3513_1" lemmaRef="lexicon.xml#lemma_7544" pos="NOM" ana="lexicon.xml#lemma_7544_sense_12321" corresp="variants.xml#type_64226">wissage</w>
-          <w xml:id="TRY_3513_2" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_3513_2" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="3514">
           <hi rend="initial">
@@ -31480,7 +31481,7 @@
           <w xml:id="TRY_3569_1">gebot</w>
           <w xml:id="TRY_3569_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_3569_3" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5023">sinen</w>
-          <w xml:id="TRY_3569_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_3569_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="3570">
           <hi rend="initial">
@@ -32663,7 +32664,7 @@
             <w xml:id="TRY_3703_0" lemmaRef="lexicon.xml#lemma_3975" pos="ADJ ADV" ana="lexicon.xml#lemma_3975_sense_6260" corresp="variants.xml#type_13912">menlich</w>
           </hi>
           <w xml:id="TRY_3703_1" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5023">sinen</w>
-          <w xml:id="TRY_3703_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_3703_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_3703_3">tu</w>
         </l>
         <l n="3704">
@@ -32878,7 +32879,7 @@
           <w xml:id="TRY_3727_1" lemmaRef="lexicon.xml#lemma_7307" pos="NOM" ana="lexicon.xml#lemma_7307_sense_11843" corresp="variants.xml#type_67910">fursten</w>
           <w xml:id="TRY_3727_2" lemmaRef="lexicon.xml#lemma_1256" pos="VRB" ana="lexicon.xml#lemma_1256_sense_1975" corresp="variants.xml#type_43343">duchte</w>
           <w xml:id="TRY_3727_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="TRY_3727_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_3727_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_3727_5" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
         </l>
         <l n="3728">
@@ -33397,7 +33398,7 @@
           <w xml:id="TRY_3787_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="TRY_3787_3">wirt</w>
           <w xml:id="TRY_3787_4" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_3787_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_3787_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="3788">
           <hi rend="initial">
@@ -35812,7 +35813,7 @@
             <w xml:id="TRY_4067_0" lemmaRef="lexicon.xml#lemma_7995" pos="ADV" ana="lexicon.xml#lemma_7995_sense_13075" corresp="variants.xml#type_165821">beidesamit</w>
           </hi>
           <w xml:id="TRY_4067_1" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-          <w xml:id="TRY_4067_2" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_4067_2" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="4068">
           <hi rend="initial">
@@ -36371,14 +36372,14 @@
           <w xml:id="TRY_4134_1">man</w>
           <w xml:id="TRY_4134_2" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3323">danne</w>
           <w xml:id="TRY_4134_3">in</w>
-          <w xml:id="TRY_4134_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_4134_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_4134_5" lemmaRef="lexicon.xml#lemma_4649" pos="VRB" corresp="variants.xml#type_36008">pflit</w>
         </l>
         <l n="4135">
           <hi rend="initial">
             <w xml:id="TRY_4135_0" lemmaRef="lexicon.xml#lemma_3962" pos="ADJ" ana="lexicon.xml#lemma_3962_sense_6245" corresp="variants.xml#type_13828">manic</w>
           </hi>
-          <w xml:id="TRY_4135_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_4135_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_4135_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
           <w xml:id="TRY_4135_3" lemmaRef="lexicon.xml#lemma_2199" pos="VRB" ana="lexicon.xml#lemma_2199_sense_3477" corresp="variants.xml#type_7449">geschach</w>
         </l>
@@ -36395,7 +36396,7 @@
           </hi>
           <w xml:id="TRY_4137_1" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6645">git</w>
           <w xml:id="TRY_4137_2" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42002">guten</w>
-          <w xml:id="TRY_4137_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_4137_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="4138">
           <hi rend="initial">
@@ -36617,7 +36618,7 @@
           <hi rend="initial">
             <w xml:id="TRY_4163_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
-          <w xml:id="TRY_4163_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_4163_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_4163_2" lemmaRef="lexicon.xml#lemma_452" pos="VRB" ana="lexicon.xml#lemma_452_sense_622" corresp="variants.xml#type_1265">behaget</w>
           <w xml:id="TRY_4163_3">in</w>
           <w xml:id="TRY_4163_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
@@ -42851,7 +42852,7 @@
           <w xml:id="TRY_4898_1">waren</w>
           <w xml:id="TRY_4898_2" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_1337">beide</w>
           <w xml:id="TRY_4898_3" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-          <w xml:id="TRY_4898_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_4898_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="4899">
           <hi rend="initial">
@@ -48664,10 +48665,10 @@
           <hi rend="initial">
             <w xml:id="TRY_5577_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4320">eine</w>
           </hi>
-          <w xml:id="TRY_5577_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_5577_1" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_5577_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_5577_3" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
-          <w xml:id="TRY_5577_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_5577_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="5578">
           <hi rend="initial">
@@ -49298,7 +49299,7 @@
           </hi>
           <w xml:id="TRY_5650_1" lemmaRef="lexicon.xml#lemma_13490" pos="NOM" ana="lexicon.xml#lemma_13490_sense_22179" corresp="variants.xml#type_192548">schirmeslegen</w>
           <w xml:id="TRY_5650_2" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-          <w xml:id="TRY_5650_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_5650_3" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="5651">
           <hi rend="initial">
@@ -49764,7 +49765,7 @@
           <w xml:id="TRY_5703_3" lemmaRef="lexicon.xml#lemma_2684" pos="NOM" corresp="variants.xml#type_9040">herren</w>
           <w xml:id="TRY_5703_4">gebet</w>
           <w xml:id="TRY_5703_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
-          <w xml:id="TRY_5703_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_5703_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="5704">
           <hi rend="initial">
@@ -52534,7 +52535,7 @@
           <w xml:id="TRY_6026_2" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
           <w xml:id="TRY_6026_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="TRY_6026_4" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27058">wirdet</w>
-          <w xml:id="TRY_6026_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_6026_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="6027">
           <hi rend="initial">
@@ -53735,7 +53736,7 @@
           <w xml:id="TRY_6165_3" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27067">wurde</w>
           <w xml:id="TRY_6165_4" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6020">es</w>
           <w xml:id="TRY_6165_5" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_6165_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_6165_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="6166">
           <hi rend="initial">
@@ -54086,7 +54087,7 @@
             <w xml:id="TRY_6207_0">in</w>
           </hi>
           <w xml:id="TRY_6207_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_6207_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_6207_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_6207_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_6207_4">in</w>
           <w xml:id="TRY_6207_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
@@ -56601,7 +56602,7 @@
           <w xml:id="TRY_6494_1" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_99127">vursuchten</w>
           <w xml:id="TRY_6494_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="TRY_6494_3" lemmaRef="lexicon.xml#lemma_3962" pos="ADJ" ana="lexicon.xml#lemma_3962_sense_6245" corresp="variants.xml#type_13831">manige</w>
-          <w xml:id="TRY_6494_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_6494_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="6495">
           <hi rend="initial">
@@ -57109,7 +57110,7 @@
           </hi>
           <w xml:id="TRY_6553_1" lemmaRef="lexicon.xml#lemma_5937" pos="ADJ" corresp="variants.xml#type_20928">swarz</w>
           <w xml:id="TRY_6553_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="TRY_6553_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_6553_3" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
         </l>
         <l n="6554">
           <hi rend="initial">
@@ -57272,7 +57273,7 @@
           <w xml:id="TRY_6571_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_6571_5" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="TRY_6571_6">min</w>
-          <w xml:id="TRY_6571_7" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_6571_7" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="6572">
           <hi rend="initial">
@@ -59058,7 +59059,7 @@
           <w xml:id="TRY_6781_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="TRY_6781_2">sin</w>
           <w xml:id="TRY_6781_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_6781_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_6781_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="6782">
           <hi rend="initial">
@@ -60085,7 +60086,7 @@
           </hi>
           <w xml:id="TRY_6904_1" lemmaRef="lexicon.xml#lemma_9689" pos="ADJ ADV" ana="lexicon.xml#lemma_9689_sense_15672" corresp="variants.xml#type_117201">gewappent</w>
           <w xml:id="TRY_6904_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_6904_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_6904_3" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="6905">
           <hi rend="initial">
@@ -60583,7 +60584,7 @@
           <w xml:id="TRY_6962_4">in</w>
           <w xml:id="TRY_6962_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_256">al</w>
           <w xml:id="TRY_6962_6" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="TRY_6962_7" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_6962_7" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="6963">
           <hi rend="initial">
@@ -61764,7 +61765,7 @@
           <w xml:id="TRY_7103_2" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           <w xml:id="TRY_7103_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="TRY_7103_4" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27058">wirdet</w>
-          <w xml:id="TRY_7103_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_7103_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="7104">
           <hi rend="initial">
@@ -62469,7 +62470,7 @@
           <w xml:id="TRY_7187_2">sin</w>
           <w xml:id="TRY_7187_3" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="TRY_7187_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_7187_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_7187_5" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="7188">
           <hi rend="initial">
@@ -62874,7 +62875,7 @@
           <hi rend="initial">
             <w xml:id="TRY_7235_0" lemmaRef="lexicon.xml#lemma_1742" pos="ADV" ana="lexicon.xml#lemma_1742_sense_2732" corresp="variants.xml#type_73491">etwa</w>
           </hi>
-          <w xml:id="TRY_7235_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_7235_1" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_7235_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="TRY_7235_3" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           <w xml:id="TRY_7235_4" lemmaRef="lexicon.xml#lemma_5583" pos="NOM" ana="lexicon.xml#lemma_5583_sense_8729" corresp="variants.xml#type_19520">sne</w>
@@ -62959,7 +62960,7 @@
           <w xml:id="TRY_7244_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
           <w xml:id="TRY_7244_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="TRY_7244_4" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305431">uwern</w>
-          <w xml:id="TRY_7244_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_7244_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="7245">
           <hi rend="initial">
@@ -63236,7 +63237,7 @@
           <w xml:id="TRY_7276_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRY_7276_3">ir</w>
           <w xml:id="TRY_7276_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_7276_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_7276_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_7276_6" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_42452">tut</w>
         </l>
         <l n="7277">
@@ -63304,7 +63305,7 @@
           <w xml:id="TRY_7283_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="TRY_7283_3">gerne</w>
           <w xml:id="TRY_7283_4" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305431">uwern</w>
-          <w xml:id="TRY_7283_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_7283_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="7284">
           <hi rend="initial">
@@ -64703,7 +64704,7 @@
           <w xml:id="TRY_7444_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRY_7444_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_7444_4">were</w>
-          <w xml:id="TRY_7444_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_7444_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="7445">
           <hi rend="initial">
@@ -68403,7 +68404,7 @@
           <w xml:id="TRY_7873_1" lemmaRef="lexicon.xml#lemma_3830" pos="VRB" corresp="variants.xml#type_13384">lobeten</w>
           <w xml:id="TRY_7873_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="TRY_7873_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_7873_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_7873_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="7874">
           <hi rend="initial">
@@ -69394,7 +69395,7 @@
           <w xml:id="TRY_7984_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRY_7984_3" lemmaRef="lexicon.xml#lemma_7505" pos="NOM VRB" corresp="variants.xml#type_27174">wesen</w>
           <w xml:id="TRY_7984_4">min</w>
-          <w xml:id="TRY_7984_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_7984_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="7985">
           <hi rend="initial">
@@ -69946,7 +69947,7 @@
           <w xml:id="TRY_8048_1" lemmaRef="lexicon.xml#lemma_2684" pos="NOM" corresp="variants.xml#type_9039">herre</w>
           <w xml:id="TRY_8048_2" lemmaRef="lexicon.xml#lemma_452" pos="VRB" ana="lexicon.xml#lemma_452_sense_622" corresp="variants.xml#type_166597">behauge</w>
           <w xml:id="TRY_8048_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="TRY_8048_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_8048_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="8049">
           <hi rend="initial">
@@ -70742,7 +70743,7 @@
           <hi rend="initial">
             <w xml:id="TRY_8139_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4320">eine</w>
           </hi>
-          <w xml:id="TRY_8139_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_8139_1" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_8139_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_8139_3" lemmaRef="lexicon.xml#lemma_32119" pos="ADV" ana="lexicon.xml#lemma_32119_sense_50344" corresp="variants.xml#type_166860">anderwis</w>
         </l>
@@ -70814,7 +70815,7 @@
           </hi>
           <w xml:id="TRY_8147_1" lemmaRef="lexicon.xml#lemma_2879" pos="ADJ ADV" ana="lexicon.xml#lemma_2879_sense_4618" corresp="variants.xml#type_166520">hubesch</w>
           <w xml:id="TRY_8147_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="TRY_8147_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_8147_3" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="8148">
           <hi rend="initial">
@@ -71008,7 +71009,7 @@
           <w xml:id="TRY_8169_3">gerne</w>
           <w xml:id="TRY_8169_4" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_8169_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_8169_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_8169_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="8170">
           <hi rend="initial">
@@ -72724,7 +72725,7 @@
           </hi>
           <w xml:id="TRY_8363_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27067">wurde</w>
           <w xml:id="TRY_8363_2" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_8363_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_8363_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="8364">
           <hi rend="initial">
@@ -73767,7 +73768,7 @@
           <w xml:id="TRY_8483_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
           <w xml:id="TRY_8483_4">in</w>
           <w xml:id="TRY_8483_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_8483_6" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_8483_6" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="8484">
           <hi rend="initial">
@@ -74182,7 +74183,7 @@
           <w xml:id="TRY_8532_1" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6645">git</w>
           <w xml:id="TRY_8532_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_8532_3" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42002">guten</w>
-          <w xml:id="TRY_8532_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_8532_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="8533">
           <hi rend="initial">
@@ -74418,7 +74419,7 @@
             <w xml:id="TRY_8561_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           </hi>
           <w xml:id="TRY_8561_1" lemmaRef="lexicon.xml#lemma_6764" pos="NOM ADJ" ana="lexicon.xml#lemma_6764_sense_10759" corresp="variants.xml#type_23678">varwe</w>
-          <w xml:id="TRY_8561_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_8561_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_8561_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="TRY_8561_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           <w xml:id="TRY_8561_5" lemmaRef="lexicon.xml#lemma_5583" pos="NOM" ana="lexicon.xml#lemma_5583_sense_8729" corresp="variants.xml#type_19520">sne</w>
@@ -74439,7 +74440,7 @@
           <w xml:id="TRY_8563_1" lemmaRef="lexicon.xml#lemma_7394" pos="NOM" ana="lexicon.xml#lemma_7394_sense_12024" corresp="variants.xml#type_26668">wangen</w>
           <w xml:id="TRY_8563_2" lemmaRef="lexicon.xml#lemma_4954" pos="NOM ADJ" corresp="variants.xml#type_17119">rot</w>
           <w xml:id="TRY_8563_3">hut</w>
-          <w xml:id="TRY_8563_4" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_8563_4" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
         </l>
         <l n="8564">
           <hi rend="initial">
@@ -74909,7 +74910,7 @@
           <hi rend="initial">
             <w xml:id="TRY_8615_0" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42826">guter</w>
           </hi>
-          <w xml:id="TRY_8615_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_41547">rade</w>
+          <w xml:id="TRY_8615_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_218459">rade</w>
           <w xml:id="TRY_8615_2">lieben</w>
           <w xml:id="TRY_8615_3" lemmaRef="lexicon.xml#lemma_2550" pos="NOM" corresp="variants.xml#type_115280">gruz</w>
         </l>
@@ -75857,7 +75858,7 @@
             <w xml:id="TRY_8726_0" lemmaRef="lexicon.xml#lemma_4954" pos="NOM ADJ" corresp="variants.xml#type_17119">rot</w>
           </hi>
           <w xml:id="TRY_8726_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="TRY_8726_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_8726_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_8726_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="TRY_8726_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           <w xml:id="TRY_8726_5" lemmaRef="lexicon.xml#lemma_5929" pos="NOM" ana="lexicon.xml#lemma_5929_sense_9391" corresp="variants.xml#type_20909">swane</w>
@@ -77114,7 +77115,7 @@
             <w xml:id="TRY_8869_0" lemmaRef="lexicon.xml#lemma_54974" pos="VRB" ana="lexicon.xml#lemma_54974_sense_89512" corresp="variants.xml#type_301501">bekobert</w>
           </hi>
           <w xml:id="TRY_8869_1" lemmaRef="lexicon.xml#lemma_1109" pos="ADJ NEG" ana="lexicon.xml#lemma_1109_sense_1759" corresp="variants.xml#type_3443">deheine</w>
-          <w xml:id="TRY_8869_2" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_8869_2" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="8870">
           <hi rend="initial">
@@ -77505,7 +77506,7 @@
           <w xml:id="TRY_8912_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="TRY_8912_2" lemmaRef="lexicon.xml#lemma_2787" pos="ADJ ADV" corresp="variants.xml#type_9417">harte</w>
           <w xml:id="TRY_8912_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_8912_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_8912_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="8913">
           <hi rend="initial">
@@ -79706,7 +79707,7 @@
             <w xml:id="TRY_9172_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           </hi>
           <w xml:id="TRY_9172_1" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5023">sinen</w>
-          <w xml:id="TRY_9172_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_9172_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_9172_3" lemmaRef="lexicon.xml#lemma_6905" pos="VRB" corresp="variants.xml#type_24342">vernemen</w>
         </l>
         <l n="9173">
@@ -79838,7 +79839,7 @@
           </hi>
           <w xml:id="TRY_9187_1" lemmaRef="lexicon.xml#lemma_3830" pos="VRB" corresp="variants.xml#type_13384">lobeten</w>
           <w xml:id="TRY_9187_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_9187_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_9187_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="9188">
           <hi rend="initial">
@@ -80190,7 +80191,7 @@
           <w xml:id="TRY_9228_1" lemmaRef="lexicon.xml#lemma_8226" pos="NEG VRB VEX" ana="lexicon.xml#lemma_8226_sense_20611" corresp="variants.xml#type_29461">enwas</w>
           <w xml:id="TRY_9228_2" lemmaRef="lexicon.xml#lemma_4366" pos="ADJ PRO NEG" ana="lexicon.xml#lemma_4366_sense_6823" corresp="variants.xml#type_15233">nieman</w>
           <w xml:id="TRY_9228_3" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="TRY_9228_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_9228_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="9229">
           <hi rend="initial">
@@ -80710,7 +80711,7 @@
           <hi rend="initial">
             <w xml:id="TRY_9292_0" lemmaRef="lexicon.xml#lemma_1109" pos="ADJ NEG" ana="lexicon.xml#lemma_1109_sense_1759" corresp="variants.xml#type_3443">deheine</w>
           </hi>
-          <w xml:id="TRY_9292_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_9292_1" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_9292_2" lemmaRef="lexicon.xml#lemma_2106" pos="VRB" ana="lexicon.xml#lemma_2106_sense_3264" corresp="variants.xml#type_7112">gemerken</w>
         </l>
         <l n="9293">
@@ -83414,7 +83415,7 @@
           <w xml:id="TRY_9601_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27067">wurde</w>
           <w xml:id="TRY_9601_2" lemmaRef="lexicon.xml#lemma_207" pos="ADV" ana="lexicon.xml#lemma_207_sense_259" corresp="variants.xml#type_556">anders</w>
           <w xml:id="TRY_9601_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_9601_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_9601_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="9602">
           <hi rend="initial">
@@ -83929,7 +83930,7 @@
           </hi>
           <w xml:id="TRY_9661_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="TRY_9661_2">gebet</w>
-          <w xml:id="TRY_9661_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_9661_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="9662">
           <hi rend="initial">
@@ -85501,7 +85502,7 @@
           <w xml:id="TRY_9838_2" lemmaRef="lexicon.xml#lemma_615" pos="NOM" corresp="variants.xml#type_1844">bete</w>
           <w xml:id="TRY_9838_3" lemmaRef="lexicon.xml#lemma_4415" pos="ADV NEG CNJ" corresp="variants.xml#type_15400">noch</w>
           <w xml:id="TRY_9838_4" lemmaRef="lexicon.xml#lemma_1258" pos="PRP" ana="lexicon.xml#lemma_1258_sense_1977" corresp="variants.xml#type_4044">durch</w>
-          <w xml:id="TRY_9838_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_9838_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="9839">
           <hi rend="initial">
@@ -85552,7 +85553,7 @@
           </hi>
           <w xml:id="TRY_9844_1">ir</w>
           <w xml:id="TRY_9844_2" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10232">minen</w>
-          <w xml:id="TRY_9844_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_9844_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_9844_4" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_42452">tut</w>
         </l>
         <l n="9845">
@@ -89240,7 +89241,7 @@
           <w xml:id="TRY_10278_2">sin</w>
           <w xml:id="TRY_10278_3" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27067">wurde</w>
           <w xml:id="TRY_10278_4" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
-          <w xml:id="TRY_10278_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_10278_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="10279">
           <hi rend="initial">
@@ -90262,7 +90263,7 @@
             <w xml:id="TRY_10395_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
           <w xml:id="TRY_10395_1" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
-          <w xml:id="TRY_10395_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_10395_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_10395_3">solde</w>
           <w xml:id="TRY_10395_4">sin</w>
         </l>
@@ -90324,7 +90325,7 @@
           <hi rend="initial">
             <w xml:id="TRY_10402_0" lemmaRef="lexicon.xml#lemma_1109" pos="ADJ NEG" ana="lexicon.xml#lemma_1109_sense_1759" corresp="variants.xml#type_3443">deheine</w>
           </hi>
-          <w xml:id="TRY_10402_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_10402_1" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_10402_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_10402_3">ime</w>
           <w xml:id="TRY_10402_4" lemmaRef="lexicon.xml#lemma_5733" pos="VRB" corresp="variants.xml#type_20169">statte</w>
@@ -91208,7 +91209,7 @@
           <w xml:id="TRY_10506_1">sin</w>
           <w xml:id="TRY_10506_2" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="TRY_10506_3" lemmaRef="lexicon.xml#lemma_2065" pos="ADJ" corresp="variants.xml#type_64869">glicher</w>
-          <w xml:id="TRY_10506_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_10506_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="10507">
           <hi rend="initial">
@@ -92951,7 +92952,7 @@
           <w xml:id="TRY_10712_2">wirt</w>
           <w xml:id="TRY_10712_3" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           <w xml:id="TRY_10712_4" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_10712_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_10712_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="10713">
           <hi rend="initial">
@@ -93497,7 +93498,7 @@
           <w xml:id="TRY_10776_2" lemmaRef="lexicon.xml#lemma_4365" pos="ADV NEG" ana="lexicon.xml#lemma_4365_sense_6822" corresp="variants.xml#type_15230">nie</w>
           <w xml:id="TRY_10776_3">man</w>
           <w xml:id="TRY_10776_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="TRY_10776_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_10776_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="10777">
           <hi rend="initial">
@@ -93554,7 +93555,7 @@
             <w xml:id="TRY_10783_0" lemmaRef="lexicon.xml#lemma_2540" pos="NOM ADJ" corresp="variants.xml#type_95455">grune</w>
           </hi>
           <w xml:id="TRY_10783_1" lemmaRef="lexicon.xml#lemma_4954" pos="NOM ADJ" corresp="variants.xml#type_17119">rot</w>
-          <w xml:id="TRY_10783_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="TRY_10783_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="TRY_10783_3" lemmaRef="lexicon.xml#lemma_2479" pos="ADJ" corresp="variants.xml#type_8292">gra</w>
         </l>
         <l n="10784">
@@ -94368,13 +94369,13 @@
           <w xml:id="TRY_10880_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6020">es</w>
           <w xml:id="TRY_10880_3" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
           <w xml:id="TRY_10880_4" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10232">minen</w>
-          <w xml:id="TRY_10880_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_10880_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="10881">
           <hi rend="initial">
             <w xml:id="TRY_10881_0" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305431">uwern</w>
           </hi>
-          <w xml:id="TRY_10881_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_10881_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_10881_2">han</w>
           <w xml:id="TRY_10881_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="TRY_10881_4">gerne</w>
@@ -94577,7 +94578,7 @@
           </hi>
           <w xml:id="TRY_10903_1" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305363">uch</w>
           <w xml:id="TRY_10903_2" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3691">disen</w>
-          <w xml:id="TRY_10903_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_10903_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_10903_4" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6645">git</w>
         </l>
         <l n="10904">
@@ -94596,16 +94597,16 @@
           </hi>
           <w xml:id="TRY_10905_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRY_10905_2" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
-          <w xml:id="TRY_10905_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_10905_3" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="10906">
           <hi rend="initial">
             <w xml:id="TRY_10906_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4320">eine</w>
           </hi>
-          <w xml:id="TRY_10906_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_10906_1" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_10906_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
           <w xml:id="TRY_10906_3" lemmaRef="lexicon.xml#lemma_204" pos="ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_537">ander</w>
-          <w xml:id="TRY_10906_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_10906_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="10907">
           <hi rend="initial">
@@ -94631,7 +94632,7 @@
           <hi rend="initial">
             <w xml:id="TRY_10909_0" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3686">dirre</w>
           </hi>
-          <w xml:id="TRY_10909_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_10909_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_10909_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRY_10909_3" lemmaRef="lexicon.xml#lemma_2199" pos="VRB" ana="lexicon.xml#lemma_2199_sense_3477" corresp="variants.xml#type_7449">geschach</w>
         </l>
@@ -94871,7 +94872,7 @@
           <w xml:id="TRY_10937_2" lemmaRef="lexicon.xml#lemma_1185" pos="CNJ" ana="lexicon.xml#lemma_1185_sense_1872" corresp="variants.xml#type_3758">doch</w>
           <w xml:id="TRY_10937_3">werden</w>
           <w xml:id="TRY_10937_4" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_42794">gut</w>
-          <w xml:id="TRY_10937_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_10937_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="10938">
           <hi rend="initial">
@@ -96094,7 +96095,7 @@
             <w xml:id="TRY_11079_0">paris</w>
           </hi>
           <w xml:id="TRY_11079_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_11079_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11079_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_11079_3" lemmaRef="lexicon.xml#lemma_7081" pos="VRB" corresp="variants.xml#type_64680">fant</w>
         </l>
         <l n="11080">
@@ -97121,7 +97122,7 @@
           <w xml:id="TRY_11197_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="TRY_11197_2">in</w>
           <w xml:id="TRY_11197_3" lemmaRef="lexicon.xml#lemma_2884" pos="VRB" ana="lexicon.xml#lemma_2884_sense_4624" corresp="variants.xml#type_114684">hone</w>
-          <w xml:id="TRY_11197_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_11197_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_11197_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="TRY_11197_6" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11717">kumen</w>
         </l>
@@ -97190,7 +97191,7 @@
           <w xml:id="TRY_11204_2" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4320">eine</w>
           <w xml:id="TRY_11204_3">min</w>
           <w xml:id="TRY_11204_4" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27067">wurde</w>
-          <w xml:id="TRY_11204_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11204_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11205">
           <hi rend="initial">
@@ -98266,7 +98267,7 @@
           <w xml:id="TRY_11322_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="TRY_11322_3">gerne</w>
           <w xml:id="TRY_11322_4" lemmaRef="lexicon.xml#lemma_5903" pos="VRB" corresp="variants.xml#type_41031">suchen</w>
-          <w xml:id="TRY_11322_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11322_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11323">
           <hi rend="initial">
@@ -98754,7 +98755,7 @@
           <w xml:id="TRY_11378_1" lemmaRef="lexicon.xml#lemma_2199" pos="VRB" ana="lexicon.xml#lemma_2199_sense_3477" corresp="variants.xml#type_93573">geschee</w>
           <w xml:id="TRY_11378_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_11378_3" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10232">minen</w>
-          <w xml:id="TRY_11378_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11378_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11379">
           <hi rend="initial">
@@ -99145,7 +99146,7 @@
           <w xml:id="TRY_11422_1" lemmaRef="lexicon.xml#lemma_3957" pos="NOM" corresp="variants.xml#type_13804">mannes</w>
           <w xml:id="TRY_11422_2" lemmaRef="lexicon.xml#lemma_7699" pos="NOM" ana="lexicon.xml#lemma_7699_sense_12619" corresp="variants.xml#type_27860">wort</w>
           <w xml:id="TRY_11422_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
-          <w xml:id="TRY_11422_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11422_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11423">
           <hi rend="initial">
@@ -99169,7 +99170,7 @@
           <hi rend="initial">
             <w xml:id="TRY_11425_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           </hi>
-          <w xml:id="TRY_11425_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11425_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_11425_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
           <w xml:id="TRY_11425_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRY_11425_4">mere</w>
@@ -99363,7 +99364,7 @@
           <w xml:id="TRY_11447_1">wolle</w>
           <w xml:id="TRY_11447_2">halden</w>
           <w xml:id="TRY_11447_3" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3959">dinen</w>
-          <w xml:id="TRY_11447_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11447_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11448">
           <hi rend="initial">
@@ -99452,7 +99453,7 @@
           <hi rend="initial">
             <w xml:id="TRY_11458_0" lemmaRef="lexicon.xml#lemma_7469" pos="ADJ IPA" ana="lexicon.xml#lemma_7469_sense_12152" corresp="variants.xml#type_53298">welchen</w>
           </hi>
-          <w xml:id="TRY_11458_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11458_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_11458_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_11458_3">funde</w>
         </l>
@@ -99730,7 +99731,7 @@
           </hi>
           <w xml:id="TRY_11490_1">ir</w>
           <w xml:id="TRY_11490_2" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10232">minen</w>
-          <w xml:id="TRY_11490_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11490_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_11490_4" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_42452">tut</w>
         </l>
         <l n="11491">
@@ -100841,7 +100842,7 @@
           <w xml:id="TRY_11620_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_11620_3" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6020">es</w>
           <w xml:id="TRY_11620_4" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42002">guten</w>
-          <w xml:id="TRY_11620_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11620_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11621">
           <hi rend="initial">
@@ -101317,7 +101318,7 @@
           <w xml:id="TRY_11674_1">wirt</w>
           <w xml:id="TRY_11674_2" lemmaRef="lexicon.xml#lemma_1125" pos="ADV GRA" ana="lexicon.xml#lemma_1125_sense_1776" corresp="variants.xml#type_3524">deste</w>
           <w xml:id="TRY_11674_3" lemmaRef="lexicon.xml#lemma_675" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_675_sense_1090" corresp="variants.xml#type_2041">bezzer</w>
-          <w xml:id="TRY_11674_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11674_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11675">
           <hi rend="initial">
@@ -104034,7 +104035,7 @@
           <w xml:id="TRY_11985_1" lemmaRef="lexicon.xml#lemma_17321" pos="NAM" ana="lexicon.xml#lemma_17321_sense_29651" corresp="variants.xml#type_100538">crichen</w>
           <w xml:id="TRY_11985_2">einen</w>
           <w xml:id="TRY_11985_3" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42002">guten</w>
-          <w xml:id="TRY_11985_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_11985_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="11986">
           <hi rend="initial">
@@ -104308,7 +104309,7 @@
           <hi rend="initial">
             <w xml:id="TRY_12016_0" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5023">sinen</w>
           </hi>
-          <w xml:id="TRY_12016_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_12016_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_12016_2">sie</w>
           <w xml:id="TRY_12016_3" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_22318">taten</w>
         </l>
@@ -105215,7 +105216,7 @@
           <w xml:id="TRY_12118_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="TRY_12118_3" lemmaRef="lexicon.xml#lemma_1185" pos="CNJ" ana="lexicon.xml#lemma_1185_sense_1872" corresp="variants.xml#type_3758">doch</w>
           <w xml:id="TRY_12118_4">niet</w>
-          <w xml:id="TRY_12118_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_12118_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="12119">
           <hi rend="initial">
@@ -105493,7 +105494,7 @@
           <w xml:id="TRY_12149_2">biderbe</w>
           <w xml:id="TRY_12149_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
           <w xml:id="TRY_12149_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="TRY_12149_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_12149_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="12150">
           <hi rend="initial">
@@ -105503,7 +105504,7 @@
           <w xml:id="TRY_12150_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="TRY_12150_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="TRY_12150_4" lemmaRef="lexicon.xml#lemma_1109" pos="ADJ NEG" ana="lexicon.xml#lemma_1109_sense_1759" corresp="variants.xml#type_3443">deheine</w>
-          <w xml:id="TRY_12150_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_12150_5" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="12151">
           <hi rend="initial">
@@ -105550,7 +105551,7 @@
           <w xml:id="TRY_12155_3" lemmaRef="lexicon.xml#lemma_615" pos="NOM" corresp="variants.xml#type_1844">bete</w>
           <w xml:id="TRY_12155_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
           <w xml:id="TRY_12155_5">min</w>
-          <w xml:id="TRY_12155_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_12155_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="12156">
           <hi rend="initial">
@@ -106835,7 +106836,7 @@
           <w xml:id="TRY_12304_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="TRY_12304_2" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_15677">ouch</w>
           <w xml:id="TRY_12304_3">min</w>
-          <w xml:id="TRY_12304_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_12304_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="12305">
           <hi rend="initial">
@@ -106922,7 +106923,7 @@
           <hi rend="initial">
             <w xml:id="TRY_12314_0" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3686">dirre</w>
           </hi>
-          <w xml:id="TRY_12314_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_12314_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_12314_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRY_12314_3" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="TRY_12314_4">min</w>
@@ -109055,7 +109056,7 @@
           <w xml:id="TRY_12560_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="TRY_12560_3">lazzen</w>
           <w xml:id="TRY_12560_4" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
-          <w xml:id="TRY_12560_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_12560_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="12561">
           <hi rend="initial">
@@ -109064,7 +109065,7 @@
           <w xml:id="TRY_12561_1" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="TRY_12561_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_65544">iz</w>
           <w xml:id="TRY_12561_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
-          <w xml:id="TRY_12561_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_12561_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_12561_5" lemmaRef="lexicon.xml#lemma_2051" pos="VRB" corresp="variants.xml#type_167402">gelizze</w>
         </l>
         <l n="12562">
@@ -111587,7 +111588,7 @@
           </hi>
           <w xml:id="TRY_12855_1" lemmaRef="lexicon.xml#lemma_8305" pos="NEG VEX" corresp="variants.xml#type_29670">enwurde</w>
           <w xml:id="TRY_12855_2" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
-          <w xml:id="TRY_12855_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_12855_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="12856">
           <hi rend="initial">
@@ -112214,7 +112215,7 @@
           <w xml:id="TRY_12928_1">was</w>
           <w xml:id="TRY_12928_2" lemmaRef="lexicon.xml#lemma_5729" pos="ADJ ADV" corresp="variants.xml#type_20145">starc</w>
           <w xml:id="TRY_12928_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
-          <w xml:id="TRY_12928_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_12928_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="12929">
           <hi rend="initial">
@@ -113486,7 +113487,7 @@
           <w xml:id="TRY_13075_1" lemmaRef="lexicon.xml#lemma_7857" pos="NOM" ana="lexicon.xml#lemma_7857_sense_12879" corresp="variants.xml#type_28470">zit</w>
           <w xml:id="TRY_13075_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
           <w xml:id="TRY_13075_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_13075_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_13075_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="13076">
           <hi rend="initial">
@@ -115989,7 +115990,7 @@
           <w xml:id="TRY_13366_2">wirt</w>
           <w xml:id="TRY_13366_3">min</w>
           <w xml:id="TRY_13366_4" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
-          <w xml:id="TRY_13366_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_13366_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="13367">
           <hi rend="initial">
@@ -116808,7 +116809,7 @@
           </hi>
           <w xml:id="TRY_13460_1" lemmaRef="lexicon.xml#lemma_8299" pos="NEG VEM" corresp="variants.xml#type_167364">enwolles</w>
           <w xml:id="TRY_13460_2" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10232">minen</w>
-          <w xml:id="TRY_13460_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_13460_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_13460_4" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_138234">tun</w>
         </l>
         <l n="13461">
@@ -116825,7 +116826,7 @@
           </hi>
           <w xml:id="TRY_13462_1" lemmaRef="lexicon.xml#lemma_8188" pos="NEG VRB VEM" corresp="variants.xml#type_29333">enmac</w>
           <w xml:id="TRY_13462_2" lemmaRef="lexicon.xml#lemma_1109" pos="ADJ NEG" ana="lexicon.xml#lemma_1109_sense_1759" corresp="variants.xml#type_3443">deheine</w>
-          <w xml:id="TRY_13462_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_13462_3" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_13462_4" lemmaRef="lexicon.xml#lemma_2123" pos="NOM VRB" ana="lexicon.xml#lemma_2123_sense_3296" corresp="variants.xml#type_7203">genesen</w>
         </l>
         <l n="13463">
@@ -117023,7 +117024,7 @@
           <w xml:id="TRY_13484_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="TRY_13484_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRY_13484_3">min</w>
-          <w xml:id="TRY_13484_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_13484_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="13485">
           <hi rend="initial">
@@ -117060,7 +117061,7 @@
           </hi>
           <w xml:id="TRY_13488_1">in</w>
           <w xml:id="TRY_13488_2" lemmaRef="lexicon.xml#lemma_5607" pos="ADJ" ana="lexicon.xml#lemma_5607_sense_8770" corresp="variants.xml#type_66127">sulche</w>
-          <w xml:id="TRY_13488_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_13488_3" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="13489">
           <hi rend="initial">
@@ -117742,7 +117743,7 @@
           <w xml:id="TRY_13565_2">gereche</w>
           <w xml:id="TRY_13565_3">in</w>
           <w xml:id="TRY_13565_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_13565_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_13565_5" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="13566">
           <hi rend="initial">
@@ -119903,7 +119904,7 @@
           <hi rend="initial">
             <w xml:id="TRY_13814_0" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3686">dirre</w>
           </hi>
-          <w xml:id="TRY_13814_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_13814_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_13814_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22824">un</w>
           <w xml:id="TRY_13814_3" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3698">diz</w>
           <w xml:id="TRY_13814_4" lemmaRef="lexicon.xml#lemma_2244" pos="VRB" ana="lexicon.xml#lemma_2244_sense_3574" corresp="variants.xml#type_7581">gespreche</w>
@@ -121541,7 +121542,7 @@
           <hi rend="initial">
             <w xml:id="TRY_14007_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4320">eine</w>
           </hi>
-          <w xml:id="TRY_14007_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_14007_1" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <w xml:id="TRY_14007_2" lemmaRef="lexicon.xml#lemma_4415" pos="ADV NEG CNJ" corresp="variants.xml#type_15400">noch</w>
           <w xml:id="TRY_14007_3" lemmaRef="lexicon.xml#lemma_32119" pos="ADV" ana="lexicon.xml#lemma_32119_sense_50344" corresp="variants.xml#type_166860">anderwis</w>
         </l>
@@ -124294,7 +124295,7 @@
           <w xml:id="TRY_14329_1" lemmaRef="lexicon.xml#lemma_3604" pos="NOM" ana="lexicon.xml#lemma_3604_sense_5708" corresp="variants.xml#type_12561">lant</w>
           <w xml:id="TRY_14329_2" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="TRY_14329_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_14329_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_14329_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="14330">
           <hi rend="initial">
@@ -125206,7 +125207,7 @@
           <w xml:id="TRY_14436_2" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="TRY_14436_3">in</w>
           <w xml:id="TRY_14436_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_14436_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_14436_5" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="14437">
           <hi rend="initial">
@@ -127669,7 +127670,7 @@
           <w xml:id="TRY_14722_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_14722_3">niet</w>
           <w xml:id="TRY_14722_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="TRY_14722_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_14722_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="14723">
           <hi rend="initial">
@@ -129982,7 +129983,7 @@
           <w xml:id="TRY_14991_1" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="TRY_14991_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
           <w xml:id="TRY_14991_3" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
-          <w xml:id="TRY_14991_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_14991_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_14991_5">nam</w>
         </l>
         <l n="14992">
@@ -130663,7 +130664,7 @@
           </hi>
           <w xml:id="TRY_15068_1" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8758">hat</w>
           <w xml:id="TRY_15068_2" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305411">uwer</w>
-          <w xml:id="TRY_15068_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15068_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15068_4" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_15068_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="TRY_15068_6" lemmaRef="lexicon.xml#lemma_6964" pos="VRB" corresp="variants.xml#type_39334">verscholt</w>
@@ -131512,7 +131513,7 @@
           <w xml:id="TRY_15163_1" lemmaRef="lexicon.xml#lemma_452" pos="VRB" ana="lexicon.xml#lemma_452_sense_622" corresp="variants.xml#type_1265">behaget</w>
           <w xml:id="TRY_15163_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="TRY_15163_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="TRY_15163_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15163_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="15164">
           <hi rend="initial">
@@ -131667,7 +131668,7 @@
           <hi rend="initial">
             <w xml:id="TRY_15181_0" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_34992">diesen</w>
           </hi>
-          <w xml:id="TRY_15181_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15181_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15181_2">sie</w>
           <w xml:id="TRY_15181_3" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_22318">taten</w>
         </l>
@@ -131693,7 +131694,7 @@
             <w xml:id="TRY_15184_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           </hi>
           <w xml:id="TRY_15184_1">ir</w>
-          <w xml:id="TRY_15184_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15184_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15184_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_15184_4">ir</w>
           <w xml:id="TRY_15184_5" lemmaRef="lexicon.xml#lemma_7699" pos="NOM" ana="lexicon.xml#lemma_7699_sense_12619" corresp="variants.xml#type_27860">wort</w>
@@ -132253,7 +132254,7 @@
           <w xml:id="TRY_15249_1" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_138234">tun</w>
           <w xml:id="TRY_15249_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_15249_3" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305431">uwern</w>
-          <w xml:id="TRY_15249_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15249_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="15250">
           <hi rend="initial">
@@ -132453,7 +132454,7 @@
           <hi rend="initial">
             <w xml:id="TRY_15272_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
-          <w xml:id="TRY_15272_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15272_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15272_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRY_15272_3">bote</w>
           <w xml:id="TRY_15272_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -133021,7 +133022,7 @@
           <w xml:id="TRY_15336_2" lemmaRef="lexicon.xml#lemma_7643" pos="PRO" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27647">wir</w>
           <w xml:id="TRY_15336_3">einen</w>
           <w xml:id="TRY_15336_4" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
-          <w xml:id="TRY_15336_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15336_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15336_6" lemmaRef="lexicon.xml#lemma_5452" pos="ADV" ana="lexicon.xml#lemma_5452_sense_8504" corresp="variants.xml#type_19037">sider</w>
         </l>
         <l n="15337">
@@ -133909,7 +133910,7 @@
           <w xml:id="TRY_15439_1" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_38982">quamen</w>
           <w xml:id="TRY_15439_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_15439_3" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5023">sinen</w>
-          <w xml:id="TRY_15439_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15439_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="15440">
           <hi rend="initial">
@@ -135033,7 +135034,7 @@
           <w xml:id="TRY_15567_1" lemmaRef="lexicon.xml#lemma_2688" pos="VRB" corresp="variants.xml#type_55785">huben</w>
           <w xml:id="TRY_15567_2">sie</w>
           <w xml:id="TRY_15567_3" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3691">disen</w>
-          <w xml:id="TRY_15567_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15567_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15567_5" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
         </l>
         <l n="15568">
@@ -135131,7 +135132,7 @@
           <hi rend="initial">
             <w xml:id="TRY_15578_0" lemmaRef="lexicon.xml#lemma_7081" pos="VRB" corresp="variants.xml#type_25024">finden</w>
           </hi>
-          <w xml:id="TRY_15578_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15578_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15578_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRY_15578_3" lemmaRef="lexicon.xml#lemma_3794" pos="NOM" corresp="variants.xml#type_13219">list</w>
         </l>
@@ -135313,7 +135314,7 @@
             <w xml:id="TRY_15599_0">einen</w>
           </hi>
           <w xml:id="TRY_15599_1" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_542">andern</w>
-          <w xml:id="TRY_15599_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15599_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15599_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRY_15599_4">ane</w>
           <w xml:id="TRY_15599_5" lemmaRef="lexicon.xml#lemma_6722" pos="VRB" corresp="variants.xml#type_42412">vinc</w>
@@ -135746,7 +135747,7 @@
           <w xml:id="TRY_15648_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="TRY_15648_3">gerne</w>
           <w xml:id="TRY_15648_4">einen</w>
-          <w xml:id="TRY_15648_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15648_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="15649">
           <hi rend="initial">
@@ -135822,7 +135823,7 @@
           <w xml:id="TRY_15657_1" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
           <w xml:id="TRY_15657_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6020">es</w>
           <w xml:id="TRY_15657_3">wirt</w>
-          <w xml:id="TRY_15657_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15657_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="15658">
           <hi rend="initial">
@@ -135901,7 +135902,7 @@
           <w xml:id="TRY_15666_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="TRY_15666_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_15666_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_15666_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15666_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15666_6">min</w>
         </l>
         <l n="15667">
@@ -136831,7 +136832,7 @@
           <hi rend="initial">
             <w xml:id="TRY_15773_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
-          <w xml:id="TRY_15773_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15773_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_15773_2" lemmaRef="lexicon.xml#lemma_2199" pos="VRB" ana="lexicon.xml#lemma_2199_sense_3477" corresp="variants.xml#type_7449">geschach</w>
           <w xml:id="TRY_15773_3" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
         </l>
@@ -138489,7 +138490,7 @@
           <w xml:id="TRY_15965_1">was</w>
           <w xml:id="TRY_15965_2" lemmaRef="lexicon.xml#lemma_4091" pos="VRB" ana="lexicon.xml#lemma_4091_sense_6427" corresp="variants.xml#type_14265">merke</w>
           <w xml:id="TRY_15965_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="TRY_15965_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_15965_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="15966">
           <hi rend="initial">
@@ -138550,7 +138551,7 @@
           <w xml:id="TRY_15972_1" lemmaRef="lexicon.xml#lemma_20139" pos="NAM" ana="lexicon.xml#lemma_20139_sense_33577" corresp="variants.xml#type_88778">priamo</w>
           <w xml:id="TRY_15972_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="TRY_15972_3" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_98892">alden</w>
-          <w xml:id="TRY_15972_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_15972_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="15973">
           <hi rend="initial">
@@ -142618,7 +142619,7 @@
           <hi rend="initial">
             <w xml:id="TRY_16444_0">sin</w>
           </hi>
-          <w xml:id="TRY_16444_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_16444_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_16444_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRY_16444_3" lemmaRef="lexicon.xml#lemma_2199" pos="VRB" ana="lexicon.xml#lemma_2199_sense_3477" corresp="variants.xml#type_7449">geschach</w>
         </l>
@@ -143709,7 +143710,7 @@
           <w xml:id="TRY_16569_2" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_305363">uch</w>
           <w xml:id="TRY_16569_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_264">allez</w>
           <w xml:id="TRY_16569_4">min</w>
-          <w xml:id="TRY_16569_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_16569_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="16570">
           <hi rend="initial">
@@ -144899,7 +144900,7 @@
           <w xml:id="TRY_16707_1">si</w>
           <w xml:id="TRY_16707_2" lemmaRef="lexicon.xml#lemma_6293" pos="ADJ" ana="lexicon.xml#lemma_6293_sense_9916" corresp="variants.xml#type_22256">tump</w>
           <w xml:id="TRY_16707_3" lemmaRef="lexicon.xml#lemma_4470" pos="CNJ" ana="lexicon.xml#lemma_4470_sense_6973" corresp="variants.xml#type_15544">oder</w>
-          <w xml:id="TRY_16707_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_16707_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="16708">
           <hi rend="initial">
@@ -146610,7 +146611,7 @@
           <w xml:id="TRY_16905_1">irme</w>
           <w xml:id="TRY_16905_2" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_98891">alder</w>
           <w xml:id="TRY_16905_3" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
-          <w xml:id="TRY_16905_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_16905_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="16906">
           <hi rend="initial">
@@ -147795,7 +147796,7 @@
             <w xml:id="TRY_17042_0" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           </hi>
           <w xml:id="TRY_17042_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="TRY_17042_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_17042_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_17042_3">sie</w>
           <w xml:id="TRY_17042_4" lemmaRef="lexicon.xml#lemma_6741" pos="VRB" corresp="variants.xml#type_23569">vielen</w>
         </l>
@@ -149215,7 +149216,7 @@
           <w xml:id="TRY_17205_1">wirt</w>
           <w xml:id="TRY_17205_2" lemmaRef="lexicon.xml#lemma_4365" pos="ADV NEG" ana="lexicon.xml#lemma_4365_sense_6822" corresp="variants.xml#type_15230">nie</w>
           <w xml:id="TRY_17205_3" lemmaRef="lexicon.xml#lemma_1109" pos="ADJ NEG" ana="lexicon.xml#lemma_1109_sense_1759" corresp="variants.xml#type_3442">dehein</w>
-          <w xml:id="TRY_17205_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_17205_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="17206">
           <hi rend="initial">
@@ -149994,7 +149995,7 @@
           </hi>
           <w xml:id="TRY_17295_1" lemmaRef="lexicon.xml#lemma_23434" pos="NAM" ana="lexicon.xml#lemma_23434_sense_37923" corresp="variants.xml#type_144172">orestem</w>
           <w xml:id="TRY_17295_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
-          <w xml:id="TRY_17295_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_17295_3" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="17296">
           <hi rend="initial">
@@ -151737,7 +151738,7 @@
           </hi>
           <w xml:id="TRY_17495_1" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5024">siner</w>
           <w xml:id="TRY_17495_2" lemmaRef="lexicon.xml#lemma_4266" pos="NOM" ana="lexicon.xml#lemma_4266_sense_6678" corresp="variants.xml#type_42031">muter</w>
-          <w xml:id="TRY_17495_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_17495_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="17496">
           <hi rend="initial">
@@ -153707,7 +153708,7 @@
           <w xml:id="TRY_17718_2" lemmaRef="lexicon.xml#lemma_4365" pos="ADV NEG" ana="lexicon.xml#lemma_4365_sense_6822" corresp="variants.xml#type_15230">nie</w>
           <w xml:id="TRY_17718_3">man</w>
           <w xml:id="TRY_17718_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="TRY_17718_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_17718_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="17719">
           <hi rend="initial">
@@ -154868,7 +154869,7 @@
           <w xml:id="TRY_17855_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="TRY_17855_3">was</w>
           <w xml:id="TRY_17855_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="TRY_17855_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_17855_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
         </l>
         <l n="17856">
           <hi rend="initial">
@@ -155630,7 +155631,7 @@
           <w xml:id="TRY_17944_1" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
           <w xml:id="TRY_17944_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="TRY_17944_3">wirt</w>
-          <w xml:id="TRY_17944_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_17944_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="17945">
           <hi rend="initial">
@@ -156755,7 +156756,7 @@
           <w xml:id="TRY_18072_1" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11722">kumet</w>
           <w xml:id="TRY_18072_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRY_18072_3">min</w>
-          <w xml:id="TRY_18072_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_18072_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="18073">
           <hi rend="initial">
@@ -156936,7 +156937,7 @@
           </hi>
           <w xml:id="TRY_18093_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="TRY_18093_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="TRY_18093_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="TRY_18093_3" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
         </l>
         <l n="18094">
           <hi rend="initial">
@@ -157104,7 +157105,7 @@
           <w xml:id="TRY_18111_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="TRY_18111_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="TRY_18111_4" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5023">sinen</w>
-          <w xml:id="TRY_18111_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="TRY_18111_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="TRY_18111_6" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_12434">lan</w>
         </l>
         <l n="18112">

@@ -124,6 +124,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 1 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 51 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -35558,7 +35559,7 @@
             <w xml:id="AXW_370400_1" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
             <w xml:id="AXW_370400_2" lemmaRef="lexicon.xml#lemma_2534" pos="ADJ" corresp="variants.xml#type_64079">groß</w>
             <w xml:id="AXW_370400_3">schad</w>
-            <w xml:id="AXW_370400_4" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+            <w xml:id="AXW_370400_4" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           </l>
           <l n="3705">
             <hi rend="initial">
@@ -56724,7 +56725,7 @@
             <w xml:id="AXW_585000_2" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_38747">bey</w>
             <w xml:id="AXW_585000_3" lemmaRef="lexicon.xml#lemma_13" pos="ADV NEG" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_43333">on</w>
             <w xml:id="AXW_585000_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_263">alles</w>
-            <w xml:id="AXW_585000_5" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" ana="lexicon.xml#lemma_3770_sense_5960" corresp="variants.xml#type_45122">laugen</w>
+            <w xml:id="AXW_585000_5" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_375431">laugen</w>
           </l>
           <l n="5851">
             <hi rend="initial">

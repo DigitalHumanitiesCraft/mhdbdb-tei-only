@@ -129,6 +129,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 80 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 4 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
       <change when="2026-09-21" who="#editor">#375 waeren als Adjektiv: 1 Tokens der Form wâren von lemma_7505 wesen VRB auf lemma_7338 wâr ADJ umannotiert (lemmaRef/pos/corresp auf den bestehenden type_287014; Lektuere KZW vom 14.09.2026; Provenienz-Log: ingest/pos-disambig/375-waeren-ausweitung/).</change>
@@ -29598,7 +29599,7 @@
           <l n="10">
           <pc xml:id="PZ_11910_0" join="right">&lt;</pc>
           <w xml:id="PZ_11910_1" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20941">waz</w>
-          <w xml:id="PZ_11910_2" lemmaRef="lexicon.xml#lemma_7540" pos="VRB" corresp="variants.xml#type_27317">wîzet</w>
+          <w xml:id="PZ_11910_2" lemmaRef="lexicon.xml#lemma_7551" pos="VRB" corresp="variants.xml#type_375429">wîzet</w>
           <w xml:id="PZ_11910_3">man</w>
           <w xml:id="PZ_11910_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="PZ_11910_5" lemmaRef="lexicon.xml#lemma_7154" pos="NOM" ana="lexicon.xml#lemma_7154_sense_11604" corresp="variants.xml#type_25389">vogelîn</w>
@@ -33213,7 +33214,7 @@
           <w xml:id="PZ_13312_1" lemmaRef="lexicon.xml#lemma_7260" pos="NOM" ana="lexicon.xml#lemma_7260_sense_11763" corresp="variants.xml#type_25991">vrouwe</w>
           <w xml:id="PZ_13312_2" lemmaRef="lexicon.xml#lemma_703" pos="VRB" corresp="variants.xml#type_2146">bôt</w>
           <w xml:id="PZ_13312_3">ir</w>
-          <w xml:id="PZ_13312_4" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="PZ_13312_4" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_224973">lougen</w>
         </l>
           <l n="13">
           <w xml:id="PZ_13313_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>

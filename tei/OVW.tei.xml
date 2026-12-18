@@ -134,6 +134,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 12 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 20 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 1 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
@@ -11080,7 +11081,7 @@
                 <w xml:id="OVW_1017030100_1">mag</w>
                 <w xml:id="OVW_1017030100_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3963">dir</w>
                 <w xml:id="OVW_1017030100_3" lemmaRef="lexicon.xml#lemma_9709" pos="ADV PRP" ana="lexicon.xml#lemma_9709_sense_15700" corresp="variants.xml#type_126231">zestatten</w>
-                <w xml:id="OVW_1017030100_4" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+                <w xml:id="OVW_1017030100_4" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
               </l>
               <l n="11">
                 <w xml:id="OVW_1017030110_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -39418,7 +39419,7 @@
                 <w xml:id="OVW_1062050090_2">lieb</w>
                 <pc xml:id="OVW_1062050090_3" join="left">,</pc>
                 <w xml:id="OVW_1062050090_4">an</w>
-                <w xml:id="OVW_1062050090_5" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" corresp="variants.xml#type_45122">laugen</w>
+                <w xml:id="OVW_1062050090_5" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_375431">laugen</w>
               </l>
               <l n="10">
                 <w xml:id="OVW_1062050100_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>

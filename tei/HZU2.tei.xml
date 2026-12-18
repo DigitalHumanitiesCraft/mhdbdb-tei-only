@@ -108,6 +108,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 66 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 63 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 5 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
       <change when="2026-09-06" who="#editor">#387 (vrouwe, mechanischer Teil): 8 Tokens der Form vrouwe erstmals annotiert (lemmaRef/pos/corresp zu vrouwe NOM (lemma_7260)). Kein LLM-Lauf: annotiert wurde nur, wo die MHG-normalisierte Schreibung im gesamten Korpus ein einziges Lemma traegt, dieses genau eine Wortart fuehrt und die Schreibung dafuer genug Belege hat. Kontextpflichtige Faelle sind unangetastet geblieben (Provenienz-Log: ingest/pos-disambig/387-vrouwe/).</change>
@@ -1441,7 +1442,7 @@
           <w xml:id="HZU2_4513200516009_7">dorf</w>
           <w xml:id="HZU2_4513200516009_8" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_4513200516009_9" lemmaRef="lexicon.xml#lemma_6797" pos="NOM" corresp="variants.xml#type_23819">veld</w>
-          <w xml:id="HZU2_4513200516009_10" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_4513200516009_10" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_4513200516009_11">oder</w>
           <w xml:id="HZU2_4513200516009_12" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_4513200516009_13" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -1872,7 +1873,7 @@
           <lb n="6"/>
           <w xml:id="HZU2_4613200407006_0" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_4613200407006_1" lemmaRef="lexicon.xml#lemma_6797" pos="NOM" corresp="variants.xml#type_23819">veld</w>
-          <w xml:id="HZU2_4613200407006_2" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_4613200407006_2" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_4613200407006_3">oder</w>
           <w xml:id="HZU2_4613200407006_4" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <pc xml:id="HZU2_4613200407006_5" join="left">,</pc>
@@ -2296,7 +2297,7 @@
           <w xml:id="HZU2_4713210528006_10" lemmaRef="lexicon.xml#lemma_25703" pos="NAM" ana="lexicon.xml#lemma_25703_sense_41199" corresp="variants.xml#type_124177">herzogenburch</w>
           <w xml:id="HZU2_4713210528006_11">iz</w>
           <w xml:id="HZU2_4713210528006_12">sei</w>
-          <w xml:id="HZU2_4713210528006_13" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_4713210528006_13" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_4713210528006_14">oder</w>
           <w xml:id="HZU2_4713210528006_15" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_4713210528006_16" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_236546">versueht</w>
@@ -3365,7 +3366,7 @@
           <w xml:id="HZU2_4913231226009_5">habent</w>
           <w xml:id="HZU2_4913231226009_6">iz</w>
           <w xml:id="HZU2_4913231226009_7">sei</w>
-          <w xml:id="HZU2_4913231226009_8" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_4913231226009_8" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_4913231226009_9">oder</w>
           <w xml:id="HZU2_4913231226009_10" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_4913231226009_11" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -3807,7 +3808,7 @@
           <w xml:id="HZU2_5013230512006_6">haben</w>
           <w xml:id="HZU2_5013230512006_7" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_5013230512006_8">sei</w>
-          <w xml:id="HZU2_5013230512006_9" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_5013230512006_9" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_5013230512006_10">oder</w>
           <w xml:id="HZU2_5013230512006_11" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_5013230512006_12" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
@@ -5116,7 +5117,7 @@
           <w xml:id="HZU2_5313230424005_12" lemmaRef="lexicon.xml#lemma_609" pos="VRB" corresp="variants.xml#type_240936">besueht</w>
           <w xml:id="HZU2_5313230424005_13" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_5313230424005_14" lemmaRef="lexicon.xml#lemma_40655" pos="NEG VRB" ana="lexicon.xml#lemma_40655_sense_63132" corresp="variants.xml#type_240937">vnbesueht</w>
-          <w xml:id="HZU2_5313230424005_15" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_5313230424005_15" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_5313230424005_16" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_5313230424005_17" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_5313230424005_18" lemmaRef="lexicon.xml#lemma_16399" pos="NOM PRP" corresp="variants.xml#type_240938">zveld</w>
@@ -5714,7 +5715,7 @@
           <pc xml:id="HZU2_5413230320007_20" join="left">.</pc>
           <w xml:id="HZU2_5413230320007_21">er</w>
           <w xml:id="HZU2_5413230320007_22">sei</w>
-          <w xml:id="HZU2_5413230320007_23" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_5413230320007_23" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_5413230320007_24">oder</w>
           <lb n="8"/>
           <w xml:id="HZU2_5413230320008_0" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -6218,7 +6219,7 @@
           <w xml:id="HZU2_5513230320007_3">habent</w>
           <w xml:id="HZU2_5513230320007_4">iz</w>
           <w xml:id="HZU2_5513230320007_5">sei</w>
-          <w xml:id="HZU2_5513230320007_6" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_5513230320007_6" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_5513230320007_7">oder</w>
           <w xml:id="HZU2_5513230320007_8" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_5513230320007_9" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -7093,7 +7094,7 @@
           <w xml:id="HZU2_5713230312007_15">haben</w>
           <w xml:id="HZU2_5713230312007_16" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_5713230312007_17">sei</w>
-          <w xml:id="HZU2_5713230312007_18" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_5713230312007_18" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_5713230312007_19">oder</w>
           <w xml:id="HZU2_5713230312007_20" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_5713230312007_21" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_236546">versueht</w>
@@ -7516,7 +7517,7 @@
           <w xml:id="HZU2_5813240810007_3">habent</w>
           <w xml:id="HZU2_5813240810007_4">iz</w>
           <w xml:id="HZU2_5813240810007_5">sei</w>
-          <w xml:id="HZU2_5813240810007_6" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_5813240810007_6" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_5813240810007_7">oder</w>
           <w xml:id="HZU2_5813240810007_8" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_5813240810007_9" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -8052,7 +8053,7 @@
           <w xml:id="HZU2_5913240605006_1">haben</w>
           <w xml:id="HZU2_5913240605006_2">iz</w>
           <w xml:id="HZU2_5913240605006_3">sei</w>
-          <w xml:id="HZU2_5913240605006_4" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_5913240605006_4" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_5913240605006_5">oder</w>
           <w xml:id="HZU2_5913240605006_6" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_5913240605006_7" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -9586,7 +9587,7 @@
           <w xml:id="HZU2_6313240424011_5" lemmaRef="lexicon.xml#lemma_868" pos="VRB" corresp="variants.xml#type_2745">praht</w>
           <w xml:id="HZU2_6313240424011_6" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_6313240424011_7">sei</w>
-          <w xml:id="HZU2_6313240424011_8" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_6313240424011_8" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_6313240424011_9">oder</w>
           <w xml:id="HZU2_6313240424011_10" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_6313240424011_11" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -11068,7 +11069,7 @@
           <pc xml:id="HZU2_6513240101004_11" join="left">,</pc>
           <w xml:id="HZU2_6513240101004_12" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_6513240101004_13">sei</w>
-          <w xml:id="HZU2_6513240101004_14" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_6513240101004_14" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_6513240101004_15">oder</w>
           <lb n="5"/>
           <w xml:id="HZU2_6513240101005_0" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -11477,7 +11478,7 @@
           <lb n="6"/>
           <w xml:id="HZU2_6613270503006_0" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_6613270503006_1">sei</w>
-          <w xml:id="HZU2_6613270503006_2" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_6613270503006_2" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_6613270503006_3">oder</w>
           <w xml:id="HZU2_6613270503006_4" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_6613270503006_5" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_236546">versueht</w>
@@ -11907,7 +11908,7 @@
           <w xml:id="HZU2_6713250327007_19" lemmaRef="lexicon.xml#lemma_868" pos="VRB" corresp="variants.xml#type_2745">praht</w>
           <w xml:id="HZU2_6713250327007_20" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_6713250327007_21">sei</w>
-          <w xml:id="HZU2_6713250327007_22" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_6713250327007_22" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_6713250327007_23">oder</w>
           <lb n="8"/>
           <w xml:id="HZU2_6713250327008_0" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -12305,7 +12306,7 @@
           <w xml:id="HZU2_6813250624007_7" lemmaRef="lexicon.xml#lemma_868" pos="VRB" corresp="variants.xml#type_2745">praht</w>
           <w xml:id="HZU2_6813250624007_8" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_6813250624007_9">sei</w>
-          <w xml:id="HZU2_6813250624007_10" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_6813250624007_10" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_6813250624007_11">oder</w>
           <w xml:id="HZU2_6813250624007_12" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_6813250624007_13" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_236546">versueht</w>
@@ -12726,7 +12727,7 @@
           <w xml:id="HZU2_6913260424007_11" lemmaRef="lexicon.xml#lemma_868" pos="VRB" corresp="variants.xml#type_2745">praht</w>
           <w xml:id="HZU2_6913260424007_12" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_6913260424007_13">sei</w>
-          <w xml:id="HZU2_6913260424007_14" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_6913260424007_14" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_6913260424007_15">oder</w>
           <w xml:id="HZU2_6913260424007_16" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_6913260424007_17" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_236546">versueht</w>
@@ -13107,7 +13108,7 @@
           <w xml:id="HZU2_7013280424006_16" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <lb n="7"/>
           <w xml:id="HZU2_7013280424007_0">sei</w>
-          <w xml:id="HZU2_7013280424007_1" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7013280424007_1" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7013280424007_2">oder</w>
           <w xml:id="HZU2_7013280424007_3" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_7013280424007_4" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_236546">versueht</w>
@@ -13955,7 +13956,7 @@
           <w xml:id="HZU2_7213310509010_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_7213310509010_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_7213310509010_6">dorff</w>
-          <w xml:id="HZU2_7213310509010_7" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7213310509010_7" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7213310509010_8">oder</w>
           <w xml:id="HZU2_7213310509010_9" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_7213310509010_10" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -14387,7 +14388,7 @@
           <w xml:id="HZU2_7313310424006_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_7313310424006_9" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_7313310424006_10">dorf</w>
-          <w xml:id="HZU2_7313310424006_11" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7313310424006_11" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7313310424006_12" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_7313310424006_13" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_7313310424006_14" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -14700,7 +14701,7 @@
           <w xml:id="HZU2_7413310424005_19" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_7413310424005_20">dorf</w>
           <lb n="6"/>
-          <w xml:id="HZU2_7413310424006_0" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7413310424006_0" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7413310424006_1">oder</w>
           <w xml:id="HZU2_7413310424006_2" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_7413310424006_3" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -15287,7 +15288,7 @@
           <w xml:id="HZU2_7513310407010_6" lemmaRef="lexicon.xml#lemma_6302" pos="NAM" ana="lexicon.xml#lemma_6302_sense_9930" corresp="variants.xml#type_125003">tvenaw</w>
           <w xml:id="HZU2_7513310407010_7" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ ADV" corresp="variants.xml#type_98326">rechts</w>
           <w xml:id="HZU2_7513310407010_8" lemmaRef="lexicon.xml#lemma_1327" pos="NOM ADJ" ana="lexicon.xml#lemma_1327_sense_2061" corresp="variants.xml#type_59019">aigen</w>
-          <w xml:id="HZU2_7513310407010_9" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7513310407010_9" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7513310407010_10">oder</w>
           <w xml:id="HZU2_7513310407010_11" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_7513310407010_12" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -15873,7 +15874,7 @@
           <pc xml:id="HZU2_7613310331009_10" join="left">.</pc>
           <w xml:id="HZU2_7613310331009_11">iz</w>
           <w xml:id="HZU2_7613310331009_12">sei</w>
-          <w xml:id="HZU2_7613310331009_13" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7613310331009_13" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7613310331009_14">oder</w>
           <w xml:id="HZU2_7613310331009_15" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <pc xml:id="HZU2_7613310331009_16" join="left">.</pc>
@@ -17485,7 +17486,7 @@
           <w xml:id="HZU2_7913310530007_19">er</w>
           <w xml:id="HZU2_7913310530007_20" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_7913310530007_21">dorf</w>
-          <w xml:id="HZU2_7913310530007_22" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7913310530007_22" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7913310530007_23" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="HZU2_7913310530007_24" lemmaRef="lexicon.xml#lemma_16190" pos="PRP CNJ" ana="lexicon.xml#lemma_16190_sense_27866" corresp="variants.xml#type_68817">nuer</w>
           <w xml:id="HZU2_7913310530007_25" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
@@ -17598,7 +17599,7 @@
           <w xml:id="HZU2_7913310530011_20">er</w>
           <w xml:id="HZU2_7913310530011_21" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_7913310530011_22">dorf</w>
-          <w xml:id="HZU2_7913310530011_23" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_7913310530011_23" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_7913310530011_24" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="HZU2_7913310530011_25" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_77573">dev</w>
           <w xml:id="HZU2_7913310530011_26" lemmaRef="lexicon.xml#lemma_25897" pos="NOM" ana="lexicon.xml#lemma_25897_sense_41442" corresp="variants.xml#type_125152">hofmarich</w>
@@ -18491,7 +18492,7 @@
           <w xml:id="HZU2_8113320531016_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_8113320531016_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_8113320531016_6">dorf</w>
-          <w xml:id="HZU2_8113320531016_7" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_8113320531016_7" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_8113320531016_8">oder</w>
           <w xml:id="HZU2_8113320531016_9" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_8113320531016_10" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -18880,7 +18881,7 @@
           <w xml:id="HZU2_8213320202006_1" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
           <w xml:id="HZU2_8213320202006_2">oder</w>
           <w xml:id="HZU2_8213320202006_3" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_238186">vnversuecht</w>
-          <w xml:id="HZU2_8213320202006_4" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_8213320202006_4" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_8213320202006_5">oder</w>
           <w xml:id="HZU2_8213320202006_6" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_8213320202006_7" lemmaRef="lexicon.xml#lemma_5978" pos="ADV" ana="lexicon.xml#lemma_5978_sense_9474" corresp="variants.xml#type_21099">swie</w>
@@ -20960,7 +20961,7 @@
           <w xml:id="HZU2_8713330513006_0" lemmaRef="lexicon.xml#lemma_2145" pos="NAM" ana="lexicon.xml#lemma_2145_sense_3337" corresp="variants.xml#type_124702">georgen</w>
           <w xml:id="HZU2_8713330513006_1" lemmaRef="lexicon.xml#lemma_5994" pos="NOM" corresp="variants.xml#type_21151">tag</w>
           <pc xml:id="HZU2_8713330513006_2" join="left">.</pc>
-          <w xml:id="HZU2_8713330513006_3" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_8713330513006_3" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_8713330513006_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_8713330513006_5" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_8713330513006_6" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -27795,7 +27796,7 @@
           <w xml:id="HZU2_10313390321005_0">wienner</w>
           <w xml:id="HZU2_10313390321005_1" lemmaRef="lexicon.xml#lemma_2097" pos="ADJ" corresp="variants.xml#type_124713">gemainer</w>
           <w xml:id="HZU2_10313390321005_2" lemmaRef="lexicon.xml#lemma_19521" pos="NOM" ana="lexicon.xml#lemma_19521_sense_32517" corresp="variants.xml#type_124922">munizze</w>
-          <w xml:id="HZU2_10313390321005_3" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_10313390321005_3" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_10313390321005_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_10313390321005_5" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_10313390321005_6" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -29037,7 +29038,7 @@
           <w xml:id="HZU2_10513400106012_14" lemmaRef="lexicon.xml#lemma_868" pos="VRB" corresp="variants.xml#type_83844">pracht</w>
           <w xml:id="HZU2_10513400106012_15">iz</w>
           <w xml:id="HZU2_10513400106012_16">sei</w>
-          <w xml:id="HZU2_10513400106012_17" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_10513400106012_17" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_10513400106012_18">oder</w>
           <w xml:id="HZU2_10513400106012_19" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <lb n="13"/>
@@ -29913,7 +29914,7 @@
           <pc xml:id="HZU2_10613400106019_9" join="left">.</pc>
           <w xml:id="HZU2_10613400106019_10" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="HZU2_10613400106019_11" lemmaRef="lexicon.xml#lemma_7643" pos="PRO" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27647">wir</w>
-          <w xml:id="HZU2_10613400106019_12" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_10613400106019_12" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_10613400106019_13">haben</w>
           <w xml:id="HZU2_10613400106019_14" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_8253">got</w>
           <w xml:id="HZU2_10613400106019_15" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
@@ -31356,7 +31357,7 @@
           <w xml:id="HZU2_10913411206007_1" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
           <w xml:id="HZU2_10913411206007_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_10913411206007_3" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_238186">vnversuecht</w>
-          <w xml:id="HZU2_10913411206007_4" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_10913411206007_4" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_10913411206007_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_10913411206007_6" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_10913411206007_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
@@ -34094,7 +34095,7 @@
           <w xml:id="HZU2_11713440725005_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_11713440725005_7" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_11713440725005_8" lemmaRef="lexicon.xml#lemma_1201" pos="NOM" ana="lexicon.xml#lemma_1201_sense_1895" corresp="variants.xml#type_67474">dorffe</w>
-          <w xml:id="HZU2_11713440725005_9" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_11713440725005_9" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_11713440725005_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_11713440725005_11" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <pc xml:id="HZU2_11713440725005_12" join="left">,</pc>
@@ -34670,7 +34671,7 @@
           <w xml:id="HZU2_11913440424003_18" lemmaRef="lexicon.xml#lemma_17377" pos="NOM" corresp="variants.xml#type_75011">vodern</w>
           <lb n="4"/>
           <w xml:id="HZU2_11913440424004_0" lemmaRef="lexicon.xml#lemma_5349" pos="NOM" ana="lexicon.xml#lemma_5349_sense_8359" corresp="variants.xml#type_18608">sel</w>
-          <w xml:id="HZU2_11913440424004_1" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_11913440424004_1" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_11913440424004_2">han</w>
           <w xml:id="HZU2_11913440424004_3">ein</w>
           <w xml:id="HZU2_11913440424004_4" lemmaRef="lexicon.xml#lemma_1292" pos="ADJ" ana="lexicon.xml#lemma_1292_sense_2021" corresp="variants.xml#type_4211">ewigen</w>
@@ -35537,7 +35538,7 @@
           <w xml:id="HZU2_12013440224012_20" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_12013440224012_21">an</w>
           <w xml:id="HZU2_12013440224012_22" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_24643">versuoht</w>
-          <w xml:id="HZU2_12013440224012_23" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_12013440224012_23" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_12013440224012_24" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_12013440224012_25" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_12013440224012_26" lemmaRef="lexicon.xml#lemma_1258" pos="PRP" ana="lexicon.xml#lemma_1258_sense_1977" corresp="variants.xml#type_4044">durch</w>
@@ -37631,7 +37632,7 @@
           <w xml:id="HZU2_12413451111013_13" lemmaRef="lexicon.xml#lemma_20868" pos="NOM" corresp="variants.xml#type_256137">ierresal</w>
           <w xml:id="HZU2_12413451111013_14" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_12413451111013_15">sei</w>
-          <w xml:id="HZU2_12413451111013_16" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_12413451111013_16" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_12413451111013_17">oder</w>
           <lb n="14"/>
           <w xml:id="HZU2_12413451111014_0" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -39119,7 +39120,7 @@
           <w xml:id="HZU2_12813460202004_24" lemmaRef="lexicon.xml#lemma_4331" pos="VRB" ana="lexicon.xml#lemma_4331_sense_6775" corresp="variants.xml#type_15098">genant</w>
           <w xml:id="HZU2_12813460202004_25" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <lb n="5"/>
-          <w xml:id="HZU2_12813460202005_0" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_12813460202005_0" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_12813460202005_1">oder</w>
           <w xml:id="HZU2_12813460202005_2" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_12813460202005_3" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -44547,7 +44548,7 @@
           <w xml:id="HZU2_14113510901015_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_14113510901015_2" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_236518">vnuersuecht</w>
           <pc xml:id="HZU2_14113510901015_3" join="left">,</pc>
-          <w xml:id="HZU2_14113510901015_4" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_14113510901015_4" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_14113510901015_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_14113510901015_6" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_14113510901015_7" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -44838,7 +44839,7 @@
           <w xml:id="HZU2_14213520424004_15" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_14213520424004_16" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_14213520424004_17">dorf</w>
-          <w xml:id="HZU2_14213520424004_18" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_14213520424004_18" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <lb n="5"/>
           <w xml:id="HZU2_14213520424005_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_14213520424005_1" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -46590,7 +46591,7 @@
           <w xml:id="HZU2_14513521221019_16" lemmaRef="lexicon.xml#lemma_2895" pos="NOM" corresp="variants.xml#type_64742">holtz</w>
           <w xml:id="HZU2_14513521221019_17" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_14513521221019_18" lemmaRef="lexicon.xml#lemma_23042" pos="NOM" ana="lexicon.xml#lemma_23042_sense_37401" corresp="variants.xml#type_269848">wysmat</w>
-          <w xml:id="HZU2_14513521221019_19" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_14513521221019_19" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_14513521221019_20" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_14513521221019_21" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_14513521221019_22" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -47452,7 +47453,7 @@
           <w xml:id="HZU2_14713530312006_3">oder</w>
           <w xml:id="HZU2_14713530312006_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_14713530312006_5">dorf</w>
-          <w xml:id="HZU2_14713530312006_6" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_14713530312006_6" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_14713530312006_7">oder</w>
           <w xml:id="HZU2_14713530312006_8" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_14713530312006_9" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -48501,7 +48502,7 @@
           <w xml:id="HZU2_14913540807007_20" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
           <w xml:id="HZU2_14913540807007_21" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_14913540807007_22" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_238186">vnversuecht</w>
-          <w xml:id="HZU2_14913540807007_23" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_14913540807007_23" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_14913540807007_24">oder</w>
           <w xml:id="HZU2_14913540807007_25" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <lb n="8"/>
@@ -48886,7 +48887,7 @@
           <w xml:id="HZU2_15013540604004_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_15013540604004_12" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_124943">tze</w>
           <w xml:id="HZU2_15013540604004_13">dorf</w>
-          <w xml:id="HZU2_15013540604004_14" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_15013540604004_14" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_15013540604004_15" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_15013540604004_16" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_15013540604004_17" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -52504,7 +52505,7 @@
           <w xml:id="HZU2_16013570717009_0" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
           <w xml:id="HZU2_16013570717009_1">oder</w>
           <w xml:id="HZU2_16013570717009_2" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG VRB" corresp="variants.xml#type_270619">unversucht</w>
-          <w xml:id="HZU2_16013570717009_3" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16013570717009_3" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_16013570717009_4">oder</w>
           <w xml:id="HZU2_16013570717009_5" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_270627">ungestift</w>
           <w xml:id="HZU2_16013570717009_6" lemmaRef="lexicon.xml#lemma_7608" pos="ADV IPA" ana="lexicon.xml#lemma_7608_sense_12462" corresp="variants.xml#type_27506">wie</w>
@@ -53019,7 +53020,7 @@
           <w xml:id="HZU2_16113570704008_3" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
           <w xml:id="HZU2_16113570704008_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_16113570704008_5" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_236518">vnuersuecht</w>
-          <w xml:id="HZU2_16113570704008_6" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16113570704008_6" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_16113570704008_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_16113570704008_8" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_16113570704008_9" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
@@ -53625,7 +53626,7 @@
           <w xml:id="HZU2_16313570508006_17">dorf</w>
           <w xml:id="HZU2_16313570508006_18">iz</w>
           <w xml:id="HZU2_16313570508006_19">sei</w>
-          <w xml:id="HZU2_16313570508006_20" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16313570508006_20" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_16313570508006_21">oder</w>
           <w xml:id="HZU2_16313570508006_22" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <pc xml:id="HZU2_16313570508006_23" join="left">.</pc>
@@ -54314,7 +54315,7 @@
           <pc xml:id="HZU2_16413570508005_32" join="left">.</pc>
           <w xml:id="HZU2_16413570508005_33">iz</w>
           <w xml:id="HZU2_16413570508005_34">sei</w>
-          <w xml:id="HZU2_16413570508005_35" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16413570508005_35" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_16413570508005_36">oder</w>
           <lb n="6"/>
           <w xml:id="HZU2_16413570508006_0" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -55910,7 +55911,7 @@
           <w xml:id="HZU2_16613581111018_0" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
           <w xml:id="HZU2_16613581111018_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_16613581111018_2" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_236518">vnuersuecht</w>
-          <w xml:id="HZU2_16613581111018_3" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16613581111018_3" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_16613581111018_4">oder</w>
           <w xml:id="HZU2_16613581111018_5" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_16613581111018_6" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -56585,7 +56586,7 @@
           <w xml:id="HZU2_16713590224008_19" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
           <w xml:id="HZU2_16713590224008_20" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_16713590224008_21" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_236518">vnuersuecht</w>
-          <w xml:id="HZU2_16713590224008_22" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16713590224008_22" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <lb n="9"/>
           <w xml:id="HZU2_16713590224009_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_16713590224009_1" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -57248,7 +57249,7 @@
           <w xml:id="HZU2_16813590404008_14" lemmaRef="lexicon.xml#lemma_2895" pos="NOM" corresp="variants.xml#type_64742">holtz</w>
           <w xml:id="HZU2_16813590404008_15">oder</w>
           <w xml:id="HZU2_16813590404008_16" lemmaRef="lexicon.xml#lemma_23042" pos="NOM" ana="lexicon.xml#lemma_23042_sense_37401" corresp="variants.xml#type_269863">wysmad</w>
-          <w xml:id="HZU2_16813590404008_17" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16813590404008_17" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_16813590404008_18">oder</w>
           <w xml:id="HZU2_16813590404008_19" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_16813590404008_20" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
@@ -57683,7 +57684,7 @@
           <w xml:id="HZU2_16913591021005_23">es</w>
           <lb n="6"/>
           <w xml:id="HZU2_16913591021006_0">sei</w>
-          <w xml:id="HZU2_16913591021006_1" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_16913591021006_1" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_16913591021006_2">oder</w>
           <w xml:id="HZU2_16913591021006_3" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <pc xml:id="HZU2_16913591021006_4" join="left">,</pc>
@@ -59385,7 +59386,7 @@
           <w xml:id="HZU2_17313620622006_8">alter</w>
           <w xml:id="HZU2_17313620622006_9" lemmaRef="lexicon.xml#lemma_2885" pos="VRB" corresp="variants.xml#type_202611">gehoernt</w>
           <w xml:id="HZU2_17313620622006_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-          <w xml:id="HZU2_17313620622006_11" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_17313620622006_11" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_17313620622006_12">sint</w>
           <w xml:id="HZU2_17313620622006_13" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
           <w xml:id="HZU2_17313620622006_14" lemmaRef="lexicon.xml#lemma_4633" pos="NOM" ana="lexicon.xml#lemma_4633_sense_7198" corresp="variants.xml#type_118372">phenning</w>
@@ -60006,7 +60007,7 @@
           <pc xml:id="HZU2_17413641024010_4" join="left">.</pc>
           <w xml:id="HZU2_17413641024010_5">es</w>
           <w xml:id="HZU2_17413641024010_6">sei</w>
-          <w xml:id="HZU2_17413641024010_7" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_17413641024010_7" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_17413641024010_8">oder</w>
           <w xml:id="HZU2_17413641024010_9" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_17413641024010_10" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
@@ -63074,7 +63075,7 @@
           <w xml:id="HZU2_18113680807010_8" lemmaRef="lexicon.xml#lemma_1201" pos="NOM" ana="lexicon.xml#lemma_1201_sense_1895" corresp="variants.xml#type_271348">darffe</w>
           <w xml:id="HZU2_18113680807010_9">iz</w>
           <w xml:id="HZU2_18113680807010_10">sei</w>
-          <w xml:id="HZU2_18113680807010_11" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_18113680807010_11" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_18113680807010_12">oder</w>
           <w xml:id="HZU2_18113680807010_13" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_18113680807010_14" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
@@ -63589,7 +63590,7 @@
           <lb n="4"/>
           <w xml:id="HZU2_18213690206004_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_18213690206004_1" lemmaRef="lexicon.xml#lemma_4829" pos="ADJ ADV" corresp="variants.xml#type_121647">redleich</w>
-          <w xml:id="HZU2_18213690206004_2" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_18213690206004_2" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_18213690206004_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_18213690206004_4" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6623">geben</w>
           <w xml:id="HZU2_18213690206004_5">haben</w>
@@ -63605,7 +63606,7 @@
           <w xml:id="HZU2_18213690206004_15">hab</w>
           <w xml:id="HZU2_18213690206004_16" lemmaRef="lexicon.xml#lemma_7643" pos="PRO" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27647">wir</w>
           <lb n="5"/>
-          <w xml:id="HZU2_18213690206005_0" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_18213690206005_0" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_18213690206005_1" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_41213">auf</w>
           <w xml:id="HZU2_18213690206005_2" lemmaRef="lexicon.xml#lemma_7643" pos="POS" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_45600">vnser</w>
           <w xml:id="HZU2_18213690206005_3" lemmaRef="lexicon.xml#lemma_25707" pos="NOM" ana="lexicon.xml#lemma_25707_sense_41208" corresp="variants.xml#type_124141">purchrecht</w>
@@ -64191,7 +64192,7 @@
           <w xml:id="HZU2_18313690125004_8">sol</w>
           <w xml:id="HZU2_18313690125004_9" lemmaRef="lexicon.xml#lemma_20762" pos="VRB" corresp="variants.xml#type_271387">gewidempt</w>
           <w xml:id="HZU2_18313690125004_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-          <w xml:id="HZU2_18313690125004_11" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_18313690125004_11" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_18313690125004_12">han</w>
           <pc xml:id="HZU2_18313690125004_13" join="left">.</pc>
           <w xml:id="HZU2_18313690125004_14" lemmaRef="lexicon.xml#lemma_30703" pos="ADV" ana="lexicon.xml#lemma_30703_sense_48076" corresp="variants.xml#type_157721">darumb</w>
@@ -66515,7 +66516,7 @@
           <w xml:id="HZU2_18713730626020_10" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_41212">chomen</w>
           <w xml:id="HZU2_18713730626020_11">iz</w>
           <w xml:id="HZU2_18713730626020_12">sey</w>
-          <w xml:id="HZU2_18713730626020_13" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_18713730626020_13" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <lb n="21"/>
           <w xml:id="HZU2_18713730626021_0">oder</w>
           <w xml:id="HZU2_18713730626021_1" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
@@ -71875,7 +71876,7 @@
           <w xml:id="HZU2_19913791123025_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_19913791123025_8">waz</w>
           <w xml:id="HZU2_19913791123025_9">noch</w>
-          <w xml:id="HZU2_19913791123025_10" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_19913791123025_10" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_19913791123025_11">wirt</w>
           <w xml:id="HZU2_19913791123025_12">in</w>
           <w xml:id="HZU2_19913791123025_13" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -71965,7 +71966,7 @@
           <w xml:id="HZU2_19913791123028_12" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
           <w xml:id="HZU2_19913791123028_13" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_19913791123028_14" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_270846">vnuersucht</w>
-          <w xml:id="HZU2_19913791123028_15" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_19913791123028_15" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_19913791123028_16">oder</w>
           <w xml:id="HZU2_19913791123028_17" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_19913791123028_18" lemmaRef="lexicon.xml#lemma_7608" pos="ADV IPA" ana="lexicon.xml#lemma_7608_sense_12462" corresp="variants.xml#type_27506">wie</w>
@@ -72635,7 +72636,7 @@
           <w xml:id="HZU2_20013790803022_11" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_51471">habn</w>
           <w xml:id="HZU2_20013790803022_12" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_20013790803022_13">sei</w>
-          <w xml:id="HZU2_20013790803022_14" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_20013790803022_14" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_20013790803022_15">oder</w>
           <w xml:id="HZU2_20013790803022_16" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_20013790803022_17" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
@@ -73793,7 +73794,7 @@
           <w xml:id="HZU2_20213790518010_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_20213790518010_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_20213790518010_4">dorf</w>
-          <w xml:id="HZU2_20213790518010_5" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_20213790518010_5" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_20213790518010_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
           <w xml:id="HZU2_20213790518010_7" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_20213790518010_8" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
@@ -74729,7 +74730,7 @@
           <w xml:id="HZU2_20413800421006_5" lemmaRef="lexicon.xml#lemma_2885" pos="VRB" corresp="variants.xml#type_41089">gehoert</w>
           <w xml:id="HZU2_20413800421006_6" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_20413800421006_7">sei</w>
-          <w xml:id="HZU2_20413800421006_8" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_20413800421006_8" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_20413800421006_9">oder</w>
           <w xml:id="HZU2_20413800421006_10" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_20413800421006_11" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
@@ -81165,7 +81166,7 @@
           <w xml:id="HZU2_21613850314019_10" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>
           <w xml:id="HZU2_21613850314019_11">oder</w>
           <w xml:id="HZU2_21613850314019_12" lemmaRef="lexicon.xml#lemma_8278" pos="ADV NEG" corresp="variants.xml#type_238186">vnversuecht</w>
-          <w xml:id="HZU2_21613850314019_13" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_21613850314019_13" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_21613850314019_14">oder</w>
           <w xml:id="HZU2_21613850314019_15" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_21613850314019_16">oder</w>
@@ -84133,7 +84134,7 @@
           <w xml:id="HZU2_22313890324006_8" lemmaRef="lexicon.xml#lemma_2885" pos="VRB" corresp="variants.xml#type_41089">gehoert</w>
           <w xml:id="HZU2_22313890324006_9" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="HZU2_22313890324006_10">sei</w>
-          <w xml:id="HZU2_22313890324006_11" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_22313890324006_11" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_22313890324006_12">oder</w>
           <w xml:id="HZU2_22313890324006_13" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_22313890324006_14" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_105696">versucht</w>
@@ -92955,7 +92956,7 @@
           <lb n="7"/>
           <w xml:id="HZU2_23714030930007_0">es</w>
           <w xml:id="HZU2_23714030930007_1">sei</w>
-          <w xml:id="HZU2_23714030930007_2" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" corresp="variants.xml#type_7620">gestift</w>
+          <w xml:id="HZU2_23714030930007_2" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
           <w xml:id="HZU2_23714030930007_3">oder</w>
           <w xml:id="HZU2_23714030930007_4" lemmaRef="lexicon.xml#lemma_12425" pos="ADV NEG VRB" corresp="variants.xml#type_124545">vngestift</w>
           <w xml:id="HZU2_23714030930007_5" lemmaRef="lexicon.xml#lemma_6981" pos="VRB" corresp="variants.xml#type_120565">versuecht</w>

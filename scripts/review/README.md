@@ -43,7 +43,14 @@ Vom Lauf am 18.10.2026 kommen fünf Skripte dazu, drei für die zweite Lesung zu
 | `messen-461-sense3004.py` | #461: wie viele der Belege an `lemma_1958_sense_3004` einen lebenden Körper meinen; die Einstufung steht als Leseurteil im Skript, das Skript prüft die Menge |
 | `messen-554-zahlen.py` | #554: heutige Trefferzahlen für die Glossarkommentare am heutigen Korpus; zählt `<l>` nur in Texten ohne `<lb/>` (WZB-Regel aus `docs/TEI-MODEL.md` §3.2) |
 
-Bei allen drei Gruppen liegen Material und Ausgabe nicht hier, sondern neben ihren
+Am 18.12.2026 kommen zwei Skripte für #824 dazu, die falsche Lemmata suchen und geprüfte Korrekturen eintragen:
+
+| Datei | Rolle |
+|---|---|
+| `parallelstellen-824.py` | #824: sucht gleiche Wortfolgen in verschiedenen Texten, in denen ein Wort verschiedene Lemmata trägt, als TSV. Das Ergebnis ist eine Leseliste, keine Korrekturliste |
+| `korrigiere-lemmata-824.py` | #824: trägt eine geprüfte Korrekturliste in `tei/` ein (`@lemmaRef`, `@pos`, `@corresp`, `@ana`, `<change>`). **Ändert den Korpus**; ein Listenfehler bricht vor dem ersten Schreiben ab, `--trocken` schreibt nichts. Listen unter `ingest/review/824/` |
+
+Bei allen Gruppen liegen Material und Ausgabe nicht hier, sondern neben ihren
 Daten, etwa für #359 unter
 [`ingest/review/359-borek/`](../../ingest/review/359-borek/README.md) und für
 #603 unter [`ingest/review/603-ernaehrung/`](../../ingest/review/603-ernaehrung/README.md):

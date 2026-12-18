@@ -131,6 +131,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (44 von 44 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Noch nicht disambiguiert.&#34;</change>
     </revisionDesc>
@@ -142,7 +143,7 @@
         <w xml:id="EUS_42100010_1" lemmaRef="lexicon.xml#lemma_3957" pos="NOM" ana="lexicon.xml#lemma_3957_sense_18816" corresp="variants.xml#type_13804">mannes</w>
         <w xml:id="EUS_42100010_2" lemmaRef="lexicon.xml#lemma_5432" pos="VRB" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
         <w xml:id="EUS_42100010_3" lemmaRef="lexicon.xml#lemma_4377" pos="NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
-        <w xml:id="EUS_42100010_4" lemmaRef="lexicon.xml#lemma_4035" pos="VRB" ana="lexicon.xml#lemma_4035_sense_6339" corresp="variants.xml#type_62528">mere</w>
+        <w xml:id="EUS_42100010_4" lemmaRef="lexicon.xml#lemma_4034" pos="ADV" ana="lexicon.xml#lemma_4034_sense_6338" corresp="variants.xml#type_38738">mere</w>
       </l>
       <l n="2">
         <w xml:id="EUS_42100020_0" lemmaRef="lexicon.xml#lemma_7385" pos="CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26640">wan</w>
