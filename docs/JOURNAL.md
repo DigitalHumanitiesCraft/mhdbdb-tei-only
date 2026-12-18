@@ -4,6 +4,28 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-18 (Handoff): Issue-Audit, Entscheidungen, Doku-Zahlen
+
+**Was:** Issue-Audit über 83 offene Issues, danach abgearbeitet, was ohne Dritte ging. Gemergt sind #834 (Inventar der Dump-Sicherung, #195), #835 (Zahlen-Nachlauf der Doku nach `DOKU-CHECK.md`, #641) und #836 (#824, eigener Eintrag darunter). Alle offenen Chrome-Prüfungen sind nachgeholt und auf `main` vermerkt. In #44 steht ein Sammelkommentar mit zehn kurzen Fragen an Katharina.
+
+**Entschieden (chsteiner):**
+- #139: CoReMA gilt für die Reihenfolge der weiteren Kochbücher als fertig, sobald die vier Pilotbücher Bedeutungen (`@ana`) haben und GSP als veraltet gekennzeichnet ist. Danach kommen #730 und #803. Die Wortart läuft getrennt.
+- #264 und #266 sind bis 01.03.2027 eingefroren, weil CoReMA, Borte und ARITHMETIC vorgehen (Katharinas Reihenfolge in #191).
+
+**Was über den Einzelfall hinausgilt:**
+- Der Audit nannte fünf Labels falsch, am Thread stimmte das nur für #18 und #443. Eine Audit-Tabelle sagt, wo nachzusehen ist. Geändert wird erst nach dem Lesen des Threads.
+- `position-parity.spec.js` (OVG) braucht allein 34 bis 36 Sekunden, auf `main` ebenso wie auf dem Branch, bei einem Limit von 60. In allen drei Gesamtläufen des Tages lief er in den Timeout. Ein rotes OVG im Gesamtlauf wird deshalb allein wiederholt und mit `main` verglichen, bevor jemand einen Datenfehler sucht.
+
+**Offen:**
+- Katharinas Antworten auf den Sammelkommentar in #44 müssen in die zehn Tickets übertragen werden: #486, #537, #807, #460, #762, #419, #251, #58, #453, #109. Bis dahin stehen die Fragen dort weiter einzeln.
+- #824: Ob das ganze Korpus gelesen wird, entscheidet chsteiner. Vorschlag: zuerst die 3.862 Wortfolgen des engeren Fensters, die `scripts/review/parallelstellen-824.py` erzeugt.
+- #371: Offen ist, wer die Blindstichproben zu *stat* geprüft hat, ein Mensch oder ein Modell (Frage an chsteiner).
+- #802 liegt bei chsteiner.
+- #195: Die zwei graphDB-Exporte vom Februar 2025 sind im Drive nicht zu finden. Die letzte Frage im Ticket bittet noch um `Oracle_XML_Export`, den Katharina am 15.12. hochgeladen hat. Die alte MHDBDB soll zum Jahresende abgeschaltet werden.
+- Das Zeitlimit für den OVG-Test hat noch kein Issue.
+
+---
+
 ## 2026-12-18: Gleiche Wortfolge, verschiedenes Lemma (#824)
 
 **Was:** 2.533 falsche Lemmata in 152 Texten sind berichtigt, jede Stelle am Kontext gelesen. 208 weitere stehen mit einer Frage in der offenen Liste, 64 gehören zu eigenen Issues und stehen in einer zweiten, alle unverändert. Listen und Verfahren in `ingest/review/824/`. Corpus 4.4.4, Authority 1.11.4.
