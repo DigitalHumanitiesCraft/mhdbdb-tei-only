@@ -342,7 +342,7 @@ Texts with both verse and prose sections use nested `<div>` elements:
 
 ### 3.5 `div/@type` values (audit)
 
-The old database export brought 15 distinct values, as 1:1 translations (Julia's TEI documentation, June 2024). After the consolidation the corpus carries 7 (recounted on 2026-10-05, same figures as the table below).
+The old database export brought 15 distinct values, as 1:1 translations (Julia's TEI documentation, June 2024). After the consolidation the corpus carries 7 (see the table below).
 
 For the full list of accepted values see the table "All div/@type decisions in full" below.
 
@@ -352,7 +352,7 @@ Middle High German lyric scholarship distinguishes between Lied, Spruch and Leic
 
 1. **Unstable in the discipline:** the triad Lied/Spruch/Leich is a modern scholarly categorization, not a medieval self-description. The boundaries are contested in German studies: texts move between forms, assignments depend on the state of research (Hugo von Montfort, for example, is "Lied" or "Rede" depending on the edition).
 2. **The information already has a better place:** the genre typology in `<classDecl>` holds 600+ genre labels. Minnelied, Spruchdichtung and Leich can be distinguished finely there as genre categories. `div/@type` marks the **structural unit** (= numbered lyric unit), not the genre.
-3. **Consistency beats precision:** 1,406 existing `song` units would have to be reclassified (not scriptable, it needs philological case-by-case decisions). Every future ingest would have to be judged text by text.
+3. **Consistency beats precision:** The existing `song` units would have to be reclassified (not scriptable, it needs philological case-by-case decisions). Every future ingest would have to be judged text by text.
 
 In the MHDBDB model `song` means **"numbered lyric unit"**, deliberately broader than the scholarly terminology. Finer distinctions are made through the genre taxonomy in the header.
 
