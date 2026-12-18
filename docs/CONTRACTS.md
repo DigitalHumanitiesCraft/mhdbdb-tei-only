@@ -237,7 +237,7 @@ So a frequency list, a keyness value or a lemma distribution overstates these le
 
 (This paragraph said **16** from #425 until 2026-09-10. The figure was not reproducible under any reading of its own criterion; 67,913 was and is correct.)
 
-The same lemma can carry both spellings, and one text can carry both by itself: `lemma_9250` appears as two tokens in `CRO`, `JT`, `MNB`, `PZ` and `RVBR` and as one token in `LGR` and `RVBR`. `lemma_49714` likewise appears as two tokens 52 times, in 35 recipes, and as one token eight times (2026-12-18). Nor are the tokens of a unit necessarily siblings: `RVBR_8923_1` stands inside a `<hi>`, `RVBR_8923_2` does not, so "consecutive" means document order and an XPath on `l/w` misses the pair.
+The same lemma can carry both spellings, and one text can carry both by itself: `lemma_9250` appears as two tokens in `CRO`, `JT`, `MNB`, `PZ` and `RVBR` and as one token in `LGR` and `RVBR`. `lemma_49714` likewise appears as two tokens 52 times, in 35 recipes, and as one token eight times (2026-12-18): six univerbated spellings and twice the bare `plater` in `COR_W1`. Nor are the tokens of a unit necessarily siblings: `RVBR_8923_1` stands inside a `<hi>`, `RVBR_8923_2` does not, so "consecutive" means document order and an XPath on `l/w` misses the pair.
 
 **Why this note exists.** In #363 a session claimed twice on one day that a multi-word unit would be "the first in the corpus" and argued against the philologically correct assignment on that basis. Both times a look at `variants.xml` would have settled it. The practice is years old and was documented nowhere.
 
