@@ -114,6 +114,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 22 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
     </revisionDesc>
   </teiHeader>
@@ -4210,7 +4211,7 @@
             <w xml:id="PUC_70571250_6" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15283">nicht</w>
             <w xml:id="PUC_70571250_7" lemmaRef="lexicon.xml#lemma_13571" pos="ADV PRP" ana="lexicon.xml#lemma_13571_sense_22353" corresp="variants.xml#type_169703">mitsampt</w>
             <w xml:id="PUC_70571250_8" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304799">ewch</w>
-            <w xml:id="PUC_70571250_9" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_70571250_9" lemmaRef="lexicon.xml#lemma_1097" pos="DET" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
           
           <lb n="26"/>
             <hi rend="initial">
@@ -4501,7 +4502,7 @@
             <pc xml:id="PUC_70572100_6" join="left">,</pc>
             <w xml:id="PUC_70572100_7" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
             <w xml:id="PUC_70572100_8" lemmaRef="lexicon.xml#lemma_7298" pos="VRB" ana="lexicon.xml#lemma_7298_sense_11832" corresp="variants.xml#type_166796">forchtet</w>
-            <w xml:id="PUC_70572100_9" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_70572100_9" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
           
           <lb n="11"/>
             <w xml:id="PUC_70572110_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
@@ -8373,7 +8374,7 @@
             <w xml:id="PUC_120612190_12" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="PUC_120612190_13" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" ana="lexicon.xml#lemma_7672_sense_12578" corresp="variants.xml#type_246416">wayss</w>
             <pc xml:id="PUC_120612190_14" join="left">,</pc>
-            <w xml:id="PUC_120612190_15" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_120612190_15" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
           
           <lb n="20"/>
             <w xml:id="PUC_120612200_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
@@ -8488,7 +8489,7 @@
             <w xml:id="PUC_120612270_11" lemmaRef="lexicon.xml#lemma_1056" pos="ADV" ana="lexicon.xml#lemma_1056_sense_1690" corresp="variants.xml#type_242119">daruon</w>
           
           <lb n="28"/>
-            <w xml:id="PUC_120612280_0" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+            <w xml:id="PUC_120612280_0" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
             <pc xml:id="PUC_120612280_1" join="left">,</pc>
             <w xml:id="PUC_120612280_2" lemmaRef="lexicon.xml#lemma_7385" pos="ADV CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26643">wann</w>
             <w xml:id="PUC_120612280_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_80395">dy</w>
@@ -13135,7 +13136,7 @@
             <w xml:id="PUC_170662260_2" lemmaRef="lexicon.xml#lemma_12010" pos="NOM" ana="lexicon.xml#lemma_12010_sense_19014" corresp="variants.xml#type_242683">freyheit</w>
             <pc xml:id="PUC_170662260_3" join="left">,</pc>
             <w xml:id="PUC_170662260_4" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_41213">auf</w>
-            <w xml:id="PUC_170662260_5" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_170662260_5" lemmaRef="lexicon.xml#lemma_1097" pos="PRO" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
             <pc xml:id="PUC_170662260_6" join="left">,</pc>
             <w xml:id="PUC_170662260_7" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
             <w xml:id="PUC_170662260_8" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
@@ -24353,7 +24354,7 @@
             <w xml:id="PUC_320792280_4" lemmaRef="lexicon.xml#lemma_42962" pos="NAM" ana="lexicon.xml#lemma_42962_sense_66620" corresp="variants.xml#type_238330">brzetißlaus</w>
             <w xml:id="PUC_320792280_5" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_84231">aus</w>
             <w xml:id="PUC_320792280_6" lemmaRef="lexicon.xml#lemma_9542" pos="ADJ" ana="lexicon.xml#lemma_9542_sense_15479" corresp="variants.xml#type_33162">veterlicher</w>
-            <w xml:id="PUC_320792280_7" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+            <w xml:id="PUC_320792280_7" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
             <w xml:id="PUC_320792280_8" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
             <w xml:id="PUC_320792280_9" lemmaRef="lexicon.xml#lemma_2325" pos="NOM" ana="lexicon.xml#lemma_2325_sense_3721" corresp="variants.xml#type_7856">gewalt</w>
           
@@ -26595,7 +26596,7 @@
               <w xml:id="PUC_350822110_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
               <w xml:id="PUC_350822110_1" lemmaRef="lexicon.xml#lemma_1971" pos="VRB" ana="lexicon.xml#lemma_1971_sense_3027" corresp="variants.xml#type_117807">gepot</w>
               <pc xml:id="PUC_350822110_2" join="left">,</pc>
-              <w xml:id="PUC_350822110_3" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+              <w xml:id="PUC_350822110_3" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
               <w xml:id="PUC_350822110_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
               <w xml:id="PUC_350822110_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
               <w xml:id="PUC_350822110_6" lemmaRef="lexicon.xml#lemma_5190" pos="NOM" ana="lexicon.xml#lemma_5190_sense_8075" corresp="variants.xml#type_18025">schatz</w>
@@ -30202,7 +30203,7 @@
               <pc xml:id="PUC_370862190_3" join="left">,</pc>
               <w xml:id="PUC_370862190_4" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
               <w xml:id="PUC_370862190_5" lemmaRef="lexicon.xml#lemma_56116" pos="PRO" ana="lexicon.xml#lemma_56116_sense_90960" corresp="variants.xml#type_304744">sy</w>
-              <w xml:id="PUC_370862190_6" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" ana="lexicon.xml#lemma_2256_sense_3599" corresp="variants.xml#type_7620">gestift</w>
+              <w xml:id="PUC_370862190_6" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
               <w xml:id="PUC_370862190_7" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" ana="lexicon.xml#lemma_2598_sense_77622" corresp="variants.xml#type_8767">het</w>
               <pc xml:id="PUC_370862190_8" join="left">.</pc>
               <w xml:id="PUC_370862190_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -32611,7 +32612,7 @@
             <w xml:id="PUC_400891290_7" lemmaRef="lexicon.xml#lemma_179" pos="NOM" ana="lexicon.xml#lemma_179_sense_220" corresp="variants.xml#type_464">ampt</w>
             <w xml:id="PUC_400891290_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
             <w xml:id="PUC_400891290_9" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_85120">gotz</w>
-            <w xml:id="PUC_400891290_10" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+            <w xml:id="PUC_400891290_10" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
             <pc xml:id="PUC_400891290_11" join="left">,</pc>
             <w xml:id="PUC_400891290_12" lemmaRef="lexicon.xml#lemma_207" pos="ADV" ana="lexicon.xml#lemma_207_sense_259" corresp="variants.xml#type_556">anders</w>
           
@@ -43500,7 +43501,7 @@
               <w xml:id="PUC_531012240_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
               <w xml:id="PUC_531012240_4" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6635">gegeben</w>
               <w xml:id="PUC_531012240_5" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-              <w xml:id="PUC_531012240_6" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+              <w xml:id="PUC_531012240_6" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
               <w xml:id="PUC_531012240_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
               <w xml:id="PUC_531012240_8" lemmaRef="lexicon.xml#lemma_2078" pos="NOM" ana="lexicon.xml#lemma_2078_sense_13893" corresp="variants.xml#type_7021">geldes</w>
               <pc xml:id="PUC_531012240_9" join="left">,</pc>
@@ -46868,7 +46869,7 @@
           <w xml:id="PUC_571052130_5" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10370">inn</w>
           <pc xml:id="PUC_571052130_6" join="left">,</pc>
           <w xml:id="PUC_571052130_7" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
-          <w xml:id="PUC_571052130_8" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+          <w xml:id="PUC_571052130_8" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
         
         <lb n="14"/>
           <w xml:id="PUC_571052140_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_44446">eyner</w>
@@ -48037,7 +48038,7 @@
               <hi rend="initial">
                 <w xml:id="PUC_581062350_0" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_305666">in</w>
               </hi>
-              <w xml:id="PUC_581062350_1" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+              <w xml:id="PUC_581062350_1" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
               <w xml:id="PUC_581062350_2" lemmaRef="lexicon.xml#lemma_5148" pos="NOM" ana="lexicon.xml#lemma_5148_sense_7997" corresp="variants.xml#type_17819">schaden</w>
               <w xml:id="PUC_581062350_3" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
               <w xml:id="PUC_581062350_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
@@ -56388,7 +56389,7 @@
             <w xml:id="PUC_641161160_0" lemmaRef="lexicon.xml#lemma_2809" pos="NOM" ana="lexicon.xml#lemma_2809_sense_4525" corresp="variants.xml#type_45182">hertzogen</w>
             <w xml:id="PUC_641161160_1" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="PUC_641161160_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-            <w xml:id="PUC_641161160_3" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+            <w xml:id="PUC_641161160_3" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
             <w xml:id="PUC_641161160_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="PUC_641161160_5" lemmaRef="lexicon.xml#lemma_3276" pos="ADJ ADV" ana="lexicon.xml#lemma_3276_sense_5147" corresp="variants.xml#type_243671">keyserlichen</w>
             <w xml:id="PUC_641161160_6" lemmaRef="lexicon.xml#lemma_45346" pos="NOM" ana="lexicon.xml#lemma_45346_sense_70741" corresp="variants.xml#type_248939">vbertrefflichkeyt</w>
@@ -59817,7 +59818,7 @@
             <pc xml:id="PUC_651192350_7" join="left">,</pc>
             <w xml:id="PUC_651192350_8" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_41213">auf</w>
             <w xml:id="PUC_651192350_9" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
-            <w xml:id="PUC_651192350_10" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_651192350_10" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
           
           <pb type="folio" n="120r"/>
           <lb n="1"/>
@@ -72446,7 +72447,7 @@
               <w xml:id="PUC_671342010_9" lemmaRef="lexicon.xml#lemma_21202" pos="NAM" ana="lexicon.xml#lemma_21202_sense_34837" corresp="variants.xml#type_177439">anna</w>
               <pc xml:id="PUC_671342010_10" join="left">,</pc>
               <w xml:id="PUC_671342010_11" lemmaRef="lexicon.xml#lemma_7469" pos="ADJ IPA" ana="lexicon.xml#lemma_7469_sense_12152" corresp="variants.xml#type_34267">welche</w>
-              <w xml:id="PUC_671342010_12" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" ana="lexicon.xml#lemma_2256_sense_3599" corresp="variants.xml#type_7620">gestift</w>
+              <w xml:id="PUC_671342010_12" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
             
             <lb n="2"/>
               <w xml:id="PUC_671342020_0" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" ana="lexicon.xml#lemma_2598_sense_77622" corresp="variants.xml#type_8758">hat</w>
@@ -73022,7 +73023,7 @@
               <w xml:id="PUC_671351100_9" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" ana="lexicon.xml#lemma_4330_sense_6767" corresp="variants.xml#type_15078">nam</w>
               <w xml:id="PUC_671351100_10" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
               <w xml:id="PUC_671351100_11" lemmaRef="lexicon.xml#lemma_4281" pos="ADJ ADV" ana="lexicon.xml#lemma_4281_sense_6696" corresp="variants.xml#type_14891">nach</w>
-              <w xml:id="PUC_671351100_12" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+              <w xml:id="PUC_671351100_12" lemmaRef="lexicon.xml#lemma_1097" pos="DET" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
             
             <lb n="11"/>
               <w xml:id="PUC_671351110_0" lemmaRef="lexicon.xml#lemma_3276" pos="ADJ ADV" ana="lexicon.xml#lemma_3276_sense_5147" corresp="variants.xml#type_243669">keyserlich</w>
@@ -73655,7 +73656,7 @@
             <w xml:id="PUC_681352280_7" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_41249">sy</w>
             <w xml:id="PUC_681352280_8" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
             <w xml:id="PUC_681352280_9" lemmaRef="lexicon.xml#lemma_6887" pos="VRB" ana="lexicon.xml#lemma_6887_sense_11017" corresp="variants.xml#type_245644">verleyhen</w>
-            <w xml:id="PUC_681352280_10" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_681352280_10" lemmaRef="lexicon.xml#lemma_1097" pos="DET" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
           
           <lb n="29"/>
             <w xml:id="PUC_681352290_0" lemmaRef="lexicon.xml#lemma_2810" pos="NOM" ana="lexicon.xml#lemma_2810_sense_4526" corresp="variants.xml#type_243485">hertzogthum</w>
@@ -79860,7 +79861,7 @@
             <w xml:id="PUC_721422100_7" lemmaRef="lexicon.xml#lemma_6041" pos="NOM" ana="lexicon.xml#lemma_6041_sense_9557" corresp="variants.xml#type_93331">teyl</w>
             <w xml:id="PUC_721422100_8" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
             <w xml:id="PUC_721422100_9" lemmaRef="lexicon.xml#lemma_6771" pos="NOM" ana="lexicon.xml#lemma_6771_sense_10774" corresp="variants.xml#type_23710">vaters</w>
-            <w xml:id="PUC_721422100_10" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_721422100_10" lemmaRef="lexicon.xml#lemma_1097" pos="DET" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
           
           <lb n="11"/>
             <hi rend="initial">
@@ -83179,7 +83180,7 @@
               <w xml:id="PUC_731461280_6" lemmaRef="lexicon.xml#lemma_9188" pos="ADV" ana="lexicon.xml#lemma_9188_sense_13681" corresp="variants.xml#type_241542">alltzu</w>
               <w xml:id="PUC_731461280_7" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8899">hant</w>
               <pc xml:id="PUC_731461280_8" join="left">,</pc>
-              <w xml:id="PUC_731461280_9" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+              <w xml:id="PUC_731461280_9" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
             
             <lb n="29"/>
               <w xml:id="PUC_731461290_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -84411,7 +84412,7 @@
             <w xml:id="PUC_741472250_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
             <w xml:id="PUC_741472250_1" lemmaRef="lexicon.xml#lemma_2830" pos="NOM" ana="lexicon.xml#lemma_2830_sense_90142" corresp="variants.xml#type_82715">hymel</w>
             <w xml:id="PUC_741472250_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-            <w xml:id="PUC_741472250_3" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+            <w xml:id="PUC_741472250_3" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
             <w xml:id="PUC_741472250_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
             <w xml:id="PUC_741472250_5" lemmaRef="lexicon.xml#lemma_2534" pos="ADJ" ana="lexicon.xml#lemma_2534_sense_4058" corresp="variants.xml#type_59047">grossen</w>
             <w xml:id="PUC_741472250_6" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_44792">gottes</w>
@@ -89310,7 +89311,7 @@
             <w xml:id="PUC_771531250_9" lemmaRef="lexicon.xml#lemma_3005" pos="ADV" ana="lexicon.xml#lemma_3005_sense_4809" corresp="variants.xml#type_96545">ydoch</w>
             <w xml:id="PUC_771531250_10" lemmaRef="lexicon.xml#lemma_7165" pos="VRB" ana="lexicon.xml#lemma_7165_sense_11615" corresp="variants.xml#type_246349">vollbracht</w>
             <w xml:id="PUC_771531250_11" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-            <w xml:id="PUC_771531250_12" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+            <w xml:id="PUC_771531250_12" lemmaRef="lexicon.xml#lemma_1097" pos="PRO" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
           
           <lb n="26"/>
             <w xml:id="PUC_771531260_0" lemmaRef="lexicon.xml#lemma_3004" pos="ADV" ana="lexicon.xml#lemma_3004_sense_4808" corresp="variants.xml#type_44654">ye</w>
@@ -89845,7 +89846,7 @@
               <w xml:id="PUC_781532310_5" lemmaRef="lexicon.xml#lemma_9480" pos="ADJ ADV" ana="lexicon.xml#lemma_9480_sense_15424" corresp="variants.xml#type_217842">muterliche</w>
               <w xml:id="PUC_781532310_6" lemmaRef="lexicon.xml#lemma_6215" pos="NOM ADJ" ana="lexicon.xml#lemma_6215_sense_9800" corresp="variants.xml#type_101417">trew</w>
               <pc xml:id="PUC_781532310_7" join="left">,</pc>
-              <w xml:id="PUC_781532310_8" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_60787">dass</w>
+              <w xml:id="PUC_781532310_8" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375425">dass</w>
             
             <lb n="32"/>
               <w xml:id="PUC_781532320_0" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_41249">sy</w>

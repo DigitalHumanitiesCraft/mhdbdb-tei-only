@@ -132,6 +132,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 1 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
       <change when="2026-10-08" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (614 von 771 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;&#34;</change>
@@ -259,7 +260,7 @@
           <w xml:id="HEO_8100110_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="HEO_8100110_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
           <w xml:id="HEO_8100110_5" lemmaRef="lexicon.xml#lemma_48083" pos="ADV" ana="lexicon.xml#lemma_48083_sense_75590" corresp="variants.xml#type_265277">male</w>
-          <w xml:id="HEO_8100110_6" lemmaRef="lexicon.xml#lemma_5050" pos="VRB" corresp="variants.xml#type_159974">gesâte</w>
+          <w xml:id="HEO_8100110_6" lemmaRef="lexicon.xml#lemma_5132" pos="VRB" corresp="variants.xml#type_375453">gesâte</w>
           <pc xml:id="HEO_8100110_7" join="left">.</pc>
         </l>
         <l n="12">
@@ -358,7 +359,7 @@
         <l n="23">
           <w xml:id="HEO_8100230_0" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
           <w xml:id="HEO_8100230_1" lemmaRef="lexicon.xml#lemma_3494" pos="ADV" corresp="variants.xml#type_12076">koume</w>
-          <w xml:id="HEO_8100230_2" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_27369">wîzzen</w>
+          <w xml:id="HEO_8100230_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_375454">wîzzen</w>
           <w xml:id="HEO_8100230_3">kunde</w>
           <pc xml:id="HEO_8100230_4" join="left">.</pc>
         </l>

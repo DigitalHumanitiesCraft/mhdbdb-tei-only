@@ -156,6 +156,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 5 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 1 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (3381 von 4338 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Lemmatisiert, aber noch nicht disambiguiert.&#34;</change>
@@ -4096,7 +4097,7 @@
           <w xml:id="EID_31220_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="EID_31220_3" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_42320">habin</w>
           <w xml:id="EID_31220_4" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_42002">guten</w>
-          <w xml:id="EID_31220_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="EID_31220_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="EID_31220_6" join="left">,</pc>
         </l>
         <l n="3123">
@@ -4257,7 +4258,7 @@
           <w xml:id="EID_34100_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="EID_34100_3" lemmaRef="lexicon.xml#lemma_3507" pos="NOM" ana="lexicon.xml#lemma_3507_sense_5555" corresp="variants.xml#type_43084">koning</w>
           <w xml:id="EID_34100_4" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10232">minen</w>
-          <w xml:id="EID_34100_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="EID_34100_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="3411">
           <hi rend="initial">
@@ -5630,7 +5631,7 @@
           <w xml:id="EID_35570_3" lemmaRef="lexicon.xml#lemma_3738" pos="NOM" ana="lexicon.xml#lemma_3738_sense_5924" corresp="variants.xml#type_13018">lip</w>
           <w xml:id="EID_35570_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_43072">zcu</w>
           <w xml:id="EID_35570_5" lemmaRef="lexicon.xml#lemma_4840" pos="ADJ" corresp="variants.xml#type_44199">rechtir</w>
-          <w xml:id="EID_35570_6" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="EID_35570_6" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_47457">wis</w>
           <pc xml:id="EID_35570_7" join="left">.</pc>
           <pc xml:id="EID_35570_8" join="left">&gt;</pc>
         </l>
@@ -6567,7 +6568,7 @@
         <l n="7124"><gap reason="lost"/></l>
         <l n="7125">
           <hi rend="initial">
-            <w xml:id="EID_71250_0" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+            <w xml:id="EID_71250_0" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           </hi>
           <pc xml:id="EID_71250_1" join="left">,</pc>
           <w xml:id="EID_71250_2" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_44323">wemm</w>
@@ -8131,7 +8132,7 @@
           <w xml:id="EID_72980_2" lemmaRef="lexicon.xml#lemma_3532" pos="ADJ ADV" corresp="variants.xml#type_44415">kummerlich</w>
           <w xml:id="EID_72980_3" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_14749">mag</w>
           <w xml:id="EID_72980_4" lemmaRef="lexicon.xml#lemma_7500" pos="ADJ" corresp="variants.xml#type_44268">werdin</w>
-          <w xml:id="EID_72980_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="EID_72980_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="7299">
           <hi rend="initial">

@@ -127,6 +127,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 5 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 3 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 10 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -778,7 +779,7 @@
           <w xml:id="KLA_480_0">ir</w>
           <w xml:id="KLA_480_1" lemmaRef="lexicon.xml#lemma_7459" pos="VRB" ana="lexicon.xml#lemma_7459_sense_12140" corresp="variants.xml#type_26878">weinten</w>
           <w xml:id="KLA_480_2" lemmaRef="lexicon.xml#lemma_13" pos="ADV NEG" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_41">âne</w>
-          <w xml:id="KLA_480_3" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="KLA_480_3" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_224973">lougen</w>
           <w xml:id="KLA_480_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="KLA_480_5" lemmaRef="lexicon.xml#lemma_5994" pos="NOM" corresp="variants.xml#type_21152">tage</w>
           <w xml:id="KLA_480_6">ir</w>
@@ -5064,7 +5065,7 @@
           <w xml:id="KLA_3650_0" lemmaRef="lexicon.xml#lemma_843" pos="VRB" corresp="variants.xml#type_2626">brach</w>
           <w xml:id="KLA_3650_1" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3256">dâ</w>
           <w xml:id="KLA_3650_2" lemmaRef="lexicon.xml#lemma_13" pos="ADV NEG" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_41">âne</w>
-          <w xml:id="KLA_3650_3" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="KLA_3650_3" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_224973">lougen</w>
           <caesura/>
           <w xml:id="KLA_3650_4" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
           <w xml:id="KLA_3650_5" lemmaRef="lexicon.xml#lemma_6172" pos="NOM" ana="lexicon.xml#lemma_6172_sense_9738" corresp="variants.xml#type_21780">trähen</w>
@@ -13818,7 +13819,7 @@
           <w xml:id="KLA_10030_1" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8750">haete</w>
           <w xml:id="KLA_10030_2" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10218">mîn</w>
           <w xml:id="KLA_10030_3" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_15676">och</w>
-          <w xml:id="KLA_10030_4" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="KLA_10030_4" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_224973">lougen</w>
           <caesura/>
           <w xml:id="KLA_10030_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="KLA_10030_6" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -21140,7 +21141,7 @@
           <w xml:id="KLA_15320_5">gern</w>
           <w xml:id="KLA_15320_6">ers</w>
           <w xml:id="KLA_15320_7" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8768">hete</w>
-          <w xml:id="KLA_15320_8" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="KLA_15320_8" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_224973">lougen</w>
           <pc xml:id="KLA_15320_9" join="left">.</pc>
         </l>
         <l n="1533">
@@ -21683,7 +21684,7 @@
           <w xml:id="KLA_15690_5">ir</w>
           <w xml:id="KLA_15690_6" lemmaRef="lexicon.xml#lemma_3738" pos="NOM" ana="lexicon.xml#lemma_3738_sense_5924" corresp="variants.xml#type_13015">lîp</w>
           <w xml:id="KLA_15690_7" lemmaRef="lexicon.xml#lemma_446" pos="VRB" ana="lexicon.xml#lemma_446_sense_612" corresp="variants.xml#type_1231">begunde</w>
-          <w xml:id="KLA_15690_8" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="KLA_15690_8" lemmaRef="lexicon.xml#lemma_3862" pos="VRB" corresp="variants.xml#type_224973">lougen</w>
         </l>
         <l n="1570">
           <w xml:id="KLA_15700_0">ob</w>

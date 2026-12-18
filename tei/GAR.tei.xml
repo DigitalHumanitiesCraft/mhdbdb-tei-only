@@ -133,6 +133,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 127 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 22 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 5 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 78 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 2 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
@@ -416,7 +417,7 @@
           <supplied>
             <w xml:id="GAR_270_1" lemmaRef="lexicon.xml#lemma_4872" pos="ADJ GRA" corresp="variants.xml#type_105845">reicher</w>
           </supplied>
-          <w xml:id="GAR_270_2" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+          <w xml:id="GAR_270_2" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
           <w xml:id="GAR_270_3" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
           <w xml:id="GAR_270_4">seiner</w>
           <w xml:id="GAR_270_5" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8899">hant</w>
@@ -1875,7 +1876,7 @@
           <w xml:id="GAR_1670_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_1670_3" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6623">geben</w>
           <w xml:id="GAR_1670_4" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_84545">deinen</w>
-          <w xml:id="GAR_1670_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_1670_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_1670_6" join="left">,</pc>
         </l>
         <l n="168">
@@ -2244,7 +2245,7 @@
           <w xml:id="GAR_2010_4" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="GAR_2010_5" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="GAR_2010_6">mein</w>
-          <w xml:id="GAR_2010_7" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_2010_7" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_2010_8" join="left">.</pc>
         </l>
         <l n="202">
@@ -3339,7 +3340,7 @@
           <w xml:id="GAR_3030_4" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="GAR_3030_5">waer</w>
           <w xml:id="GAR_3030_6" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304801">ewer</w>
-          <w xml:id="GAR_3030_7" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_3030_7" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_3030_8" join="left">,</pc>
         </l>
         <l n="304">
@@ -3679,7 +3680,7 @@
           <w xml:id="GAR_3340_2" lemmaRef="lexicon.xml#lemma_4365" pos="ADV NEG" ana="lexicon.xml#lemma_4365_sense_6822" corresp="variants.xml#type_15230">nie</w>
           <w xml:id="GAR_3340_3" lemmaRef="lexicon.xml#lemma_3273" pos="ADJ NEG" ana="lexicon.xml#lemma_3273_sense_5143" corresp="variants.xml#type_98604">chainen</w>
           <w xml:id="GAR_3340_4" lemmaRef="lexicon.xml#lemma_6743" pos="ADJ" corresp="variants.xml#type_23581">valschen</w>
-          <w xml:id="GAR_3340_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_3340_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_3340_6" join="left">.</pc>
         </l>
         <l n="335">
@@ -4555,7 +4556,7 @@
           <w xml:id="GAR_4180_2">sein</w>
           <w xml:id="GAR_4180_3">werden</w>
           <w xml:id="GAR_4180_4" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_4180_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_4180_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_4180_6" join="left">.</pc>
         </l>
         <l n="419">
@@ -4881,7 +4882,7 @@
           <w xml:id="GAR_4490_2" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="GAR_4490_3" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304810">ewerr</w>
           <w xml:id="GAR_4490_4" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6611">gab</w>
-          <w xml:id="GAR_4490_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_4490_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_4490_6" join="left">.</pc>
         </l>
         <l n="450">
@@ -5950,7 +5951,7 @@
           <w xml:id="GAR_5530_1" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_14749">mag</w>
           <w xml:id="GAR_5530_2">werden</w>
           <w xml:id="GAR_5530_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_5530_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_5530_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_5530_5" join="left">.</pc>
         </l>
         <l n="554">
@@ -7253,7 +7254,7 @@
           <hi rend="initial">
             <w xml:id="GAR_6770_0">son</w>
           </hi>
-          <w xml:id="GAR_6770_1" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" ana="lexicon.xml#lemma_3770_sense_5960" corresp="variants.xml#type_45122">laugen</w>
+          <w xml:id="GAR_6770_1" lemmaRef="lexicon.xml#lemma_3862" pos="VRB" corresp="variants.xml#type_375431">laugen</w>
           <w xml:id="GAR_6770_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="GAR_6770_3">eu</w>
           <w xml:id="GAR_6770_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
@@ -7615,7 +7616,7 @@
           </hi>
           <w xml:id="GAR_7140_1" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_55818">dike</w>
           <w xml:id="GAR_7140_2" lemmaRef="lexicon.xml#lemma_4872" pos="ADJ GRA" corresp="variants.xml#type_105845">reicher</w>
-          <w xml:id="GAR_7140_3" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+          <w xml:id="GAR_7140_3" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
           <w xml:id="GAR_7140_4">solt</w>
           <pc xml:id="GAR_7140_5" join="left">:</pc>
         </l>
@@ -7671,7 +7672,7 @@
             <w xml:id="GAR_7200_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
           </hi>
           <w xml:id="GAR_7200_1" lemmaRef="lexicon.xml#lemma_4872" pos="ADJ GRA" corresp="variants.xml#type_105845">reicher</w>
-          <w xml:id="GAR_7200_2" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6612">gabe</w>
+          <w xml:id="GAR_7200_2" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_81477">gabe</w>
           <w xml:id="GAR_7200_3" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="GAR_7200_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
           <w xml:id="GAR_7200_5" lemmaRef="lexicon.xml#lemma_5196" pos="VRB" corresp="variants.xml#type_18069">schiet</w>
@@ -7698,7 +7699,7 @@
         </l>
         <l n="723">
           <hi rend="initial">
-            <w xml:id="GAR_7230_0" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+            <w xml:id="GAR_7230_0" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           </hi>
           <w xml:id="GAR_7230_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_7230_2" lemmaRef="lexicon.xml#lemma_4164" pos="NOM NEG" corresp="variants.xml#type_14514">missewende</w>
@@ -8982,7 +8983,7 @@
             <w xml:id="GAR_8470_1" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           </supplied>
           <w xml:id="GAR_8470_2" lemmaRef="lexicon.xml#lemma_6323" pos="NOM" corresp="variants.xml#type_104980">twechel</w>
-          <w xml:id="GAR_8470_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="GAR_8470_3" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="GAR_8470_4">gevar</w>
           <pc xml:id="GAR_8470_5" join="left">.</pc>
         </l>
@@ -14613,7 +14614,7 @@
           <w xml:id="GAR_13880_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
           <w xml:id="GAR_13880_5" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="GAR_13880_6">mein</w>
-          <w xml:id="GAR_13880_7" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_13880_7" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_13880_8" join="left">,</pc>
         </l>
         <l n="1389">
@@ -24570,7 +24571,7 @@
           <hi rend="initial">
             <w xml:id="GAR_23390_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
           </hi>
-          <w xml:id="GAR_23390_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="GAR_23390_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_375452">wiz</w>
           <w xml:id="GAR_23390_2" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           <w xml:id="GAR_23390_3" lemmaRef="lexicon.xml#lemma_3668" pos="ADJ ADV" corresp="variants.xml#type_118041">ledich</w>
           <w xml:id="GAR_23390_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -33973,7 +33974,7 @@
           <w xml:id="GAR_32470_3" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
           <w xml:id="GAR_32470_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="GAR_32470_5" lemmaRef="lexicon.xml#lemma_3376" pos="NOM" corresp="variants.xml#type_46471">chnappe</w>
-          <w xml:id="GAR_32470_6" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="GAR_32470_6" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
           <pc xml:id="GAR_32470_7" join="left">,</pc>
         </l>
         <l n="3248">
@@ -36872,7 +36873,7 @@
           </hi>
           <w xml:id="GAR_35320_1" lemmaRef="lexicon.xml#lemma_5246" pos="NOM" corresp="variants.xml#type_18256">schilt</w>
           <w xml:id="GAR_35320_2" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
-          <w xml:id="GAR_35320_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="GAR_35320_3" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_80480">wiz</w>
           <w xml:id="GAR_35320_4" lemmaRef="lexicon.xml#lemma_2775" pos="NOM ADJ" ana="lexicon.xml#lemma_2775_sense_4474" corresp="variants.xml#type_46065">härmin</w>
           <pc xml:id="GAR_35320_5" join="left">,</pc>
         </l>
@@ -39948,7 +39949,7 @@
           <w xml:id="GAR_38300_1">sein</w>
           <w xml:id="GAR_38300_2" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
           <w xml:id="GAR_38300_3">werde</w>
-          <w xml:id="GAR_38300_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_38300_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_38300_5" join="left">,</pc>
         </l>
         <l n="3831">
@@ -43189,7 +43190,7 @@
           <w xml:id="GAR_41420_1">sein</w>
           <w xml:id="GAR_41420_2" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
           <w xml:id="GAR_41420_3">werde</w>
-          <w xml:id="GAR_41420_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_41420_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_41420_5" join="left">,</pc>
         </l>
         <l n="4143">
@@ -44594,7 +44595,7 @@
         <l n="4274">
           <pc xml:id="GAR_42740_0" join="right">&lt;</pc>
           <hi rend="initial">
-            <w xml:id="GAR_42740_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+            <w xml:id="GAR_42740_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_375452">wiz</w>
           </hi>
           <w xml:id="GAR_42740_2" lemmaRef="lexicon.xml#lemma_3668" pos="ADJ ADV" corresp="variants.xml#type_118041">ledich</w>
           <w xml:id="GAR_42740_3" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_84548">deiner</w>
@@ -45327,7 +45328,7 @@
           </hi>
           <w xml:id="GAR_43450_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
           <w xml:id="GAR_43450_2" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15283">nicht</w>
-          <w xml:id="GAR_43450_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_43450_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_43450_4" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_96140">moechte</w>
           <w xml:id="GAR_43450_5">sein</w>
           <pc xml:id="GAR_43450_6" join="left">,</pc>
@@ -50733,7 +50734,7 @@
         </l>
         <l n="4882">
           <hi rend="initial">
-            <w xml:id="GAR_48820_0" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+            <w xml:id="GAR_48820_0" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           </hi>
           <w xml:id="GAR_48820_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_48820_2" lemmaRef="lexicon.xml#lemma_4164" pos="NOM NEG" corresp="variants.xml#type_14514">missewende</w>
@@ -52560,7 +52561,7 @@
           <w xml:id="GAR_50610_1">sein</w>
           <w xml:id="GAR_50610_2" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
           <w xml:id="GAR_50610_3">werde</w>
-          <w xml:id="GAR_50610_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_50610_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_50610_5" join="left">,</pc>
         </l>
         <l n="5062">
@@ -53155,7 +53156,7 @@
           <w xml:id="GAR_51220_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27068">wurden</w>
           <w xml:id="GAR_51220_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
           <w xml:id="GAR_51220_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="GAR_51220_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_51220_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_51220_5" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
           <pc xml:id="GAR_51220_6" join="left">,</pc>
         </l>
@@ -53387,7 +53388,7 @@
           <hi rend="initial">
             <w xml:id="GAR_51450_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           </hi>
-          <w xml:id="GAR_51450_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_51450_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_51450_2">eu</w>
           <pc xml:id="GAR_51450_3" join="left">,</pc>
           <w xml:id="GAR_51450_4" lemmaRef="lexicon.xml#lemma_5061" pos="VRB" ana="lexicon.xml#lemma_5061_sense_7886" corresp="variants.xml#type_17562">seit</w>
@@ -53577,14 +53578,14 @@
           <hi rend="initial">
             <w xml:id="GAR_51630_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           </hi>
-          <w xml:id="GAR_51630_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_51630_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_51630_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <pc xml:id="GAR_51630_3" join="left">&gt;</pc>
           <pc xml:id="GAR_51630_4" join="left">,</pc>
           <w xml:id="GAR_51630_5" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
           <w xml:id="GAR_51630_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="GAR_51630_7" lemmaRef="lexicon.xml#lemma_7307" pos="NOM" ana="lexicon.xml#lemma_7307_sense_11843" corresp="variants.xml#type_117220">fuerste</w>
-          <w xml:id="GAR_51630_8" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="GAR_51630_8" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
           <pc xml:id="GAR_51630_9" join="left">,</pc>
         </l>
         <l n="5164">
@@ -58934,7 +58935,7 @@
           <w xml:id="GAR_56830_2">sein</w>
           <w xml:id="GAR_56830_3" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
           <w xml:id="GAR_56830_4">werde</w>
-          <w xml:id="GAR_56830_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_56830_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_56830_6" join="left">,</pc>
         </l>
         <l n="5684">
@@ -59065,7 +59066,7 @@
           <w xml:id="GAR_56950_5">riet</w>
           <w xml:id="GAR_56950_6" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3963">dir</w>
           <w xml:id="GAR_56950_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="GAR_56950_8" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_56950_8" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_56950_9" join="left">?</pc>
         </l>
         <l n="5696">
@@ -60313,7 +60314,7 @@
           <w xml:id="GAR_58170_3" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_119210">wuerde</w>
           <w xml:id="GAR_58170_4">sein</w>
           <w xml:id="GAR_58170_5" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_58170_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_58170_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_58170_7" join="left">.</pc>
         </l>
         <l n="5818">
@@ -62234,7 +62235,7 @@
           <hi rend="initial">
             <w xml:id="GAR_60080_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           </hi>
-          <w xml:id="GAR_60080_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_60080_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_60080_2">eu</w>
           <w xml:id="GAR_60080_3" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_41213">auf</w>
           <w xml:id="GAR_60080_4">mein</w>
@@ -64455,7 +64456,7 @@
           <hi rend="initial">
             <w xml:id="GAR_62190_0">einen</w>
           </hi>
-          <w xml:id="GAR_62190_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_62190_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_62190_2" join="left">,</pc>
           <w xml:id="GAR_62190_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="GAR_62190_4">eu</w>
@@ -64698,7 +64699,7 @@
           <w xml:id="GAR_62410_1" lemmaRef="lexicon.xml#lemma_3376" pos="NOM" corresp="variants.xml#type_46471">chnappe</w>
           <w xml:id="GAR_62410_2" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20941">waz</w>
           <w xml:id="GAR_62410_3" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="GAR_62410_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="GAR_62410_4" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
           <pc xml:id="GAR_62410_5" join="left">,</pc>
         </l>
         <l n="6242">
@@ -69809,7 +69810,7 @@
           <w xml:id="GAR_67320_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="GAR_67320_3">eren</w>
           <w xml:id="GAR_67320_4">gerne</w>
-          <w xml:id="GAR_67320_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_67320_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_67320_6" join="left">,</pc>
         </l>
         <l n="6733">
@@ -70739,7 +70740,7 @@
           <w xml:id="GAR_68210_2">man</w>
           <w xml:id="GAR_68210_3" lemmaRef="lexicon.xml#lemma_7655" pos="NOM" corresp="variants.xml#type_27718">wirtschaft</w>
           <w xml:id="GAR_68210_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_68210_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_68210_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_68210_6" join="left">.</pc>
         </l>
         <l n="6822">
@@ -77158,7 +77159,7 @@
           </hi>
           <w xml:id="GAR_74440_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="GAR_74440_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="GAR_74440_3" lemmaRef="lexicon.xml#lemma_4799" pos="NOM" corresp="variants.xml#type_16497">ram</w>
+          <w xml:id="GAR_74440_3" lemmaRef="lexicon.xml#lemma_4783" pos="NOM" corresp="variants.xml#type_86665">ram</w>
           <w xml:id="GAR_74440_4" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="GAR_74440_5" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
           <w xml:id="GAR_74440_6" lemmaRef="lexicon.xml#lemma_6321" pos="VRB" ana="lexicon.xml#lemma_6321_sense_9950" corresp="variants.xml#type_117821">getwuech</w>
@@ -80391,7 +80392,7 @@
           <hi rend="initial">
             <w xml:id="GAR_77580_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           </hi>
-          <w xml:id="GAR_77580_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_77580_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_77580_2">eu</w>
           <w xml:id="GAR_77580_3" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <pc xml:id="GAR_77580_4" join="left">,</pc>
@@ -80678,7 +80679,7 @@
           <w xml:id="GAR_77850_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_77850_3">sende</w>
           <w xml:id="GAR_77850_4" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_67005">seinen</w>
-          <w xml:id="GAR_77850_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_77850_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_77850_6" join="left">,</pc>
         </l>
         <l n="7786">
@@ -80888,7 +80889,7 @@
         <l n="7806">
           <pc xml:id="GAR_78060_0" join="right">&lt;</pc>
           <hi rend="initial">
-            <w xml:id="GAR_78060_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+            <w xml:id="GAR_78060_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_375452">wiz</w>
           </hi>
           <w xml:id="GAR_78060_2" lemmaRef="lexicon.xml#lemma_7625" pos="NOM ADJ INJ" ana="lexicon.xml#lemma_7625_sense_12494" corresp="variants.xml#type_93953">willechoemen</w>
           <pc xml:id="GAR_78060_3" join="left">,</pc>
@@ -80990,7 +80991,7 @@
           <w xml:id="GAR_78150_1" lemmaRef="lexicon.xml#lemma_5903" pos="VRB" corresp="variants.xml#type_119248">suechet</w>
           <w xml:id="GAR_78150_2" lemmaRef="lexicon.xml#lemma_2739" pos="VRB" ana="lexicon.xml#lemma_2739_sense_4421" corresp="variants.xml#type_9251">helf</w>
           <w xml:id="GAR_78150_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_78150_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_78150_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="7816">
           <hi rend="initial">
@@ -81628,7 +81629,7 @@
           <w xml:id="GAR_78770_1" lemmaRef="lexicon.xml#lemma_3001" pos="POS PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_84037">meiner</w>
           <w xml:id="GAR_78770_2" lemmaRef="lexicon.xml#lemma_5613" pos="NOM" corresp="variants.xml#type_19705">sorge</w>
           <w xml:id="GAR_78770_3">werde</w>
-          <w xml:id="GAR_78770_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_78770_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_78770_5" join="left">.</pc>
         </l>
         <l n="7878">
@@ -83462,7 +83463,7 @@
           <w xml:id="GAR_80580_3">rais</w>
           <w xml:id="GAR_80580_4" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15283">nicht</w>
           <w xml:id="GAR_80580_5">haben</w>
-          <w xml:id="GAR_80580_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_80580_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_80580_7" join="left">.</pc>
         </l>
         <l n="8059">
@@ -83486,7 +83487,7 @@
           </hi>
           <w xml:id="GAR_80600_1">ir</w>
           <w xml:id="GAR_80600_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="GAR_80600_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_80600_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_80600_4" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
           <w xml:id="GAR_80600_5" lemmaRef="lexicon.xml#lemma_6215" pos="NOM ADJ" corresp="variants.xml#type_93755">trewen</w>
           <w xml:id="GAR_80600_6" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_101722">tuet</w>
@@ -84988,7 +84989,7 @@
           <w xml:id="GAR_82090_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_82090_3" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_67684">goet</w>
           <w xml:id="GAR_82090_4" lemmaRef="lexicon.xml#lemma_2552" pos="VRB" corresp="variants.xml#type_73656">gueten</w>
-          <w xml:id="GAR_82090_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_82090_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_82090_6" join="left">,</pc>
         </l>
         <l n="8210">
@@ -87227,7 +87228,7 @@
           <w xml:id="GAR_84190_4" lemmaRef="lexicon.xml#lemma_5903" pos="VRB" corresp="variants.xml#type_102129">suech</w>
           <w xml:id="GAR_84190_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="GAR_84190_6" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_84545">deinen</w>
-          <w xml:id="GAR_84190_7" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_84190_7" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_84190_8" join="left">,</pc>
         </l>
         <l n="8420">
@@ -87378,7 +87379,7 @@
           <w xml:id="GAR_84330_2">du</w>
           <w xml:id="GAR_84330_3" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3323">danne</w>
           <w xml:id="GAR_84330_4" lemmaRef="lexicon.xml#lemma_5903" pos="VRB" corresp="variants.xml#type_117211">suechen</w>
-          <w xml:id="GAR_84330_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_84330_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="8434">
           <hi rend="initial">
@@ -90152,7 +90153,7 @@
           <w xml:id="GAR_86970_5" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="GAR_86970_6" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="GAR_86970_7">mein</w>
-          <w xml:id="GAR_86970_8" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_86970_8" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_86970_9" join="left">.</pc>
         </l>
         <l n="8698">
@@ -91567,7 +91568,7 @@
           <hi rend="initial">
             <w xml:id="GAR_88400_0" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           </hi>
-          <w xml:id="GAR_88400_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_88400_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_88400_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_88400_3" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_41213">auf</w>
           <w xml:id="GAR_88400_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -91626,7 +91627,7 @@
           <w xml:id="GAR_88450_2" lemmaRef="lexicon.xml#lemma_7256" pos="VRB" ana="lexicon.xml#lemma_7256_sense_11759" corresp="variants.xml#type_25948">vreunt</w>
           <pc xml:id="GAR_88450_3" join="left">,</pc>
           <w xml:id="GAR_88450_4" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
-          <w xml:id="GAR_88450_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_88450_5" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_88450_6" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <pc xml:id="GAR_88450_7" join="left">,</pc>
         </l>
@@ -91789,7 +91790,7 @@
           <w xml:id="GAR_88610_2">mein</w>
           <w xml:id="GAR_88610_3" lemmaRef="lexicon.xml#lemma_7620" pos="NOM" ana="lexicon.xml#lemma_7620_sense_12487" corresp="variants.xml#type_27546">wille</w>
           <w xml:id="GAR_88610_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_88610_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_88610_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_88610_6" join="left">,</pc>
         </l>
         <l n="8862">
@@ -92174,7 +92175,7 @@
           <w xml:id="GAR_88970_4" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6639">gib</w>
           <w xml:id="GAR_88970_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_88970_6" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_84545">deinen</w>
-          <w xml:id="GAR_88970_7" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_88970_7" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_88970_8" join="left">.</pc>
         </l>
         <l n="8898">
@@ -92242,7 +92243,7 @@
             <w xml:id="GAR_89030_0" lemmaRef="lexicon.xml#lemma_7173" pos="VRB" corresp="variants.xml#type_25469">volgen</w>
           </hi>
           <w xml:id="GAR_89030_1" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_93757">meinem</w>
-          <w xml:id="GAR_89030_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_89030_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_89030_3" join="left">,</pc>
         </l>
         <l n="8904">
@@ -96985,7 +96986,7 @@
           <pc xml:id="GAR_93740_3" join="left">,</pc>
           <w xml:id="GAR_93740_4" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="GAR_93740_5">mein</w>
-          <w xml:id="GAR_93740_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_93740_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="9375">
           <hi rend="initial">
@@ -97001,7 +97002,7 @@
           <hi rend="initial">
             <w xml:id="GAR_93760_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           </hi>
-          <w xml:id="GAR_93760_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_93760_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_93760_2">eu</w>
           <pc xml:id="GAR_93760_3" join="left">,</pc>
           <w xml:id="GAR_93760_4" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
@@ -97220,7 +97221,7 @@
           </hi>
           <w xml:id="GAR_93960_1" lemmaRef="lexicon.xml#lemma_2739" pos="VRB" ana="lexicon.xml#lemma_2739_sense_4421" corresp="variants.xml#type_9251">helf</w>
           <w xml:id="GAR_93960_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_93960_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_93960_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_93960_4" join="left">,</pc>
         </l>
         <l n="9397">
@@ -97492,7 +97493,7 @@
           <w xml:id="GAR_94210_1">ir</w>
           <w xml:id="GAR_94210_2" lemmaRef="lexicon.xml#lemma_4091" pos="VRB" ana="lexicon.xml#lemma_4091_sense_6427" corresp="variants.xml#type_46344">merchen</w>
           <w xml:id="GAR_94210_3" lemmaRef="lexicon.xml#lemma_4051" pos="VRB" corresp="variants.xml#type_14143">meinen</w>
-          <w xml:id="GAR_94210_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_94210_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="9422">
           <hi rend="initial">
@@ -97917,7 +97918,7 @@
             <w xml:id="GAR_94630_0" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3691">disen</w>
           </hi>
           <w xml:id="GAR_94630_1" lemmaRef="lexicon.xml#lemma_7543" pos="ADJ ADV" ana="lexicon.xml#lemma_7543_sense_12320" corresp="variants.xml#type_120904">wisleichen</w>
-          <w xml:id="GAR_94630_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_94630_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_94630_3" join="left">,</pc>
         </l>
         <l n="9464">
@@ -101328,7 +101329,7 @@
             <w xml:id="GAR_98010_0" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
           </hi>
           <w xml:id="GAR_98010_1" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
-          <w xml:id="GAR_98010_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="GAR_98010_2" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <w xml:id="GAR_98010_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_98010_4" lemmaRef="lexicon.xml#lemma_5176" pos="NOM" ana="lexicon.xml#lemma_5176_sense_8047" corresp="variants.xml#type_17959">schande</w>
         </l>
@@ -102804,7 +102805,7 @@
           <w xml:id="GAR_99460_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_99460_3" lemmaRef="lexicon.xml#lemma_2739" pos="NOM VRB" ana="lexicon.xml#lemma_2739_sense_4421" corresp="variants.xml#type_9253">helfe</w>
           <w xml:id="GAR_99460_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_99460_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_99460_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_99460_6" join="left">.</pc>
         </l>
         <l n="9947">
@@ -102829,7 +102830,7 @@
           <pc xml:id="GAR_99480_3" join="left">:</pc>
           <pc xml:id="GAR_99480_4" join="right">&lt;</pc>
           <w xml:id="GAR_99480_5" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
-          <w xml:id="GAR_99480_6" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27784">wiz</w>
+          <w xml:id="GAR_99480_6" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_375452">wiz</w>
           <w xml:id="GAR_99480_7" lemmaRef="lexicon.xml#lemma_526" pos="ADJ ADV" corresp="variants.xml#type_45579">berait</w>
           <pc xml:id="GAR_99480_8" join="left">.</pc>
         </l>
@@ -104551,7 +104552,7 @@
           </hi>
           <w xml:id="GAR_101210_1" lemmaRef="lexicon.xml#lemma_3157" pos="NOM ADJ" ana="lexicon.xml#lemma_3157_sense_4990" corresp="variants.xml#type_77653">iunge</w>
           <w xml:id="GAR_101210_2" lemmaRef="lexicon.xml#lemma_2809" pos="NOM" ana="lexicon.xml#lemma_2809_sense_4525" corresp="variants.xml#type_87378">herczoge</w>
-          <w xml:id="GAR_101210_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="GAR_101210_3" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
           <pc xml:id="GAR_101210_4" join="left">,</pc>
         </l>
         <l n="10122">
@@ -104678,7 +104679,7 @@
           <w xml:id="GAR_101340_2">in</w>
           <w xml:id="GAR_101340_3" lemmaRef="lexicon.xml#lemma_7655" pos="NOM" corresp="variants.xml#type_27718">wirtschaft</w>
           <w xml:id="GAR_101340_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_101340_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_101340_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_101340_6" join="left">.</pc>
         </l>
         <l n="10135">
@@ -108544,7 +108545,7 @@
             <w xml:id="GAR_105240_0" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
           </hi>
           <w xml:id="GAR_105240_1" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
-          <w xml:id="GAR_105240_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="GAR_105240_2" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <w xml:id="GAR_105240_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_105240_4" lemmaRef="lexicon.xml#lemma_5176" pos="NOM" ana="lexicon.xml#lemma_5176_sense_8047" corresp="variants.xml#type_17959">schande</w>
         </l>
@@ -113269,7 +113270,7 @@
           <hi rend="initial">
             <w xml:id="GAR_110020_0">ir</w>
           </hi>
-          <w xml:id="GAR_110020_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_110020_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_110020_2" join="left">.</pc>
           <w xml:id="GAR_110020_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="GAR_110020_4" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8767">het</w>
@@ -113336,7 +113337,7 @@
           <w xml:id="GAR_110080_1" lemmaRef="lexicon.xml#lemma_116" pos="ADV" ana="lexicon.xml#lemma_116_sense_150" corresp="variants.xml#type_289">alda</w>
           <w xml:id="GAR_110080_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="GAR_110080_3" lemmaRef="lexicon.xml#lemma_7307" pos="NOM" ana="lexicon.xml#lemma_7307_sense_11843" corresp="variants.xml#type_67903">fuersten</w>
-          <w xml:id="GAR_110080_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_110080_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_110080_5" join="left">,</pc>
         </l>
         <l n="11009">
@@ -113543,7 +113544,7 @@
           <w xml:id="GAR_110280_2" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="GAR_110280_3" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304801">ewer</w>
           <w xml:id="GAR_110280_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
-          <w xml:id="GAR_110280_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_110280_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_110280_6" join="left">,</pc>
         </l>
         <l n="11029">
@@ -114018,7 +114019,7 @@
           <hi rend="initial">
             <w xml:id="GAR_110750_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           </hi>
-          <w xml:id="GAR_110750_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_110750_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_110750_2">eu</w>
           <w xml:id="GAR_110750_3" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_41213">auf</w>
           <w xml:id="GAR_110750_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -114095,7 +114096,7 @@
           <w xml:id="GAR_110820_2">sol</w>
           <w xml:id="GAR_110820_3">werden</w>
           <w xml:id="GAR_110820_4" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_110820_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_110820_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_110820_6" join="left">.</pc>
         </l>
         <l n="11083">
@@ -123138,7 +123139,7 @@
           <hi rend="initial">
             <w xml:id="GAR_119440_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
           </hi>
-          <w xml:id="GAR_119440_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_119440_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_119440_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <pc xml:id="GAR_119440_3" join="left">,</pc>
           <w xml:id="GAR_119440_4" lemmaRef="lexicon.xml#lemma_3922" pos="ADJ GRA" corresp="variants.xml#type_13707">maerer</w>
@@ -123315,7 +123316,7 @@
           <pc xml:id="GAR_119600_2" join="left">:</pc>
           <pc xml:id="GAR_119600_3" join="right">&lt;</pc>
           <w xml:id="GAR_119600_4" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
-          <w xml:id="GAR_119600_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_119600_5" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_119600_6" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_119600_7">mer</w>
           <pc xml:id="GAR_119600_8" join="left">,</pc>
@@ -123384,7 +123385,7 @@
           <hi rend="initial">
             <w xml:id="GAR_119670_1">mein</w>
           </hi>
-          <w xml:id="GAR_119670_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_119670_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_119670_3" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="GAR_119670_4">eu</w>
           <w xml:id="GAR_119670_5" lemmaRef="lexicon.xml#lemma_14637" pos="ADV NEG VRB" corresp="variants.xml#type_59507">unversaget</w>
@@ -123494,7 +123495,7 @@
             <w xml:id="GAR_119770_0" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
           </hi>
           <w xml:id="GAR_119770_1" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196208">zue</w>
-          <w xml:id="GAR_119770_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_119770_2" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_119770_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="GAR_119770_4">eu</w>
           <pc xml:id="GAR_119770_5" join="left">,</pc>
@@ -123549,7 +123550,7 @@
           <hi rend="initial">
             <w xml:id="GAR_119820_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           </hi>
-          <w xml:id="GAR_119820_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_119820_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_119820_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="GAR_119820_3" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_41213">auf</w>
           <w xml:id="GAR_119820_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -123865,7 +123866,7 @@
           </hi>
           <w xml:id="GAR_120120_1">in</w>
           <w xml:id="GAR_120120_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="GAR_120120_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_120120_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_120120_4" lemmaRef="lexicon.xml#lemma_452" pos="VRB" ana="lexicon.xml#lemma_452_sense_622" corresp="variants.xml#type_1265">behaget</w>
           <pc xml:id="GAR_120120_5" join="left">,</pc>
         </l>
@@ -123888,7 +123889,7 @@
           <w xml:id="GAR_120140_2" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
           <w xml:id="GAR_120140_3" lemmaRef="lexicon.xml#lemma_4281" pos="ADJ ADV" corresp="variants.xml#type_14891">nach</w>
           <w xml:id="GAR_120140_4" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304808">ewerm</w>
-          <w xml:id="GAR_120140_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_120140_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_120140_6" lemmaRef="lexicon.xml#lemma_3659" pos="NOM VRB" ana="lexicon.xml#lemma_3659_sense_5776" corresp="variants.xml#type_12708">leben</w>
           <pc xml:id="GAR_120140_7" join="left">.</pc>
         </l>
@@ -123921,7 +123922,7 @@
           <hi rend="initial">
             <w xml:id="GAR_120170_1">sein</w>
           </hi>
-          <w xml:id="GAR_120170_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_120170_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_120170_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_120170_4" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ" corresp="variants.xml#type_16636">rechte</w>
           <w xml:id="GAR_120170_5" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
@@ -123990,7 +123991,7 @@
           <w xml:id="GAR_120230_2">sein</w>
           <w xml:id="GAR_120230_3">werden</w>
           <w xml:id="GAR_120230_4" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_120230_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_120230_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_120230_6" join="left">.</pc>
         </l>
         <l n="12024">
@@ -126402,7 +126403,7 @@
           <w xml:id="GAR_122520_4" lemmaRef="lexicon.xml#lemma_7046" pos="NOM" ana="lexicon.xml#lemma_7046_sense_11426" corresp="variants.xml#type_24894">vetter</w>
           <w xml:id="GAR_122520_5">mein</w>
           <pc xml:id="GAR_122520_6" join="left">,</pc>
-          <w xml:id="GAR_122520_7" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_122520_7" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_122520_8" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <pc xml:id="GAR_122520_9" join="left">,</pc>
         </l>
@@ -126587,7 +126588,7 @@
           </hi>
           <w xml:id="GAR_122690_1" lemmaRef="lexicon.xml#lemma_7173" pos="NOM VRB" corresp="variants.xml#type_25468">volge</w>
           <w xml:id="GAR_122690_2" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_93757">meinem</w>
-          <w xml:id="GAR_122690_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_122690_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_122690_4" join="left">.</pc>
         </l>
         <l n="12270">
@@ -128081,7 +128082,7 @@
           <w xml:id="GAR_124130_3" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="GAR_124130_4">werden</w>
           <w xml:id="GAR_124130_5" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_124130_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_124130_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_124130_7" join="left">,</pc>
         </l>
         <l n="12414">
@@ -128309,7 +128310,7 @@
           <w xml:id="GAR_124350_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="GAR_124350_4" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="GAR_124350_5">einen</w>
-          <w xml:id="GAR_124350_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_124350_6" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_124350_7" join="left">.</pc>
         </l>
         <l n="12436">
@@ -128469,7 +128470,7 @@
           <w xml:id="GAR_124510_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_124510_3">gebet</w>
           <w xml:id="GAR_124510_4" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304809">ewern</w>
-          <w xml:id="GAR_124510_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_124510_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_124510_6" join="left">,</pc>
         </l>
         <l n="12452">
@@ -128655,7 +128656,7 @@
         </l>
         <l n="12470">
           <hi rend="initial">
-            <w xml:id="GAR_124700_0" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+            <w xml:id="GAR_124700_0" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           </hi>
           <w xml:id="GAR_124700_1" lemmaRef="lexicon.xml#lemma_14006" pos="PRO" ana="lexicon.xml#lemma_14006_sense_23163" corresp="variants.xml#type_55633">irz</w>
           <pc xml:id="GAR_124700_2" join="left">,</pc>
@@ -128808,7 +128809,7 @@
           <w xml:id="GAR_124840_1" lemmaRef="lexicon.xml#lemma_3507" pos="NOM" ana="lexicon.xml#lemma_3507_sense_5555" corresp="variants.xml#type_78002">chuenich</w>
           <pc xml:id="GAR_124840_2" join="left">,</pc>
           <w xml:id="GAR_124840_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-          <w xml:id="GAR_124840_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_124840_4" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_124840_5" lemmaRef="lexicon.xml#lemma_14006" pos="PRO" ana="lexicon.xml#lemma_14006_sense_23163" corresp="variants.xml#type_314991">euz</w>
           <w xml:id="GAR_124840_6">ane</w>
           <w xml:id="GAR_124840_7">var</w>
@@ -128857,7 +128858,7 @@
           <hi rend="initial">
             <w xml:id="GAR_124890_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
-          <w xml:id="GAR_124890_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_124890_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_124890_2" lemmaRef="lexicon.xml#lemma_2292" pos="VRB" corresp="variants.xml#type_7740">geviel</w>
           <w xml:id="GAR_124890_3">in</w>
           <w xml:id="GAR_124890_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
@@ -128972,7 +128973,7 @@
           <hi rend="initial">
             <w xml:id="GAR_125000_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
           </hi>
-          <w xml:id="GAR_125000_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_125000_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_125000_2" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="GAR_125000_3" lemmaRef="lexicon.xml#lemma_2310" pos="VRB" corresp="variants.xml#type_7795">gevolget</w>
           <w xml:id="GAR_125000_4" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
@@ -129026,7 +129027,7 @@
           </hi>
           <w xml:id="GAR_125050_1" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="GAR_125050_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="GAR_125050_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_125050_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_125050_4" lemmaRef="lexicon.xml#lemma_5507" pos="VRB" corresp="variants.xml#type_19239">saz</w>
           <pc xml:id="GAR_125050_5" join="left">.</pc>
         </l>
@@ -130003,7 +130004,7 @@
           <w xml:id="GAR_126020_2" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="GAR_126020_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_264">allez</w>
           <w xml:id="GAR_126020_4">werden</w>
-          <w xml:id="GAR_126020_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_126020_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_126020_6" join="left">.</pc>
         </l>
         <l n="12603">
@@ -132410,7 +132411,7 @@
           <w xml:id="GAR_128330_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_27068">wurden</w>
           <w xml:id="GAR_128330_2">si</w>
           <w xml:id="GAR_128330_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="GAR_128330_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_128330_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_128330_5" join="left">,</pc>
         </l>
         <l n="12834">
@@ -134867,7 +134868,7 @@
           <w xml:id="GAR_130780_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="GAR_130780_3" lemmaRef="lexicon.xml#lemma_2739" pos="VRB" ana="lexicon.xml#lemma_2739_sense_4421" corresp="variants.xml#type_9251">helf</w>
           <w xml:id="GAR_130780_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_130780_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_130780_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="13079">
           <hi rend="initial">
@@ -134936,7 +134937,7 @@
           <w xml:id="GAR_130840_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27765">waiz</w>
           <pc xml:id="GAR_130840_4" join="left">,</pc>
           <w xml:id="GAR_130840_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="GAR_130840_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_130840_6" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_130840_7">eu</w>
           <w xml:id="GAR_130840_8" lemmaRef="lexicon.xml#lemma_414" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_414_sense_562" corresp="variants.xml#type_1103">paz</w>
           <pc xml:id="GAR_130840_9" join="left">,</pc>
@@ -137340,7 +137341,7 @@
           <hi rend="initial">
             <w xml:id="GAR_133180_0" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_119027">pedeu</w>
           </hi>
-          <w xml:id="GAR_133180_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
+          <w xml:id="GAR_133180_1" lemmaRef="lexicon.xml#lemma_7659" pos="NOM" ana="lexicon.xml#lemma_7659_sense_12565" corresp="variants.xml#type_83711">wis</w>
           <w xml:id="GAR_133180_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22826">unde</w>
           <w xml:id="GAR_133180_3" lemmaRef="lexicon.xml#lemma_6797" pos="NOM" corresp="variants.xml#type_23823">velt</w>
         </l>
@@ -137703,7 +137704,7 @@
           <supplied>
             <w xml:id="GAR_133550_3">ir</w>
           </supplied>
-          <w xml:id="GAR_133550_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_133550_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_133550_5" lemmaRef="lexicon.xml#lemma_6761" pos="VRB" corresp="variants.xml#type_23650">varn</w>
         </l>
         <l n="13356">
@@ -138106,7 +138107,7 @@
           </hi>
           <w xml:id="GAR_133970_1">wert</w>
           <w xml:id="GAR_133970_2" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="GAR_133970_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_133970_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_133970_4" lemmaRef="lexicon.xml#lemma_6422" pos="ADV PRP" corresp="variants.xml#type_22720">umbe</w>
           <w xml:id="GAR_133970_5" lemmaRef="lexicon.xml#lemma_7643" pos="POS" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27634">unser</w>
           <w xml:id="GAR_133970_6">vart</w>
@@ -138187,7 +138188,7 @@
           <w xml:id="GAR_134040_1">gern</w>
           <w xml:id="GAR_134040_2" lemmaRef="lexicon.xml#lemma_4281" pos="ADJ ADV" corresp="variants.xml#type_14891">nach</w>
           <w xml:id="GAR_134040_3" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304808">ewerm</w>
-          <w xml:id="GAR_134040_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_134040_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_134040_5">var</w>
           <pc xml:id="GAR_134040_6" join="left">,</pc>
         </l>
@@ -138756,7 +138757,7 @@
           <hi rend="initial">
             <w xml:id="GAR_134600_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           </hi>
-          <w xml:id="GAR_134600_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_134600_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_134600_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <pc xml:id="GAR_134600_3" join="left">&gt;</pc>
           <pc xml:id="GAR_134600_4" join="left">,</pc>
@@ -138769,7 +138770,7 @@
           <hi rend="initial">
             <w xml:id="GAR_134610_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
-          <w xml:id="GAR_134610_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_134610_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_134610_2" lemmaRef="lexicon.xml#lemma_2292" pos="VRB" corresp="variants.xml#type_7740">geviel</w>
           <w xml:id="GAR_134610_3">in</w>
           <w xml:id="GAR_134610_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
@@ -139345,7 +139346,7 @@
           <hi rend="initial">
             <w xml:id="GAR_135170_0" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           </hi>
-          <w xml:id="GAR_135170_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_135170_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_135170_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="GAR_135170_3" lemmaRef="lexicon.xml#lemma_7307" pos="NOM" ana="lexicon.xml#lemma_7307_sense_11843" corresp="variants.xml#type_67903">fuersten</w>
           <w xml:id="GAR_135170_4">her</w>
@@ -143367,7 +143368,7 @@
           <w xml:id="GAR_139190_7" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="GAR_139190_8" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="GAR_139190_9">mein</w>
-          <w xml:id="GAR_139190_10" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_139190_10" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_139190_11" join="left">,</pc>
         </l>
         <l n="13920">
@@ -146086,7 +146087,7 @@
           <w xml:id="GAR_141970_2" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="GAR_141970_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="GAR_141970_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="GAR_141970_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_141970_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_141970_6" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_121359">due</w>
           <pc xml:id="GAR_141970_7" join="left">,</pc>
         </l>
@@ -146942,7 +146943,7 @@
           <w xml:id="GAR_142810_2" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="GAR_142810_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="GAR_142810_4" lemmaRef="lexicon.xml#lemma_7307" pos="NOM" ana="lexicon.xml#lemma_7307_sense_11843" corresp="variants.xml#type_67903">fuersten</w>
-          <w xml:id="GAR_142810_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_142810_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_142810_6" join="left">.</pc>
         </l>
         <l n="14282">
@@ -147186,7 +147187,7 @@
           <w xml:id="GAR_143050_1" lemmaRef="lexicon.xml#lemma_5507" pos="VRB" corresp="variants.xml#type_19239">saz</w>
           <w xml:id="GAR_143050_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="GAR_143050_3" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
-          <w xml:id="GAR_143050_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_143050_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_143050_5" join="left">.</pc>
         </l>
         <l n="14306">
@@ -148483,7 +148484,7 @@
           <w xml:id="GAR_144270_2" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="GAR_144270_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="GAR_144270_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="GAR_144270_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_144270_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_144270_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
           <pc xml:id="GAR_144270_7" join="left">,</pc>
         </l>
@@ -164378,7 +164379,7 @@
           </hi>
           <w xml:id="GAR_160350_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
           <w xml:id="GAR_160350_2" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="GAR_160350_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_160350_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_160350_4" join="left">,</pc>
         </l>
         <l n="16036">
@@ -165232,7 +165233,7 @@
           <w xml:id="GAR_161210_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_161210_3" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6623">geben</w>
           <w xml:id="GAR_161210_4" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304809">ewern</w>
-          <w xml:id="GAR_161210_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_161210_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_161210_6" join="left">,</pc>
         </l>
         <l n="16122">
@@ -165263,7 +165264,7 @@
           <w xml:id="GAR_161240_1">stet</w>
           <w xml:id="GAR_161240_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="GAR_161240_3" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304808">ewerm</w>
-          <w xml:id="GAR_161240_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_161240_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_161240_5" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
           <pc xml:id="GAR_161240_6" join="left">.</pc>
         </l>
@@ -165401,7 +165402,7 @@
           <w xml:id="GAR_161360_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27768">weiz</w>
           <pc xml:id="GAR_161360_4" join="left">,</pc>
           <w xml:id="GAR_161360_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="GAR_161360_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_161360_6" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_161360_7">eu</w>
           <w xml:id="GAR_161360_8" lemmaRef="lexicon.xml#lemma_414" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_414_sense_562" corresp="variants.xml#type_1103">paz</w>
           <pc xml:id="GAR_161360_9" join="left">,</pc>
@@ -165614,7 +165615,7 @@
           <hi rend="initial">
             <w xml:id="GAR_161570_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
-          <w xml:id="GAR_161570_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_161570_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_161570_2" lemmaRef="lexicon.xml#lemma_2292" pos="VRB" corresp="variants.xml#type_7740">geviel</w>
           <w xml:id="GAR_161570_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
           <w xml:id="GAR_161570_4" lemmaRef="lexicon.xml#lemma_3507" pos="NOM" ana="lexicon.xml#lemma_3507_sense_5555" corresp="variants.xml#type_78002">chuenich</w>
@@ -165639,7 +165640,7 @@
             <w xml:id="GAR_161590_0" lemmaRef="lexicon.xml#lemma_56117" pos="POS" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304809">ewern</w>
           </hi>
           <w xml:id="GAR_161590_1" lemmaRef="lexicon.xml#lemma_2279" pos="ADJ ADV" ana="lexicon.xml#lemma_2279_sense_3638" corresp="variants.xml#type_121585">getreweleichen</w>
-          <w xml:id="GAR_161590_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_161590_2" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_161590_3" join="left">.</pc>
           <pc xml:id="GAR_161590_4" join="left">&gt;</pc>
         </l>
@@ -166142,7 +166143,7 @@
           <w xml:id="GAR_162080_2" lemmaRef="lexicon.xml#lemma_4365" pos="ADV NEG" ana="lexicon.xml#lemma_4365_sense_6822" corresp="variants.xml#type_15230">nie</w>
           <w xml:id="GAR_162080_3" lemmaRef="lexicon.xml#lemma_3273" pos="ADJ NEG" ana="lexicon.xml#lemma_3273_sense_5143" corresp="variants.xml#type_98604">chainen</w>
           <w xml:id="GAR_162080_4" lemmaRef="lexicon.xml#lemma_6743" pos="ADJ" corresp="variants.xml#type_60683">falschen</w>
-          <w xml:id="GAR_162080_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_162080_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_162080_6" join="left">,</pc>
         </l>
         <l n="16209">
@@ -169314,7 +169315,7 @@
         </l>
         <l n="16516">
           <hi rend="initial">
-            <w xml:id="GAR_165160_0" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27786">wizen</w>
+            <w xml:id="GAR_165160_0" lemmaRef="lexicon.xml#lemma_7551" pos="VRB" corresp="variants.xml#type_81474">wizen</w>
           </hi>
           <pc xml:id="GAR_165160_1" join="left">,</pc>
           <w xml:id="GAR_165160_2">ob</w>
@@ -177632,7 +177633,7 @@
             <w xml:id="GAR_173380_0" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
           </hi>
           <w xml:id="GAR_173380_1" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
-          <w xml:id="GAR_173380_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="GAR_173380_2" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <w xml:id="GAR_173380_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_173380_4" lemmaRef="lexicon.xml#lemma_5176" pos="NOM" ana="lexicon.xml#lemma_5176_sense_8047" corresp="variants.xml#type_17959">schande</w>
           <pc xml:id="GAR_173380_5" join="left">,</pc>
@@ -177999,7 +178000,7 @@
           <w xml:id="GAR_173750_2" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="GAR_173750_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="GAR_173750_4" lemmaRef="lexicon.xml#lemma_7307" pos="NOM" ana="lexicon.xml#lemma_7307_sense_11843" corresp="variants.xml#type_67903">fuersten</w>
-          <w xml:id="GAR_173750_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_173750_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_173750_6" join="left">.</pc>
         </l>
         <l n="17376">
@@ -180194,7 +180195,7 @@
             <w xml:id="GAR_175880_0" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
           </hi>
           <w xml:id="GAR_175880_1" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
-          <w xml:id="GAR_175880_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="GAR_175880_2" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <w xml:id="GAR_175880_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_175880_4" lemmaRef="lexicon.xml#lemma_5176" pos="NOM" ana="lexicon.xml#lemma_5176_sense_8047" corresp="variants.xml#type_17959">schande</w>
         </l>
@@ -185052,7 +185053,7 @@
           <w xml:id="GAR_180570_3" lemmaRef="lexicon.xml#lemma_16448" pos="ADJ ADV" ana="lexicon.xml#lemma_16448_sense_28275" corresp="variants.xml#type_70447">palde</w>
           <pc xml:id="GAR_180570_4" join="left">,</pc>
           <w xml:id="GAR_180570_5" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="GAR_180570_6" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_180570_6" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_180570_7" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="GAR_180570_8" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3963">dir</w>
           <pc xml:id="GAR_180570_9" join="left">,</pc>
@@ -186067,7 +186068,7 @@
           <w xml:id="GAR_181480_1" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_14749">mag</w>
           <w xml:id="GAR_181480_2">werden</w>
           <w xml:id="GAR_181480_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_181480_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_181480_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_181480_5" join="left">,</pc>
         </l>
         <l n="18149">
@@ -189337,7 +189338,7 @@
           </hi>
           <w xml:id="GAR_184540_1" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_14749">mag</w>
           <w xml:id="GAR_184540_2" lemmaRef="lexicon.xml#lemma_3273" pos="ADJ NEG" ana="lexicon.xml#lemma_3273_sense_5143" corresp="variants.xml#type_77579">chain</w>
-          <w xml:id="GAR_184540_3" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_184540_3" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_184540_4">sein</w>
           <pc xml:id="GAR_184540_5" join="left">.</pc>
           <w xml:id="GAR_184540_6" pos="">»</w>
@@ -195225,7 +195226,7 @@
           <w xml:id="GAR_190260_1" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_14749">mag</w>
           <w xml:id="GAR_190260_2">werden</w>
           <w xml:id="GAR_190260_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
-          <w xml:id="GAR_190260_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_190260_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_190260_5" join="left">,</pc>
         </l>
         <l n="19027">
@@ -198665,7 +198666,7 @@
           <w xml:id="GAR_193670_2" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="GAR_193670_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="GAR_193670_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="GAR_193670_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_193670_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_193670_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3512">dez</w>
           <pc xml:id="GAR_193670_7" join="left">,</pc>
         </l>
@@ -202607,7 +202608,7 @@
           <hi rend="initial">
             <w xml:id="GAR_197640_1" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           </hi>
-          <w xml:id="GAR_197640_2" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_197640_2" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_81364">rat</w>
           <w xml:id="GAR_197640_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <pc xml:id="GAR_197640_4" join="left">,</pc>
           <w xml:id="GAR_197640_5" lemmaRef="lexicon.xml#lemma_3765" pos="ADJ" ana="lexicon.xml#lemma_3765_sense_5955" corresp="variants.xml#type_117249">liebeu</w>
@@ -202793,7 +202794,7 @@
           <hi rend="initial">
             <w xml:id="GAR_197810_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           </hi>
-          <w xml:id="GAR_197810_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_197810_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <w xml:id="GAR_197810_2" lemmaRef="lexicon.xml#lemma_1961" pos="VRB" ana="lexicon.xml#lemma_1961_sense_3008" corresp="variants.xml#type_6611">gab</w>
           <w xml:id="GAR_197810_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3566">deu</w>
           <w xml:id="GAR_197810_4" lemmaRef="lexicon.xml#lemma_3511" pos="NOM" ana="lexicon.xml#lemma_3511_sense_14129" corresp="variants.xml#type_117135">chueniginne</w>
@@ -202824,7 +202825,7 @@
           <w xml:id="GAR_197840_2">ir</w>
           <w xml:id="GAR_197840_3" lemmaRef="lexicon.xml#lemma_6422" pos="ADV PRP" corresp="variants.xml#type_22719">umb</w>
           <w xml:id="GAR_197840_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="GAR_197840_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_197840_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_197840_6" join="left">.</pc>
         </l>
         <l n="19785">
@@ -208912,7 +208913,7 @@
             <w xml:id="GAR_204040_0" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
           </hi>
           <w xml:id="GAR_204040_1" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
-          <w xml:id="GAR_204040_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="GAR_204040_2" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <w xml:id="GAR_204040_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_204040_4" lemmaRef="lexicon.xml#lemma_5176" pos="NOM" ana="lexicon.xml#lemma_5176_sense_8047" corresp="variants.xml#type_17959">schande</w>
           <pc xml:id="GAR_204040_5" join="left">.</pc>
@@ -210053,7 +210054,7 @@
           <w xml:id="GAR_205160_2">ir</w>
           <w xml:id="GAR_205160_3" lemmaRef="lexicon.xml#lemma_4281" pos="ADJ ADV" corresp="variants.xml#type_14891">nach</w>
           <w xml:id="GAR_205160_4" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_93757">meinem</w>
-          <w xml:id="GAR_205160_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_205160_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="20517">
           <hi rend="initial">
@@ -210116,7 +210117,7 @@
           <w xml:id="GAR_205220_1" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="GAR_205220_2" lemmaRef="lexicon.xml#lemma_2739" pos="VRB" ana="lexicon.xml#lemma_2739_sense_4421" corresp="variants.xml#type_9251">helf</w>
           <w xml:id="GAR_205220_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_205220_4" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_205220_4" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
           <pc xml:id="GAR_205220_5" join="left">.</pc>
           <pc xml:id="GAR_205220_6" join="left">&gt;</pc>
         </l>
@@ -211242,7 +211243,7 @@
         </l>
         <l n="20636">
           <hi rend="initial">
-            <w xml:id="GAR_206360_0" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+            <w xml:id="GAR_206360_0" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           </hi>
           <w xml:id="GAR_206360_1" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
           <w xml:id="GAR_206360_2" lemmaRef="lexicon.xml#lemma_4164" pos="NOM NEG" corresp="variants.xml#type_14514">missewende</w>
@@ -212867,7 +212868,7 @@
           <w xml:id="GAR_207940_2" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8746">habt</w>
           <w xml:id="GAR_207940_3" lemmaRef="lexicon.xml#lemma_2739" pos="VRB" ana="lexicon.xml#lemma_2739_sense_4421" corresp="variants.xml#type_9251">helf</w>
           <w xml:id="GAR_207940_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="GAR_207940_5" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" corresp="variants.xml#type_16520">rat</w>
+          <w xml:id="GAR_207940_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
         </l>
         <l n="20795">
           <hi rend="initial">

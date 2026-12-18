@@ -133,6 +133,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2026-02-02" who="#llm_transformer">Initiale Transformation aus WB-DEA Edition (Phase 1, ohne POS)</change>
       <change when="2026-04-17" who="#llm_transformer">Phase 2: Lemmatisierung (@lemmaRef) und POS-Annotierung (@pos) abgeschlossen; Zäsurmarker als &lt;pc join="right"&gt; kodiert; Header auf MHDBDB-Schema konformiert</change>
         <change when="2026-05-06" who="contributors.xml#contrib_006">Phase 3: Bedeutungsdisambiguierung (@ana) und Variantenverknüpfung (@corresp); 92,5 % @ana-Abdeckung, 58,7 % @corresp-Abdeckung</change>
@@ -24979,7 +24980,7 @@
               <w xml:id="WZB_23rb_21_5" lemmaRef="lexicon.xml#lemma_1139" pos="DET" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
               <lb n="22"/>
               <w xml:id="WZB_23rb_22_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
-              <w xml:id="WZB_23rb_22_1" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" ana="lexicon.xml#lemma_2256_sense_3599" corresp="variants.xml#type_7620">gestift</w>
+              <w xml:id="WZB_23rb_22_1" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
               <w xml:id="WZB_23rb_22_2" lemmaRef="lexicon.xml#lemma_5432" pos="VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
               <w xml:id="WZB_23rb_22_3" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
               <w xml:id="WZB_23rb_22_4" lemmaRef="lexicon.xml#lemma_1119" pos="DET" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
@@ -159396,7 +159397,7 @@
               <w xml:id="WZB_158rb_27_0" lemmaRef="lexicon.xml#lemma_1139" pos="DET" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
               <w xml:id="WZB_158rb_27_1" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
               <w xml:id="WZB_158rb_27_2" lemmaRef="lexicon.xml#lemma_5432" pos="VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
-              <w xml:id="WZB_158rb_27_3" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" ana="lexicon.xml#lemma_2256_sense_3599" corresp="variants.xml#type_7620">gestift</w>
+              <w xml:id="WZB_158rb_27_3" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
               <w xml:id="WZB_158rb_27_4" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
               <w xml:id="WZB_158rb_27_5" lemmaRef="lexicon.xml#lemma_1119" pos="DET" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
               <w xml:id="WZB_158rb_27_6">eusseristen</w>
@@ -177273,7 +177274,7 @@
               <pc xml:id="WZB_178va_6_5" join="left">,</pc>
               <w xml:id="WZB_178va_6_6" lemmaRef="lexicon.xml#lemma_1139" pos="DET" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
               <w xml:id="WZB_178va_6_7" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
-              <w xml:id="WZB_178va_6_8" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" ana="lexicon.xml#lemma_2256_sense_3599" corresp="variants.xml#type_7620">gestift</w>
+              <w xml:id="WZB_178va_6_8" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
               <lb n="7"/>
               <w xml:id="WZB_178va_7_0" lemmaRef="lexicon.xml#lemma_5432" pos="VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18967">sint</w>
               <w xml:id="WZB_178va_7_1" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
@@ -235802,7 +235803,7 @@
               <w xml:id="WZB_239vb_4_3" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
               <w xml:id="WZB_239vb_4_4" lemmaRef="lexicon.xml#lemma_5432" pos="VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
               <lb n="5"/>
-              <w xml:id="WZB_239vb_5_0" lemmaRef="lexicon.xml#lemma_2256" pos="NOM" ana="lexicon.xml#lemma_2256_sense_3599" corresp="variants.xml#type_7620">gestift</w>
+              <w xml:id="WZB_239vb_5_0" lemmaRef="lexicon.xml#lemma_5771" pos="VRB" corresp="variants.xml#type_265429">gestift</w>
               <w xml:id="WZB_239vb_5_1" lemmaRef="lexicon.xml#lemma_6330" pos="PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_65838">ouf</w>
               <w xml:id="WZB_239vb_5_2" lemmaRef="lexicon.xml#lemma_1119" pos="DET" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
               <w xml:id="WZB_239vb_5_3" lemmaRef="lexicon.xml#lemma_521" pos="NOM" ana="lexicon.xml#lemma_521_sense_757" corresp="variants.xml#type_1532">perge</w>

@@ -123,6 +123,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 68 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 10 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 96 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -23620,7 +23621,7 @@
           <w xml:id="TAN_29240_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TAN_29240_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="TAN_29240_3" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
-          <w xml:id="TAN_29240_4" lemmaRef="lexicon.xml#lemma_7540" pos="VRB" corresp="variants.xml#type_27317">wîzet</w>
+          <w xml:id="TAN_29240_4" lemmaRef="lexicon.xml#lemma_7551" pos="VRB" corresp="variants.xml#type_375429">wîzet</w>
           <w xml:id="TAN_29240_5" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <pc xml:id="TAN_29240_6" join="left">.</pc>
         </l>
@@ -56477,7 +56478,7 @@
           <pc xml:id="TAN_71900_2" join="right">&lt;</pc>
           <w xml:id="TAN_71900_3" lemmaRef="lexicon.xml#lemma_8032" pos="ART VRB VEX" ana="lexicon.xml#lemma_8032_sense_22045" corresp="variants.xml#type_29004">dêst</w>
           <w xml:id="TAN_71900_4" lemmaRef="lexicon.xml#lemma_13" pos="ADV NEG" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_41">âne</w>
-          <w xml:id="TAN_71900_5" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="TAN_71900_5" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_224973">lougen</w>
           <pc xml:id="TAN_71900_6" join="left">,</pc>
         </l>
         <l n="7191">

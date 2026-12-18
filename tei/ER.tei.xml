@@ -178,6 +178,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben,
         Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND-
         und Wikidata-Verlinkung des Autors.</change>
@@ -71266,7 +71267,7 @@
           <w xml:id="ER_921500_0" lemmaRef="lexicon.xml#lemma_446" pos="VRB" ana="lexicon.xml#lemma_446_sense_612" corresp="variants.xml#type_1232">begunden</w>
           <w xml:id="ER_921500_1">ir</w>
           <w xml:id="ER_921500_2" lemmaRef="lexicon.xml#lemma_179" pos="NOM" corresp="variants.xml#type_107368">ambetes</w>
-          <w xml:id="ER_921500_3" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_13077">lougen</w>
+          <w xml:id="ER_921500_3" lemmaRef="lexicon.xml#lemma_3862" pos="VRB" corresp="variants.xml#type_224973">lougen</w>
           <pc xml:id="ER_921500_4" join="left">,</pc>
         </l>
         <l n="9216">
@@ -73644,7 +73645,7 @@
           <pc xml:id="ER_951700_6" join="left">?</pc>
         </l>
         <l n="9518">
-          <w xml:id="ER_951800_0" lemmaRef="lexicon.xml#lemma_14087" pos="ADV PRO CNJ" ana="lexicon.xml#lemma_14087_sense_1689" corresp="variants.xml#type_56265">dâz</w>
+          <w xml:id="ER_951800_0" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_375430">dâz</w>
           <w xml:id="ER_951800_1" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
           <w xml:id="ER_951800_2" lemmaRef="lexicon.xml#lemma_6569" pos="ADJ ADV NEG" corresp="variants.xml#type_23081">ungevuoge</w>
           <w xml:id="ER_951800_3">geschiht</w>

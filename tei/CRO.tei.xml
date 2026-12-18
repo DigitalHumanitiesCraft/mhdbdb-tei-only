@@ -131,6 +131,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 17 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 34 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 32 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 184 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 1 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
@@ -136337,7 +136338,7 @@
           </hi>
           <w xml:id="CRO_1371200_1">sie</w>
           <w xml:id="CRO_1371200_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
-          <w xml:id="CRO_1371200_3" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_1371200_3" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_1371200_4">were</w>
           <pc xml:id="CRO_1371200_5" join="left">.</pc>
         </l>
@@ -186554,7 +186555,7 @@
         </l>
         <l n="18718">
           <hi rend="initial">
-            <w xml:id="CRO_1871800_0" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+            <w xml:id="CRO_1871800_0" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           </hi>
           <pc xml:id="CRO_1871800_1" join="left">,</pc>
           <w xml:id="CRO_1871800_2">wann</w>
@@ -193277,7 +193278,7 @@
           </hi>
           <w xml:id="CRO_1939700_1">was</w>
           <w xml:id="CRO_1939700_2" lemmaRef="lexicon.xml#lemma_5884" pos="ADJ CNJ" corresp="variants.xml#type_20766">sunder</w>
-          <w xml:id="CRO_1939700_3" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" corresp="variants.xml#type_45122">laugen</w>
+          <w xml:id="CRO_1939700_3" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_375431">laugen</w>
           <pc xml:id="CRO_1939700_4" join="left">,</pc>
         </l>
         <l n="19398">
@@ -194138,7 +194139,7 @@
           </hi>
           <w xml:id="CRO_1948700_1" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5022">sinem</w>
           <w xml:id="CRO_1948700_2" lemmaRef="lexicon.xml#lemma_2795" pos="NOM" corresp="variants.xml#type_9452">hertzen</w>
-          <w xml:id="CRO_1948700_3" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_1948700_3" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <pc xml:id="CRO_1948700_4" join="left">.</pc>
         </l>
         <l n="19488">
@@ -202598,7 +202599,7 @@
           </hi>
           <w xml:id="CRO_2034000_1">was</w>
           <w xml:id="CRO_2034000_2" lemmaRef="lexicon.xml#lemma_5884" pos="ADJ CNJ" corresp="variants.xml#type_20766">sunder</w>
-          <w xml:id="CRO_2034000_3" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" corresp="variants.xml#type_45122">laugen</w>
+          <w xml:id="CRO_2034000_3" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_375431">laugen</w>
           <pc xml:id="CRO_2034000_4" join="left">,</pc>
         </l>
         <l n="20341">
@@ -223992,7 +223993,7 @@
             <w xml:id="CRO_2249700_0" lemmaRef="lexicon.xml#lemma_7557" pos="ADV PRP" corresp="variants.xml#type_84639">widder</w>
           </hi>
           <w xml:id="CRO_2249700_1">heim</w>
-          <w xml:id="CRO_2249700_2" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2249700_2" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2249700_3">waren</w>
           <pc xml:id="CRO_2249700_4" join="left">,</pc>
         </l>
@@ -224255,7 +224256,7 @@
           <w xml:id="CRO_2252400_1">mag</w>
           <w xml:id="CRO_2252400_2">er</w>
           <w xml:id="CRO_2252400_3" lemmaRef="lexicon.xml#lemma_6356" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_6356_sense_10016" corresp="variants.xml#type_77487">vbel</w>
-          <w xml:id="CRO_2252400_4" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2252400_4" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2252400_5" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <pc xml:id="CRO_2252400_6" join="left">.</pc>
         </l>
@@ -229091,7 +229092,7 @@
           </hi>
           <w xml:id="CRO_2302000_1" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="CRO_2302000_2" lemmaRef="lexicon.xml#lemma_3511" pos="NOM" ana="lexicon.xml#lemma_3511_sense_14129" corresp="variants.xml#type_230577">kùnigin</w>
-          <w xml:id="CRO_2302000_3" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2302000_3" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2302000_4" lemmaRef="lexicon.xml#lemma_1095" pos="PRP" ana="lexicon.xml#lemma_1095_sense_1739" corresp="variants.xml#type_157130">darzü</w>
           <pc xml:id="CRO_2302000_5" join="left">?</pc>
         </l>
@@ -237914,7 +237915,7 @@
           <w xml:id="CRO_2390600_1">sie</w>
           <w xml:id="CRO_2390600_2" lemmaRef="lexicon.xml#lemma_763" pos="ADJ ADV" corresp="variants.xml#type_178522">blosz</w>
           <w xml:id="CRO_2390600_3" lemmaRef="lexicon.xml#lemma_5884" pos="ADJ CNJ" corresp="variants.xml#type_20766">sunder</w>
-          <w xml:id="CRO_2390600_4" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" corresp="variants.xml#type_45122">laugen</w>
+          <w xml:id="CRO_2390600_4" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_375431">laugen</w>
         </l>
         <l n="23907">
           <hi rend="initial">
@@ -243034,7 +243035,7 @@
             <w xml:id="CRO_2442500_0" lemmaRef="lexicon.xml#lemma_5963" pos="NOM VRB" corresp="variants.xml#type_21041">swuor</w>
           </hi>
           <w xml:id="CRO_2442500_1" lemmaRef="lexicon.xml#lemma_5884" pos="ADJ CNJ" corresp="variants.xml#type_40884">sonder</w>
-          <w xml:id="CRO_2442500_2" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" corresp="variants.xml#type_45122">laugen</w>
+          <w xml:id="CRO_2442500_2" lemmaRef="lexicon.xml#lemma_3862" pos="NOM" corresp="variants.xml#type_375431">laugen</w>
           <pc xml:id="CRO_2442500_3" join="left">.</pc>
         </l>
         <l n="24426">
@@ -247963,7 +247964,7 @@
             <w xml:id="CRO_2492100_0" lemmaRef="lexicon.xml#lemma_7557" pos="ADV PRP" corresp="variants.xml#type_84639">widder</w>
           </hi>
           <w xml:id="CRO_2492100_1">heim</w>
-          <w xml:id="CRO_2492100_2" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2492100_2" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2492100_3" lemmaRef="lexicon.xml#lemma_2264" pos="ADJ" ana="lexicon.xml#lemma_2264_sense_3614" corresp="variants.xml#type_7636">gesunt</w>
           <w xml:id="CRO_2492100_4" pos="">-</w>
           <pc xml:id="CRO_2492100_5" join="left">,</pc>
@@ -274384,7 +274385,7 @@
           </hi>
           <w xml:id="CRO_2760800_1">si</w>
           <w xml:id="CRO_2760800_2" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_82642">usz</w>
-          <w xml:id="CRO_2760800_3" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2760800_3" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2760800_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273652">warn</w>
         </l>
         <l n="27609">
@@ -275127,7 +275128,7 @@
             <w xml:id="CRO_2768600_0" lemmaRef="lexicon.xml#lemma_1099" pos="VRB INJ" ana="lexicon.xml#lemma_1099_sense_1743" corresp="variants.xml#type_86872">deswar</w>
           </hi>
           <pc xml:id="CRO_2768600_1" join="left">,</pc>
-          <w xml:id="CRO_2768600_2" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2768600_2" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2768600_3" lemmaRef="lexicon.xml#lemma_5234" pos="ADJ ADV" corresp="variants.xml#type_18196">schier</w>
           <pc xml:id="CRO_2768600_4" join="left">.</pc>
         </l>
@@ -288362,7 +288363,7 @@
             <w xml:id="CRO_2901600_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           </hi>
           <w xml:id="CRO_2901600_1">rede</w>
-          <w xml:id="CRO_2901600_2" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2901600_2" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2901600_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
           <w xml:id="CRO_2901600_4" lemmaRef="lexicon.xml#lemma_1396" pos="NOM" corresp="variants.xml#type_4545">end</w>
         </l>
@@ -292766,7 +292767,7 @@
           <w xml:id="CRO_2946600_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="CRO_2946600_3" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3963">dir</w>
           <w xml:id="CRO_2946600_4" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
-          <w xml:id="CRO_2946600_5" lemmaRef="lexicon.xml#lemma_3770" pos="VRB" corresp="variants.xml#type_45122">laugen</w>
+          <w xml:id="CRO_2946600_5" lemmaRef="lexicon.xml#lemma_3862" pos="VRB" corresp="variants.xml#type_375431">laugen</w>
           <pc xml:id="CRO_2946600_6" join="left">,</pc>
         </l>
         <l n="29467">
@@ -294595,7 +294596,7 @@
           </hi>
           <w xml:id="CRO_2965000_1">er</w>
           <w xml:id="CRO_2965000_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
-          <w xml:id="CRO_2965000_3" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2965000_3" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2965000_4">were</w>
           <pc xml:id="CRO_2965000_5" join="left">,</pc>
         </l>
@@ -295763,7 +295764,7 @@
             <w xml:id="CRO_2976700_0" lemmaRef="lexicon.xml#lemma_7194" pos="ADV PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_186439">fùr</w>
           </hi>
           <w xml:id="CRO_2976700_1" lemmaRef="lexicon.xml#lemma_307" pos="NAM" ana="lexicon.xml#lemma_307_sense_401" corresp="variants.xml#type_857">artus</w>
-          <w xml:id="CRO_2976700_2" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+          <w xml:id="CRO_2976700_2" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
           <w xml:id="CRO_2976700_3">in</w>
           <w xml:id="CRO_2976700_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="CRO_2976700_5">sal</w>

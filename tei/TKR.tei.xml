@@ -126,6 +126,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
     </revisionDesc>
   </teiHeader>
@@ -7988,7 +7989,7 @@
               <w xml:id="TKR_1570130190_3" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_19043">si</w>
               <w xml:id="TKR_1570130190_4" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_305666">in</w>
               <w xml:id="TKR_1570130190_5" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" ana="lexicon.xml#lemma_2598_sense_77622" corresp="variants.xml#type_267555">hetin</w>
-              <w xml:id="TKR_1570130190_6" lemmaRef="lexicon.xml#lemma_3758" pos="VRB" ana="lexicon.xml#lemma_3758_sense_5948" corresp="variants.xml#type_44107">loge</w>
+              <w xml:id="TKR_1570130190_6" lemmaRef="lexicon.xml#lemma_3565" pos="NOM" corresp="variants.xml#type_375474">loge</w>
               <w xml:id="TKR_1570130190_7" lemmaRef="lexicon.xml#lemma_3674" pos="VRB" ana="lexicon.xml#lemma_3674_sense_5806" corresp="variants.xml#type_12767">geleit</w>
             </l>
             <l n="20">
@@ -11567,7 +11568,7 @@
             </l>
             <l n="63">
               <w xml:id="TKR_1810190630_0" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" ana="lexicon.xml#lemma_2598_sense_77622" corresp="variants.xml#type_42491">hette</w>
-              <w xml:id="TKR_1810190630_1" lemmaRef="lexicon.xml#lemma_4813" pos="NOM" ana="lexicon.xml#lemma_4813_sense_7442" corresp="variants.xml#type_16520">rat</w>
+              <w xml:id="TKR_1810190630_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
               <w xml:id="TKR_1810190630_2" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
               <w xml:id="TKR_1810190630_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
               <w xml:id="TKR_1810190630_4" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" ana="lexicon.xml#lemma_4330_sense_6773" corresp="variants.xml#type_15064">genomen</w>

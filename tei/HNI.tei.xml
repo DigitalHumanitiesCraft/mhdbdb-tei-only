@@ -125,6 +125,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-18" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (944 von 1128 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Lemmatisiert, nicht disambiguiert.&#34;</change>
     </revisionDesc>
@@ -1257,7 +1258,7 @@
         <lb n="52"/>
         <w xml:id="HNI_52_0">gemeinen</w>
         <w xml:id="HNI_52_1" lemmaRef="lexicon.xml#lemma_4435" pos="NOM ADJ" ana="lexicon.xml#lemma_4435_sense_6915" corresp="variants.xml#type_265607">nocze</w>
-        <w xml:id="HNI_52_2" lemmaRef="lexicon.xml#lemma_26936" pos="NOM" ana="lexicon.xml#lemma_26936_sense_42853" corresp="variants.xml#type_130585">kummen</w>
+        <w xml:id="HNI_52_2" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_375427">kummen</w>
         <w xml:id="HNI_52_3">wern</w>
         <w xml:id="HNI_52_4">sall</w>
         <w xml:id="HNI_52_5">er</w>

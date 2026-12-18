@@ -50,7 +50,7 @@ metadata:
 **check-runtime-budget.py (#564)**
 - Neuer Workflow-Schritt ohne Eintrag in `runtime-budget.json` hat die Grenze `floor_s`. Datierte Abfolge: bis 14.10.2026 ersetzte der Floor die Grenze, seither max(Budget × Faktor, floor_s).
 - Nachkalibrierung: Grundmenge gegen `docs/DEVELOPMENT.md` „Where the numbers come from" (p90 der erfolgreichen Läufe). Läufe ohne `status=`-Filter holen, `run.conclusion` und `job.conclusion` mitdrucken.
-- `erinnere()` gruppiert über `faellige_kalibrierung` nach `provisional_since`, der Substring "vorlaeufig" in `basis` lässt nur `lade_budget` einen Eintrag ohne das Feld ablehnen (gemessen 15.12.2026, Z. 168 und 185). Davor stand hier, `erinnere()` erkenne sie am Substring.
+- `erinnere()` gruppiert über `faellige_kalibrierung` nach `provisional_since`, der Substring "vorlaeufig" in `basis` lässt nur `lade_budget` einen Eintrag ohne das Feld ablehnen (gemessen 15.12.2026, Z. 168 und 185).
 - `gh api .../actions/runs/<id>/jobs` liefert nur den letzten Attempt, `jobs?filter=all` alle: zwei Dauern können zwei Attempts eines Laufs sein.
 
 **Workflow-Semantik, lokal probbar**
@@ -72,12 +72,12 @@ metadata:
 **`scripts/audit/ci-lokal.py` (#726)**
 - `lokal` sind auch Schreiber: `extract-variants.py --apply`, `build-api.py`, `build-begriffshilfe.py`, `rnc2rng`. Die Dateiliste nimmt fremde uncommittete und untracked Dateien mit. Proben über `git archive` der Skripte plus `--repo <wt> --workflows <kopie> --trocken`.
 - `Schritt.hash` deckt run, Schritt-if, Job-if, env, job_env, wf_env, shell, wd, continue_on_error und beide defaults (Z. 314-318), `uses`-Schritte haben keinen Eintrag. Probe in-process: `workflow_texte(wt, rev=<sha>)`, `lade_workflows`, `s.hash` gegen `KLASSEN` (Tupel, `[2]` Schlüssel, `[3]` Hash), Tabelle gegen die Workflows zählen.
-- **Jeder Diff, der `run:`, `env` oder `if` in `.github/workflows/` ändert, braucht den neuen Hash in `KLASSEN`**, sonst endet `ci-lokal.py` für jeden Diff mit Exit 2 (`plane()` klassifiziert alle Workflows). Auch wenn ich die Workflow-Änderung selbst als Fix vorschlage, die Hash-Zeile in die fünfte Zeile des Befunds (am 15.12.2026 verfehlt). Probe gegen Basis, Vorrunde und Ziel.
+- **Jeder Diff, der `run:`, `env` oder `if` in `.github/workflows/` ändert, braucht den neuen Hash in `KLASSEN`**, sonst endet `ci-lokal.py` für jeden Diff mit Exit 2 (`plane()` klassifiziert alle Workflows). Auch wenn ich die Workflow-Änderung selbst als Fix vorschlage, die Hash-Zeile in die fünfte Zeile des Befunds. Probe gegen Basis, Vorrunde und Ziel.
 - Datierte Abfolge: am 25.11.2026 las `pid_lebt` jeden tasklist-Fehler als „tot“, und `entferne_worktree` prunte global, am 15.12.2026 kennt die PID-Prüfung `unklar` (Z. 746-757) und prunt nicht global (Z. 811). Die Räumung lief nach `plane()`, ein Exit-2-Lauf räumte nichts (Stand 25.11.).
 **naming-index-update.yml (#59):** nur schedule/dispatch, `ci-lokal.py` sieht es nicht. Der Build ruft ohne `--ref`, `source.ref` ist in jedem committeten Index `master` (Freshness-Step baut mit `--ref <Pin>` und normalisiert ref weg). Gelesen werden nur `CITATION.cff`, `data/instance_types.json`, `data/lemma_normalization.json`, `data/<Buch>/categorization_<Buch>.json` (`grep -n "fetch(" 01-fetch-and-build-index.py`). Eine Bedingung, die den PR-Schritt auslässt, auch auf einen offenen PR von `chore/naming-index-update` prüfen.
 
 **Datengetriebene Specs verlieren ihren Fall still:** `hilfe-unterseiten.spec.js` (Reihenfolge im selben Quartal, #537) unterscheidet nur, solange zwei freigegebene Einträge ein Quartal teilen. Seit 07.12.2026 hat jedes Quartal einen Eintrag, die Regel prüft nur noch `build-demnaechst.py --selftest`, das in `no-cdn-check.yml` läuft (gemessen 15.12.2026, Z. 262). Bei jeder Änderung an `demnaechst-zeitplan.json` die Gruppengrößen je Quartal zählen.
 
-**Ein Skript, das neu in einen Workflow kommt, auf `^::` im Output prüfen:** GitHub liest `::warning::`/`::error::` aus jedem stdout als Annotation, auch aus Fixture-Daten eines `--selftest` (`build-demnaechst.py` tat das am 07.12.2026, heute ruft der Selbsttest mit `melden=False`, Z. 266, gemessen 15.12.2026).
+**Ein Skript, das neu in einen Workflow kommt, auf `^::` im Output prüfen:** GitHub liest `::warning::`/`::error::` aus jedem stdout als Annotation, auch aus Fixture-Daten eines `--selftest` (`build-demnaechst.py` ruft den Selbsttest deshalb mit `melden=False`).
 
 **main-Schutz** ist nur ein Ruleset (`deletion`, `non_fast_forward`): `branches/main .protected=true` heißt nicht PR-Pflicht.
