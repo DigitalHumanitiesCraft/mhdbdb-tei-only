@@ -560,7 +560,7 @@ The format varies for historical reasons. New texts should use a consistent sche
 **`@lemma` deliberately not implemented:** TEI P5 allows `@lemma` (att.linguistic) as a human-readable base form directly on the word. We do not set it. Reasons:
 
 - **Denormalization.** The source of truth for the base form is `lexicon.xml` → `<form type="lemma"><orth>`. `@lemma` would be a redundant copy next to `@lemmaRef`. That contradicts the principle from [TEI-MODEL-AUTH-FILES.md](TEI-MODEL-AUTH-FILES.md) sec. 2.2 ("bidirectional links: one direction is master, the other one is derived"), which holds for the authority files and is carried through here.
-- **Data volume.** ~9.3M `<w>` elements × ~10 bytes → around 90 MB of additional raw XML across the corpus with no functional gain.
+- **Data volume.** ~9.5M `<w>` elements × ~10 bytes → around 95 MB of additional raw XML across the corpus with no functional gain.
 - **No consumer.** Neither `build-corpus-index.py` (which reads only `@lemmaRef` and extracts the ID) nor the JS renderer (`tei-text-reader.js`) reads `@lemma`. Displaying the base form happens in the browser through the authority index.
 - **Sync risk.** Every orthographic correction in the lexicon would have to propagate into every corpus file, otherwise they drift apart.
 
@@ -991,7 +991,7 @@ Earlier errors (all fixed by migration):
 
 `mhdbdb.rnc` is **not a strict subset** of `tei_all.rng`: it is stricter on some points (enumerated `@type` values, more restrictive child elements) and more permissive on others (the GAPs). The two stages check different properties and are complementary, not redundant.
 
-### Authority files status (8 files, entries counted 2026-11-30)
+### Authority files status (8 files, entries counted 2026-12-18)
 
 | File | Entries | Validation |
 |-------|----------|-------------|
