@@ -4,6 +4,14 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-21: COR_W1 mit Bedeutungen am Kontext (#139)
+
+**Was:** 5.431 von 5.496 mehrdeutigen Wörtern in `COR_W1` haben jetzt `@ana` (fünf davon sind durch eine Lemmakorrektur eindeutig geworden), 65 bleiben absichtlich offen. Verfahren wie bei `COR_M11`, mit 150 blind entschiedenen Wörtern: 140 gleich, fünf mit einer anderen vertretbaren Bedeutung, zwei anders, drei ohne Entscheidung. BS1 und GR1 folgen, je ein PR (chsteiner). Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
+
+**Entschieden (chsteiner):** Bei *soln* und *nemen* entscheidet der Kontext wie in M11. Der älteren Auszeichnung folgen die Bücher nur, wo sie einheitlich ist, wie bei *wellen*. Eine Prüfseite mit 50 Wörtern aus M11 geht an Julia, ohne dass die Arbeit darauf wartet.
+
+---
+
 ## 2026-12-21: COR_M11 mit Bedeutungen am Kontext (#139)
 
 **Was:** 2.321 von 2.375 mehrdeutigen Wörtern in `COR_M11` haben jetzt `@ana` (zwei davon sind durch eine Lemmakorrektur eindeutig geworden), 54 bleiben absichtlich offen. Entschieden hat Claude Sonnet 5.5 mit neun Subagenten, geprüft Claude Opus 5.5 an einer blinden Stichprobe von 150 Wörtern: eines falsch, zehn mit einer anderen vertretbaren Bedeutung. Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
