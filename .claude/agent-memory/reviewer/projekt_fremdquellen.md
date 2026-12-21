@@ -77,6 +77,7 @@ metadata:
 - **Korrekturen an älteren Kochbüchern (`ingest/cor/kochbuecher-korrekturen-*.tsv`, 17.12.2026):** Checker wie bei GSP, dazu: nichts außerhalb der TSV geändert. Rückrichtung: Schlüssel (lemma_alt, form.lower()) aus der TSV gegen alle `<w>` der Dateien, Rest mit Kontext lesen (`vnd [X] es|wol`, `wil/sol/laß [X]` sind Verben).
 - **Neue COR-Typen (`11-corresp.py --neue-typen`) gegen AUSSCHLUSS:** `nachschlagewerk(AUSSCHLUSS[b])` je Buch in `git archive origin/main` und im Worktree als JSON, Dicts vergleichen (nur `weg` darf steigen).
 - **`10-lemma.py apply`: Vorrang Korrektur-ID > Korrektur-Form > patch > bulk** (Z. 524-527): eine Formzeile in `lemma-korrektur.tsv` schlägt jede Einzelentscheidung in pending. Neu mehrdeutige Wörter zählen: xml_id in pending neu gegen alt, dann je Wort die entscheidende Quelle (neue/alte ID-/Formzeile). Ein Teil läuft still über alte Formzeilen.
+- **Kleine Korpuskorrektur gegen die Pending-Tabellen (#838, 21.12.2026):** `git archive` in eine Kopie, `10-lemma.py assign --buch <b>`, dann `diff` über `cut -f1-7`, einmal mit und einmal ohne ` n=\d+` (`sed`): nur ohne n= zählt als Kandidatenänderung. GR1 bricht dabei auf main schon ohne die Korrektur ab (`lemma-auto.tsv passt nicht … ['rocken']`): vor einem Befund mit der `variants.xml` der Basis gegenprüfen.
 - Lizenz: ARI und BRE übernehmen die Quelllizenz, `tei/` steht auf BY-NC-SA, DATA-MODEL.md „Stage 0" verlangt die Klärung vorab.
 
 **fyndling-Beiträge (@neongrau, #366, #376, `ingest/review/139-fyndling/`)**
