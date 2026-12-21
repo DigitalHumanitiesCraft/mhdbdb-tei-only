@@ -16,7 +16,9 @@ Stufe 0 und Phase 1 (Lemma) für den Pilot aus Issue [#139](https://github.com/D
 | `10-lemma.py` | Phase 1, Lemmatisierung je Buch (Abschnitt unten). Nutzt die Helfer aus `scripts/ingest/bre/bre_annot.py` | `@lemmaRef` im TEI, `ingest/cor/phase1/<SIGLE>.lemma-*.tsv` |
 | `11-corresp.py` | Setzt `@corresp` auf den Typ in `variants.xml`, wo es für Lemma und Form genau einen gibt, und trägt die drei `<change>`-Zeilen in den Header ein. Mehrfach ausführbar | `@corresp` und `revisionDesc` im TEI |
 | `12-sense.py` | Setzt `@ana`, wo das Lemma in `lexicon.xml` genau eine Bedeutung hat (Abschnitt „Phase 3“). Mehrfach ausführbar | `@ana` und `revisionDesc` im TEI |
+| `13-sense-kontext.py` | Setzt `@ana` am Kontext, wo das Lemma mehrere Bedeutungen hat: Arbeitsdateien für ein Sprachmodell, Übernahme der Antworten, Eintrag ins TEI (Abschnitt „Phase 3“). `apply` ist mehrfach ausführbar | `ingest/cor/phase3/<SIGLE>.sense.tsv`, `@ana` und `revisionDesc` im TEI |
 | `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Wörter ohne Treffer, Prüfpaket, Abgleich mit der Quelle, Messung), für `11-corresp.py`, für `12-sense.py` und für die Sperre in `01` | |
+| `test_sense.py` | Mini-Fixtures für `13-sense-kontext.py` (Arbeitsdateien, Übernahme, unsichere Antworten, Korrekturen, harte Fehler) | |
 | `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, Worttrennung (`WORTTRENNUNG`), harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
@@ -24,9 +26,10 @@ python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch w1 --corem
 python -P -E scripts/ingest/cor/01-convert-corema-to-mhdbdb.py --buch m11 --trocken --corema-dir <pfad>/corema
 python -P -E scripts/ingest/cor/test_cor.py
 python -P -E scripts/ingest/cor/test_lemma.py
+python -P -E scripts/ingest/cor/test_sense.py
 ```
 
-**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1, BS1 und GR1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu, danach laufen `11-corresp.py`, `12-sense.py`, `scripts/update-disambig-status-493.py --sigle <SIGLE> --apply` und `scripts/sync/sync_tei_headers.py --works`. Ändert sich `tei/`, folgt der [Data-Change-Lifecycle](../../../docs/DATA-MODEL.md#data-change-lifecycle).
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1, BS1 und GR1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu, danach laufen `11-corresp.py`, `12-sense.py`, bei M11 auch `13-sense-kontext.py apply`, `scripts/update-disambig-status-493.py --sigle <SIGLE> --apply` und `scripts/sync/sync_tei_headers.py --works`. Ändert sich `tei/`, folgt der [Data-Change-Lifecycle](../../../docs/DATA-MODEL.md#data-change-lifecycle).
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -260,24 +263,43 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 - **Werke:** `work_COR_BS1`, `work_COR_W1` und `work_COR_GR1` sind neu in `works.xml`, `COR_M11` hängt als weitere Sigle an `work_205` (Buch von guter Speise, dort auch `GSP` und `DES2`). Die Titel stehen in `WERKE` in `01`.
 - **Mundart:** die Angaben aus `quellen.tsv` stehen im Header unter `<language>`, die Sprachstufe bleibt `gmh`.
 - **Vermerk zur maschinellen Annotation** (chsteiner, 17.12.2026, KZW kann den Wortlaut ändern): bei der Quellenangabe (`note[@type="fidelity"]`) steht, was schon in der Quelle von Sprachmodellen stammt, in der `revisionDesc`, dass die Lemmata von Claude Sonnet 5.5 und Claude Fable 5.2 stammen und nicht von Menschen geprüft sind.
-- **`@corresp`:** gesetzt an 73 714 von 74 702 Wörtern mit Lemma (98,7 %: BS1 23 728, GR1 23 628, M11 7 936, W1 18 422). Dafür sind 2 443 neue Typen angelegt (`type_372982` bis `type_375424`, 5 227 Wörter, `11-corresp.py --neue-typen`), damit die Suche auch Schreibungen findet, die nur hier vorkommen (`czuker`). Das hat chsteiner am 17.12.2026 entschieden, obwohl die Lemmata nicht von Menschen geprüft sind. Ohne Typ bleiben 988 Wörter: 466 Paare aus Schreibung und Lemma (761 Wörter), die in einem Prüfpaket als unsicher stehen, und 168 Paare (227 Wörter), die nur als Teil eines getrennt geschriebenen Worts vorkommen (`er` in `er wallen`). Wird ein unsicheres Lemma bestätigt, legt der nächste Lauf mit `--neue-typen` den Typ an.
+- **`@corresp`:** am 17.12.2026 gesetzt an 73 714 von 74 702 Wörtern mit Lemma (98,7 %: BS1 23 728, GR1 23 628, M11 7 936, W1 18 422). Dafür sind 2 443 neue Typen angelegt (`type_372982` bis `type_375424`, 5 227 Wörter, `11-corresp.py --neue-typen`), damit die Suche auch Schreibungen findet, die nur hier vorkommen (`czuker`). Das hat chsteiner am 17.12.2026 entschieden, obwohl die Lemmata nicht von Menschen geprüft sind. Ohne Typ bleiben 988 Wörter: 466 Paare aus Schreibung und Lemma (761 Wörter), die in einem Prüfpaket als unsicher stehen, und 168 Paare (227 Wörter), die nur als Teil eines getrennt geschriebenen Worts vorkommen (`er` in `er wallen`). Wird ein unsicheres Lemma bestätigt, legt der nächste Lauf mit `--neue-typen` den Typ an.
 - **Stufe 1 der Schemaprüfung (`tei_all`)** bestehen die vier Dateien nicht, weil der Text eines Elternrezepts nach dem Unterrezept weiterläuft. Die Segmentierung bleibt wie in der Quelle, deshalb stehen sie in der Baseline ([TEI-MODEL.md §10](../../../docs/TEI-MODEL.md)).
 - **Leseansicht:** die editorischen Notizen der Quelle (37) bleiben im TEI und stehen nicht im Lesetext, wie bei den Weingrüßen.
-- **Noch offen:** Wortart (`@pos`) und die Bedeutung der Wörter, deren Lemma mehrere hat (nächster Abschnitt).
+- **Noch offen:** Wortart (`@pos`) und in BS1, GR1 und W1 die Bedeutung der Wörter, deren Lemma mehrere hat (nächster Abschnitt).
 
 ## Phase 3: Bedeutung (21.12.2026)
 
 `12-sense.py` setzt `@ana`, wo `lexicon.xml` für das Lemma genau eine Bedeutung führt. Eine Entscheidung am Kontext steckt darin nicht: Ist das Lemma falsch, ist es auch die Bedeutung. Ein Lemma ohne Bedeutung kommt in den vier Büchern nicht vor.
 
-| | Wörter mit Lemma | eine Bedeutung, gesetzt | mehrere, offen |
-|---|---:|---:|---:|
-| BS1 | 23 905 | 16 690 | 7 215 |
-| GR1 | 24 153 | 16 766 | 7 387 |
-| M11 | 8 038 | 5 663 | 2 375 |
-| W1 | 18 606 | 13 110 | 5 496 |
-| zusammen | 74 702 | 52 229 | 22 473 |
+| | Wörter mit Lemma | eine Bedeutung, gesetzt | mehrere, am Kontext gesetzt | mehrere, offen |
+|---|---:|---:|---:|---:|
+| BS1 | 23 905 | 16 690 | 0 | 7 215 |
+| GR1 | 24 153 | 16 766 | 0 | 7 387 |
+| M11 | 8 038 | 5 664 | 2 320 | 54 |
+| W1 | 18 606 | 13 110 | 0 | 5 496 |
+| zusammen | 74 702 | 52 230 | 2 320 | 20 152 |
 
-Die offenen Wörter entscheidet ein eigener Schritt am Kontext, M11 zuerst. Über die übrigen drei Bücher wird nach diesem Ergebnis entschieden (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hat nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
+Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst. Über die übrigen drei Bücher wird nach diesem Ergebnis entschieden (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hatte nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
+
+**M11 am Kontext.** Claude Sonnet 5.5 hat als Subagent nach [`anleitungen/ANLEITUNG-sense.md`](anleitungen/ANLEITUNG-sense.md) alle 2 375 Wörter in 316 Lemmata entschieden, in neun Paketen: 1 574 `high`, 704 `medium`, 65 `low`, 32 ohne Entscheidung. Claude Opus 5.5 hat 150 zufällig gezogene Wörter vorher entschieden, ohne die Antworten zu kennen:
+
+| Vergleich | Wörter von 150 |
+|---|---:|
+| gleiche Bedeutung | 134 |
+| andere Bedeutung, die Opus vorher als ebenso vertretbar notiert hatte | 10 |
+| Sonnet ohne Entscheidung | 5 |
+| falsch | 1 |
+
+Das eine falsche Wort hat ein falsches Lemma (`so du kleines maht`: *mügen*, nicht *machen*). Beide Urteile stammen von Sprachmodellen, ein Mensch hat die Bedeutungen nicht geprüft.
+
+Danach hat Opus alle 97 Wörter mit `low` oder ohne Entscheidung gelesen und `COR_M11.sense-korrektur.tsv` angelegt (98 Zeilen):
+
+- *wellen* mit Infinitiv (54 Wörter) trägt jetzt die Bedeutung mit Wunsch und Wille. Sonnet hatte die mit „Funktionswörter“ gewählt, die älteren Kochbücher haben an allen 12 Belegen die andere, auch in denselben Wendungen (`der woelle machen ein`).
+- Fünf Wörter hatten ein falsches Lemma: `sniten` (3, Brotscheibe), `maz` (Hohlmaß) und `maht`. Sie stehen auch in `COR_M11.lemma-korrektur.tsv`.
+- 39 unsichere oder offene Wörter sind bestätigt oder geändert.
+
+54 Wörter bleiben ohne `@ana`, 30 mit `low` und 24 ohne Entscheidung, denn was unsicher ist, kommt nicht ins TEI. Oft fehlt im Lexikon eine passende Bedeutung: Eier zerschlagen (*zerslahen*, 11 Wörter), Knoblauchköpfe (*houbet*, 3). Bei `versirtez niht` (wohl *versalzen*), `hoet der des luftz niht` (wohl *haben*) und `den meiden guot` (*maget* oder *meidem*) ist das Lemma fraglich.
 
 ## Entschieden und offen
 
