@@ -6,7 +6,8 @@ entscheidet je Lemma, sieht dabei aber alle Stellen des Buchs, nicht eine Auswah
 
   batches      Arbeitsdateien nach temp/cor-batches/ (gitignoriert), je Lemma eine Zeile mit den Bedeutungen und
                allen offenen Stellen, durchnummeriert. k= nennt, wie oft die aelteren Kochbuecher des Korpus (auch
-               GSP) die Bedeutung an diesem Lemma tragen: ein Hinweis, keine Entscheidung
+               GSP) die Bedeutung an diesem Lemma tragen: ein Hinweis, keine Entscheidung. m11= zaehlt dasselbe in
+               COR_M11, das als erstes Buch entschieden ist (fehlt bei M11 selbst)
   uebernehmen  Antworten aus temp/cor-entscheidungen/ pruefen -> ingest/cor/phase3/<SIGLE>.sense.tsv, eine Zeile je
                Wort. Ohne vollstaendige Antworten wird nichts geschrieben
   apply        die Tabelle als @ana ins TEI, vorher ueberschrieben mit <SIGLE>.sense-korrektur.tsv (je xml:id, mit
@@ -40,6 +41,7 @@ from corpus_files import corpus_files, tei_header  # noqa: E402
 
 PHASE3 = lem.INGEST / "phase3"
 KOCHBUCH = "genre_dd3d7dd7"
+VORBILD = "COR_M11"
 KONTEXT = 9
 WOERTER = 300  # je Batch, ein Lemma wird nicht geteilt
 RE_AUSNAHME = re.compile(r"^([\d,\- ]+)=([^:\s]+)(?::(high|medium|low))?$")
@@ -83,10 +85,16 @@ def belege_kochbuecher():
     return z, siglen
 
 
+def belege_vorbild():
+    return collections.Counter(ref.split("#")[-1] for w in ba.lies(lem.tei(VORBILD)).getroot().iter(ba.T + "w")
+                               for ref in (w.get("ana") or "").split())
+
+
 def batches(sigle, a):
     lexikon = ba.lade_lexikon()
     konzepte = {k: re.sub(r" \([^()]*\)$", "", v) for k, v in ba.lade_konzepte().items()}
     k, siglen = belege_kochbuecher()
+    m11 = belege_vorbild() if sigle != VORBILD else None
     pakete, voll = [[]], 0
     for lid, ts in offene(ba.lies(lem.tei(sigle)), lexikon).items():
         if voll and voll + len(ts) > WOERTER:
@@ -96,7 +104,7 @@ def batches(sigle, a):
         pakete[-1].append({
             "lemma_id": lid, "lemma": f"{lexikon[lid]['orth']} [{'/'.join(lexikon[lid]['pos'])}]", "anzahl": len(ts),
             "bedeutungen": " | ".join(
-                f"{s['id']} k={k[s['id']]} :: " + ("; ".join(konzepte.get(c, c) for c in s["konzepte"]) or "(ohne Konzept)")
+                f"{s['id']} k={k[s['id']]}{'' if m11 is None else f' m11={m11[s['id']]}'} :: " + ("; ".join(konzepte.get(c, c) for c in s["konzepte"]) or "(ohne Konzept)")
                 for s in lexikon[lid]["senses"]),
             "stellen": " ¶ ".join(f"{i}: {t['kontext']}" for i, t in enumerate(ts, 1))})
     for alt in lem.BATCHES.glob(f"{sigle}-sense-*.tsv"):

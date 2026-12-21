@@ -8,6 +8,7 @@ Eine TSV-Datei, eine Zeile je Lemma:
 
 - `bedeutungen`: alle Bedeutungen des Lemmas im Lexikon, getrennt durch ` | `, je Bedeutung `sense_id k=N :: Konzepte`. Definitionen gibt es nicht, die Konzepte beschreiben die Bedeutung zusammen: Lies immer die ganze Liste. Entscheidend sind die Konzepte, in denen sich die Bedeutungen unterscheiden.
 - `k`: wie oft ältere Kochbücher des Korpus diese Bedeutung an diesem Lemma tragen. Das ist ein Hinweis auf den Gebrauch in der Datenbank, keine Entscheidung. Ein Teil dieser Auszeichnung ist falsch. `k=0` heißt nicht, dass die Bedeutung ausscheidet.
+- `m11` (nicht bei M11 selbst): wie oft das Buch M11 diese Bedeutung trägt. M11 ist als erstes der vier Bücher entschieden. Treffen zwei Bedeutungen eine Stelle gleich gut, nimm die, die M11 bei gleichem Gebrauch hat. Passt an der Stelle eine andere besser, gilt der Kontext.
 - `stellen`: alle Stellen des Buchs, durchnummeriert, getrennt durch ` ¶ `, mit bis zu 9 Wörtern links und rechts. Das Zielwort steht in `[eckigen Klammern]`. Satzzeichen fehlen, ein neues Rezept kann mitten im Ausschnitt beginnen.
 
 ## Regeln
@@ -16,6 +17,8 @@ Eine TSV-Datei, eine Zeile je Lemma:
 - Erfinde keine `sense_id`.
 - Zubereitung ist der Normalfall: Hat ein Verb eine Bedeutung mit „Nahrungszubereitung“ oder ein Substantiv eine mit „Lebensmittel“, gilt sie, wo wirklich gekocht oder gegessen wird, aber nicht überall (`lâʒen` als Hilfsverb, `guot` als Wertung).
 - Hilfsverben und andere Funktionswörter: die Bedeutung mit „Funktionswörter“ nur, wo das Wort grammatisch gebraucht ist. `wellen` mit Infinitiv („wilt du machen“) gehört nicht dazu, dort gilt die Bedeutung mit „Entscheidung/Annahme/Aufgabe“ und „Erlaubnis/Verbot“, wie in den älteren Kochbüchern (ergänzt nach dem Durchgang für M11).
+- `soln` in der Anweisung („man sol nemen“) ist die Bedeutung mit „Autorität/Anordnung“ und „Pflicht“, nicht die mit „Fähigkeiten“ (chsteiner, 21.12.2026: der Kontext entscheidet, die ältere Auszeichnung nur, wo sie einheitlich ist).
+- `nemen`: eine Zutat oder ein Gerät zur Hand nehmen ist die Bedeutung mit „Besitz“ (ohne „Kriegswesen“ und „Vergehen“), etwas heraus-, ab- oder wegnehmen („nim ez abe dem fiur“, „nim die birn her vz“) die nur mit „Objektbezogene Aktivität/Tätigkeit“ und „Verwirklichung“. So in M11.
 - Präpositionen und Adverbien: Raum, Zeit und Art und Weise auseinanderhalten („in einen hafen“, „in der vasten“).
 - Gleichartige Stellen bekommen dieselbe Bedeutung. Vergleich deine Entscheidungen innerhalb eines Lemmas, bevor du abgibst.
 - `abstain`, wenn keine Bedeutung passt, wenn zwei gleich gut passen oder wenn das Lemma an der Stelle falsch ist. Beginne im letzten Fall die Begründung mit `LEMMA?` und nenne die Stelle. `abstain` ist eine gültige Antwort, geraten wird nicht.
