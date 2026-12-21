@@ -123,7 +123,7 @@
       <change when="2026-12-17" who="#mhdbdb-team">Aufnahme in das Korpus (#139). Variantentypen (corresp) mechanisch gesetzt, wo variants.xml zu Schreibung und Lemma genau einen Typ führt (scripts/ingest/cor/11-corresp.py).</change>
       <change when="2026-12-17" who="#mhdbdb-team">Neue Variantentypen für Schreibungen, die es zu ihrem Lemma noch nicht gab, außer bei unsicherem Lemma und bei Teilen getrennt geschriebener Wörter (#139, 11-corresp.py --neue-typen).</change>
       <change when="2026-12-21" who="#mhdbdb-team">Bedeutungen (ana) mechanisch gesetzt, wo das Lemma in lexicon.xml genau eine Bedeutung führt. Lemmata mit mehreren Bedeutungen sind noch offen (#139, scripts/ingest/cor/12-sense.py).</change>
-      <change when="2026-12-21" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (5663 von 8038 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;&#34;</change>
+      <change when="2026-12-21" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (5663 von 8038 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: ""</change>
     </revisionDesc>
   </teiHeader>
   <text>

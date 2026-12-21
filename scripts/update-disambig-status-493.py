@@ -95,7 +95,8 @@ NORM_RE = re.compile(r"<normalization>(.*?)</normalization>", re.S)
 P_RE = re.compile(r"<p>(.*?)</p>", re.S)
 CLOSE_RE = re.compile(r"([ \t]*)</revisionDesc>")
 LAST_CHANGE_RE = re.compile(r"([ \t]*)<change[ >]")
-VORHER_RE = re.compile(r"<change [^>]*>#493: .*?Vorher: &#34;(.*?)&#34;</change>")
+# Beide Schreibweisen: lxml macht beim Zurueckschreiben aus &#34; im Text ein " (scripts/ingest/*)
+VORHER_RE = re.compile(r"<change [^>]*>#493: .*?Vorher: (?:&#34;|\")(.*?)(?:&#34;|\")</change>")
 EIGENE_ZEILE_RE =re.compile(r"[ \t]*<change [^>]*>#493: .*?</change>\r?\n")
 
 EIGEN = re.compile(r"(?P<vor>.*?)(?:[Tt]eilweise semantisch|[Ss]emantisch) disambiguiert(?P<rest>.*)")
@@ -224,7 +225,7 @@ def main():
             ersetzt.append(("(kein Satz)", neu))
             eintrag = (f'<change when="{DATUM}" who="#editor">#493: Angabe zur semantischen '
                        f"Disambiguierung in encodingDesc/normalization ergänzt ({ana} von {lem} "
-                       f"lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;&#34;</change>")
+                       f"lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: \"\"</change>")
             neu_text[fp] = change_eintragen(text, eintrag, fp.name)
             continue
         if len(treffer) > 1:
@@ -266,7 +267,7 @@ def main():
         eintrag = (f'<change when="{DATUM}" who="#editor">#493: Angabe zur semantischen '
                    f"Disambiguierung in encodingDesc/normalization an den Stand der Annotation "
                    f"angeglichen ({ana} von {lem} lemmatisierten Tokens tragen einen Begriff "
-                   f"in @ana). Vorher: &#34;{ursprung}&#34;</change>")
+                   f"in @ana). Vorher: \"{ursprung}\"</change>")
         neu_text[fp] = change_eintragen(text, eintrag, fp.name)
 
     if fehler:

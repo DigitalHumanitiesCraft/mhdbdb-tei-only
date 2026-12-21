@@ -15,6 +15,8 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 **Was über den Einzelfall hinausgilt:**
 - Eine Korrektur am Korpus kann `10-lemma.py` nicht nur durch neue Mehrdeutigkeit anhalten, sondern auch durch neue Eindeutigkeit: `rocken` in GR1 hatte nach #836 nur noch ein mögliches Lemma, und dafür fehlte das Urteil. Nach Korrekturen gehört deshalb ein Lauf von `assign` über alle vier Bücher dazu.
 - Eine reine `@ana`-Änderung ändert auch `lexicon.xml`, weil `extract-variants.py` die Typen der Wörter in `sense/@ana` nachträgt (#753). Die Routing-Tabelle in `DATA-MODEL.md` nannte den Schritt nicht.
+- lxml schreibt `&#34;` im Text als `"` zurück. `update-disambig-status-493.py` erkannte danach seine eigene Zeile nicht mehr und hätte bei der nächsten Hochstufung den eigenen Satz als Altbestand vermerkt. Gefunden hat es das Review, bevor es geschah.
+- Der Satz zur Disambiguierung im Header macht in der Leseansicht den Abschnitt „Editorische Eingriffe“ sichtbar, den die vier Bücher bis dahin nicht hatten.
 
 **Offen:** `update-disambig-status-493.py` würde im Trockenlauf auch 27 andere Texte ändern, 21 ohne den Satz zur Disambiguierung und 6 mit einem überholten. Hier lief es nur für die vier Bücher (`--sigle`).
 

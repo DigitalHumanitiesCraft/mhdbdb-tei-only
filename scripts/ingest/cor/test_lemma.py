@@ -24,6 +24,7 @@ def lade(name, datei):
 
 sen = lade("sen", "12-sense.py")
 cor = sen.cor
+sta = lade("sta", "../../update-disambig-status-493.py")
 lem = cor.lem
 conv = lade("conv", "01-convert-corema-to-mhdbdb.py")
 ba = lem.ba
@@ -202,6 +203,45 @@ def test_corresp():
     assert [(w.get("corresp") or "").split("#")[-1] for w in ws] == ["type_1", "", "type_5", "", "", "type_6"], z
     assert (z["gesetzt"], z["mehrere Typen"], z["kein Typ"], z["geaendert"]) == (3, 1, 1, 4), z
     assert cor.setze_typen(baum, typen)["geaendert"] == 0, "zweiter Lauf aendert nichts"
+
+
+def test_disambig_satz_uebersteht_lxml():
+    """12-sense.py schreibt den Header zurueck, den update-disambig-status-493.py gesetzt hat: das darf ihn
+    nicht aendern, und eine Hochstufung muss als Vorher den Altbestand nennen, nicht die eigene Ausgabe."""
+    kopf = ('<teiHeader><encodingDesc><editorialDecl><p>x</p></editorialDecl></encodingDesc><revisionDesc>\n'
+            '  <change when="2026-01-01">a</change>\n</revisionDesc></teiHeader>')
+    echt, argv = (sta.REPO, sta.TEI_DIR, sta.PLAN), sys.argv
+    for alt in (False, True):  # alt: die Schreibweise der Zeilen bis 2026-12-21
+        with tempfile.TemporaryDirectory() as d:
+            sta.REPO, sta.TEI_DIR, sta.PLAN = Path(d), Path(d), Path(d) / "liste.csv"
+            pfad = Path(d) / "X.tei.xml"
+            baum = ba.etree.ElementTree(ba.etree.fromstring(
+                text("a b", {1: "lemma_1", 2: "lemma_2"}).replace("<text>", kopf + "<text>")))
+            ws = list(baum.getroot().iter(ba.T + "w"))
+            ws[0].set("ana", "lexicon.xml#s")
+            ba.schreibe(baum, pfad)
+
+            def lauf():
+                sys.argv = ["x", "--sigle", "X", "--apply"]
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        assert sta.main() == 0
+                finally:
+                    sys.argv = argv
+            lauf()
+            roh = pfad.read_bytes()
+            if alt:
+                assert roh.count(b'Vorher: ""') == 1
+                pfad.write_bytes(roh.replace(b'Vorher: ""', b"Vorher: &#34;&#34;"))
+            else:
+                ba.schreibe(ba.lies(pfad), pfad)
+                assert pfad.read_bytes() == roh, "Zurueckschreiben mit lxml aendert den Header"
+            pfad.write_bytes(pfad.read_bytes().replace(b'<w xml:id="x_2"', b'<w ana="lexicon.xml#s" xml:id="x_2"'))
+            lauf()
+            t = pfad.read_text(encoding="utf-8")
+            assert "<p>Semantisch disambiguiert.</p>" in t and t.count("#493") == 1 and 'Vorher: ""</change>' in t, t
+            assert "X,,Semantisch disambiguiert.,2,2,100.0" in sta.PLAN.read_text(encoding="utf-8")
+    sta.REPO, sta.TEI_DIR, sta.PLAN = echt
 
 
 def test_neue_typen():

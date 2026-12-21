@@ -187,7 +187,7 @@ The content model of `<monogr>` in tei_all places the title in two ways (a third
     <normalization>
       <!-- per-text notes in German: extent of the edition used, degree of
            disambiguation, capitalization (present in all 667 headers on 2026-10-20; the 21
-           Weingrüße headers of #147 and the four CoReMA headers of #139 carry none, 667 of 692 on 2026-12-17) -->
+           Weingrüße headers of #147 carry none, 671 of 692 on 2026-12-21) -->
     </normalization>
   </editorialDecl>
   <classDecl>
@@ -464,7 +464,7 @@ WUT (Ulrich von dem Türlin, Willehalm) counts its verses per section as well (`
 
 The `<w>` element is the central unit of annotation. In the target model all its attributes come from TEI P5 `att.linguistic` and `att.global.analytic` (since TEI 3.3.0, Jan 2018).
 
-> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, **688 of 692** files use `@ana` (2026-12-17; the four CoReMA books of #139 carry lemmata but no sense disambiguation yet), and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
+> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, all 692 files use `@ana` (2026-12-21; the four CoReMA books of #139 so far only where the lemma has a single sense), and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
 
 **Before** (existing data up to phase B1/B2):
 ```xml
