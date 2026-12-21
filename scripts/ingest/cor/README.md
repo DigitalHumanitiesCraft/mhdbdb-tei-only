@@ -276,9 +276,9 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 |---|---:|---:|---:|---:|
 | BS1 | 23 905 | 16 690 | 0 | 7 215 |
 | GR1 | 24 153 | 16 766 | 0 | 7 387 |
-| M11 | 8 038 | 5 664 | 2 320 | 54 |
+| M11 | 8 038 | 5 665 | 2 319 | 54 |
 | W1 | 18 606 | 13 110 | 0 | 5 496 |
-| zusammen | 74 702 | 52 230 | 2 320 | 20 152 |
+| zusammen | 74 702 | 52 231 | 2 319 | 20 152 |
 
 Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst. Über die übrigen drei Bücher wird nach diesem Ergebnis entschieden (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hatte nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
 
@@ -293,13 +293,13 @@ Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst. Ü
 
 Das eine falsche Wort hat ein falsches Lemma (`so du kleines maht`: *mügen*, nicht *machen*). Beide Urteile stammen von Sprachmodellen, ein Mensch hat die Bedeutungen nicht geprüft.
 
-Danach hat Opus alle 97 Wörter mit `low` oder ohne Entscheidung gelesen und `COR_M11.sense-korrektur.tsv` angelegt (98 Zeilen):
+Danach hat Opus alle 97 Wörter mit `low` oder ohne Entscheidung gelesen und `COR_M11.sense-korrektur.tsv` angelegt (mit einem Fund des Reviews 99 Zeilen):
 
-- *wellen* mit Infinitiv (54 Wörter) trägt jetzt die Bedeutung mit Wunsch und Wille. Sonnet hatte die mit „Funktionswörter“ gewählt, die älteren Kochbücher haben an allen 12 Belegen die andere, auch in denselben Wendungen (`der woelle machen ein`).
-- Fünf Wörter hatten ein falsches Lemma: `sniten` (3, Brotscheibe), `maz` (Hohlmaß) und `maht`. Sie stehen auch in `COR_M11.lemma-korrektur.tsv`.
+- *wellen* mit Infinitiv (54 Wörter) trägt jetzt `lemma_7473_sense_12160` (Wunsch, Wille, Entscheidung, Erlaubnis/Verbot). Sonnet hatte `sense_12163` gewählt (Wunsch, Wille, Funktionswörter). Von den 52 Stellen in den älteren Kochbüchern tragen 12 eine Bedeutung, alle 12 die erste, auch in denselben Wendungen (`der woelle machen ein`). Die Anleitung sagt das jetzt.
+- Sechs Wörter hatten ein falsches Lemma: `sniten` (3, Brotscheibe), `maz` (Hohlmaß), `maht` und `an` (`hat an die klawen`: außer den Klauen, *âne*). Sie stehen auch in `COR_M11.lemma-korrektur.tsv`.
 - 39 unsichere oder offene Wörter sind bestätigt oder geändert.
 
-54 Wörter bleiben ohne `@ana`, 30 mit `low` und 24 ohne Entscheidung, denn was unsicher ist, kommt nicht ins TEI. Oft fehlt im Lexikon eine passende Bedeutung: Eier zerschlagen (*zerslahen*, 11 Wörter), Knoblauchköpfe (*houbet*, 3). Bei `versirtez niht` (wohl *versalzen*), `hoet der des luftz niht` (wohl *haben*) und `den meiden guot` (*maget* oder *meidem*) ist das Lemma fraglich.
+54 Wörter bleiben ohne `@ana`, 30 mit `low` und 24 ohne Entscheidung, denn was unsicher ist, kommt nicht ins TEI. Oft fehlt im Lexikon eine passende Bedeutung: Eier, einen Teig oder einen Topf zerschlagen (*zerslahen*, 11 Wörter), Knoblauchköpfe (*houbet*, 3). Bei `versirtez niht` (wohl *versalzen*), `hoet der des luftz niht` (wohl *haben*) und `den meiden guot` (*maget* oder *meidem*) ist das Lemma fraglich.
 
 ## Entschieden und offen
 

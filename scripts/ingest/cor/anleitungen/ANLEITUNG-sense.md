@@ -15,7 +15,7 @@ Eine TSV-Datei, eine Zeile je Lemma:
 - Lies **jede** Stelle. Bestimme zuerst, was das Wort im Satz bedeutet, und such dann die Bedeutung, deren Konzepte das am genauesten treffen.
 - Erfinde keine `sense_id`.
 - Zubereitung ist der Normalfall: Hat ein Verb eine Bedeutung mit „Nahrungszubereitung“ oder ein Substantiv eine mit „Lebensmittel“, gilt sie, wo wirklich gekocht oder gegessen wird, aber nicht überall (`lâʒen` als Hilfsverb, `guot` als Wertung).
-- Hilfsverben und andere Funktionswörter: die Bedeutung mit „Funktionswörter“ nur, wo das Wort grammatisch gebraucht ist.
+- Hilfsverben und andere Funktionswörter: die Bedeutung mit „Funktionswörter“ nur, wo das Wort grammatisch gebraucht ist. `wellen` mit Infinitiv („wilt du machen“) gehört nicht dazu, dort gilt die Bedeutung mit „Entscheidung/Annahme/Aufgabe“ und „Erlaubnis/Verbot“, wie in den älteren Kochbüchern (ergänzt nach dem Durchgang für M11).
 - Präpositionen und Adverbien: Raum, Zeit und Art und Weise auseinanderhalten („in einen hafen“, „in der vasten“).
 - Gleichartige Stellen bekommen dieselbe Bedeutung. Vergleich deine Entscheidungen innerhalb eines Lemmas, bevor du abgibst.
 - `abstain`, wenn keine Bedeutung passt, wenn zwei gleich gut passen oder wenn das Lemma an der Stelle falsch ist. Beginne im letzten Fall die Begründung mit `LEMMA?` und nenne die Stelle. `abstain` ist eine gültige Antwort, geraten wird nicht.
