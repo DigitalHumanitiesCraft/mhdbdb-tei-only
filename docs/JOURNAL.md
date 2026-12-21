@@ -10,7 +10,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 **Entschieden (chsteiner):** Bei *soln* und *nemen* entscheidet der Kontext wie in M11. Der älteren Auszeichnung folgen die Bücher nur, wo sie einheitlich ist, wie bei *wellen*. Eine Prüfseite mit 50 Wörtern aus M11 geht an Julia, ohne dass die Arbeit darauf wartet.
 
-**Regel aus dem Review:** Nennt das Lexikon ein Körperteil nur für andere Tiere (Schwanz und Rücken bei Fisch und Krebs, Darm und Ohren beim Hecht), bleibt das Wort offen, statt die nächstliegende Bedeutung zu bekommen. Sie gilt für alle vier Bücher und nimmt in `COR_M11` drei Wörter zurück (57 statt 54 offen).
+**Regel aus dem Review:** Nennt das Lexikon ein Körperteil nur für andere Tiere (Schwanz und Rücken bei Fisch und Krebs, Darm und Ohren beim Hecht, Kehle beim Frosch), bleibt das Wort offen, statt die nächstliegende Bedeutung zu bekommen. Sie gilt in allen vier Büchern für Lemmata mit mehreren Bedeutungen und nimmt in `COR_M11` vier Wörter zurück (58 statt 54 offen). Eine einzige Bedeutung setzt `12-sense.py` weiter ohne Blick auf das Tier.
 
 ---
 

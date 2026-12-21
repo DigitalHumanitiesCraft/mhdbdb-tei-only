@@ -276,9 +276,9 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 |---|---:|---:|---:|---:|
 | BS1 | 23 905 | 16 690 | 0 | 7 215 |
 | GR1 | 24 153 | 16 766 | 0 | 7 387 |
-| M11 | 8 038 | 5 665 | 2 316 | 57 |
+| M11 | 8 038 | 5 665 | 2 315 | 58 |
 | W1 | 18 606 | 13 115 | 5 402 | 89 |
-| zusammen | 74 702 | 52 236 | 7 718 | 14 748 |
+| zusammen | 74 702 | 52 236 | 7 717 | 14 749 |
 
 Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst, dann W1. BS1 und GR1 folgen (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hatte nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
 
@@ -293,13 +293,13 @@ Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst, da
 
 Das eine falsche Wort hat ein falsches Lemma (`so du kleines maht`: *mügen*, nicht *machen*). Beide Urteile stammen von Sprachmodellen, ein Mensch hat die Bedeutungen nicht geprüft.
 
-Danach hat Opus alle 97 Wörter mit `low` oder ohne Entscheidung gelesen und `COR_M11.sense-korrektur.tsv` angelegt (mit einem Fund des Reviews 99 Zeilen, dazu später drei Körperteile, siehe unten bei W1):
+Danach hat Opus alle 97 Wörter mit `low` oder ohne Entscheidung gelesen und `COR_M11.sense-korrektur.tsv` angelegt (mit einem Fund des Reviews 99 Zeilen, dazu später vier Körperteile, siehe unten bei W1):
 
 - *wellen* mit Infinitiv (54 Wörter) trägt jetzt `lemma_7473_sense_12160` (Wunsch, Wille, Entscheidung, Erlaubnis/Verbot). Sonnet hatte `sense_12163` gewählt (Wunsch, Wille, Funktionswörter). Von den 52 Stellen in den älteren Kochbüchern tragen 12 eine Bedeutung, alle 12 die erste, auch in denselben Wendungen (`der woelle machen ein`). Die Anleitung sagt das jetzt.
 - Sechs Wörter hatten ein falsches Lemma: `sniten` (3, Brotscheibe), `maz` (Hohlmaß), `maht` und `an` (`hat an die klawen`: außer den Klauen, *âne*). Sie stehen auch in `COR_M11.lemma-korrektur.tsv`.
 - 39 unsichere oder offene Wörter sind bestätigt oder geändert.
 
-57 Wörter bleiben ohne `@ana`, 30 mit `low` und 27 ohne Entscheidung, denn was unsicher ist, kommt nicht ins TEI. Oft fehlt im Lexikon eine passende Bedeutung: Eier, einen Teig oder einen Topf zerschlagen (*zerslahen*, 11 Wörter), Knoblauchköpfe (*houbet*, 3). Bei `versirtez niht` (wohl *versalzen*), `hoet der des luftz niht` (wohl *haben*) und `den meiden guot` (*maget* oder *meidem*) ist das Lemma fraglich.
+58 Wörter bleiben ohne `@ana`, 30 mit `low` und 28 ohne Entscheidung, denn was unsicher ist, kommt nicht ins TEI. Oft fehlt im Lexikon eine passende Bedeutung: Eier, einen Teig oder einen Topf zerschlagen (*zerslahen*, 11 Wörter), Knoblauchköpfe (*houbet*, 3). Bei `versirtez niht` (wohl *versalzen*), `hoet der des luftz niht` (wohl *haben*) und `den meiden guot` (*maget* oder *meidem*) ist das Lemma fraglich.
 
 **W1 am Kontext.** Dasselbe Verfahren, 5 496 Wörter in 424 Lemmata, in zwanzig Paketen: 4 740 `high`, 603 `medium`, 89 `low`, 64 ohne Entscheidung. Neu ist der Hinweis `m11=N` in den Paketen, der zeigt, wie oft M11 eine Bedeutung verwendet. Bei *soln* und *nemen* entscheidet der Kontext wie in M11, der älteren Auszeichnung folgen die Bücher nur, wo sie einheitlich ist (chsteiner, 21.12.2026). Die Blindstichprobe von Claude Opus 5.5:
 
@@ -312,7 +312,7 @@ Danach hat Opus alle 97 Wörter mit `low` oder ohne Entscheidung gelesen und `CO
 
 Die zwei anderen sind `besundrew salsen` (eigene Saucen, nicht räumlich getrennte, berichtigt) und `dikch durich slahen` (oft oder dickflüssig), das Sonnet selbst als `low` gemeldet hatte und das offen bleibt.
 
-Opus hat danach alle 153 Wörter mit `low` oder ohne Entscheidung gelesen, dazu die häufigsten Bedeutungen je Lemma mit M11 verglichen. `COR_W1.sense-korrektur.tsv` hat 137 Zeilen: elf falsche Lemmata (`hab es nicht auf` ist *heben*, `das da nichtz hercz beleibt` ist *herte*, `stukch` und `ebems` sind Verben), 102 bestätigte oder geänderte Bedeutungen und 24 zurückgenommene. 47 dieser Zeilen kamen in zwei Runden des Reviews dazu. Es fand unter den nicht nachgelesenen Wörtern Körperteile des falschen Tiers (Aalkopf als Säugetier), *nemen* ohne die Bedeutung des Herausnehmens und Bedeutungen aus Kampf und Medizin, die nur gewählt waren, weil das Lexikon keine passende hat. Seither gilt für alle vier Bücher: Nennt das Lexikon ein Körperteil nur für andere Tiere, bleibt das Wort offen. Das nahm in W1 16 Wörter zurück (*zagel* 11, *rücke* 4, *munt* 1) und in M11 drei (*darm*, *ôr*, *zagel*, alle vom Hecht oder Aal).
+Opus hat danach alle 153 Wörter mit `low` oder ohne Entscheidung gelesen, dazu die häufigsten Bedeutungen je Lemma mit M11 verglichen. `COR_W1.sense-korrektur.tsv` hat 137 Zeilen: elf falsche Lemmata (`hab es nicht auf` ist *heben*, `das da nichtz hercz beleibt` ist *herte*, `stukch` und `ebems` sind Verben), 102 bestätigte oder geänderte Bedeutungen und 24 zurückgenommene. 47 dieser Zeilen kamen in zwei Runden des Reviews dazu. Es fand unter den nicht nachgelesenen Wörtern Körperteile des falschen Tiers (Aalkopf als Säugetier), *nemen* ohne die Bedeutung des Herausnehmens und Bedeutungen aus Kampf und Medizin, die nur gewählt waren, weil das Lexikon keine passende hat. Seither gilt bei Lemmata mit mehreren Bedeutungen: Nennt das Lexikon ein Körperteil nur für andere Tiere, bleibt das Wort offen. Das nahm in W1 16 Wörter zurück (*zagel* 11, *rücke* 4, *munt* 1) und in M11 vier (*darm*, *ôr* und *zagel* von Hecht und Aal, *kel* vom Frosch). Hat das Lemma nur eine Bedeutung, setzt `12-sense.py` sie weiter, auch wenn sie das Tier nicht nennt. Das Review hat davon 13 Wörter gefunden: in W1 *leber* (3) und *kiuwe* (1) vom Hecht und *gekroese* von der Gans (3), in M11 *gekroese* (3) und *diech* (1) von der Gans, *verse* vom Stieglitz (1) und *lîp* vom Ferkel (1). Dort fehlt dem Lexikon die Bedeutung, falsch gewählt ist keine.
 
 89 Wörter bleiben ohne `@ana`, 18 mit `low` und 71 ohne Entscheidung. 26 davon sind *an*, fast immer als Teil eines Verbs (`wenn du an wild richten`), dafür hat *an* im Lexikon keine Bedeutung. Auch sonst fehlt oft die passende: Knoblauchköpfe (*houbet*, 4), Topfdeckel (*decke*), Hechtflossen (*vedere*), Schwanz, Rücken und Maul von Fischen und Krebsschwänze (*zagel*, *rücke*, *munt*), Eier zerschlagen (*zerslahen*), Hecht zerhauen (*houwen*), Krebsaugen (*ouge*) und eine Teigwalze (`walczen`, dafür fehlt auch das Lemma). Fraglich ist das Lemma bei `schifflen` aus Lebkuchen (2), `lechk` (*lâge*), `czwo stueten prat` (*snit*) und `das der mag also gancz beleib` (*mügen* oder *mage*).
 

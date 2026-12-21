@@ -9,7 +9,7 @@ const ordner = resolve(import.meta.dirname, '../../ingest/cor/phase3');
 const url = pathToFileURL(resolve(ordner, 'pruefseite-139-m11.html')).href;
 
 test('Jeder Fall aus der CSV hat eine Karte, der Vorschlag ist die erste Antwort und nicht vorausgewählt', async ({ page }) => {
-  const zeilen = (await readFile(resolve(ordner, 'faelle-139-m11.csv'), 'utf8')).trim().split('\n');
+  const zeilen = (await readFile(resolve(ordner, 'faelle-139-m11.csv'), 'utf8')).trim().split(/\r?\n/);
   expect(zeilen[0]).toBe('id;vorschlag');
   const faelle = zeilen.slice(1).map(z => {
     const i = z.indexOf(';');
