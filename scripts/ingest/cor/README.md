@@ -274,11 +274,11 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 
 | | Wörter mit Lemma | eine Bedeutung, gesetzt | mehrere, am Kontext gesetzt | mehrere, offen |
 |---|---:|---:|---:|---:|
-| BS1 | 23 905 | 16 691 | 7 088 | 126 |
+| BS1 | 23 905 | 16 691 | 7 085 | 129 |
 | GR1 | 24 153 | 16 766 | 0 | 7 387 |
 | M11 | 8 038 | 5 665 | 2 315 | 58 |
 | W1 | 18 606 | 13 115 | 5 402 | 89 |
-| zusammen | 74 702 | 52 237 | 14 805 | 7 660 |
+| zusammen | 74 702 | 52 237 | 14 802 | 7 663 |
 
 Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst, dann W1 und BS1. GR1 folgt (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hatte nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
 
@@ -325,9 +325,9 @@ Opus hat danach alle 153 Wörter mit `low` oder ohne Entscheidung gelesen, dazu 
 | Sonnet ohne Entscheidung | 5 |
 | anders | 1 |
 
-Das eine andere ist `Die nym In dem sumer abe` (Blumen abnehmen, nicht besitzen, berichtigt). Opus hat danach alle 334 Wörter mit `low` oder ohne Entscheidung gelesen, dazu die Verteilung der Bedeutungen mit M11 und W1 verglichen, zuletzt mit Claude Opus 5.6. `COR_BS1.sense-korrektur.tsv` hat 265 Zeilen: fünf falsche Lemmata (`genaigt` ist *neigen*, `saee In durch ain tuoch` ist *sîhen*, `manigerlaj weiss` ist *wîse*), 242 bestätigte oder geänderte Bedeutungen und 18 zurückgenommene, elf davon Körperteile von Fisch und Krebs nach der Regel aus W1. Bei Lemmata mit nur einer Bedeutung steht *leber* fünfmal beim Hecht, obwohl das Lexikon keine Fische nennt (077r_12, 077r_78, 077v_12, 077v_41, 077v_59).
+Das eine andere ist `Die nym In dem sumer abe` (Blumen abnehmen, nicht besitzen, berichtigt). Opus hat danach alle 334 Wörter mit `low` oder ohne Entscheidung gelesen, dazu die Verteilung der Bedeutungen mit M11 und W1 verglichen, zuletzt mit Claude Opus 5.6. `COR_BS1.sense-korrektur.tsv` hat 343 Zeilen: fünf falsche Lemmata (`genaigt` ist *neigen*, `saee In durch ain tuoch` ist *sîhen*, `manigerlaj weiss` ist *wîse*), 310 bestätigte oder geänderte Bedeutungen und 28 zurückgenommene, elf davon Körperteile von Fisch und Krebs nach der Regel aus W1. 78 dieser Zeilen kamen nach dem Review dazu, das gleichlautende Stellen in BS1, W1 und M11 verglichen hat: *slahens* und *slahez* tragen beim Kochen jetzt dieselbe Bedeutung wie *slahen*, *stân* in „stehen lassen“ dieselbe wie in W1, und Bedeutungen aus Kampf und Krankheit sind ersetzt oder zurückgenommen. Bei Lemmata mit nur einer Bedeutung steht *leber* fünfmal beim Hecht, obwohl das Lexikon keine Fische nennt (077r_12, 077r_78, 077v_12, 077v_41, 077v_59).
 
-126 Wörter bleiben ohne `@ana`, 31 mit `low` und 95 ohne Entscheidung. 23 davon sind *an* als Teil eines Verbs. Oft fehlt die passende Bedeutung: Topfdeckel (*decke*, 4), die Haut auf dem Essig (*hût*), einen Hecht zerhauen (*houwen*), Speisen schroten (*schrôten*), eine Teigwalze (*walzen*), Schwanz und Rücken von Fischen (*swanz*, *zagel*, *rücke*). Fraglich ist das Lemma bei `sand trucken` (102r_92, wohl kein Sand), `kleub` (017v_115, kleben statt *klûben*), `Stupp In` (078r_25, nicht *verstopfen*) und `kroepff` (064v_9 und 064v_43, wohl das Kerngehäuse).
+129 Wörter bleiben ohne `@ana`, 26 mit `low` und 103 ohne Entscheidung. 23 davon sind *an*, meist als Teil eines Verbs. Oft fehlt die passende Bedeutung: Krankheiten vertreiben (*vertrîben*, 4), zu Asche verbrennen (*brennen*), Topfdeckel (*decke*, 4), die Haut auf dem Essig (*hût*), einen Hecht zerhauen (*houwen*), Speisen schroten (*schrôten*), eine Teigwalze (*walzen*), Schwanz und Rücken von Fischen (*swanz*, *zagel*, *rücke*). Fraglich ist das Lemma bei `sand trucken` (102r_92, wohl kein Sand), `kleub` (017v_115, kleben statt *klûben*), `Stupp In` (078r_25, nicht *verstopfen*) und `kroepff` (064v_9 und 064v_43, wohl das Kerngehäuse).
 
 ## Entschieden und offen
 
