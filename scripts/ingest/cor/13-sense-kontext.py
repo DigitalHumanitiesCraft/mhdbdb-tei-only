@@ -13,7 +13,7 @@ entscheidet je Lemma, sieht dabei aber alle Stellen des Buchs, nicht eine Auswah
   apply        die Tabelle als @ana ins TEI, vorher ueberschrieben mit <SIGLE>.sense-korrektur.tsv (je xml:id, mit
                dem Lemma, das danach gilt). Abstain und low bleiben ohne @ana: was unsicher ist, steht nur in der
                Tabelle. Ein Wort mit anderem Lemma oder anderem schon gesetzten @ana ist ein harter Fehler. Ein
-               zweiter Lauf aendert nichts. Traegt AENDERUNG in die revisionDesc ein
+               zweiter Lauf aendert nichts. Traegt aenderung() in die revisionDesc ein
 
 Die Antworten zaehlen Stellen durch. Aendert eine Korrektur Lemmata, verschieben sich die Nummern, deshalb verweigert
 uebernehmen, sobald es eine Korrekturdatei gibt.
@@ -49,10 +49,15 @@ EINGABE = ["lemma_id", "lemma", "anzahl", "bedeutungen", "stellen"]
 ANTWORT = ["lemma_id", "resolved_sense", "confidence", "ausnahmen", "begruendung"]
 FELDER = ["xml_id", "form", "lemma_id", "lemma", "kontext", "resolved", "decision_type", "confidence", "reviewer",
           "begruendung"]
+MODELLE = {"COR_BS1": "Claude Sonnet 5.5, Claude Opus 5.5, Claude Opus 5.6"}  # sonst die ersten beiden
 AENDERUNG = ("2026-12-21", "Bedeutungen (ana) am Kontext bestimmt, wo das Lemma in lexicon.xml mehrere hat, mit Sprachmodellen "
-                           "(Claude Sonnet 5.5, Claude Opus 5.5), noch nicht von Menschen geprüft. Unsichere Wörter sind "
+                           "({modelle}), noch nicht von Menschen geprüft. Unsichere Wörter sind "
                            "offen: ingest/cor/phase3/ (#139, scripts/ingest/cor/13-sense-kontext.py).")
 KORREKTUR = ["xml_id", "lemma_id", "resolved", "confidence", "reviewer", "begruendung"]
+
+
+def aenderung(sigle):
+    return AENDERUNG[0], AENDERUNG[1].format(modelle=MODELLE.get(sigle, "Claude Sonnet 5.5, Claude Opus 5.5"))
 
 
 def tabelle(sigle, was="sense"):
@@ -219,7 +224,7 @@ def apply(sigle, a):
             raise lem.HarterFehler(f"{ort}: @ana {w.get('ana')} steht schon, Tabelle sagt {ziel}")
         z["schon" if w.get("ana") else "neu"] += 1
         w.set("ana", ziel)
-    cor.setze_aenderungen(baum, [AENDERUNG])
+    cor.setze_aenderungen(baum, [aenderung(sigle)])
     ba.schreibe(baum, lem.tei(sigle))
     print(f"{sigle}: {z['neu'] + z['schon']} von {sum(z.values())} Woertern der Tabelle mit @ana, neu {z['neu']}, "
           f"abstain {z['abstain']}, low {z['low']}; korrigiert {n_korr}")

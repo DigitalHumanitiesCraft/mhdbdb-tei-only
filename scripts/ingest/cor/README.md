@@ -29,7 +29,7 @@ python -P -E scripts/ingest/cor/test_lemma.py
 python -P -E scripts/ingest/cor/test_sense.py
 ```
 
-**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1, BS1 und GR1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu, danach laufen `11-corresp.py`, `12-sense.py`, bei M11 und W1 auch `13-sense-kontext.py apply`, `scripts/update-disambig-status-493.py --sigle <SIGLE> --apply` und `scripts/sync/sync_tei_headers.py --works`. Ändert sich `tei/`, folgt der [Data-Change-Lifecycle](../../../docs/DATA-MODEL.md#data-change-lifecycle).
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1, BS1 und GR1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu, danach laufen `11-corresp.py`, `12-sense.py`, bei M11, W1 und BS1 auch `13-sense-kontext.py apply`, `scripts/update-disambig-status-493.py --sigle <SIGLE> --apply` und `scripts/sync/sync_tei_headers.py --works`. Ändert sich `tei/`, folgt der [Data-Change-Lifecycle](../../../docs/DATA-MODEL.md#data-change-lifecycle).
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -196,7 +196,7 @@ In GR1 hat die Session alle 1 091 Formen gelesen. 112 davon sind danach geänder
 
 **Was der Abgleich nicht klärt** (alles im Prüfpaket): `schlechten kumpost` (064r_33) kann schlicht heißen oder aus Schlehen sein. `hirss` und `hirsz` (043v_55, 043v_61, 043v_66) heißen im Rezepttitel der Quelle „Millet“, in der Zutat „venison“, gemeint ist nach dem Rezept wohl Hirse. `als ain hirsz praten` beim Hohlbraten aus Fisch (098r_80) steht als Hirschbraten, kann aber auch auf dieses Hirse-Rezept verweisen.
 
-**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 221 Zeilen: 102 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 119 unsichere Entscheidungen.
+**Prüfpaket:** `COR_BS1.lemma-pruefpaket.tsv`, 222 Zeilen: 102 ohne Lemma (darunter Wörter, die dem Lexikon fehlen, etwa Schotten für Quark und Bertram als Kraut) und 120 unsichere Entscheidungen.
 
 ### GR1
 
@@ -266,7 +266,7 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 - **`@corresp`:** am 17.12.2026 gesetzt an 73 714 von 74 702 Wörtern mit Lemma (98,7 %: BS1 23 728, GR1 23 628, M11 7 936, W1 18 422). Dafür sind 2 443 neue Typen angelegt (`type_372982` bis `type_375424`, 5 227 Wörter, `11-corresp.py --neue-typen`), damit die Suche auch Schreibungen findet, die nur hier vorkommen (`czuker`). Das hat chsteiner am 17.12.2026 entschieden, obwohl die Lemmata nicht von Menschen geprüft sind. Ohne Typ bleiben 988 Wörter: 466 Paare aus Schreibung und Lemma (761 Wörter), die in einem Prüfpaket als unsicher stehen, und 168 Paare (227 Wörter), die nur als Teil eines getrennt geschriebenen Worts vorkommen (`er` in `er wallen`). Wird ein unsicheres Lemma bestätigt, legt der nächste Lauf mit `--neue-typen` den Typ an.
 - **Stufe 1 der Schemaprüfung (`tei_all`)** bestehen die vier Dateien nicht, weil der Text eines Elternrezepts nach dem Unterrezept weiterläuft. Die Segmentierung bleibt wie in der Quelle, deshalb stehen sie in der Baseline ([TEI-MODEL.md §10](../../../docs/TEI-MODEL.md)).
 - **Leseansicht:** die editorischen Notizen der Quelle (37) bleiben im TEI und stehen nicht im Lesetext, wie bei den Weingrüßen.
-- **Noch offen:** Wortart (`@pos`) und in BS1, GR1 und W1 die Bedeutung der Wörter, deren Lemma mehrere hat (nächster Abschnitt).
+- **Noch offen:** Wortart (`@pos`) und in GR1 die Bedeutung der Wörter, deren Lemma mehrere hat (nächster Abschnitt).
 
 ## Phase 3: Bedeutung (21.12.2026)
 
@@ -274,13 +274,13 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 
 | | Wörter mit Lemma | eine Bedeutung, gesetzt | mehrere, am Kontext gesetzt | mehrere, offen |
 |---|---:|---:|---:|---:|
-| BS1 | 23 905 | 16 690 | 0 | 7 215 |
+| BS1 | 23 905 | 16 691 | 7 088 | 126 |
 | GR1 | 24 153 | 16 766 | 0 | 7 387 |
 | M11 | 8 038 | 5 665 | 2 315 | 58 |
 | W1 | 18 606 | 13 115 | 5 402 | 89 |
-| zusammen | 74 702 | 52 236 | 7 717 | 14 749 |
+| zusammen | 74 702 | 52 237 | 14 805 | 7 660 |
 
-Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst, dann W1. BS1 und GR1 folgen (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hatte nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
+Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst, dann W1 und BS1. GR1 folgt (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hatte nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
 
 **M11 am Kontext.** Claude Sonnet 5.5 hat als Subagent nach [`anleitungen/ANLEITUNG-sense.md`](anleitungen/ANLEITUNG-sense.md) alle 2 375 Wörter in 316 Lemmata entschieden, in neun Paketen: 1 574 `high`, 704 `medium`, 65 `low`, 32 ohne Entscheidung. Claude Opus 5.5 hat 150 zufällig gezogene Wörter vorher entschieden, ohne die Antworten zu kennen:
 
@@ -315,6 +315,19 @@ Die zwei anderen sind `besundrew salsen` (eigene Saucen, nicht räumlich getrenn
 Opus hat danach alle 153 Wörter mit `low` oder ohne Entscheidung gelesen, dazu die häufigsten Bedeutungen je Lemma mit M11 verglichen. `COR_W1.sense-korrektur.tsv` hat 137 Zeilen: elf falsche Lemmata (`hab es nicht auf` ist *heben*, `das da nichtz hercz beleibt` ist *herte*, `stukch` und `ebems` sind Verben), 102 bestätigte oder geänderte Bedeutungen und 24 zurückgenommene. 47 dieser Zeilen kamen in zwei Runden des Reviews dazu. Es fand unter den nicht nachgelesenen Wörtern Körperteile des falschen Tiers (Aalkopf als Säugetier), *nemen* ohne die Bedeutung des Herausnehmens und Bedeutungen aus Kampf und Medizin, die nur gewählt waren, weil das Lexikon keine passende hat. Seither gilt bei Lemmata mit mehreren Bedeutungen: Nennt das Lexikon ein Körperteil nur für andere Tiere, bleibt das Wort offen. Das nahm in W1 16 Wörter zurück (*zagel* 11, *rücke* 4, *munt* 1) und in M11 vier (*darm*, *ôr* und *zagel* von Hecht und Aal, *kel* vom Frosch). Hat das Lemma nur eine Bedeutung, setzt `12-sense.py` sie weiter, auch wenn sie das Tier nicht nennt. Das Review hat davon 13 Wörter gefunden: in W1 *leber* (3) und *kiuwe* (1) vom Hecht und *gekroese* von der Gans (3), in M11 *gekroese* (3) und *diech* (1) von der Gans, *verse* vom Stieglitz (1) und *lîp* vom Ferkel (1). Dort fehlt dem Lexikon die Bedeutung, falsch gewählt ist keine.
 
 89 Wörter bleiben ohne `@ana`, 18 mit `low` und 71 ohne Entscheidung. 26 davon sind *an*, fast immer als Teil eines Verbs (`wenn du an wild richten`), dafür hat *an* im Lexikon keine Bedeutung. Auch sonst fehlt oft die passende: Knoblauchköpfe (*houbet*, 4), Topfdeckel (*decke*), Hechtflossen (*vedere*), Schwanz, Rücken und Maul von Fischen und Krebsschwänze (*zagel*, *rücke*, *munt*), Eier zerschlagen (*zerslahen*), Hecht zerhauen (*houwen*), Krebsaugen (*ouge*) und eine Teigwalze (`walczen`, dafür fehlt auch das Lemma). Fraglich ist das Lemma bei `schifflen` aus Lebkuchen (2), `lechk` (*lâge*), `czwo stueten prat` (*snit*) und `das der mag also gancz beleib` (*mügen* oder *mage*).
+
+**BS1 am Kontext.** Dasselbe Verfahren, 7 215 Wörter in 504 Lemmata, in 27 Paketen: 5 795 `high`, 1 086 `medium`, 165 `low`, 169 ohne Entscheidung. Die Blindstichprobe von Claude Opus 5.5:
+
+| Vergleich | Wörter von 150 |
+|---|---:|
+| gleiche Bedeutung | 135 |
+| andere Bedeutung, die Opus vorher als ebenso vertretbar notiert hatte | 9 |
+| Sonnet ohne Entscheidung | 5 |
+| anders | 1 |
+
+Das eine andere ist `Die nym In dem sumer abe` (Blumen abnehmen, nicht besitzen, berichtigt). Opus hat danach alle 334 Wörter mit `low` oder ohne Entscheidung gelesen, dazu die Verteilung der Bedeutungen mit M11 und W1 verglichen, zuletzt mit Claude Opus 5.6. `COR_BS1.sense-korrektur.tsv` hat 265 Zeilen: fünf falsche Lemmata (`genaigt` ist *neigen*, `saee In durch ain tuoch` ist *sîhen*, `manigerlaj weiss` ist *wîse*), 242 bestätigte oder geänderte Bedeutungen und 18 zurückgenommene, elf davon Körperteile von Fisch und Krebs nach der Regel aus W1. Bei Lemmata mit nur einer Bedeutung steht *leber* fünfmal beim Hecht, obwohl das Lexikon keine Fische nennt (077r_12, 077r_78, 077v_12, 077v_41, 077v_59).
+
+126 Wörter bleiben ohne `@ana`, 31 mit `low` und 95 ohne Entscheidung. 23 davon sind *an* als Teil eines Verbs. Oft fehlt die passende Bedeutung: Topfdeckel (*decke*, 4), die Haut auf dem Essig (*hût*), einen Hecht zerhauen (*houwen*), Speisen schroten (*schrôten*), eine Teigwalze (*walzen*), Schwanz und Rücken von Fischen (*swanz*, *zagel*, *rücke*). Fraglich ist das Lemma bei `sand trucken` (102r_92, wohl kein Sand), `kleub` (017v_115, kleben statt *klûben*), `Stupp In` (078r_25, nicht *verstopfen*) und `kroepff` (064v_9 und 064v_43, wohl das Kerngehäuse).
 
 ## Entschieden und offen
 

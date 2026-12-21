@@ -102,7 +102,9 @@ def test_von_der_antwort_ins_tei():
         assert anas(d) == ["s11", "s31", "s12", "s22", "", "s11", "s12"], anas(d)
         assert "neu 0" in schritt("apply")
         rev = ba.lies(d / "tei" / f"{SIGLE}.tei.xml").getroot().find(f".//{ba.T}revisionDesc")
-        assert [c.text for c in rev] == ["alt", kon.AENDERUNG[1]], [c.text for c in rev]
+        assert [c.text for c in rev] == ["alt", kon.aenderung(SIGLE)[1]], [c.text for c in rev]
+        assert "mit Sprachmodellen (Claude Sonnet 5.5, Claude Opus 5.5), noch" in rev[-1].text, rev[-1].text
+        assert "Claude Opus 5.5, Claude Opus 5.6), noch" in kon.aenderung("COR_BS1")[1], kon.aenderung("COR_BS1")
         schritt("uebernehmen")  # auch nach apply noch dieselbe Tabelle
         assert kon.tabelle(SIGLE).read_bytes() == erste
 
