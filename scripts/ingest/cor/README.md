@@ -275,10 +275,10 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 | | Wörter mit Lemma | eine Bedeutung, gesetzt | mehrere, am Kontext gesetzt | mehrere, offen |
 |---|---:|---:|---:|---:|
 | BS1 | 23 905 | 16 691 | 7 085 | 129 |
-| GR1 | 24 153 | 16 769 | 7 221 | 163 |
+| GR1 | 24 153 | 16 770 | 7 222 | 161 |
 | M11 | 8 038 | 5 665 | 2 315 | 58 |
 | W1 | 18 606 | 13 115 | 5 402 | 89 |
-| zusammen | 74 702 | 52 240 | 22 023 | 439 |
+| zusammen | 74 702 | 52 241 | 22 024 | 437 |
 
 Die offenen Wörter entscheidet `13-sense-kontext.py` am Kontext, M11 zuerst, dann W1, BS1 und GR1 (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hatte nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
 
@@ -338,9 +338,9 @@ Das eine andere ist `Die nym In dem sumer abe` (Blumen abnehmen, nicht besitzen,
 | Sonnet ohne Entscheidung | 2 |
 | anders | 1 |
 
-Das eine andere ist *tragen* in `laß es vestlich hin tragen` (031r_18). Claude Opus 5.6 hat danach alle 397 Wörter mit `low` oder ohne Entscheidung gelesen und die Verteilung der Bedeutungen mit den drei anderen Büchern verglichen, dazu noch vor dem Review die gleichlautenden Stellen und alle Bedeutungen aus Kampf, Krankheit und Recht. `COR_GR1.sense-korrektur.tsv` hat 313 Zeilen: elf falsche Lemmata (`ein tag vnd ein nach` ist *naht*, `an kainem artt` ist *ort*, `woll lesen von der haut` ist *lœsen*), 294 bestätigte oder geänderte Bedeutungen und acht zurückgenommene. Bei Lemmata mit nur einer Bedeutung gibt es einen Grenzfall, *lîp* von einem Tier (051v_130).
+Das eine andere ist *tragen* in `laß es vestlich hin tragen` (031r_18). Claude Opus 5.6 hat danach alle 397 Wörter mit `low` oder ohne Entscheidung gelesen und die Verteilung der Bedeutungen mit den drei anderen Büchern verglichen, dazu noch vor dem Review die gleichlautenden Stellen und alle Bedeutungen aus Kampf, Krankheit und Recht. `COR_GR1.sense-korrektur.tsv` hat 327 Zeilen: zwölf falsche Lemmata (`ein tag vnd ein nach` ist *naht*, `an kainem artt` ist *ort*, `woll lesen von der haut` ist *lœsen*), 307 bestätigte oder geänderte Bedeutungen und acht zurückgenommene. Das Review fand danach unter anderem *tuonz* überall falsch und zwei Fassungen desselben Rezepts, von denen nur eine berichtigt war (045r und 094r), der Vergleich gleichlautender Stellen gehört also auch in das Buch selbst. Bei Lemmata mit nur einer Bedeutung gibt es einen Grenzfall, *lîp* von einem Tier (051v_130).
 
-163 Wörter bleiben ohne `@ana`, 85 mit `low` und 78 ohne Entscheidung. 44 davon sind *an*, meist als Teil eines Verbs. Oft fehlt die passende Bedeutung: ein Boden aus Teig (*bodem*, 9), eine Lage Fleisch oder Kraut (*lâge*, 6), ein Kohlkopf (*houbet*), der Krebsschwanz (*zagel*, 2), ein Krug, der zerschlagen wird (*zerslahen*). Fraglich ist das Lemma bei `gering gebing` (012v_108 und 012v_109) und `schickt` (043r_92).
+161 Wörter bleiben ohne `@ana`, 84 mit `low` und 77 ohne Entscheidung. 44 davon sind *an*, meist als Teil eines Verbs. Oft fehlt die passende Bedeutung: ein Boden aus Teig (*bodem*, 9), eine Lage Fleisch oder Kraut (*lâge*, 6), ein Kohlkopf (*houbet*), der Krebsschwanz (*zagel*, 2), ein Krug, der zerschlagen wird (*zerslahen*). Fraglich ist das Lemma bei `gering gebing` (012v_108 und 012v_109) und `schickt` (043r_92).
 
 ## Entschieden und offen
 

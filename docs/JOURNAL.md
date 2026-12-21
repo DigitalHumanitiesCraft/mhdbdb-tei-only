@@ -6,7 +6,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ## 2026-12-21: COR_GR1 mit Bedeutungen am Kontext (#139)
 
-**Was:** 7.224 von 7.387 mehrdeutigen Wörtern in `COR_GR1` haben jetzt `@ana` (drei davon sind durch eine Lemmakorrektur eindeutig geworden), 163 bleiben absichtlich offen. Damit sind alle vier Bücher durch, 74.263 von 74.702 Wörtern mit Lemma haben eine Bedeutung. Verfahren wie bei `COR_BS1`, mit 150 blind entschiedenen Wörtern: 142 gleich, fünf mit einer anderen vertretbaren Bedeutung, eines anders, zwei ohne Entscheidung. Der Vergleich gleichlautender Stellen lief diesmal vor dem Review. Corpus 4.5.4, Authority 1.11.9. Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
+**Was:** 7.226 von 7.387 mehrdeutigen Wörtern in `COR_GR1` haben jetzt `@ana` (vier davon sind durch eine Lemmakorrektur eindeutig geworden), 161 bleiben absichtlich offen. Damit sind alle vier Bücher durch, 74.265 von 74.702 Wörtern mit Lemma haben eine Bedeutung. Verfahren wie bei `COR_BS1`, mit 150 blind entschiedenen Wörtern: 142 gleich, fünf mit einer anderen vertretbaren Bedeutung, eines anders, zwei ohne Entscheidung. Der Vergleich gleichlautender Stellen lief diesmal vor dem Review, aber nur gegen die anderen Bücher: Zwei Fassungen eines Rezepts im selben Buch fielen erst dort auf. Corpus 4.5.4, Authority 1.11.9. Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
 
 ---
 
