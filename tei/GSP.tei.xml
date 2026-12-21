@@ -46,6 +46,7 @@
         <date when="2025">2025</date>
         <ref type="history" target="https://doi.org/10.25619/BmE20223203">Zeppezauer-Wachauer, Katharina (2022): 50 Jahre Mittelhochdeutsche Begriffsdatenbank (MHDBDB)</ref>
         <ref type="documentation" target="https://doi.org/10.14220/mdge.2022.69.2.135">Zeppezauer-Wachauer, Katharina (2022). Die Mittelhochdeutsche Begriffsdatenbank (MHDBDB): Rückschau auf 50 Jahre digitale Mediävistik</ref>
+        <ref type="replacedBy" target="COR_M11.tei.xml">Ersetzt durch COR_M11, die CoReMA-Transkription derselben Handschrift (München, Universitätsbibl., 2° Cod. ms. 731). Diese Datei bleibt für bestehende Links stehen, zählt aber nicht mehr zum Korpus.</ref>
       </publicationStmt>
       <sourceDesc>
         <msDesc>
@@ -167,6 +168,7 @@
       <change when="2026-10-10" who="#editor">#461 gebeine: 1 Token mit Säugetierknochen auf den neuen Sense lemma_1958_sense_119196 (concept_14011100) gesetzt.</change>
       <change when="2026-10-18" who="#editor">#554 nagel: 2 Tokens im Gewuerzkontext mit @ana auf lemma_4302_sense_6725 gesetzt.</change>
       <change when="2026-12-16" who="#editor">#139: 143 eindeutig falsche Lemmata korrigiert (z. B. wine auf wîn, stoz als Verb stôʒen), gefunden im Vergleich mit COR_M11. Liste: ingest/cor/GSP-korrekturen-2026-12-16.tsv.</change>
+      <change when="2026-12-21" who="#editor">#139: Durch COR_M11 ersetzt (Entscheidung vom 21.12.2026), Angabe in publicationStmt. Variantentyp in @corresp an 70 Wörtern entfernt, deren Schreibung unter diesem Lemma nur hier belegt war.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -197,7 +199,7 @@
           <w xml:id="GSP_3000_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
         </hi>
         <w xml:id="GSP_3000_1">wil</w>
-        <w xml:id="GSP_3000_2" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_372870">vech</w>
+        <w xml:id="GSP_3000_2" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961">vech</w>
         <w xml:id="GSP_3000_3" lemmaRef="lexicon.xml#lemma_6496" pos="PRP VRB" corresp="variants.xml#type_129988">vnderwisen</w>
         <lb n="4"/>
         <w xml:id="GSP_4000_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
@@ -282,7 +284,7 @@
         <w xml:id="GSP_16000_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
         <w xml:id="GSP_16000_1">sie</w>
         <w xml:id="GSP_16000_2" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ ADV" corresp="variants.xml#type_11514">klein</w>
-        <w xml:id="GSP_16000_3" lemmaRef="lexicon.xml#lemma_1213" pos="ADJ ADV" ana="lexicon.xml#lemma_1213_sense_1910" corresp="variants.xml#type_129992">gethrahte</w>
+        <w xml:id="GSP_16000_3" lemmaRef="lexicon.xml#lemma_1213" pos="ADJ ADV" ana="lexicon.xml#lemma_1213_sense_1910">gethrahte</w>
         <w xml:id="GSP_16000_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
         <w xml:id="GSP_16000_5" lemmaRef="lexicon.xml#lemma_2866" pos="ADJ ADV GRA" corresp="variants.xml#type_9700">hoher</w>
         <w xml:id="GSP_16000_6" lemmaRef="lexicon.xml#lemma_5669" pos="NOM" ana="lexicon.xml#lemma_5669_sense_8870" corresp="variants.xml#type_19868">spise</w>
@@ -592,7 +594,7 @@
         <w xml:id="GSP_303000_6" lemmaRef="lexicon.xml#lemma_4661" pos="NOM" ana="lexicon.xml#lemma_4661_sense_7246" corresp="variants.xml#type_16070">phunt</w>
         <pc xml:id="GSP_303000_7" join="left">.</pc>
         <w xml:id="GSP_303000_8">einen</w>
-        <w xml:id="GSP_303000_9" lemmaRef="lexicon.xml#lemma_26594" pos="NOM NUM" ana="lexicon.xml#lemma_26594_sense_42370" corresp="variants.xml#type_130043">virdunc</w>
+        <w xml:id="GSP_303000_9" lemmaRef="lexicon.xml#lemma_26594" pos="NOM NUM" ana="lexicon.xml#lemma_26594_sense_42370">virdunc</w>
         <w xml:id="GSP_303000_10" lemmaRef="lexicon.xml#lemma_4882" pos="NOM" corresp="variants.xml#type_130105">ryses</w>
         <lb n="4"/>
         <w xml:id="GSP_304000_0">sol</w>
@@ -682,7 +684,7 @@
         <pc xml:id="GSP_309000_7" join="left">.</pc>
         <lb n="10"/>
         <hi rend="initial">
-          <w xml:id="GSP_310000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739" corresp="variants.xml#type_129998">conf</w>
+          <w xml:id="GSP_310000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739">conf</w>
         </hi>
         <pc xml:id="GSP_310000_1" join="left">.</pc>
         <w xml:id="GSP_310000_2" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
@@ -1062,7 +1064,7 @@
         <w xml:id="GSP_804000_9">sol</w>
         <w xml:id="GSP_804000_10">man</w>
         <w xml:id="GSP_804000_11" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
-        <w xml:id="GSP_804000_12" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_804000_12" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <w xml:id="GSP_804000_13" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
         <w xml:id="GSP_804000_14" lemmaRef="lexicon.xml#lemma_26866" pos="NOM" ana="lexicon.xml#lemma_26866_sense_42764" corresp="variants.xml#type_130149">rans</w>
         <w xml:id="GSP_804000_15" lemmaRef="lexicon.xml#lemma_6345" pos="ADJ" ana="lexicon.xml#lemma_6345_sense_10001" corresp="variants.xml#type_130151">vzzene</w>
@@ -1194,7 +1196,7 @@
         <w xml:id="GSP_813000_5" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
         <w xml:id="GSP_813000_6" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_77506">vf</w>
         <w xml:id="GSP_813000_7">einen</w>
-        <w xml:id="GSP_813000_8" lemmaRef="lexicon.xml#lemma_68432" pos="ADJ" ana="lexicon.xml#lemma_68432_sense_105827" corresp="variants.xml#type_343962">hülzinen</w>
+        <w xml:id="GSP_813000_8" lemmaRef="lexicon.xml#lemma_68432" pos="ADJ" ana="lexicon.xml#lemma_68432_sense_105827">hülzinen</w>
         <w xml:id="GSP_813000_9" lemmaRef="lexicon.xml#lemma_4953" pos="NOM" corresp="variants.xml#type_272210">rost</w>
         <w xml:id="GSP_813000_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_813000_11" lemmaRef="lexicon.xml#lemma_829" pos="VRB" ana="lexicon.xml#lemma_829_sense_1349" corresp="variants.xml#type_372875">brate</w>
@@ -1312,7 +1314,7 @@
         <w xml:id="GSP_903000_12" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
         <w xml:id="GSP_903000_13" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
         <lb n="4"/>
-        <w xml:id="GSP_904000_0" lemmaRef="lexicon.xml#lemma_26870" pos="VRB" ana="lexicon.xml#lemma_26870_sense_42770" corresp="variants.xml#type_130172">kinen</w>
+        <w xml:id="GSP_904000_0" lemmaRef="lexicon.xml#lemma_26870" pos="VRB" ana="lexicon.xml#lemma_26870_sense_42770">kinen</w>
         <pc xml:id="GSP_904000_1" join="left">,</pc>
         <w xml:id="GSP_904000_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_904000_3">lazze</w>
@@ -1372,7 +1374,7 @@
         <w xml:id="GSP_907000_9" lemmaRef="lexicon.xml#lemma_4261" pos="NOM" ana="lexicon.xml#lemma_4261_sense_6666" corresp="variants.xml#type_372877">muose</w>
         <w xml:id="GSP_907000_10" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
         <w xml:id="GSP_907000_11" lemmaRef="lexicon.xml#lemma_6255" pos="ADJ ADV" ana="lexicon.xml#lemma_6255_sense_9868" corresp="variants.xml#type_22130">trucken</w>
-        <w xml:id="GSP_907000_12" lemmaRef="lexicon.xml#lemma_67050" pos="ADJ" ana="lexicon.xml#lemma_67050_sense_104344" corresp="variants.xml#type_340052">gestozzeme</w>
+        <w xml:id="GSP_907000_12" lemmaRef="lexicon.xml#lemma_67050" pos="ADJ" ana="lexicon.xml#lemma_67050_sense_104344">gestozzeme</w>
         <lb n="8"/>
         <w xml:id="GSP_908000_0" lemmaRef="lexicon.xml#lemma_3487" pos="NOM" ana="lexicon.xml#lemma_3487_sense_5525" corresp="variants.xml#type_66840">krute</w>
         <pc xml:id="GSP_908000_1" join="left">.</pc>
@@ -1456,7 +1458,7 @@
         <w xml:id="GSP_1006000_1" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4325">einez</w>
         <w xml:id="GSP_1006000_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
         <w xml:id="GSP_1006000_3">inne</w>
-        <w xml:id="GSP_1006000_4" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130272">vemm</w>
+        <w xml:id="GSP_1006000_4" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemm</w>
         <w xml:id="GSP_1006000_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_1006000_6" lemmaRef="lexicon.xml#lemma_26873" pos="PRO VRB" ana="lexicon.xml#lemma_26873_sense_34726" corresp="variants.xml#type_130185">backez</w>
         <w xml:id="GSP_1006000_7" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -1553,7 +1555,7 @@
         <w xml:id="GSP_1106000_10" lemmaRef="lexicon.xml#lemma_26724" pos="NOM" ana="lexicon.xml#lemma_26724_sense_42539" corresp="variants.xml#type_130193">moerser</w>
         <lb n="7"/>
         <w xml:id="GSP_1107000_0" lemmaRef="lexicon.xml#lemma_1136" pos="ADJ ADV" corresp="variants.xml#type_3556">dicke</w>
-        <w xml:id="GSP_1107000_1" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_1107000_1" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <w xml:id="GSP_1107000_2">gen</w>
         <w xml:id="GSP_1107000_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
         <w xml:id="GSP_1107000_4">fuere</w>
@@ -1650,7 +1652,7 @@
         <w xml:id="GSP_1205000_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_1205000_6">lege</w>
         <w xml:id="GSP_1205000_7" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
-        <w xml:id="GSP_1205000_8" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_1205000_8" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <w xml:id="GSP_1205000_9" lemmaRef="lexicon.xml#lemma_66488" pos="ADJ" ana="lexicon.xml#lemma_66488_sense_103582" corresp="variants.xml#type_338249">glueende</w>
         <w xml:id="GSP_1205000_10">koln</w>
         <lb n="6"/>
@@ -1699,7 +1701,7 @@
         <pc xml:id="GSP_1208000_11" join="left">.</pc>
         <lb n="9"/>
         <hi rend="initial">
-          <w xml:id="GSP_1209000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739" corresp="variants.xml#type_129998">conf</w>
+          <w xml:id="GSP_1209000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739">conf</w>
         </hi>
         <pc xml:id="GSP_1209000_1" join="left">.</pc>
         <w xml:id="GSP_1209000_2" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
@@ -1723,21 +1725,21 @@
         <pc xml:id="GSP_1210000_5" join="left">.</pc>
         <lb n="1"/>
         <hi rend="initial">
-          <w xml:id="GSP_1301000_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_130240">aein</w>
+          <w xml:id="GSP_1301000_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068">aein</w>
         </hi>
-        <w xml:id="GSP_1301000_1" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_130241">gefuelten</w>
+        <w xml:id="GSP_1301000_1" lemmaRef="lexicon.xml#lemma_7284" pos="VRB">gefuelten</w>
         <w xml:id="GSP_1301000_2" lemmaRef="lexicon.xml#lemma_26324" pos="NOM" ana="lexicon.xml#lemma_26324_sense_42013" corresp="variants.xml#type_129980">kuochen</w>
         <pc xml:id="GSP_1301000_3" join="left">.</pc>
         <lb n="2"/>
         <hi rend="initial">
           <w xml:id="GSP_1302000_0" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196209">zuo</w>
         </hi>
-        <w xml:id="GSP_1302000_1" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_130241">gefuelten</w>
+        <w xml:id="GSP_1302000_1" lemmaRef="lexicon.xml#lemma_7284" pos="VRB">gefuelten</w>
         <w xml:id="GSP_1302000_2" lemmaRef="lexicon.xml#lemma_26324" pos="NOM" ana="lexicon.xml#lemma_26324_sense_42013" corresp="variants.xml#type_130242">kuochin</w>
         <w xml:id="GSP_1302000_3" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
         <w xml:id="GSP_1302000_4" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
         <w xml:id="GSP_1302000_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
-        <w xml:id="GSP_1302000_6" lemmaRef="lexicon.xml#lemma_26888" pos="NOM" ana="lexicon.xml#lemma_26888_sense_42786" corresp="variants.xml#type_130243">briz</w>
+        <w xml:id="GSP_1302000_6" lemmaRef="lexicon.xml#lemma_26888" pos="NOM" ana="lexicon.xml#lemma_26888_sense_42786">briz</w>
         <w xml:id="GSP_1302000_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_1302000_8" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
         <w xml:id="GSP_1302000_9" lemmaRef="lexicon.xml#lemma_5525" pos="VRB" corresp="variants.xml#type_19340">slahe</w>
@@ -1754,7 +1756,7 @@
         <w xml:id="GSP_1303000_5" lemmaRef="lexicon.xml#lemma_7428" pos="ADJ ADV" corresp="variants.xml#type_26773">wenic</w>
         <w xml:id="GSP_1303000_6" lemmaRef="lexicon.xml#lemma_879" pos="NOM" ana="lexicon.xml#lemma_879_sense_1449" corresp="variants.xml#type_2787">brotes</w>
         <w xml:id="GSP_1303000_7" lemmaRef="lexicon.xml#lemma_4470" pos="CNJ" ana="lexicon.xml#lemma_4470_sense_6973" corresp="variants.xml#type_15544">oder</w>
-        <w xml:id="GSP_1303000_8" lemmaRef="lexicon.xml#lemma_67050" pos="ADJ" ana="lexicon.xml#lemma_67050_sense_104344" corresp="variants.xml#type_340055">gestozzene</w>
+        <w xml:id="GSP_1303000_8" lemmaRef="lexicon.xml#lemma_67050" pos="ADJ" ana="lexicon.xml#lemma_67050_sense_104344">gestozzene</w>
         <w xml:id="GSP_1303000_9" lemmaRef="lexicon.xml#lemma_7100" pos="NOM" ana="lexicon.xml#lemma_7100_sense_11499" corresp="variants.xml#type_25091">vische</w>
         <w xml:id="GSP_1303000_10" lemmaRef="lexicon.xml#lemma_4470" pos="CNJ" ana="lexicon.xml#lemma_4470_sense_6973" corresp="variants.xml#type_15544">oder</w>
         <w xml:id="GSP_1303000_11" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -1871,7 +1873,7 @@
         <w xml:id="GSP_1407000_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_1407000_5">wider</w>
         <w xml:id="GSP_1407000_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-        <w xml:id="GSP_1407000_7" lemmaRef="lexicon.xml#lemma_5324" pos="VRB" ana="lexicon.xml#lemma_5324_sense_8307" corresp="variants.xml#type_372882">schume</w>
+        <w xml:id="GSP_1407000_7" lemmaRef="lexicon.xml#lemma_5324" pos="VRB" ana="lexicon.xml#lemma_5324_sense_8307">schume</w>
         <w xml:id="GSP_1407000_8" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
         <w xml:id="GSP_1407000_9" lemmaRef="lexicon.xml#lemma_9088" pos="PRO VEX" corresp="variants.xml#type_71033">wirtz</w>
         <w xml:id="GSP_1407000_10" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -2212,9 +2214,9 @@
         <w xml:id="GSP_1508000_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_1508000_1" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_13684">mache</w>
         <w xml:id="GSP_1508000_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-        <w xml:id="GSP_1508000_3" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_1508000_3" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <w xml:id="GSP_1508000_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-        <w xml:id="GSP_1508000_5" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130270">vem</w>
+        <w xml:id="GSP_1508000_5" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vem</w>
         <w xml:id="GSP_1508000_6" lemmaRef="lexicon.xml#lemma_1912" pos="ADJ" ana="lexicon.xml#lemma_1912_sense_2937" corresp="variants.xml#type_46430">gantz</w>
         <w xml:id="GSP_1508000_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_1508000_8" lemmaRef="lexicon.xml#lemma_843" pos="VRB" corresp="variants.xml#type_52119">brich</w>
@@ -2239,14 +2241,14 @@
         <pc xml:id="GSP_1509000_13" join="left">.</pc>
         <lb n="10"/>
         <hi rend="initial">
-          <w xml:id="GSP_1510000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739" corresp="variants.xml#type_129998">conf</w>
+          <w xml:id="GSP_1510000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739">conf</w>
         </hi>
         <pc xml:id="GSP_1510000_1" join="left">.</pc>
         <w xml:id="GSP_1510000_2" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
         <w xml:id="GSP_1510000_3">mac</w>
         <w xml:id="GSP_1510000_4">man</w>
         <w xml:id="GSP_1510000_5" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_61484">auch</w>
-        <w xml:id="GSP_1510000_6" lemmaRef="lexicon.xml#lemma_2961" pos="NOM" ana="lexicon.xml#lemma_2961_sense_4753" corresp="variants.xml#type_130275">huenir</w>
+        <w xml:id="GSP_1510000_6" lemmaRef="lexicon.xml#lemma_2961" pos="NOM" ana="lexicon.xml#lemma_2961_sense_4753">huenir</w>
         <w xml:id="GSP_1510000_7" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_13685">machen</w>
         <pc xml:id="GSP_1510000_8" join="left">,</pc>
         <w xml:id="GSP_1510000_9" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_61484">auch</w>
@@ -2320,7 +2322,7 @@
         <w xml:id="GSP_1605000_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
         <w xml:id="GSP_1605000_4">solt</w>
         <w xml:id="GSP_1605000_5">du</w>
-        <w xml:id="GSP_1605000_6" lemmaRef="lexicon.xml#lemma_5458" pos="VRB" ana="lexicon.xml#lemma_5458_sense_8511" corresp="variants.xml#type_130284">sueden</w>
+        <w xml:id="GSP_1605000_6" lemmaRef="lexicon.xml#lemma_5458" pos="VRB" ana="lexicon.xml#lemma_5458_sense_8511">sueden</w>
         <w xml:id="GSP_1605000_7" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
         <w xml:id="GSP_1605000_8" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_130124">smaltze</w>
         <w xml:id="GSP_1605000_9" lemmaRef="lexicon.xml#lemma_4470" pos="CNJ" ana="lexicon.xml#lemma_4470_sense_6973" corresp="variants.xml#type_15544">oder</w>
@@ -2352,7 +2354,7 @@
         <hi rend="initial">
           <w xml:id="GSP_1701000_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
         </hi>
-        <w xml:id="GSP_1701000_1" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_130241">gefuelten</w>
+        <w xml:id="GSP_1701000_1" lemmaRef="lexicon.xml#lemma_7284" pos="VRB">gefuelten</w>
         <w xml:id="GSP_1701000_2" lemmaRef="lexicon.xml#lemma_24961" pos="NOM" ana="lexicon.xml#lemma_24961_sense_40112" corresp="variants.xml#type_130289">hechden</w>
         <pc xml:id="GSP_1701000_3" join="left">.</pc>
         <lb n="2"/>
@@ -2456,7 +2458,7 @@
         <pc xml:id="GSP_1708000_8" join="left">.</pc>
         <lb n="9"/>
         <hi rend="initial">
-          <w xml:id="GSP_1709000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739" corresp="variants.xml#type_129998">conf</w>
+          <w xml:id="GSP_1709000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739">conf</w>
         </hi>
         <pc xml:id="GSP_1709000_1" join="left">.</pc>
         <w xml:id="GSP_1709000_2" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
@@ -2960,7 +2962,7 @@
         <w xml:id="GSP_2105000_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_2105000_2" lemmaRef="lexicon.xml#lemma_1085" pos="NOM" ana="lexicon.xml#lemma_1085_sense_1728" corresp="variants.xml#type_3358">darm</w>
         <w xml:id="GSP_2105000_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-        <w xml:id="GSP_2105000_4" lemmaRef="lexicon.xml#lemma_3016" pos="ADJ" ana="lexicon.xml#lemma_3016_sense_4820" corresp="variants.xml#type_130334">iedweders</w>
+        <w xml:id="GSP_2105000_4" lemmaRef="lexicon.xml#lemma_3016" pos="ADJ" ana="lexicon.xml#lemma_3016_sense_4820">iedweders</w>
         <w xml:id="GSP_2105000_5" lemmaRef="lexicon.xml#lemma_6359" pos="PRP" ana="lexicon.xml#lemma_6359_sense_10020" corresp="variants.xml#type_79295">veber</w>
         <pc xml:id="GSP_2105000_6" join="left">,</pc>
         <w xml:id="GSP_2105000_7" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
@@ -2972,7 +2974,7 @@
         <w xml:id="GSP_2106000_2" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
         <w xml:id="GSP_2106000_3" lemmaRef="lexicon.xml#lemma_26717" pos="NOM" ana="lexicon.xml#lemma_26717_sense_42517" corresp="variants.xml#type_130301">petersilien</w>
         <pc xml:id="GSP_2106000_4" join="left">,</pc>
-        <w xml:id="GSP_2106000_5" lemmaRef="lexicon.xml#lemma_26902" pos="NOM" ana="lexicon.xml#lemma_26902_sense_42805" corresp="variants.xml#type_130336">boley</w>
+        <w xml:id="GSP_2106000_5" lemmaRef="lexicon.xml#lemma_26902" pos="NOM" ana="lexicon.xml#lemma_26902_sense_42805">boley</w>
         <w xml:id="GSP_2106000_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_2106000_7" lemmaRef="lexicon.xml#lemma_26742" pos="NOM" ana="lexicon.xml#lemma_26742_sense_42568" corresp="variants.xml#type_130338">minzzen</w>
         <pc xml:id="GSP_2106000_8" join="left">,</pc>
@@ -3285,7 +3287,7 @@
         <w xml:id="GSP_2308000_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_2308000_2">fuege</w>
         <w xml:id="GSP_2308000_3" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
-        <w xml:id="GSP_2308000_4" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_2308000_4" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <w xml:id="GSP_2308000_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
         <w xml:id="GSP_2308000_6">spiz</w>
         <w xml:id="GSP_2308000_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
@@ -3510,7 +3512,7 @@
         <pc xml:id="GSP_2408000_1" join="left">,</pc>
         <w xml:id="GSP_2408000_2" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
         <w xml:id="GSP_2408000_3">du</w>
-        <w xml:id="GSP_2408000_4" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ GRA" corresp="variants.xml#type_130543">kleinest</w>
+        <w xml:id="GSP_2408000_4" lemmaRef="lexicon.xml#lemma_3349" pos="ADJ GRA">kleinest</w>
         <w xml:id="GSP_2408000_5">maht</w>
         <pc xml:id="GSP_2408000_6" join="left">,</pc>
         <w xml:id="GSP_2408000_7">halt</w>
@@ -3571,7 +3573,7 @@
         <pc xml:id="GSP_2412000_3" join="left">.</pc>
         <lb n="13"/>
         <hi rend="initial">
-          <w xml:id="GSP_2413000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739" corresp="variants.xml#type_129998">conf</w>
+          <w xml:id="GSP_2413000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739">conf</w>
         </hi>
         <pc xml:id="GSP_2413000_1" join="left">.</pc>
         <w xml:id="GSP_2413000_2" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
@@ -3690,7 +3692,7 @@
         <w xml:id="GSP_2507000_4">sie</w>
         <w xml:id="GSP_2507000_5" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_77506">vf</w>
         <w xml:id="GSP_2507000_6">einen</w>
-        <w xml:id="GSP_2507000_7" lemmaRef="lexicon.xml#lemma_68432" pos="ADJ" ana="lexicon.xml#lemma_68432_sense_105827" corresp="variants.xml#type_343964">hvelzinen</w>
+        <w xml:id="GSP_2507000_7" lemmaRef="lexicon.xml#lemma_68432" pos="ADJ" ana="lexicon.xml#lemma_68432_sense_105827">hvelzinen</w>
         <w xml:id="GSP_2507000_8" lemmaRef="lexicon.xml#lemma_4953" pos="NOM" corresp="variants.xml#type_272210">rost</w>
         <w xml:id="GSP_2507000_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_2507000_10">la</w>
@@ -3718,7 +3720,7 @@
         <pc xml:id="GSP_2509000_3" join="left">,</pc>
         <w xml:id="GSP_2509000_4">ob</w>
         <w xml:id="GSP_2509000_5" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
-        <w xml:id="GSP_2509000_6" lemmaRef="lexicon.xml#lemma_26900" pos="NOM" ana="lexicon.xml#lemma_26900_sense_42801" corresp="variants.xml#type_130358">fleischtac</w>
+        <w xml:id="GSP_2509000_6" lemmaRef="lexicon.xml#lemma_26900" pos="NOM" ana="lexicon.xml#lemma_26900_sense_42801">fleischtac</w>
         <w xml:id="GSP_2509000_7">si</w>
         <pc xml:id="GSP_2509000_8" join="left">,</pc>
         <w xml:id="GSP_2509000_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -3993,7 +3995,7 @@
         <lb n="7"/>
         <w xml:id="GSP_2707000_0" lemmaRef="lexicon.xml#lemma_8532" pos="PRO VRB" corresp="variants.xml#type_60853">legez</w>
         <w xml:id="GSP_2707000_1">in</w>
-        <w xml:id="GSP_2707000_2" lemmaRef="lexicon.xml#lemma_26939" pos="PRO VRB" ana="lexicon.xml#lemma_26939_sense_8511" corresp="variants.xml#type_130600">siedenz</w>
+        <w xml:id="GSP_2707000_2" lemmaRef="lexicon.xml#lemma_26939" pos="PRO VRB" ana="lexicon.xml#lemma_26939_sense_8511">siedenz</w>
         <w xml:id="GSP_2707000_3" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_130015">smaltz</w>
         <w xml:id="GSP_2707000_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_2707000_5" lemmaRef="lexicon.xml#lemma_26873" pos="PRO VRB" ana="lexicon.xml#lemma_26873_sense_34726" corresp="variants.xml#type_130185">backez</w>
@@ -4474,7 +4476,7 @@
         <pc xml:id="GSP_2912000_11" join="left">.</pc>
         <lb n="13"/>
         <hi rend="initial">
-          <w xml:id="GSP_2913000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739" corresp="variants.xml#type_129998">conf</w>
+          <w xml:id="GSP_2913000_0" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739">conf</w>
         </hi>
         <pc xml:id="GSP_2913000_1" join="left">.</pc>
         <w xml:id="GSP_2913000_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -4508,7 +4510,7 @@
         <w xml:id="GSP_3002000_9" lemmaRef="lexicon.xml#lemma_22026" pos="NEG VRB" ana="lexicon.xml#lemma_22026_sense_76851" corresp="variants.xml#type_343763">entlide</w>
         <w xml:id="GSP_3002000_10" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_19044">sie</w>
         <w xml:id="GSP_3002000_11" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
-        <w xml:id="GSP_3002000_12" lemmaRef="lexicon.xml#lemma_26724" pos="NOM VRB" ana="lexicon.xml#lemma_26724_sense_42539" corresp="variants.xml#type_270264">morseln</w>
+        <w xml:id="GSP_3002000_12" lemmaRef="lexicon.xml#lemma_26724" pos="NOM VRB" ana="lexicon.xml#lemma_26724_sense_42539">morseln</w>
         <w xml:id="GSP_3002000_13" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <lb n="3"/>
         <w xml:id="GSP_3003000_0">laz</w>
@@ -4796,7 +4798,7 @@
         <w xml:id="GSP_3206003_9" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
         <w xml:id="GSP_3206003_10" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_2573_sense_4126" corresp="variants.xml#type_8633">guot</w>
         <w xml:id="GSP_3206003_11" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
-        <w xml:id="GSP_3206003_12" lemmaRef="lexicon.xml#lemma_23087" pos="ADJ" ana="lexicon.xml#lemma_23087_sense_37454" corresp="variants.xml#type_130632">scheffinen</w>
+        <w xml:id="GSP_3206003_12" lemmaRef="lexicon.xml#lemma_23087" pos="ADJ" ana="lexicon.xml#lemma_23087_sense_37454">scheffinen</w>
         <w xml:id="GSP_3206003_13" lemmaRef="lexicon.xml#lemma_828" pos="NOM" ana="lexicon.xml#lemma_828_sense_1347" corresp="variants.xml#type_2593">braten</w>
         <w xml:id="GSP_3206004_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_3206004_1" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
@@ -4901,7 +4903,7 @@
         <w xml:id="GSP_3502000_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_3502000_3" lemmaRef="lexicon.xml#lemma_26717" pos="NOM" ana="lexicon.xml#lemma_26717_sense_42517" corresp="variants.xml#type_129384">peterlin</w>
         <w xml:id="GSP_3502000_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-        <w xml:id="GSP_3502000_5" lemmaRef="lexicon.xml#lemma_26954" pos="PRO VRB" ana="lexicon.xml#lemma_26954_sense_42873" corresp="variants.xml#type_130702">bezzin</w>
+        <w xml:id="GSP_3502000_5" lemmaRef="lexicon.xml#lemma_26954" pos="PRO VRB" ana="lexicon.xml#lemma_26954_sense_42873">bezzin</w>
         <w xml:id="GSP_3502000_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_3502000_7" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_372878">stoz</w>
         <w xml:id="GSP_3502000_8" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -5569,7 +5571,7 @@
         <w xml:id="GSP_4010000_8" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_9212">heizzet</w>
         <w xml:id="GSP_4010000_9" lemmaRef="lexicon.xml#lemma_26959" pos="NOM" ana="lexicon.xml#lemma_26959_sense_42882" corresp="variants.xml#type_130720">laxis</w>
         <pc xml:id="GSP_4010000_10" join="left">.</pc>
-        <w xml:id="GSP_4010000_11" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739" corresp="variants.xml#type_129998">conf</w>
+        <w xml:id="GSP_4010000_11" lemmaRef="lexicon.xml#lemma_26846" pos="VRB" ana="lexicon.xml#lemma_26846_sense_42739">conf</w>
         <pc xml:id="GSP_4010000_12" join="left">.</pc>
         <w xml:id="GSP_4010000_13" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
         <w xml:id="GSP_4010000_14" lemmaRef="lexicon.xml#lemma_8550" pos="PRO VEM" corresp="variants.xml#type_30029">mahtu</w>
@@ -5695,7 +5697,7 @@
         <pc xml:id="GSP_4204000_6" join="left">,</pc>
         <w xml:id="GSP_4204000_7" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
         <w xml:id="GSP_4204000_8">sie</w>
-        <w xml:id="GSP_4204000_9" lemmaRef="lexicon.xml#lemma_26963" pos="VRB" ana="lexicon.xml#lemma_26963_sense_42885" corresp="variants.xml#type_130733">betueche</w>
+        <w xml:id="GSP_4204000_9" lemmaRef="lexicon.xml#lemma_26963" pos="VRB" ana="lexicon.xml#lemma_26963_sense_42885">betueche</w>
         <pc xml:id="GSP_4204000_10" join="left">,</pc>
         <w xml:id="GSP_4204000_11">setze</w>
         <w xml:id="GSP_4204000_12">sie</w>
@@ -5896,7 +5898,7 @@
         <w xml:id="GSP_4306000_13" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
         <w xml:id="GSP_4306000_14" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
         <lb n="7"/>
-        <w xml:id="GSP_4307000_0" lemmaRef="lexicon.xml#lemma_26900" pos="NOM" ana="lexicon.xml#lemma_26900_sense_42801" corresp="variants.xml#type_130358">fleischtac</w>
+        <w xml:id="GSP_4307000_0" lemmaRef="lexicon.xml#lemma_26900" pos="NOM" ana="lexicon.xml#lemma_26900_sense_42801">fleischtac</w>
         <w xml:id="GSP_4307000_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
         <pc xml:id="GSP_4307000_2" join="left">,</pc>
         <w xml:id="GSP_4307000_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -6370,7 +6372,7 @@
         <w xml:id="GSP_5002000_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_5002000_6" lemmaRef="lexicon.xml#lemma_13271" pos="VRB" ana="lexicon.xml#lemma_13271_sense_21154" corresp="variants.xml#type_130525">roeste</w>
         <w xml:id="GSP_5002000_7">ein</w>
-        <w xml:id="GSP_5002000_8" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_5002000_8" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <w xml:id="GSP_5002000_9" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_19577">sniten</w>
         <w xml:id="GSP_5002000_10" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
         <w xml:id="GSP_5002000_11" lemmaRef="lexicon.xml#lemma_5393" pos="NOM" ana="lexicon.xml#lemma_5393_sense_8414" corresp="variants.xml#type_18790">semeln</w>
@@ -6403,7 +6405,7 @@
         <pc xml:id="GSP_5004000_9" join="left">,</pc>
         <w xml:id="GSP_5004000_10" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_13684">mache</w>
         <w xml:id="GSP_5004000_11">ein</w>
-        <w xml:id="GSP_5004000_12" lemmaRef="lexicon.xml#lemma_26847" pos="NOM" ana="lexicon.xml#lemma_26847_sense_42740" corresp="variants.xml#type_130777">condimoente</w>
+        <w xml:id="GSP_5004000_12" lemmaRef="lexicon.xml#lemma_26847" pos="NOM" ana="lexicon.xml#lemma_26847_sense_42740">condimoente</w>
         <lb n="5"/>
         <w xml:id="GSP_5005000_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
         <w xml:id="GSP_5005000_1" lemmaRef="lexicon.xml#lemma_7532" pos="NOM" ana="lexicon.xml#lemma_7532_sense_12297" corresp="variants.xml#type_372872">wine</w>
@@ -6463,7 +6465,7 @@
         <w xml:id="GSP_5009000_1" lemmaRef="lexicon.xml#lemma_1117" pos="CNJ" ana="lexicon.xml#lemma_1117_sense_1768" corresp="variants.xml#type_3500">denne</w>
         <w xml:id="GSP_5009000_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
         <w xml:id="GSP_5009000_3" lemmaRef="lexicon.xml#lemma_4623" pos="NOM" ana="lexicon.xml#lemma_4623_sense_7186" corresp="variants.xml#type_15903">pfannen</w>
-        <w xml:id="GSP_5009000_4" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_5009000_4" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <pc xml:id="GSP_5009000_5" join="left">,</pc>
         <w xml:id="GSP_5009000_6" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_19575">snit</w>
         <w xml:id="GSP_5009000_7" lemmaRef="lexicon.xml#lemma_4459" pos="ADV" corresp="variants.xml#type_15514">oben</w>
@@ -6519,7 +6521,7 @@
         <w xml:id="GSP_5102000_12">aht</w>
         <w xml:id="GSP_5102000_13" lemmaRef="lexicon.xml#lemma_26723" pos="NOM" corresp="variants.xml#type_130792">snitten</w>
         <lb n="3"/>
-        <w xml:id="GSP_5103000_0" lemmaRef="lexicon.xml#lemma_26974" pos="NOM" ana="lexicon.xml#lemma_26974_sense_42900" corresp="variants.xml#type_130795">armeritlere</w>
+        <w xml:id="GSP_5103000_0" lemmaRef="lexicon.xml#lemma_26974" pos="NOM" ana="lexicon.xml#lemma_26974_sense_42900">armeritlere</w>
         <w xml:id="GSP_5103000_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_5103000_2" lemmaRef="lexicon.xml#lemma_21151" pos="VRB" ana="lexicon.xml#lemma_21151_sense_34726" corresp="variants.xml#type_287124">backe</w>
         <w xml:id="GSP_5103000_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -6587,7 +6589,7 @@
         <w xml:id="GSP_5107000_4">dor</w>
         <w xml:id="GSP_5107000_5">nach</w>
         <w xml:id="GSP_5107000_6" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-        <w xml:id="GSP_5107000_7" lemmaRef="lexicon.xml#lemma_26974" pos="NOM" ana="lexicon.xml#lemma_26974_sense_42900" corresp="variants.xml#type_130794">armenritler</w>
+        <w xml:id="GSP_5107000_7" lemmaRef="lexicon.xml#lemma_26974" pos="NOM" ana="lexicon.xml#lemma_26974_sense_42900">armenritler</w>
         <pc xml:id="GSP_5107000_8" join="left">,</pc>
         <w xml:id="GSP_5107000_9">dor</w>
         <w xml:id="GSP_5107000_10">noch</w>
@@ -6643,7 +6645,7 @@
         <w xml:id="GSP_5111000_4" lemmaRef="lexicon.xml#lemma_3266" pos="VRB" ana="lexicon.xml#lemma_3266_sense_5134" corresp="variants.xml#type_11149">kere</w>
         <w xml:id="GSP_5111000_5" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
         <w xml:id="GSP_5111000_6" lemmaRef="lexicon.xml#lemma_4623" pos="NOM" ana="lexicon.xml#lemma_4623_sense_7186" corresp="variants.xml#type_15903">pfannen</w>
-        <w xml:id="GSP_5111000_7" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_5111000_7" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <pc xml:id="GSP_5111000_8" join="left">,</pc>
         <w xml:id="GSP_5111000_9" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_19575">snit</w>
         <w xml:id="GSP_5111000_10" lemmaRef="lexicon.xml#lemma_4459" pos="ADV" corresp="variants.xml#type_15515">obene</w>
@@ -6770,7 +6772,7 @@
         <w xml:id="GSP_5302000_6" lemmaRef="lexicon.xml#lemma_15830" pos="NOM" corresp="variants.xml#type_66684">lecker</w>
         <w xml:id="GSP_5302000_7" lemmaRef="lexicon.xml#lemma_3414" pos="NOM" corresp="variants.xml#type_130808">koestelin</w>
         <w xml:id="GSP_5302000_8" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
-        <w xml:id="GSP_5302000_9" lemmaRef="lexicon.xml#lemma_26976" pos="NOM" ana="lexicon.xml#lemma_26976_sense_42904" corresp="variants.xml#type_130811">stichellinges</w>
+        <w xml:id="GSP_5302000_9" lemmaRef="lexicon.xml#lemma_26976" pos="NOM" ana="lexicon.xml#lemma_26976_sense_42904">stichellinges</w>
         <lb n="3"/>
         <w xml:id="GSP_5303000_0" lemmaRef="lexicon.xml#lemma_26595" pos="NOM" ana="lexicon.xml#lemma_26595_sense_42372" corresp="variants.xml#type_372892">magin</w>
         <w xml:id="GSP_5303000_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -6887,7 +6889,7 @@
         <w xml:id="GSP_5411000_3" lemmaRef="lexicon.xml#lemma_18749" pos="NOM" ana="lexicon.xml#lemma_18749_sense_31531" corresp="variants.xml#type_82113">binzen</w>
         <pc xml:id="GSP_5411000_4" join="left">,</pc>
         <lb n="12"/>
-        <w xml:id="GSP_5412000_0" lemmaRef="lexicon.xml#lemma_26985" pos="NOM" ana="lexicon.xml#lemma_26985_sense_42917" corresp="variants.xml#type_130840">luebstickel</w>
+        <w xml:id="GSP_5412000_0" lemmaRef="lexicon.xml#lemma_26985" pos="NOM" ana="lexicon.xml#lemma_26985_sense_42917">luebstickel</w>
         <w xml:id="GSP_5412000_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_5412000_2" lemmaRef="lexicon.xml#lemma_26742" pos="NOM" ana="lexicon.xml#lemma_26742_sense_42568" corresp="variants.xml#type_130728">minzen</w>
         <pc xml:id="GSP_5412000_3" join="left">.</pc>
@@ -7047,7 +7049,7 @@
         <w xml:id="GSP_5602000_2" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
         <w xml:id="GSP_5602000_3">fischen</w>
         <w xml:id="GSP_5602000_4" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_13679">gemachet</w>
-        <w xml:id="GSP_5602000_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_130852">wisze</w>
+        <w xml:id="GSP_5602000_5" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ" ana="lexicon.xml#lemma_7537_sense_12305">wisze</w>
         <pc xml:id="GSP_5602000_6" join="left">,</pc>
         <w xml:id="GSP_5602000_7" lemmaRef="lexicon.xml#lemma_7469" pos="ADJ IPA" ana="lexicon.xml#lemma_7469_sense_12152" corresp="variants.xml#type_130853">welherleie</w>
         <w xml:id="GSP_5602000_8">sie</w>
@@ -7235,7 +7237,7 @@
         <w xml:id="GSP_5805000_5" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
         <w xml:id="GSP_5805000_6" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_8633">guot</w>
         <w xml:id="GSP_5805000_7" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
-        <w xml:id="GSP_5805000_8" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_130241">gefuelten</w>
+        <w xml:id="GSP_5805000_8" lemmaRef="lexicon.xml#lemma_7284" pos="VRB">gefuelten</w>
         <w xml:id="GSP_5805000_9" lemmaRef="lexicon.xml#lemma_3445" pos="NOM" corresp="variants.xml#type_129955">krapfen</w>
         <pc xml:id="GSP_5805000_10" join="left">.</pc>
         <lb n="1"/>
@@ -7282,7 +7284,7 @@
         <w xml:id="GSP_5904000_4" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
         <w xml:id="GSP_5904000_5">wuertzen</w>
         <pc xml:id="GSP_5904000_6" join="left">,</pc>
-        <w xml:id="GSP_5904000_7" lemmaRef="lexicon.xml#lemma_7469" pos="ADJ IPA" ana="lexicon.xml#lemma_7469_sense_12152" corresp="variants.xml#type_130866">wellerley</w>
+        <w xml:id="GSP_5904000_7" lemmaRef="lexicon.xml#lemma_7469" pos="ADJ IPA" ana="lexicon.xml#lemma_7469_sense_12152">wellerley</w>
         <w xml:id="GSP_5904000_8">sie</w>
         <w xml:id="GSP_5904000_9">sin</w>
         <pc xml:id="GSP_5904000_10" join="left">,</pc>
@@ -7460,7 +7462,7 @@
         <w xml:id="GSP_6202000_3" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" ana="lexicon.xml#lemma_3917_sense_6182" corresp="variants.xml#type_13685">machen</w>
         <w xml:id="GSP_6202000_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
         <w xml:id="GSP_6202000_5" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_2573_sense_4121" corresp="variants.xml#type_8633">guot</w>
-        <w xml:id="GSP_6202000_6" lemmaRef="lexicon.xml#lemma_26991" pos="NOM" ana="lexicon.xml#lemma_26991_sense_42929" corresp="variants.xml#type_130871">vastenmuos</w>
+        <w xml:id="GSP_6202000_6" lemmaRef="lexicon.xml#lemma_26991" pos="NOM" ana="lexicon.xml#lemma_26991_sense_42929">vastenmuos</w>
         <pc xml:id="GSP_6202000_7" join="left">,</pc>
         <w xml:id="GSP_6202000_8" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
         <w xml:id="GSP_6202000_9" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" ana="lexicon.xml#lemma_4330_sense_6767" corresp="variants.xml#type_15091">nim</w>
@@ -7766,7 +7768,7 @@
         <w xml:id="GSP_6703000_6" lemmaRef="lexicon.xml#lemma_5594" pos="NOM VRB" corresp="variants.xml#type_19575">snit</w>
         <w xml:id="GSP_6703000_7" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
         <w xml:id="GSP_6703000_8" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-        <w xml:id="GSP_6703000_9" lemmaRef="lexicon.xml#lemma_26993" pos="NOM" ana="lexicon.xml#lemma_26993_sense_42931" corresp="variants.xml#type_130882">semelbrotes</w>
+        <w xml:id="GSP_6703000_9" lemmaRef="lexicon.xml#lemma_26993" pos="NOM" ana="lexicon.xml#lemma_26993_sense_42931">semelbrotes</w>
         <w xml:id="GSP_6703000_10">dor</w>
         <w xml:id="GSP_6703000_11" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_196213">zvo</w>
         <lb n="4"/>
@@ -7792,7 +7794,7 @@
         <w xml:id="GSP_6705000_3" lemmaRef="lexicon.xml#lemma_8649" pos="PRO VRB" corresp="variants.xml#type_130712">ruerez</w>
         <w xml:id="GSP_6705000_4" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
         <w xml:id="GSP_6705000_5" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-        <w xml:id="GSP_6705000_6" lemmaRef="lexicon.xml#lemma_26747" pos="NOM" ana="lexicon.xml#lemma_26747_sense_42578" corresp="variants.xml#type_130883">eyertotern</w>
+        <w xml:id="GSP_6705000_6" lemmaRef="lexicon.xml#lemma_26747" pos="NOM" ana="lexicon.xml#lemma_26747_sense_42578">eyertotern</w>
         <w xml:id="GSP_6705000_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_6705000_8">laz</w>
         <w xml:id="GSP_6705000_9" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
@@ -7807,7 +7809,7 @@
         <hi rend="initial">
           <w xml:id="GSP_6801000_0">ein</w>
         </hi>
-        <w xml:id="GSP_6801000_1" lemmaRef="lexicon.xml#lemma_26887" pos="NOM" ana="lexicon.xml#lemma_26887_sense_42785" corresp="variants.xml#type_130238">kuetenmus</w>
+        <w xml:id="GSP_6801000_1" lemmaRef="lexicon.xml#lemma_26887" pos="NOM" ana="lexicon.xml#lemma_26887_sense_42785">kuetenmus</w>
         <pc xml:id="GSP_6801000_2" join="left">.</pc>
         <lb n="2"/>
         <hi rend="initial">
@@ -7968,7 +7970,7 @@
         <w xml:id="GSP_7002000_8" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" corresp="variants.xml#type_15091">nim</w>
         <w xml:id="GSP_7002000_9" lemmaRef="lexicon.xml#lemma_26828" pos="NOM" ana="lexicon.xml#lemma_26828_sense_42713" corresp="variants.xml#type_129913">mandelmilch</w>
         <w xml:id="GSP_7002000_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-        <w xml:id="GSP_7002000_11" lemmaRef="lexicon.xml#lemma_5393" pos="NOM" ana="lexicon.xml#lemma_5393_sense_8414" corresp="variants.xml#type_130885">semelin</w>
+        <w xml:id="GSP_7002000_11" lemmaRef="lexicon.xml#lemma_5393" pos="NOM" ana="lexicon.xml#lemma_5393_sense_8414">semelin</w>
         <lb n="3"/>
         <w xml:id="GSP_7003000_0" lemmaRef="lexicon.xml#lemma_879" pos="NOM" ana="lexicon.xml#lemma_879_sense_1449" corresp="variants.xml#type_2786">brot</w>
         <w xml:id="GSP_7003000_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -8233,7 +8235,7 @@
         <w xml:id="GSP_7305000_3" lemmaRef="lexicon.xml#lemma_2392" pos="VRB" corresp="variants.xml#type_116930">guez</w>
         <w xml:id="GSP_7305000_4">ein</w>
         <w xml:id="GSP_7305000_5" lemmaRef="lexicon.xml#lemma_26828" pos="NOM" ana="lexicon.xml#lemma_26828_sense_42713" corresp="variants.xml#type_129913">mandelmilch</w>
-        <w xml:id="GSP_7305000_6" lemmaRef="lexicon.xml#lemma_30703" pos="ADV" ana="lexicon.xml#lemma_30703_sense_48076" corresp="variants.xml#type_157739">drvemme</w>
+        <w xml:id="GSP_7305000_6" lemmaRef="lexicon.xml#lemma_30703" pos="ADV" ana="lexicon.xml#lemma_30703_sense_48076">drvemme</w>
         <w xml:id="GSP_7305000_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_7305000_8" lemmaRef="lexicon.xml#lemma_5827" pos="VRB" corresp="variants.xml#type_130547">strauwe</w>
         <w xml:id="GSP_7305000_9">ein</w>
@@ -8594,7 +8596,7 @@
         <w xml:id="GSP_7706001_7">zamen</w>
         <w xml:id="GSP_7706001_8" lemmaRef="lexicon.xml#lemma_4123" pos="NOM" ana="lexicon.xml#lemma_4123_sense_6476" corresp="variants.xml#type_98989">milich</w>
         <pc xml:id="GSP_7706001_9" join="left">.</pc>
-        <w xml:id="GSP_7706002_0" lemmaRef="lexicon.xml#lemma_76471" pos="ADJ" ana="lexicon.xml#lemma_76471_sense_114946" corresp="variants.xml#type_362128">geceiset</w>
+        <w xml:id="GSP_7706002_0" lemmaRef="lexicon.xml#lemma_76471" pos="ADJ" ana="lexicon.xml#lemma_76471_sense_114946">geceiset</w>
         <w xml:id="GSP_7706002_1" lemmaRef="lexicon.xml#lemma_2961" pos="NOM" ana="lexicon.xml#lemma_2961_sense_4753" corresp="variants.xml#type_91322">huener</w>
         <w xml:id="GSP_7706002_2" lemmaRef="lexicon.xml#lemma_909" pos="NOM" corresp="variants.xml#type_130906">brueste</w>
         <w xml:id="GSP_7706002_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -8619,7 +8621,7 @@
         <pc xml:id="GSP_7706003_10" join="left">.</pc>
         <w xml:id="GSP_7706003_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_7706003_12" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_130015">smaltz</w>
-        <w xml:id="GSP_7706003_13" lemmaRef="lexicon.xml#lemma_13158" pos="PRO VRB" ana="lexicon.xml#lemma_13158_sense_20750" corresp="variants.xml#type_130917">gibn</w>
+        <w xml:id="GSP_7706003_13" lemmaRef="lexicon.xml#lemma_13158" pos="PRO VRB" ana="lexicon.xml#lemma_13158_sense_20750">gibn</w>
         <w xml:id="GSP_7706004_0" lemmaRef="lexicon.xml#lemma_2141" pos="ADJ ADV" ana="lexicon.xml#lemma_2141_sense_3333" corresp="variants.xml#type_7272">genuoc</w>
         <pc xml:id="GSP_7706004_1" join="left">.</pc>
         <w xml:id="GSP_7706004_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -8670,7 +8672,7 @@
         <w xml:id="GSP_7803000_9" lemmaRef="lexicon.xml#lemma_2141" pos="ADJ ADV" ana="lexicon.xml#lemma_2141_sense_3333" corresp="variants.xml#type_7272">genuoc</w>
         <pc xml:id="GSP_7803000_10" join="left">.</pc>
         <w xml:id="GSP_7803000_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-        <w xml:id="GSP_7803000_12" lemmaRef="lexicon.xml#lemma_6765" pos="ADJ" ana="lexicon.xml#lemma_6765_sense_10760" corresp="variants.xml#type_361869">ferwez</w>
+        <w xml:id="GSP_7803000_12" lemmaRef="lexicon.xml#lemma_6765" pos="ADJ" ana="lexicon.xml#lemma_6765_sense_10760">ferwez</w>
         <lb n="4"/>
         <w xml:id="GSP_7804000_0" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
         <w xml:id="GSP_7804000_1" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -8751,12 +8753,12 @@
         <pc xml:id="GSP_7906000_2" join="left">.</pc>
         <w xml:id="GSP_7906000_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_7906000_4" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_22322">tuo</w>
-        <w xml:id="GSP_7906000_5" lemmaRef="lexicon.xml#lemma_1095" pos="PRP" ana="lexicon.xml#lemma_1095_sense_1739" corresp="variants.xml#type_130929">dorzvo</w>
+        <w xml:id="GSP_7906000_5" lemmaRef="lexicon.xml#lemma_1095" pos="PRP" ana="lexicon.xml#lemma_1095_sense_1739">dorzvo</w>
         <w xml:id="GSP_7906000_6" lemmaRef="lexicon.xml#lemma_7736" pos="NOM" corresp="variants.xml#type_269334">wuertze</w>
         <w xml:id="GSP_7906000_7" lemmaRef="lexicon.xml#lemma_2141" pos="ADJ ADV" ana="lexicon.xml#lemma_2141_sense_3333" corresp="variants.xml#type_7272">genuoc</w>
         <pc xml:id="GSP_7906000_8" join="left">.</pc>
         <w xml:id="GSP_7906000_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-        <w xml:id="GSP_7906000_10" lemmaRef="lexicon.xml#lemma_7018" pos="VRB" ana="lexicon.xml#lemma_7018_sense_11363" corresp="variants.xml#type_160442">ferve</w>
+        <w xml:id="GSP_7906000_10" lemmaRef="lexicon.xml#lemma_7018" pos="VRB" ana="lexicon.xml#lemma_7018_sense_11363">ferve</w>
         <w xml:id="GSP_7906000_11" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
         <w xml:id="GSP_7906000_12" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
         <w xml:id="GSP_7906000_13" lemmaRef="lexicon.xml#lemma_7055" pos="NOM" corresp="variants.xml#type_130912">fial</w>
@@ -8877,7 +8879,7 @@
         <pc xml:id="GSP_8103000_12" join="left">.</pc>
         <w xml:id="GSP_8103000_13" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <lb n="4"/>
-        <w xml:id="GSP_8104000_0" lemmaRef="lexicon.xml#lemma_8069" pos="PRP VRB" corresp="variants.xml#type_130934">durchgeslagen</w>
+        <w xml:id="GSP_8104000_0" lemmaRef="lexicon.xml#lemma_8069" pos="PRP VRB">durchgeslagen</w>
         <w xml:id="GSP_8104000_1" lemmaRef="lexicon.xml#lemma_1258" pos="PRP" ana="lexicon.xml#lemma_1258_sense_1977" corresp="variants.xml#type_4044">durch</w>
         <w xml:id="GSP_8104000_2">ein</w>
         <w xml:id="GSP_8104000_3" lemmaRef="lexicon.xml#lemma_6298" pos="NOM" ana="lexicon.xml#lemma_6298_sense_9923" corresp="variants.xml#type_22273">tuoch</w>
@@ -8936,7 +8938,7 @@
         <w xml:id="GSP_8204000_0" lemmaRef="lexicon.xml#lemma_6298" pos="NOM" ana="lexicon.xml#lemma_6298_sense_9923" corresp="variants.xml#type_22273">tuoch</w>
         <w xml:id="GSP_8204000_1" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
         <w xml:id="GSP_8204000_2" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4323">einer</w>
-        <w xml:id="GSP_8204000_3" lemmaRef="lexicon.xml#lemma_27006" pos="NOM" ana="lexicon.xml#lemma_27006_sense_42958" corresp="variants.xml#type_130941">semelbrosmen</w>
+        <w xml:id="GSP_8204000_3" lemmaRef="lexicon.xml#lemma_27006" pos="NOM" ana="lexicon.xml#lemma_27006_sense_42958">semelbrosmen</w>
         <pc xml:id="GSP_8204000_4" join="left">,</pc>
         <w xml:id="GSP_8204000_5" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
         <w xml:id="GSP_8204000_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -9292,7 +9294,7 @@
         </supplied>
         <w xml:id="GSP_8508000_5" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
         <w xml:id="GSP_8508000_6" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4322">einen</w>
-        <w xml:id="GSP_8508000_7" lemmaRef="lexicon.xml#lemma_10610" pos="ADJ" ana="lexicon.xml#lemma_10610_sense_17016" corresp="variants.xml#type_372894">kuelen</w>
+        <w xml:id="GSP_8508000_7" lemmaRef="lexicon.xml#lemma_10610" pos="ADJ" ana="lexicon.xml#lemma_10610_sense_17016">kuelen</w>
         <w xml:id="GSP_8508000_8" lemmaRef="lexicon.xml#lemma_2886" pos="NOM" ana="lexicon.xml#lemma_2886_sense_4630" corresp="variants.xml#type_9855">hof</w>
         <pc xml:id="GSP_8508000_9" join="left">.</pc>
         <w xml:id="GSP_8508000_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -9452,7 +9454,7 @@
         <pc xml:id="GSP_8703000_13" join="left">.</pc>
         <w xml:id="GSP_8703000_14" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <lb n="4"/>
-        <w xml:id="GSP_8704000_0" lemmaRef="lexicon.xml#lemma_8649" pos="PRO VRB" corresp="variants.xml#type_130966">ruerrez</w>
+        <w xml:id="GSP_8704000_0" lemmaRef="lexicon.xml#lemma_8649" pos="PRO VRB">ruerrez</w>
         <w xml:id="GSP_8704000_1" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
         <w xml:id="GSP_8704000_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <w xml:id="GSP_8704000_3" lemmaRef="lexicon.xml#lemma_26875" pos="PRO VRB" ana="lexicon.xml#lemma_26875_sense_88908" corresp="variants.xml#type_130192">mengez</w>
@@ -9706,7 +9708,7 @@
         <w xml:id="GSP_9004000_6" lemmaRef="lexicon.xml#lemma_1093" pos="ADV" ana="lexicon.xml#lemma_1093_sense_1737" corresp="variants.xml#type_3388">drunder</w>
         <pc xml:id="GSP_9004000_7" join="left">.</pc>
         <w xml:id="GSP_9004000_8" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_80365">eynen</w>
-        <w xml:id="GSP_9004000_9" lemmaRef="lexicon.xml#lemma_27012" pos="NOM" ana="lexicon.xml#lemma_27012_sense_42966" corresp="variants.xml#type_130978">holbroten</w>
+        <w xml:id="GSP_9004000_9" lemmaRef="lexicon.xml#lemma_27012" pos="NOM" ana="lexicon.xml#lemma_27012_sense_42966">holbroten</w>
         <lb n="5"/>
         <w xml:id="GSP_9005000_0" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
         <w xml:id="GSP_9005000_1">gemaht</w>
@@ -9779,7 +9781,7 @@
         <w xml:id="GSP_9103000_12" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
         <lb n="4"/>
         <w xml:id="GSP_9104000_0">snide</w>
-        <w xml:id="GSP_9104000_1" lemmaRef="lexicon.xml#lemma_5936" pos="ADJ" corresp="variants.xml#type_130980">swertelech</w>
+        <w xml:id="GSP_9104000_1" lemmaRef="lexicon.xml#lemma_5936" pos="ADJ">swertelech</w>
         <w xml:id="GSP_9104000_2" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
         <w xml:id="GSP_9104000_3" lemmaRef="lexicon.xml#lemma_2540" pos="ADJ" corresp="variants.xml#type_60382">gruenen</w>
         <w xml:id="GSP_9104000_4" lemmaRef="lexicon.xml#lemma_5936" pos="NOM" corresp="variants.xml#type_20924">swarten</w>
@@ -10163,7 +10165,7 @@
         <w xml:id="GSP_9414000_1">spizze</w>
         <pc xml:id="GSP_9414000_2" join="left">,</pc>
         <w xml:id="GSP_9414000_3" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_121277">gestozzen</w>
-        <w xml:id="GSP_9414000_4" lemmaRef="lexicon.xml#lemma_27016" pos="ADV" ana="lexicon.xml#lemma_27016_sense_42970" corresp="variants.xml#type_131012">alvemme</w>
+        <w xml:id="GSP_9414000_4" lemmaRef="lexicon.xml#lemma_27016" pos="ADV" ana="lexicon.xml#lemma_27016_sense_42970">alvemme</w>
         <w xml:id="GSP_9414000_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
         <w xml:id="GSP_9414000_6" lemmaRef="lexicon.xml#lemma_26843" pos="NOM" ana="lexicon.xml#lemma_26843_sense_42732" corresp="variants.xml#type_130359">fladen</w>
         <w xml:id="GSP_9414000_7" lemmaRef="lexicon.xml#lemma_5498" pos="ADJ" ana="lexicon.xml#lemma_5498_sense_8568" corresp="variants.xml#type_19200">sinewel</w>
@@ -10342,7 +10344,7 @@
         <w xml:id="GSP_9512000_3">an</w>
         <w xml:id="GSP_9512000_4">spizze</w>
         <w xml:id="GSP_9512000_5" lemmaRef="lexicon.xml#lemma_5783" pos="VRB" corresp="variants.xml#type_121277">gestozzen</w>
-        <w xml:id="GSP_9512000_6" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794" corresp="variants.xml#type_130269">vemme</w>
+        <w xml:id="GSP_9512000_6" lemmaRef="lexicon.xml#lemma_26895" pos="NOM" ana="lexicon.xml#lemma_26895_sense_42794">vemme</w>
         <w xml:id="GSP_9512000_7" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
         <w xml:id="GSP_9512000_8" lemmaRef="lexicon.xml#lemma_26843" pos="NOM" ana="lexicon.xml#lemma_26843_sense_42732" corresp="variants.xml#type_130359">fladen</w>
         <w xml:id="GSP_9512000_9" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>

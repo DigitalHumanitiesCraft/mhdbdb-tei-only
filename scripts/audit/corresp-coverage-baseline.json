@@ -1,7 +1,7 @@
 {
   "comment": "Lemmatisierte Tokens ohne @corresp je Sigle (#370-Ratsche). Ein Anstieg ist ein Ingest-Fehler und wird rot; ein Rueckgang ist Heilung und will nachgezogen werden. Nur via check-authority-cross-refs.py --update-baseline aendern.",
-  "updated": "2026-12-18",
-  "total": 3991,
+  "updated": "2026-12-21",
+  "total": 4061,
   "per_sigle": {
     "BRE_CGM216": 5,
     "BRE_CGM713": 64,
@@ -29,6 +29,7 @@
     "COR_M11": 101,
     "COR_W1": 184,
     "EKL": 2,
+    "GSP": 70,
     "WZB": 661
   }
 }

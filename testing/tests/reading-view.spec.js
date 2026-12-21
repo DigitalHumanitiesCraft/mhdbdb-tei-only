@@ -638,3 +638,25 @@ test.describe('Issue #390: WZB-Wortgrenzen ueber dem Kolumnentitel', () => {
     });
 
 });
+
+test.describe('Issue #139: Ersetzter Text (GSP)', () => {
+    test.setTimeout(120000);
+
+    test('alter Link öffnet GSP mit Hinweis, der zu COR_M11 führt', async ({ page }) => {
+        await page.goto('/korpus.html?textId=GSP');
+        await page.waitForSelector('#loadingScreen', { state: 'hidden', timeout: 30000 });
+        const banner = page.locator('.replaced-banner');
+        await expect(banner).toBeVisible({ timeout: 90000 });
+        await expect(banner).toContainText('Dieser Text ist veraltet.');
+        await expect(page.locator('#readingBody')).toContainText('kocherie');
+
+        // Weder in der Textliste noch in der Zählung
+        await expect(page.locator('#textList [data-text-id="COR_M11"]').first()).toBeAttached();
+        await expect(page.locator('#textList [data-text-id="GSP"]')).toHaveCount(0);
+        await expect(page.locator('#totalTextCount')).toHaveText('691');
+
+        await banner.locator('a', { hasText: 'COR_M11' }).click();
+        await expect(page.locator('#readingBody')).toContainText('blamensier', { timeout: 90000 });
+        await expect(page.locator('.replaced-banner')).toHaveCount(0);
+    });
+});

@@ -91,7 +91,7 @@ def main():
 
     befunde = {k: [] for k in ('ohne-werk', 'ohne-taxonomie', 'unbekannt', 'corresp',
                                'kopf-mehr', 'werk-mehr', 'veraltet')}
-    dateien = corpus_files()
+    dateien = corpus_files(mit_ersetzten=True)
     deckungsgleich = 0
     ausnahme_genutzt = set()
     for path in dateien:

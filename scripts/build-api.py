@@ -204,7 +204,8 @@ def validate_all_ids(authority, corpus):
     for coll in ('lemmata', 'persons', 'works', 'concepts', 'genres', 'names'):
         assert_ids(coll, [record_id(rec, coll) for rec in authority[coll]], AUTHORITY_ID_RE)
         assert_summary_keys(coll, authority[coll])
-    assert_ids('texts', [record_id(rec, 'texts') for rec in corpus['texts']], TEXT_ID_RE)
+    # Mit den ersetzten Texten zusammen (#139), damit deren Datei keine andere ueberschreibt
+    assert_ids('texts', [record_id(rec, 'texts') for rec in corpus['texts'] + corpus['replacedTexts']], TEXT_ID_RE)
     assert_summary_keys('texts', corpus['texts'])
 
 
@@ -301,6 +302,11 @@ def build_api(authority, corpus):
                              'author': r['author'], 'wordCount': r['wordCount']},
         transform=lambda r: {k: v for k, v in r.items() if k not in TEXT_STRIP_KEYS},
     )
+    # Ersetzte Texte (#139): die Adresse bleibt gueltig und nennt den Nachfolger, im
+    # Verzeichnis texts/index.json und in der Zaehlung stehen sie nicht.
+    for rec in corpus['replacedTexts']:
+        n = write_json(API_DIR / 'texts' / f"{rec['id']}.json", {**rec, 'license': LICENSE})
+        stats['texts'] = (stats['texts'][0] + 1, stats['texts'][1] + n)
     print(f"   texts:    {stats['texts'][0]} files")
 
     # --- Root-Manifest ---

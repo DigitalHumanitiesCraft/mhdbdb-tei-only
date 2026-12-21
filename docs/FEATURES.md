@@ -238,7 +238,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 **Multi-lemma search „Im selben Vers" (#106 point 8):**
 - Co-occurrence restricted to a shared `<l>` (syntactically tighter than the word window of the proximity search)
 - Data basis: `lineStarts[]`/`lineEnds[]` from corpus index v4.1.0+, no new build step
-- Verse texts only (621 of 692); prose is skipped automatically
+- Verse texts only (621 of 691); prose is skipped automatically
 - Hits name the verse number; expand and reader deep link as in the proximity search
 - URL routing: `#multi-lemma&lemmata=…&mode=verse`
 
@@ -247,7 +247,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 - Finds lemmata sitting exactly at the first or last `<w>` of an `<l>`
 - Use case: rhyme analysis, stylistics of verse endings („how often does Wolfram rhyme on `minne`?")
 - Hit list with the share per text („54 % of all `minne` occurrences in Tristan sit at the verse end"). Numerator and denominator both come from `text.lemmata`, so the ratio holds up even for tokens with multiple lemma references, unlike the rhyme pressure of the verse-ending profile: [CONTRACTS §H.5](CONTRACTS.md#h5-normalized-figures-in-the-remaining-tools)
-- Verse texts only (621 of 692, about 90 % of the corpus); prose is skipped automatically
+- Verse texts only (621 of 691, about 90 % of the corpus); prose is skipped automatically
 - Clicking a hit opens the reading view with highlighting
 
 **Word frequency analysis (#88):**
@@ -290,7 +290,7 @@ Until 2026-09 only the multi-lemma search read the selection at all; the other t
 - Below the intro and in the „Kein Begriff gefunden" box, a link to the Begriffshilfe (#498)
 
 **Text comparison (#108):**
-- Choose two texts through dropdown menus (all 692 sigles with title and author)
+- Choose two texts through dropdown menus (all 691 sigles with title and author)
 - Three lemma sets are computed: only in A, in both, only in B
 - Per lemma: frequency in A, frequency in B, absolute difference |A−B|
 - Sorting by frequency, difference or alphabetically, plus a substring filter on the lemma name

@@ -97,7 +97,7 @@ class AuthoritySyncer(ABC):
         logger.info(f"Loaded data for {len(authority_data)} sigles from {self.authority_file.name}")
         
         # Process TEI files
-        tei_files = corpus_files(self.tei_dir)
+        tei_files = corpus_files(self.tei_dir, mit_ersetzten=True)
         logger.info(f"Processing {len(tei_files)} TEI files for {self.name}...")
         
         updated_count = 0
@@ -579,7 +579,7 @@ def schreibe_werk_identifier(dry_run: bool = False) -> int:
     nach_id_und_sigle = syncer.work_by_id_and_sigle
 
     geaendert = 0
-    for tei_datei in corpus_files(TEI_DIR):
+    for tei_datei in corpus_files(TEI_DIR, mit_ersetzten=True):
         sigle = tei_datei.stem.replace('.tei', '')
         text = tei_datei.read_text(encoding='utf-8', newline='')
         treffer = MSID_BLOCK.search(text)
@@ -667,7 +667,7 @@ def pruefe_werk_identifier() -> int:
     ohne_msid = []
     geprueft = 0
 
-    for tei_datei in corpus_files(TEI_DIR):
+    for tei_datei in corpus_files(TEI_DIR, mit_ersetzten=True):
         sigle = tei_datei.stem.replace('.tei', '')
         corresp, ist = erster_msidentifier(tei_datei)
         if ist is None:
@@ -1134,7 +1134,7 @@ def schreibe_werk_bibliographie(dry_run: bool = False) -> tuple:
     nach_sigle = syncer.load_authority_data()
     nach_id_und_sigle = syncer.work_by_id_and_sigle
     geaendert = fehler = 0
-    for tei_datei in corpus_files(TEI_DIR):
+    for tei_datei in corpus_files(TEI_DIR, mit_ersetzten=True):
         sigle = tei_datei.stem.replace('.tei', '')
         head = _header_text(tei_datei)
         daten = _werk_daten(head, sigle, nach_id_und_sigle, nach_sigle)
@@ -1182,7 +1182,7 @@ def pruefe_werk_bibliographie() -> int:
     nach_id_und_sigle = syncer.work_by_id_and_sigle
     beanstandet = []
     geprueft = zusatz = ohne = dateien = 0
-    for tei_datei in corpus_files(TEI_DIR):
+    for tei_datei in corpus_files(TEI_DIR, mit_ersetzten=True):
         sigle = tei_datei.stem.replace('.tei', '')
         head = _header_text(tei_datei)
         daten = _werk_daten(head, sigle, nach_id_und_sigle, nach_sigle)

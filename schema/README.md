@@ -56,7 +56,7 @@ print('MHDBDB:', 'VALID' if mhdbdb.validate(tree) else mhdbdb.error_log)
 
 ## Korpus-Schema (`mhdbdb.rnc`)
 
-Für die 692 TEI-Texte in `tei/`, also das mittelhochdeutsche Korpus.
+Für alle Dateien in `tei/`: die 691 TEI-Texte des mittelhochdeutschen Korpus und `GSP`, das durch `COR_M11` ersetzt ist.
 
 ### Dokumentstruktur
 
@@ -124,7 +124,7 @@ Für die 8 XML-Dateien in `authority-files/`, die als kontrollierte Vokabulare d
 | Datei | Inhalt | Body-Struktur |
 |-------|--------|---------------|
 | `lexicon.xml` | 43.713 Lemmata mit Bedeutungen | `<div>/<entry>` |
-| `variants.xml` | 259.558 Wortformen (42.466 Lemma-Gruppen) | `<div>/<entry>/<form>` |
+| `variants.xml` | 259.506 Wortformen (42.461 Lemma-Gruppen) | `<div>/<entry>/<form>` |
 | `persons.xml` | 211 Personen (Autoren, Herausgeber) | `<listPerson>/<person>` |
 | `works.xml` | 585 Werke mit bibliographischen Daten | `<listBibl>/<bibl>` |
 | `contributors.xml` | 53 MHDBDB-Mitwirkende + 2 Organisationen | `<listOrg>` + `<listPerson>` |
