@@ -175,10 +175,17 @@ def validate_corpus_index():
 
     # Sanity checks
     if num_texts < 600:
-        print(f"[WARN] WARNING: Expected ~692 texts, found {num_texts}")
+        print(f"[WARN] WARNING: Expected ~691 texts, found {num_texts}")
 
     if num_lemmata < 10000:
         print(f"[WARN] WARNING: Expected >10,000 unique lemmata, found {num_lemmata}")
+
+    # Ersetzte Texte (#139): nicht in texts, Nachfolger dort vorhanden
+    ids = {t['id'] for t in data['texts']}
+    for t in data.get('replacedTexts', []):
+        if t['id'] in ids or t.get('replacedBy') not in ids:
+            print(f"[FAIL] FAIL: replacedTexts: {t['id']} -> {t.get('replacedBy')} widerspricht texts")
+            return False
 
     # Check text structure
     if num_texts > 0:

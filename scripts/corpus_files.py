@@ -32,8 +32,18 @@ TEI_DIR = PROJECT_ROOT / 'tei'
 DISAMB_MARKER = '.disamb.'
 
 
-def corpus_files(tei_dir=None):
+# Ersetzte Texte (#139): Sigle -> Nachfolger. Die Datei bleibt in tei/ und ueber alte Links lesbar
+# (Leseansicht mit Hinweis), zaehlt aber nicht mehr zum Korpus: keine Suche, keine Zaehlung, keine
+# Varianten. Dieselbe Angabe steht im Header (REPLACED_XPATH); pruefe_ersetzte() haelt beide gleich.
+ERSETZT = {'GSP': 'COR_M11'}
+REPLACED_XPATH = './/tei:publicationStmt/tei:ref[@type="replacedBy"]/@target'
+
+
+def corpus_files(tei_dir=None, mit_ersetzten=False):
     """Die Korpusdateien als sortierte Liste von Path-Objekten.
+
+    Ohne die Texte aus ERSETZT. mit_ersetzten=True nehmen nur Pruefungen und
+    Header-Abgleiche, die fuer jede ausgelieferte Datei gelten.
 
     Die Reihenfolge ist Teil der Determinismus-Zusicherung aus #125: identischer
     Quellstand muss byte-identische Artefakte erzeugen, und in corpus-index.json
@@ -47,7 +57,8 @@ def corpus_files(tei_dir=None):
       plattformgleich (Review #146).
     """
     base = TEI_DIR if tei_dir is None else Path(tei_dir)
-    return sorted((f for f in base.glob('*.tei.xml') if DISAMB_MARKER not in f.name),
+    return sorted((f for f in base.glob('*.tei.xml') if DISAMB_MARKER not in f.name
+                   and (mit_ersetzten or f.name.removesuffix('.tei.xml') not in ERSETZT)),
                   key=lambda p: p.name)
 
 
@@ -94,3 +105,24 @@ def tei_header(path):
     for _, el in etree.iterparse(str(path), events=('end',), tag=ziel):
         return el
     raise ValueError(f'{path}: kein teiHeader')
+
+
+def pruefe_ersetzte(tei_dir=None):
+    """Header-Angaben gegen ERSETZT halten; jede Abweichung ist ein ValueError.
+
+    Der Nachfolger muss selbst zum Korpus gehoeren, sonst fuehrte der Hinweis in
+    der Leseansicht auf einen Text, den die Suche nicht kennt.
+    """
+    ns = {'tei': 'http://www.tei-c.org/ns/1.0'}
+    im_header = {}
+    for path in corpus_files(tei_dir, mit_ersetzten=True):
+        ziele = tei_header(path).xpath(REPLACED_XPATH, namespaces=ns)
+        if len(ziele) > 1:
+            raise ValueError(f'{path.name}: {len(ziele)} ref[@type="replacedBy"], hoechstens eines erlaubt')
+        if ziele:
+            im_header[path.name.removesuffix('.tei.xml')] = ziele[0].removesuffix('.tei.xml')
+    if im_header != ERSETZT:
+        raise ValueError(f'ersetzte Texte: Header {im_header}, corpus_files.ERSETZT {ERSETZT}')
+    korpus = {p.name.removesuffix('.tei.xml') for p in corpus_files(tei_dir)}
+    if set(ERSETZT.values()) - korpus:
+        raise ValueError(f'Nachfolger nicht im Korpus: {sorted(set(ERSETZT.values()) - korpus)}')

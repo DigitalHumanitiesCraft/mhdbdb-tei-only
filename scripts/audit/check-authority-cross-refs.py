@@ -328,7 +328,7 @@ def main():
     print('Building authority id-sets...')
     auth_ids = build_authority_ids()
 
-    base_files = corpus_files()
+    base_files = corpus_files(mit_ersetzten=True)
     jobs = min(jobs, len(base_files)) or 1
     print(f'\nScanning {len(base_files)} base corpus files with {jobs} worker process(es)...')
 

@@ -25,13 +25,19 @@ Vorbild sind scripts/ingest/bre/10 bis 13; Normalisierung, Lexikon und TSV-Helfe
                ersten Korrektur: gemessen am Stand 04d811d94, Ergebnis im README
 
 AUSSCHLUSS: variants.xml ist aus dem Korpus abgeleitet. Fuer M11 enthaelt es ueber GSP und DES2
-(work_205) die Loesungen, an denen gemessen wird. Deren Belege werden deshalb abgezogen, und ein
+(work_205) die Loesungen, an denen gemessen wird (GSP bis 21.12.2026, siehe ZUSATZ). Deren Belege
+werden deshalb abgezogen, und ein
 Paar Form/Lemma, das nur dort belegt ist, ist kein Kandidat. Das gilt auch fuer die
 Kandidatenlisten der LLM-Entscheidungen. Seit dem Umzug der vier Buecher nach tei/ (17.12.2026)
 stehen auch ihre eigenen Belege in variants.xml. Fuer diese vier werden sie alle abgezogen: sonst
 bestaetigte ein Buch sich selbst, und die Entscheidungen in phase1/, die auf der Einteilung ohne sie
 beruhen, passten nicht mehr. Ein Buch ausserhalb von PILOT darf sie als Belege nutzen. Abgezogen
 wird wie extract-variants.py zaehlt: nur Woerter mit @lemmaRef und einem Variantentyp in @corresp.
+
+ZUSATZ: GSP zaehlt seit dem 21.12.2026 nicht mehr zum Korpus (corpus_files.ERSETZT). Die Entscheidungen
+zu BS1, GR1 und W1 beruhen aber auf einem Nachschlagewerk mit seinen Belegen, deshalb kommen sie dort
+wieder dazu. Gezaehlt wird jedes lemmatisierte Wort: wo nur GSP die Schreibung belegte, fehlt ihm seither
+der Variantentyp. Fuer M11 bleibt GSP draussen, wie zuvor durch AUSSCHLUSS.
 
 Anders als bei BRE wird <w> in <head> mitlemmatisiert: die Rezepttitel gehoeren zum Text, und GSP
 haelt es ebenso.
@@ -69,7 +75,9 @@ BATCHES = REPO / "temp" / "cor-batches"
 ANTWORTEN = REPO / "temp" / "cor-entscheidungen"
 BUECHER = {"bs1": "COR_BS1", "gr1": "COR_GR1", "m11": "COR_M11", "w1": "COR_W1"}
 PILOT = ("COR_BS1", "COR_GR1", "COR_M11", "COR_W1")
-AUSSCHLUSS = {"bs1": PILOT, "gr1": PILOT, "m11": ("GSP", "DES2") + PILOT, "w1": PILOT}
+AUSSCHLUSS = {"bs1": PILOT, "gr1": PILOT, "m11": ("DES2",) + PILOT, "w1": PILOT}
+# Aus dem Korpus genommene Texte, deren Belege beim Entscheiden noch mitzaehlten (docstring)
+ZUSATZ = {"bs1": ("GSP",), "gr1": ("GSP",), "w1": ("GSP",)}
 GOLD = {"m11": "GSP"}
 
 RE_ROEMISCH = re.compile(r"^[IVXLCM]+$")
@@ -112,11 +120,18 @@ def stufe(n):
     return "bulk" if n >= 3 else ("instance" if n == 2 else "hapax")
 
 
-def nachschlagewerk(ausschluss):
-    """norm -> {lemma: Korpusbelege}, ohne die Belege der Texte in ausschluss."""
+def nachschlagewerk(ausschluss, zusatz=()):
+    """norm -> {lemma: Korpusbelege}, ohne die Belege der Texte in ausschluss, mit denen in zusatz."""
     voll, _ = ba.lade_varianten()
+    voll = {n: dict(c) for n, c in voll.items()}
+    for sigle in zusatz:
+        for w in ba.lies(tei(sigle)).getroot().iter(ba.T + "w"):
+            ref, form = (w.get("lemmaRef") or "").split("#")[-1], ba.wort(w)
+            if ref and form:
+                c = voll.setdefault(ba.norm(form), {})
+                c[ref] = c.get(ref, 0) + 1
     if not ausschluss:
-        return {n: dict(c) for n, c in voll.items()}, 0
+        return voll, 0
     ab = collections.Counter()
     for sigle in ausschluss:
         pfad = tei(sigle)
@@ -173,7 +188,7 @@ def auto_gruppen(sigle, lex):
 def autopruefung(buch, sigle, a):
     if not a.reviewer or not ba.RE_REVIEWER.match(a.reviewer):
         raise HarterFehler("--reviewer llm:<modell> fehlt")
-    gruppen = auto_gruppen(sigle, nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0])
+    gruppen = auto_gruppen(sigle, nachschlagewerk(AUSSCHLUSS.get(buch, ()), ZUSATZ.get(buch, ()))[0])
     lexikon, zeilen = ba.lade_lexikon(), {}
     for pfad in sorted(ANTWORTEN.glob(f"{sigle}-auto-*.tsv")):
         for i, r in enumerate(ba.lies_tsv(pfad, ["schluessel", "urteil", "vorschlag", "ausnahmen",
@@ -260,7 +275,7 @@ def pruefe_korrekturen(sigle, lex, korr, nachtrag):
 
 
 def assign(buch, sigle, a):
-    lex, weg = nachschlagewerk(AUSSCHLUSS.get(buch, ()))
+    lex, weg = nachschlagewerk(AUSSCHLUSS.get(buch, ()), ZUSATZ.get(buch, ()))
     lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
     korr, nachtrag = korrekturen(sigle, lexikon), korrekturen(sigle, lexikon, "ohne")
     if not a.trocken:
@@ -356,7 +371,7 @@ def vorschlaege(lex, lexikon):
 
 def batches_ohne(buch, sigle, a):
     lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
-    lex = nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0]
+    lex = nachschlagewerk(AUSSCHLUSS.get(buch, ()), ZUSATZ.get(buch, ()))[0]
     nach_grob = vorschlaege(lex, lexikon)
     schreibe_batches(sigle, a.stufe, ["schluessel", "anzahl", "vorschlaege", "belege"], [
         {"schluessel": n, "anzahl": len(ts),
@@ -368,7 +383,7 @@ def batches_ohne(buch, sigle, a):
 
 def uebernehmen_ohne(buch, sigle, a):
     lexikon = set(ba.lade_lexikon())
-    gruppen = ohne_gruppen(sigle, nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0])
+    gruppen = ohne_gruppen(sigle, nachschlagewerk(AUSSCHLUSS.get(buch, ()), ZUSATZ.get(buch, ()))[0])
     zeilen, einzeln = {}, {}
     for pfad in sorted(ANTWORTEN.glob(f"{sigle}-ohne-*.tsv")):
         for i, r in enumerate(ba.lies_tsv(pfad, ["schluessel", "resolved_lemma", "confidence", "ausnahmen", "begruendung"]), 2):
@@ -401,7 +416,7 @@ def batches(buch, sigle, a):
     if a.stufe == "auto":
         lexikon, konzepte = ba.lade_lexikon(), ba.lade_konzepte()
         rng, out = random.Random(SEED), []
-        for n, (lid, belege, ts) in auto_gruppen(sigle, nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0]).items():
+        for n, (lid, belege, ts) in auto_gruppen(sigle, nachschlagewerk(AUSSCHLUSS.get(buch, ()), ZUSATZ.get(buch, ()))[0]).items():
             probe = ts if len(ts) <= AUTO_BELEGE else sorted(rng.sample(ts, AUTO_BELEGE), key=lambda t: t["id"])
             out.append({"schluessel": n, "anzahl": len(ts), "lemma": f"{ba.lemma_label(lid, lexikon, konzepte)} n={belege}",
                         "belege": " ¶ ".join(f"{t['id']}: {t['kontext']}" for t in probe)})
@@ -558,7 +573,7 @@ def pruefpaket(buch, sigle, a):
     lexikon = ba.lade_lexikon()
     korr, nachtrag = korrekturen(sigle, lexikon), korrekturen(sigle, lexikon, "ohne")
     pending = {p["xml_id"]: p for p in ba.lies_tsv(tsv(sigle, "pending"), PENDING)}
-    lex, gruppen = nachschlagewerk(AUSSCHLUSS.get(buch, ()))[0], collections.defaultdict(list)
+    lex, gruppen = nachschlagewerk(AUSSCHLUSS.get(buch, ()), ZUSATZ.get(buch, ()))[0], collections.defaultdict(list)
     for t in ba.tokens(ba.lies(tei(sigle))):
         n, p = ba.norm(t["form"]), pending.get(t["id"])
         eindeutig, kand = kandidat(t["form"], lex)

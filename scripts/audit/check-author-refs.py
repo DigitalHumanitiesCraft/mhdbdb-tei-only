@@ -117,7 +117,7 @@ def main():
     leer, tot, praefix, abweichend, ohne_ref, ws = [], [], [], [], [], []
     spiegel, spiegel_tot, ohne_preferred, spiegel_geprueft = [], [], [], 0
     spiegel_fehlt, ausnahme_ueberfluessig = [], []
-    for path in corpus_files():
+    for path in corpus_files(mit_ersetzten=True):
         sigle = path.name.replace('.tei.xml', '')
         # Beide gepruefte Stellen liegen im teiHeader; der Textteil wird nicht
         # gelesen (Messung im Docstring von corpus_files.tei_header).
@@ -196,7 +196,7 @@ def main():
         if sigle in LEERE_LISTPERSON and corresp_ids:
             ausnahme_ueberfluessig.append(sigle)
 
-    print(f'Geprueft: {len(corpus_files())} Korpusdateien')
+    print(f'Geprueft: {len(corpus_files(mit_ersetzten=True))} Korpusdateien')
     print()
     print(f'  leer (ohne Textinhalt)       {len(leer)}')
     for sigle, pid in leer:

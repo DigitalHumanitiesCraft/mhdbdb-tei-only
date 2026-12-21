@@ -166,7 +166,7 @@ Notes: Multiple sigles per work (editions). GND/Wikidata may be full URLs or bar
 | genres.xml | `genre_{hex}` | – (but many broader pointers, polyhierarchical) |
 | names.xml | `name_{numeric}` | `exactMatch`, `closeMatch` → `concepts.xml#...` |
 
-#### variants.xml (~18 MB, 259,558 variant forms)
+#### variants.xml (~18 MB, 259,506 variant forms)
 
 ```xml
 <TEI><text><body><div type="orthographicVariants">
@@ -291,7 +291,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
   variants: {
     "brot": "lemma_879",   // normalized form → lemma ID
     "brott": "lemma_879",
-    // ... 236,155 mappings (2026-12-17). Where several lemmata claim a form
+    // ... 236,123 mappings (2026-12-21). Where several lemmata claim a form
     // the value is the first candidate by Vorschrift B (v1.9.18, ADR-021, #378)
   },
 
@@ -328,8 +328,8 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
 ```javascript
 {
   version: "4.x.x",
-  totalTexts: 692,
-  totalLemmata: 42473,
+  totalTexts: 691,
+  totalLemmata: 42469,
 
   texts: [{
     id: "ABG",                       // sigle (primary identifier, used in URLs)
@@ -363,6 +363,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
 - `words[i]` = lemma ID at position `i` (sequential, 0-indexed)
 - Only words with `@lemmaRef` are indexed
 - `lemmata` is the per-text reverse index (lemma → positions), enables O(1) lookup of "where does lemma X appear in text Y"
+- `replacedTexts` (since 4.5.0, #139) lists the texts of `corpus_files.ERSETZT`: the same metadata as in `texts` without words and lemmata, plus `replacedBy`. Only the reading view reads it, so that an old link still opens the text, with a banner pointing to the successor. `build-api.py` writes one `texts/{id}.json` for each, outside `texts/index.json`
 - `lemmaIndex` is the global reverse index (lemma → list of text sigles), enables fast "which texts contain lemma X" queries
 - `lineStarts[]` / `lineEnds[]` (since 4.1.0): per text, the word indices of the `<l>` boundaries. Same length as the number of `<l>` carrying at least one indexed word. Empty arrays for prose texts without `<l>` (67/667 ≈ 10 % of the corpus, as of 2026-07-31; it was 64 until #143 turned three texts into prose). Enables „lemma at verse start / verse end" lookups in O(L) instead of O(W).
   **How the verse count is measured (as of 2026-08-02):** 1,356,748 boundaries across 600 texts, counted as the sum of the `lineStarts` lengths in the built index. The corpus itself carries 1,358,973 `<l>`; the difference is verses without a single lemmatized word, which produce no boundary. Both numbers are right, they measure different things.

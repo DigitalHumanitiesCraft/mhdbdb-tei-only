@@ -96,7 +96,9 @@ class TEITextReader {
 
         try {
             // Get text metadata from corpus index (for filename)
-            const textMeta = this.corpusIndex.texts.find(t => t.id === textId);
+            // Ersetzte Texte (#139) stehen nicht in texts, bleiben über alte Links aber lesbar
+            const textMeta = this.corpusIndex.texts.find(t => t.id === textId)
+                || (this.corpusIndex.replacedTexts || []).find(t => t.id === textId);
             if (!textMeta) {
                 throw new Error(`Text not found: ${textId}`);
             }
@@ -195,6 +197,7 @@ class TEITextReader {
             titles: [],
             author: textMeta.author || 'Unbekannt',
             sigle: textMeta.id || '',
+            replacedBy: textMeta.replacedBy || null,
 
             // Work info (from authority index)
             workId: null,
@@ -1004,6 +1007,13 @@ class TEITextReader {
         // eingeklappten Metadaten-Bereich — die Ausschnittsbeziehung muss
         // ohne Öffnen des Panels erkennbar sein (Akzeptanzkriterium #134).
         let metadataHTML = '';
+        // Hinweis auf den Nachfolger (#139), an derselben Stelle und im selben Stil
+        if (metadata.replacedBy) {
+            const nachfolger = this.escapeHtml(metadata.replacedBy);
+            metadataHTML += '<div class="excerpt-banner replaced-banner">';
+            metadataHTML += `<strong>Dieser Text ist veraltet.</strong> An seine Stelle ist <a href="#" class="sigle-link" data-text-id="${nachfolger}">${nachfolger}</a> getreten. Die alte Fassung bleibt nur für bestehende Links lesbar und erscheint weder in der Suche noch in den Zählungen.`;
+            metadataHTML += '</div>';
+        }
         if (metadata.excerpt) {
             metadataHTML += '<div class="excerpt-banner">';
             metadataHTML += `<strong>${this.escapeHtml(metadata.excerpt.title)}</strong> – Ausschnitt aus: ${this.escapeHtml(metadata.title)} (Verse ${this.escapeHtml(metadata.excerpt.verseRange)}).`;

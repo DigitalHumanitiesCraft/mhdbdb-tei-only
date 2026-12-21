@@ -102,6 +102,8 @@ The header is already largely standardized across the corpus. This section docum
 
 **Excerpt texts (#134):** if the corpus text is a defined excerpt from a larger work (for example AK = "Buch von Akkon" inside the Steirische Reimchronik), the primary edition additionally carries `<biblScope unit="verse">{from}–{to}</biblScope>` in the `<imprint>` plus, optionally, `<note type="context">{contextual relation}</note>` on the `<biblStruct>`. The `unit="verse"` is the machine-readable excerpt signal: the reader then shows a banner plus "Ausschnitt" metadata (excerpt title from `<analytic>/<title>`). An `<analytic>` title alone marks NO excerpt: 534 headers carry one for ordinary edition data.
 
+**Replaced texts (#139):** a text that a better witness replaces stays in `tei/` but no longer counts as corpus. Its header carries `<ref type="replacedBy" target="{SIGLE}.tei.xml">` at the end of `<publicationStmt>`, with a sentence saying why. The same pair stands in `ERSETZT` in `scripts/corpus_files.py`, which every build reads; `build-corpus-index.py` aborts when the two differ. The text then appears in no search, count, variant list or API index. `validate-corpus.py`, the cross-reference audit and the header synchronisation still cover it. The reading view opens it from an old link and shows a banner with a link to the successor. The only case is `GSP`, replaced by `COR_M11`, the CoReMA transcription of the same manuscript (chsteiner, 2026-12-21). To add one: header, `ERSETZT`, then the corpus checklist in [DATA-MODEL.md → Data-Change-Lifecycle](DATA-MODEL.md#data-change-lifecycle); types that only this text attested leave `variants.xml`, so their `@corresp` in the replaced file has to go as well.
+
 **Restricted availability and `no-print` (#267):** the `<availability>` inside `<publicationStmt>` is not identical everywhere. Nine headers (HUB1, HUB2, MAI, MML, MRL, MRS, MSB1, NEI, RLS) carry `<availability status="restricted">`, a licence paragraph saying that "eine vollständige Fassung der Edition inkl. Apparat" cannot be offered, and `<ab type="display" n="no-print"/>`. The marker means: **the full text is offered for reading, but no printable or PDF version is generated from it**, so that the site does not replace buying the edition (KZW, 2026-09-10 in #267). That is a project decision, not a legal necessity; the legal basis for offering these texts at all is in [RESEARCH.md → Corpus Scope and Rights Basis](RESEARCH.md#corpus-scope-and-rights-basis). Nothing evaluates the marker today, because neither the site nor the reading view produces a print version (the only `@media print` rules sit in internal review pages); whoever builds a print or PDF export has to read it. Until 2026-09-23 the marker was called `excerpt-only`, which said the opposite of what the site does, and stood on ten texts: FR3 was released from the restriction on 2026-09-10 (the protection period of its edition has expired) and now carries the standard `<availability>`.
 
 ### 2.1bis Editor attribution and credits
@@ -407,7 +409,7 @@ Katharina: "volume and part had purely obsolete technical reasons. This can move
 | **`parallel`** | 51 | BRW, DES2, FR3 | ✓ accepted (parallel transmission) |
 | **`colophon`** | 15 | ALX, APO | ✓ accepted (TEI has `<colophon>`, but `div type` is compatible) |
 
-All numbers recounted on 2026-12-17 across all 692 corpus files (`div[@type]`, 6,397 in total, no further types). The recount of 2026-11-30 had given 5,379 (the end of this paragraph says what moved since), the one of 2026-08-09 across 667 files had given 5,143; against the count of 2026-07-30 only `chapter` had moved then, 1,640 → 2,107: #358 gave the Willehalm the 467 `<div type="chapter">` its thirty-line sections had never had. Until then all 14,002 of its `<l>` hung in a single `<p>` and the section number lived only in the word ids plus a `<pb n="77"/>`, which claimed a page beginning where 465 of the 467 units hold exactly 30 verses. The Parzival, same author and same convention, had encoded it as `<div>` from the start and carries no `<pb>` at all. Five of the seven values had been wrong before, and only three of the deviations go back to #236: `song` −13 and `parallel` +36 (FR3 rebuilds 23 equally ranked Töne into 10 Töne with 36 `div[@type="parallel"]`), `section` −36 from the same rehanging. `chapter` 604 → 1,640, `recipe` 452 → 606 and the rest of `section` had already drifted before that, presumably since the WZB ingest; they are corrected here as well, so that the table is not half right. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) brought 236 `div[@type="section"]`, so `section` rose from 460 to 696 and the total from 5,143 to 5,379; the other six values are unchanged. On 2026-12-12 #358 gave five more texts the sections that had lived only in their word ids (§3.5b): `number` 498 → 546 (MR1 +15, of which 7 were untyped `<div>` before and 8 are new; MR2 +33, of which 1 was untyped and 32 are new), `song` 1,406 → 1,407 (SUB, one new `<div>`), total 5,379 → 5,428 (counted with a regular expression for `<div … type="…">` over the whole corpus of that day). On 2026-12-17 the four CoReMA books (#139) added 884 `recipe` (606 → 1,490) and 85 `section` (696 → 781), total 5,428 → 6,397.
+All numbers recounted on 2026-12-17 across every file in `tei/` (`div[@type]`, 6,397 in total, no further types). The recount of 2026-11-30 had given 5,379 (the end of this paragraph says what moved since), the one of 2026-08-09 across 667 files had given 5,143; against the count of 2026-07-30 only `chapter` had moved then, 1,640 → 2,107: #358 gave the Willehalm the 467 `<div type="chapter">` its thirty-line sections had never had. Until then all 14,002 of its `<l>` hung in a single `<p>` and the section number lived only in the word ids plus a `<pb n="77"/>`, which claimed a page beginning where 465 of the 467 units hold exactly 30 verses. The Parzival, same author and same convention, had encoded it as `<div>` from the start and carries no `<pb>` at all. Five of the seven values had been wrong before, and only three of the deviations go back to #236: `song` −13 and `parallel` +36 (FR3 rebuilds 23 equally ranked Töne into 10 Töne with 36 `div[@type="parallel"]`), `section` −36 from the same rehanging. `chapter` 604 → 1,640, `recipe` 452 → 606 and the rest of `section` had already drifted before that, presumably since the WZB ingest; they are corrected here as well, so that the table is not half right. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) brought 236 `div[@type="section"]`, so `section` rose from 460 to 696 and the total from 5,143 to 5,379; the other six values are unchanged. On 2026-12-12 #358 gave five more texts the sections that had lived only in their word ids (§3.5b): `number` 498 → 546 (MR1 +15, of which 7 were untyped `<div>` before and 8 are new; MR2 +33, of which 1 was untyped and 32 are new), `song` 1,406 → 1,407 (SUB, one new `<div>`), total 5,379 → 5,428 (counted with a regular expression for `<div … type="…">` over the whole corpus of that day). On 2026-12-17 the four CoReMA books (#139) added 884 `recipe` (606 → 1,490) and 85 `section` (696 → 781), total 5,428 → 6,397.
 
 **Stanza check (verified):** `div type="stanza"` historically existed only in LZT (1,122) and has been migrated to `lg type="stanza"` since #23/v4.1.1; currently **0** `div type="stanza"` in the corpus (LZT now uses `lg type="stanza"`).
 
@@ -464,7 +466,7 @@ WUT (Ulrich von dem Türlin, Willehalm) counts its verses per section as well (`
 
 The `<w>` element is the central unit of annotation. In the target model all its attributes come from TEI P5 `att.linguistic` and `att.global.analytic` (since TEI 3.3.0, Jan 2018).
 
-> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, all 692 files use `@ana` (2026-12-21; the four CoReMA books of #139 so far only where the lemma has a single sense), and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
+> **Status (phase B1/B2, 2026-04, completed):** the migrations `@meaningRef → @ana` and `@wordRef → @corresp` that were once needed have been carried out across the corpus (WZB included). There are **0** remaining `@meaningRef`/`@wordRef` attributes, every file uses `@ana` (2026-12-21; the four CoReMA books of #139 so far only where the lemma has a single sense), and no active JS or Python code reads the old names. §§4.1, 4.3 and 4.4 document the migrated model and the migration history; compare §10 "Earlier errors (all fixed by migration)".
 
 **Before** (existing data up to phase B1/B2):
 ```xml
@@ -494,7 +496,7 @@ The `<w>` element is the central unit of annotation. In the target model all its
 | `@ana` | **standard** (att.global.analytic) | no | ~5.9M (migrated from `@meaningRef`, phase B1) | keep |
 | `@corresp` | **standard** (att.global) | no | ~7.5M (migrated from `@wordRef`, phase B2; URI → `variants.xml`) | keep |
 
-Corpus at the time of the audit (#32, 2026-04, before WZB): 9,282,982 `<w>` elements in 666 files; 20.4% without `@lemmaRef` (unannotated words, skipped by the corpus index, see CONTRACTS.md sec. B). Current state: 692 files, 9,542,080 `<w>`, of which 7,653,496 with `@lemmaRef` and 1,888,584 without (19.79%), measured 2026-12-18 with `scripts/audit/quantify-unannotated-tokens.py` (on 2026-12-07, before the four CoReMA books of #139: 9,466,972, 7,578,794 and 1,888,178; on 2026-10-05, over 667 files before the 21 Weingrüße witnesses of #147: 9,431,311, 7,545,736 and 1,885,575; on 2026-07-31: 9,431,294, 7,532,982 and 1,898,312). The figure 9,432,130 from 2026-06-10 (Code4Lib article, #142) predates the token removals from #138 and #236.
+Corpus at the time of the audit (#32, 2026-04, before WZB): 9,282,982 `<w>` elements in 666 files; 20.4% without `@lemmaRef` (unannotated words, skipped by the corpus index, see CONTRACTS.md sec. B). Current state: 691 files, 9,534,024 `<w>`, of which 7,647,081 with `@lemmaRef` and 1,886,943 without (19.79%), measured 2026-12-21 with `scripts/audit/quantify-unannotated-tokens.py` (on 2026-12-18, with GSP still in the corpus: 9,542,080, 7,653,496 and 1,888,584; on 2026-12-07, before the four CoReMA books of #139: 9,466,972, 7,578,794 and 1,888,178; on 2026-10-05, over 667 files before the 21 Weingrüße witnesses of #147: 9,431,311, 7,545,736 and 1,885,575; on 2026-07-31: 9,431,294, 7,532,982 and 1,898,312). The figure 9,432,130 from 2026-06-10 (Code4Lib article, #142) predates the token removals from #138 and #236.
 
 > **Important:** `@lemmaRef` has been a standard attribute of the class `att.linguistic` since TEI P5 3.3.0 and did **not** have to be migrated. `@meaningRef` and `@wordRef` **were** the validation blockers (not TEI standard attributes); they were migrated corpus-wide to `@ana` and `@corresp` respectively (phase B1/B2, completed, 0 remaining occurrences).
 
@@ -939,16 +941,16 @@ npm test
 | `@corresp` attributes | ~7.5M (migrated from `@wordRef`) |
 | unannotated `<w>` (no `@lemmaRef`) | ~1.9M (20.4%) |
 
-A snapshot of 2026-05-11, kept as it stood. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) and the four CoReMA books (#139, 2026-12-17) have joined: 692 files on 2026-12-17 (`ls tei/*.tei.xml`).
+A snapshot of 2026-05-11, kept as it stood. Since then the 21 Weingrüße witnesses (#147, 2026-11-27) and the four CoReMA books (#139, 2026-12-17) have joined, which makes 692 TEI documents in `tei/`: the 691 of the corpus and GSP, replaced since 2026-12-21 (§2.1) and still validated.
 
 Migration scripts: run once in phases A-E, since the close of #32 they live in `scripts/_archived/` or in the git history.
 Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG validation (stage 1 `tei_all.rng`, stage 2 `mhdbdb.rng`/`mhdbdb-authority.rng`). The earlier structural Python check (5 checks) was retired on 2026-04-15 and is covered by `schema/mhdbdb.rnc`.
 
 ### Validation result (last full run 2026-12-17, #139)
 
-**mhdbdb.rnc:** 692/692 files valid against the project-specific schema (`schema/mhdbdb.rnc`).
+**mhdbdb.rnc:** 692/692 valid against the project-specific schema (`schema/mhdbdb.rnc`).
 
-**tei_all.rng:** 653/692 files valid against TEI P5 4.11.0. 39 files carry deliberately documented deviations that our custom schema covers explicitly through GAP comments (GAPs 1 to 9 and 11, as in stage 2 below). Categories:
+**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files carry deliberately documented deviations that our custom schema covers explicitly through GAP comments (GAPs 1 to 9 and 11, as in stage 2 below). Categories:
 
 | Category | Files | Count |
 |-----------|---------|-------:|
@@ -996,7 +998,7 @@ Earlier errors (all fixed by migration):
 | File | Entries | Validation |
 |-------|----------|-------------|
 | lexicon.xml | 43,713 lemmata (+4 WZB 2026-05-08, +125 #115 stubs 2026-07-02, -1 hasenblâse #363 2026-09-10, -165 #228 2026-09-24, -3 #228 digits 2026-10-01, +1 briech #554 2026-10-15, +1 Minne #216 2026-11-08, +1 gesprinc #147 2026-11-27) | tei_all ✓ · mhdbdb-authority ✓ |
-| variants.xml | 42,466 variant entries (259,558 forms) | tei_all ✓ · mhdbdb-authority ✓ |
+| variants.xml | 42,461 variant entries (259,506 forms) | tei_all ✓ · mhdbdb-authority ✓ |
 | persons.xml | 211 persons | tei_all ✓ · mhdbdb-authority ✓ |
 | works.xml | 609 works (+1 work_WZB, +1 work_WLK #237 2026-09-24, +21 work_BRE_* #147 2026-11-27, +3 work_COR_* #139 2026-12-17) | tei_all ✓ · mhdbdb-authority ✓ |
 | concepts.xml | 568 categories | tei_all ✓ · mhdbdb-authority ✓ |
@@ -1040,8 +1042,8 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 |----------|---------|-------|
 | this document | 1.0.0 | 2026-04-10 |
 | POS tagset | 1.0 (19 tags) | 2026-03 |
-| Corpus Index | 4.4.5 | 2026-12-21 |
-| Authority Index | 1.11.4 | 2026-12-18 |
+| Corpus Index | 4.5.0 | 2026-12-21 |
+| Authority Index | 1.11.5 | 2026-12-21 |
 
 The two schemas (`schema/mhdbdb.rnc`, `schema/mhdbdb-authority.rnc`) carry no version number; their history is `git log schema/`. Until 2026-11-30 this table listed versions for them (1.0.0 and 1.2.0) that no file carried and nobody maintained, which is why "authority schema 1.2.0" still appears next to #378 elsewhere.
 

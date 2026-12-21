@@ -76,7 +76,7 @@ def audit_corpus(tei_dir):
     """Run the full audit on all base TEI files."""
     # Collect files
     all_files = sorted(Path(tei_dir).glob('*.tei.xml'))
-    base_files = corpus_files(tei_dir)
+    base_files = corpus_files(tei_dir, mit_ersetzten=True)
 
     print(f'Found {len(base_files)} base TEI files (excluded {len(all_files) - len(base_files)} .disamb files)')
 

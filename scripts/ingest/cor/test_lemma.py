@@ -58,6 +58,8 @@ def umgebung(worte, gsp="muos muos muos hecht", gsp_refs=None):
             (d / "tei" / f"{sigle}.tei.xml").write_text(text(worte), encoding="utf-8")
         lem.REPO, lem.INGEST, lem.PHASE1 = d, d / "cor", d / "cor" / "phase1"
         lem.BATCHES, lem.ANTWORTEN = d / "batches", d / "antworten"
+        lem.AUSSCHLUSS["m11"] = ("GSP", "DES2") + lem.PILOT  # hier steht GSP fuer einen Korpustext
+        lem.ZUSATZ = {}
         lem.ANTWORTEN.mkdir()
         ba.lade_varianten = lambda: ({n: dict(c) for n, c in VARIANTEN.items()}, {})
         ba.lade_lexikon = lambda: {f"lemma_{i}": {"orth": f"l{i}", "pos": ["NOM"], "senses": []}
@@ -119,6 +121,17 @@ def test_ausschluss_teilweise_belegt():
         assert lem.nachschlagewerk(("GSP",))[0]["in"] == {"lemma_5": 3, "lemma_6": 2}
     with umgebung("in", gsp="in in in", gsp_refs={1: "lemma_6", 2: "lemma_6", 3: "lemma_6"}):
         assert "variants.xml ist nicht auf dem Stand" in fehler("assign")
+
+
+def test_zusatz_rechnet_belege_dazu():
+    """GSP zaehlt nicht mehr zum Korpus, seine Belege gehoeren aber zur Grundlage der Entscheidungen: auch die
+    ohne Variantentyp, und auch fuer Formen und Lemmata, die variants.xml nicht mehr kennt."""
+    with umgebung("nim", gsp="nim neu nim", gsp_refs={1: "lemma_3", 2: "lemma_9", 3: "lemma_8"}) as d:
+        pfad = d / "tei" / "GSP.tei.xml"
+        pfad.write_text(pfad.read_text(encoding="utf-8").replace(' corresp="variants.xml#type_2"', ""), encoding="utf-8")
+        lex = lem.nachschlagewerk(lem.PILOT, ("GSP",))[0]
+        assert lex["nim"] == {"lemma_3": 10, "lemma_8": 1} and lex["neu"] == {"lemma_9": 1}, lex
+        assert "neu" not in lem.nachschlagewerk(lem.PILOT)[0]
 
 
 def test_die_vier_buecher_bestaetigen_sich_nicht():

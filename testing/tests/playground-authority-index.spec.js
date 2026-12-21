@@ -132,7 +132,7 @@ test.describe('Playground Authority Index Loading', () => {
         console.log('✅ Corpus browser available after auto-load');
     });
 
-    test('corpus auto-loads 692 texts', async ({ page }) => {
+    test('corpus auto-loads 691 texts', async ({ page }) => {
         await page.goto('/playground/');
 
         // Wait for corpus auto-load to complete
@@ -140,9 +140,9 @@ test.describe('Playground Authority Index Loading', () => {
 
         // Check included count
         const includedCount = await page.locator('#includedCount').textContent();
-        expect(parseInt(includedCount)).toBe(692);
+        expect(parseInt(includedCount)).toBe(691);
 
-        console.log('✅ Corpus auto-loaded 692 texts');
+        console.log('✅ Corpus auto-loaded 691 texts');
     });
 
     test('performance: authority index loads within 20 seconds', async ({ page }) => {
