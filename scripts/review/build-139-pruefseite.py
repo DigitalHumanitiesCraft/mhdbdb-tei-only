@@ -45,7 +45,7 @@ def ziehe(zeilen):
     sys.exit(f"nur {len(probe)} von {ANZAHL} Faellen gefunden")
 
 
-def bau_fall(r, t, lexikon, konzepte):
+def bau_fall(r, t, lexikon, konzepte, einzeln):
     lemma = lexikon[r["lemma_id"]]
 
     def name(s):
@@ -66,7 +66,7 @@ def bau_fall(r, t, lexikon, konzepte):
         belege=[dict(werk="Kochbuch M11 (COR_M11)", fundstelle=f"Bl. {blatt[1]}", xml_id=t["id"],
                      treffer_davor=davor.strip(), treffer=t["form"], treffer_danach=rest.strip())],
         vorschlag=dict(text=e(f"KI-Vorschlag: {namen[r['resolved']]}"),
-                       begruendung=e(f"Begründung des Modells für das ganze Lemma: {grund}") if grund else "",
+                       begruendung=e(f"Begründung des Modells für {'diese Stelle' if einzeln else 'das ganze Lemma'}: {grund}") if grund else "",
                        unsicherheit=e(f"Sicherheit nach Angabe des Modells: {SICHER[r['confidence']]}.")),
         optionen=optionen, sichtbar=len(optionen))
 
@@ -84,7 +84,8 @@ def main():
         if w.get("ana") != f"lexicon.xml#{r['resolved']}" or w.get("lemmaRef") != f"lexicon.xml#{r['lemma_id']}":
             sys.exit(f"{r['xml_id']}: TEI und Tabelle verschieden")
     mehrere = [r for r in gesetzt if len(lexikon[r["lemma_id"]]["senses"]) > 1]
-    faelle = [bau_fall(r, tokens[r["xml_id"]], lexikon, konzepte) for r in ziehe(mehrere)]
+    einzeln = {r["xml_id"] for r in ba.lies_tsv(kon.tabelle(SIGLE, "sense-korrektur"), kon.KORREKTUR)}
+    faelle = [bau_fall(r, tokens[r["xml_id"]], lexikon, konzepte, r["xml_id"] in einzeln) for r in ziehe(mehrere)]
     faelle.sort(key=lambda f: (f["merkmale"][0][1], f["id"]))
     stand = subprocess.run(["git", "log", "-1", "--format=%h, %ad", "--date=format:%d.%m.%Y", "--", f"tei/{SIGLE}.tei.xml"],
                            cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
