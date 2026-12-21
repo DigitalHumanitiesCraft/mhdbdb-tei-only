@@ -87,7 +87,7 @@ def main():
     einzeln = {r["xml_id"] for r in ba.lies_tsv(kon.tabelle(SIGLE, "sense-korrektur"), kon.KORREKTUR)}
     faelle = [bau_fall(r, tokens[r["xml_id"]], lexikon, konzepte, r["xml_id"] in einzeln) for r in ziehe(mehrere)]
     faelle.sort(key=lambda f: (f["merkmale"][0][1], f["id"]))
-    stand = subprocess.run(["git", "log", "-1", "--format=%h, %ad", "--date=format:%d.%m.%Y", "--", f"tei/{SIGLE}.tei.xml"],
+    stand = subprocess.run(["git", "log", "-1", "--format=%ad", "--date=format:%d.%m.%Y", "--", f"tei/{SIGLE}.tei.xml"],
                            cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     seite = render(dict(
         kennung="mhdbdb-139-m11-bedeutungen", titel="Kochbuch M11: Bedeutungen prüfen",
@@ -106,7 +106,7 @@ def main():
             "<b>JSON</b> und hängen die Datei an den Vorgang #139 an. Mit <b>Import</b> lesen Sie einen früheren Export wieder ein.",
         ],
         datenstand=[
-            ("Text", f"tei/{SIGLE}.tei.xml, letzte Änderung {stand}"),
+            ("Text", f"tei/{SIGLE}.tei.xml, letzte Änderung am {stand}"),
             ("Stichprobe", f"{len(faelle)} von {len(mehrere)} Wörtern mit einer am Kontext gewählten Bedeutung, zufällig gezogen, je Lemma "
                            f"höchstens {JE_LEMMA}. Daraus lässt sich keine Fehlerquote für das Buch rechnen."),
             ("Seite erzeugt mit", f"scripts/review/build-139-pruefseite.py am {date.today():%d.%m.%Y}")],

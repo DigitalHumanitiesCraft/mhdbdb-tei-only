@@ -6,9 +6,11 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ## 2026-12-21: COR_W1 mit Bedeutungen am Kontext (#139)
 
-**Was:** 5.425 von 5.496 mehrdeutigen Wörtern in `COR_W1` haben jetzt `@ana` (fünf davon sind durch eine Lemmakorrektur eindeutig geworden), 71 bleiben absichtlich offen. Verfahren wie bei `COR_M11`, mit 150 blind entschiedenen Wörtern: 140 gleich, fünf mit einer anderen vertretbaren Bedeutung, zwei anders, drei ohne Entscheidung. BS1 und GR1 folgen, je ein PR (chsteiner). Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
+**Was:** 5.407 von 5.496 mehrdeutigen Wörtern in `COR_W1` haben jetzt `@ana` (fünf davon sind durch eine Lemmakorrektur eindeutig geworden), 89 bleiben absichtlich offen. Verfahren wie bei `COR_M11`, mit 150 blind entschiedenen Wörtern: 140 gleich, fünf mit einer anderen vertretbaren Bedeutung, zwei anders, drei ohne Entscheidung. BS1 und GR1 folgen, je ein PR (chsteiner). Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
 
 **Entschieden (chsteiner):** Bei *soln* und *nemen* entscheidet der Kontext wie in M11. Der älteren Auszeichnung folgen die Bücher nur, wo sie einheitlich ist, wie bei *wellen*. Eine Prüfseite mit 50 Wörtern aus M11 geht an Julia, ohne dass die Arbeit darauf wartet.
+
+**Regel aus dem Review:** Nennt das Lexikon ein Körperteil nur für andere Tiere (Schwanz und Rücken bei Fisch und Krebs, Darm und Ohren beim Hecht), bleibt das Wort offen, statt die nächstliegende Bedeutung zu bekommen. Sie gilt für alle vier Bücher und nimmt in `COR_M11` drei Wörter zurück (57 statt 54 offen).
 
 ---
 
