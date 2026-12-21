@@ -8,7 +8,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 **Was:** `GSP` zählt nicht mehr zum Korpus, 691 Texte statt 692. Die Datei bleibt in `tei/`, alte Links öffnen sie mit einem Hinweis auf `COR_M11`. Regel und Vorgehen für weitere Fälle: TEI-MODEL.md §2.1, „Replaced texts“.
 
-**Folgen:** 52 Schreibungen waren nur in GSP belegt und sind aus `variants.xml` gefallen, 4 Lemmata stehen ohne Beleg da (*vimme*, *bôzin*, *vastenmuos*, *alvimme*), 10 Schreibungen führen jetzt ein anderes Lemma an (Quittung in `variants-flips-ack.json`).
+**Folgen:** 52 Schreibungen waren unter ihrem Lemma nur in GSP belegt und sind dort aus `variants.xml` gefallen (16 davon stehen weiter unter einem anderen Lemma), 4 Lemmata stehen ohne Beleg da (*vimme*, *bôzin*, *vastenmuos*, *alvimme*), 10 Schreibungen führen jetzt ein anderes Lemma an (Quittung in `variants-flips-ack.json`).
 
 **Was über den Einzelfall hinausgilt:** Einen Text aus dem Korpus zu nehmen, ändert auch die Grundlage früherer Entscheidungen. Die Urteile zu `COR_BS1`, `COR_GR1` und `COR_W1` beruhten auf einem Nachschlagewerk mit GSP, `10-lemma.py assign` brach deshalb in allen drei Büchern ab. Die Belege kommen dort über `ZUSATZ` wieder dazu, das Nachschlagewerk ist damit für jede Form dasselbe wie vorher (gemessen an 234.264 Formen).
 

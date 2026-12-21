@@ -656,7 +656,7 @@ test.describe('Issue #139: Ersetzter Text (GSP)', () => {
         await expect(page.locator('#totalTextCount')).toHaveText('691');
 
         await banner.locator('a', { hasText: 'COR_M11' }).click();
-        await expect(page.locator('#readingBody')).toContainText('konkavelite', { timeout: 90000 });
+        await expect(page.locator('#readingBody')).toContainText('blamensier', { timeout: 90000 });
         await expect(page.locator('.replaced-banner')).toHaveCount(0);
     });
 });

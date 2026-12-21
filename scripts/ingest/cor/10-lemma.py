@@ -36,8 +36,8 @@ wird wie extract-variants.py zaehlt: nur Woerter mit @lemmaRef und einem Variant
 
 ZUSATZ: GSP zaehlt seit dem 21.12.2026 nicht mehr zum Korpus (corpus_files.ERSETZT). Die Entscheidungen
 zu BS1, GR1 und W1 beruhen aber auf einem Nachschlagewerk mit seinen Belegen, deshalb kommen sie dort
-wieder dazu. Gezaehlt wird jedes lemmatisierte Wort: wo nur GSP die Schreibung belegte, fehlt ihm seither
-der Variantentyp. Fuer M11 bleibt GSP draussen, wie zuvor durch AUSSCHLUSS.
+wieder dazu. Gezaehlt wird jedes lemmatisierte Wort: wo nur GSP die Schreibung unter dem Lemma
+belegte, fehlt ihm seither der Variantentyp. Fuer M11 bleibt GSP draussen, wie zuvor durch AUSSCHLUSS.
 
 Anders als bei BRE wird <w> in <head> mitlemmatisiert: die Rezepttitel gehoeren zum Text, und GSP
 haelt es ebenso.
