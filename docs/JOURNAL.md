@@ -4,6 +4,19 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-21: COR_M11 mit Bedeutungen am Kontext (#139)
+
+**Was:** 2.321 von 2.375 mehrdeutigen Wörtern in `COR_M11` haben jetzt `@ana` (zwei davon sind durch eine Lemmakorrektur eindeutig geworden), 54 bleiben absichtlich offen. Entschieden hat Claude Sonnet 5.5 mit neun Subagenten, geprüft Claude Opus 5.5 an einer blinden Stichprobe von 150 Wörtern: eines falsch, zehn mit einer anderen vertretbaren Bedeutung. Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
+
+**Was über den Einzelfall hinausgilt:**
+- Die Unterschiede sammeln sich in wenigen häufigen Lemmata. *wellen* war 54-mal gleich entschieden, und an den 12 Stellen der älteren Kochbücher, die `@ana` tragen, stand die andere Bedeutung. Der Vergleich der häufigen Lemmata mit der älteren Auszeichnung kostet Minuten und berichtigt mehr als das Lesen einzelner Stellen.
+- Die Prüfung der Bedeutung findet falsche Lemmata: Vier von sechs hat Sonnet gemeldet, je eines haben die Stichprobe und das Review gefunden.
+- Die Antworten zählen die Stellen je Lemma durch. Eine Lemmakorrektur verschiebt diese Nummern, deshalb steht das Ergebnis je `xml:id` in einer Tabelle, und `uebernehmen` verweigert, sobald es Korrekturen gibt.
+
+**Offen:** chsteiner entscheidet über BS1, GR1 und W1 (20.098 Wörter).
+
+---
+
 ## 2026-12-21: GSP ist durch COR_M11 ersetzt (#139)
 
 **Was:** `GSP` zählt nicht mehr zum Korpus, 691 Texte statt 692. Die Datei bleibt in `tei/`, alte Links öffnen sie mit einem Hinweis auf `COR_M11`. Regel und Vorgehen für weitere Fälle: TEI-MODEL.md §2.1, „Replaced texts“.
