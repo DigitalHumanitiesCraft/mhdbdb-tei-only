@@ -114,6 +114,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-21" who="#editor">#838: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen: mer (mêr, nicht mêren).</change>
       <change when="2026-12-18" who="#editor">#824: 22 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
     </revisionDesc>
@@ -13499,7 +13500,7 @@
             <w xml:id="PUC_170671200_1" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="PUC_170671200_2" lemmaRef="lexicon.xml#lemma_6207" pos="VRB" ana="lexicon.xml#lemma_6207_sense_9787" corresp="variants.xml#type_103171">trinck</w>
             <w xml:id="PUC_170671200_3" lemmaRef="lexicon.xml#lemma_3022" pos="NOM ADJ" ana="lexicon.xml#lemma_3022_sense_4827" corresp="variants.xml#type_42908">icht</w>
-            <w xml:id="PUC_170671200_4" lemmaRef="lexicon.xml#lemma_4035" pos="VRB" ana="lexicon.xml#lemma_4035_sense_6339" corresp="variants.xml#type_62529">mer</w>
+            <w xml:id="PUC_170671200_4" lemmaRef="lexicon.xml#lemma_4034" pos="ADV" ana="lexicon.xml#lemma_4034_sense_6338" corresp="variants.xml#type_14082">mer</w>
             <w xml:id="PUC_170671200_5" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="PUC_170671200_6" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304799">ewch</w>
             <w xml:id="PUC_170671200_7" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
@@ -26821,7 +26822,7 @@
               <w xml:id="PUC_350822280_5" lemmaRef="lexicon.xml#lemma_7409" pos="CNJ IPA" ana="lexicon.xml#lemma_7409_sense_25378" corresp="variants.xml#type_32506">warumb</w>
               <w xml:id="PUC_350822280_6" lemmaRef="lexicon.xml#lemma_7643" pos="PRO" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27647">wir</w>
               <w xml:id="PUC_350822280_7" lemmaRef="lexicon.xml#lemma_1699" pos="VRB" ana="lexicon.xml#lemma_1699_sense_2670" corresp="variants.xml#type_100675">erwelen</w>
-              <w xml:id="PUC_350822280_8" lemmaRef="lexicon.xml#lemma_4035" pos="VRB" ana="lexicon.xml#lemma_4035_sense_6339" corresp="variants.xml#type_62529">mer</w>
+              <w xml:id="PUC_350822280_8" lemmaRef="lexicon.xml#lemma_4034" pos="ADV" ana="lexicon.xml#lemma_4034_sense_6338" corresp="variants.xml#type_14082">mer</w>
             
             <lb n="29"/>
               <w xml:id="PUC_350822290_0" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_124937">tzu</w>
