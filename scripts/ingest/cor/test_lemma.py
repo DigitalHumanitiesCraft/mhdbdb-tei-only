@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_lemma.py: Mini-Fixtures fuer 10-lemma.py, 11-corresp.py und die Ueberschreibsperre in 01 (#139).
+"""test_lemma.py: Mini-Fixtures fuer 10-lemma.py, 11-corresp.py, 12-sense.py und die Ueberschreibsperre in 01 (#139).
 
 Das Skript laeuft gegen einen Temp-Ordner mit erfundenem Nachschlagewerk, Lexikon und Text.
 Aufruf: python -P -E scripts/ingest/cor/test_lemma.py
@@ -22,7 +22,8 @@ def lade(name, datei):
     return m
 
 
-cor = lade("cor", "11-corresp.py")
+sen = lade("sen", "12-sense.py")
+cor = sen.cor
 lem = cor.lem
 conv = lade("conv", "01-convert-corema-to-mhdbdb.py")
 ba = lem.ba
@@ -149,10 +150,42 @@ def test_neues_lemma_nimmt_den_typ_mit():
         ba.lade_varianten = lambda: ({"nim": {"lemma_3": 10}, "peter": {"lemma_9": 22}}, {})
         schritt("autopruefung", "w1")
         korrektur(("nim", "lemma_5"))
+        pfad = d / "tei" / "COR_W1.tei.xml"
+        baum = ba.lies(pfad)
+        for w, sense in zip(baum.getroot().iter(ba.T + "w"), ("lemma_3_sense_1", "lemma_9_sense_1")):
+            w.set("ana", f"lexicon.xml#{sense}")
+        ba.schreibe(baum, pfad)
         schritt("assign", "w1")
-        ws = list(ba.lies(d / "tei" / "COR_W1.tei.xml").getroot().iter(ba.T + "w"))
-        assert [(w.get("lemmaRef"), w.get("corresp")) for w in ws] == [
-            ("lexicon.xml#lemma_5", None), ("lexicon.xml#lemma_9", "variants.xml#type_2")]
+        ws = list(ba.lies(pfad).getroot().iter(ba.T + "w"))
+        assert [(w.get("lemmaRef"), w.get("corresp"), w.get("ana")) for w in ws] == [
+            ("lexicon.xml#lemma_5", None, None),
+            ("lexicon.xml#lemma_9", "variants.xml#type_2", "lexicon.xml#lemma_9_sense_1")]
+
+
+def test_bedeutungen():
+    lexikon = {f"lemma_{i}": {"senses": [{"id": f"lemma_{i}_sense_{k}"} for k in range(n)]}
+               for i, n in ((1, 1), (2, 2), (3, 0))}
+
+    def baum(ana=None, refs_=None):
+        b = ba.etree.ElementTree(ba.etree.fromstring(text("a b c d e", refs_ or {1: "lemma_1", 2: "lemma_2", 3: "lemma_3", 5: "lemma_2"})))
+        for i, v in (ana or {}).items():
+            list(b.getroot().iter(ba.T + "w"))[i - 1].set("ana", v)
+        return b
+    b = baum({5: "lexicon.xml#lemma_2_sense_1"})
+    z = sen.setze_bedeutungen(b, lexikon)
+    assert [w.get("ana") for w in b.getroot().iter(ba.T + "w")] == [
+        "lexicon.xml#lemma_1_sense_0", None, None, None, "lexicon.xml#lemma_2_sense_1"]
+    assert (z["eine"], z["mehrere"], z["keine"], z["neu"], z["ana"]) == (1, 2, 1, 1, 2), z
+    assert sen.setze_bedeutungen(b, lexikon)["neu"] == 0, "zweiter Lauf aendert nichts"
+    for falsch, meldung in ((baum({4: "lexicon.xml#lemma_1_sense_0"}), "ohne @lemmaRef"),
+                            (baum({2: "lexicon.xml#lemma_1_sense_0"}), "gehoert nicht zu"),
+                            (baum(refs_={1: "lemma_99"}), "fehlt in lexicon.xml")):
+        try:
+            sen.setze_bedeutungen(falsch, lexikon)
+        except lem.HarterFehler as e:
+            assert meldung in str(e), e
+        else:
+            raise AssertionError(f"{meldung}: harter Fehler erwartet")
 
 
 def test_corresp():

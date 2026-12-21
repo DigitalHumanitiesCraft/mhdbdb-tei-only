@@ -100,10 +100,10 @@ def setze_typen(baum, typen):
     return z
 
 
-def setze_aenderungen(baum):
+def setze_aenderungen(baum, zeilen=AENDERUNGEN):
     rev = baum.getroot().find(f".//{ba.T}revisionDesc")
     da = {c.text for c in rev}
-    for wann, text in AENDERUNGEN:
+    for wann, text in zeilen:
         if text not in da:
             rev[-1].tail = rev.text
             c = etree.SubElement(rev, ba.T + "change", when=wann, who="#mhdbdb-team")

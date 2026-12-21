@@ -4,10 +4,10 @@ Artefakte der Stufe 0 und der Lemmatisierung für den CoReMA-Pilot aus Issue [#1
 
 | Datei | Inhalt | Erzeugt von |
 |---|---|---|
-| `../../tei/COR_BS1.tei.xml` | Basel, UB Basel, AN V 12 (Kochbuch des Meister Hans), mit `@lemmaRef` an 23 849 von 24 031 `<w>` | `01-convert-corema-to-mhdbdb.py --buch bs1`, dann `10-lemma.py` und `11-corresp.py` |
-| `../../tei/COR_GR1.tei.xml` | Graz, Universitätsbibliothek, Ms. 1609 (Mondseer Koch- und Haushaltsbuch), mit `@lemmaRef` an 24 110 von 24 300 `<w>` | `--buch gr1`, dann `10-lemma.py` und `11-corresp.py` |
-| `../../tei/COR_M11.tei.xml` | München, Universitätsbibl., Cim. 4 (Hausbuch Michaels de Leone), mit `@lemmaRef` an 8 038 von 8 048 `<w>` | `--buch m11`, dann `10-lemma.py` und `11-corresp.py` |
-| `../../tei/COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 18 545 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py` und `11-corresp.py` |
+| `../../tei/COR_BS1.tei.xml` | Basel, UB Basel, AN V 12 (Kochbuch des Meister Hans), mit `@lemmaRef` an 23 905 von 24 031 `<w>` | `01-convert-corema-to-mhdbdb.py --buch bs1`, dann `10-lemma.py`, `11-corresp.py` und `12-sense.py` |
+| `../../tei/COR_GR1.tei.xml` | Graz, Universitätsbibliothek, Ms. 1609 (Mondseer Koch- und Haushaltsbuch), mit `@lemmaRef` an 24 153 von 24 300 `<w>` | `--buch gr1`, dann `10-lemma.py`, `11-corresp.py` und `12-sense.py` |
+| `../../tei/COR_M11.tei.xml` | München, Universitätsbibl., Cim. 4 (Hausbuch Michaels de Leone), mit `@lemmaRef` an 8 038 von 8 048 `<w>` | `--buch m11`, dann `10-lemma.py`, `11-corresp.py` und `12-sense.py` |
+| `../../tei/COR_W1.tei.xml` | Wien, Österr. Nationalbibl., Cod. 2897, mit `@lemmaRef` an 18 606 von 18 729 `<w>` | `--buch w1`, dann `10-lemma.py`, `11-corresp.py` und `12-sense.py` |
 | `COR_<BUCH>.annotationen.tsv` | die semantische Auszeichnung der Quelle (Zutaten, Werkzeuge, Gerichte, Handlungsanweisungen u. a.) mit Q-IDs, verankert an den `xml:id` der Wörter | dasselbe Skript |
 | `GSP-korrekturen-2026-12-16.tsv` | 143 korrigierte Lemmata in `tei/GSP.tei.xml`, je Zeile alt, neu, Kontext und Grund | von Hand entschieden nach dem Vergleich mit `COR_M11`, kein Skript liest die Datei |
 | `kochbuecher-korrekturen-2026-12-17.tsv` | 769 korrigierte Lemmata in 16 älteren Kochbüchern, Spalten wie bei GSP | von Hand entschieden nach dem Vergleich der Parallelrezepte, kein Skript liest die Datei |

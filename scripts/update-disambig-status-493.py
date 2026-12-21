@@ -70,6 +70,7 @@ byte-identisch bleibt.
 Usage:
     python scripts/update-disambig-status-493.py            # Trockenlauf
     python scripts/update-disambig-status-493.py --apply
+    python scripts/update-disambig-status-493.py --sigle COR_M11 COR_W1 --apply   # nur diese Texte
 """
 import argparse
 import csv
@@ -183,9 +184,15 @@ def change_eintragen(text, eintrag, fname):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--sigle", nargs="+", help="nur diese Texte, sonst das ganze Korpus")
     args = ap.parse_args()
 
     dateien = sorted(TEI_DIR.glob("*.tei.xml"))
+    if args.sigle:
+        fehlt = set(args.sigle) - {fp.name[:-8] for fp in dateien}
+        if fehlt:
+            raise SystemExit(f"FEHLER: keine TEI-Datei zu {sorted(fehlt)}, nichts geschrieben")
+        dateien = [fp for fp in dateien if fp.name[:-8] in args.sigle]
     fehler, plan, ersetzt, neu_text = [], [], [], {}
     stat = Counter()
     for fp in dateien:

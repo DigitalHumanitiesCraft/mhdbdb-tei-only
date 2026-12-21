@@ -15,7 +15,8 @@ Stufe 0 und Phase 1 (Lemma) für den Pilot aus Issue [#139](https://github.com/D
 | `01-convert-corema-to-mhdbdb.py` | Konvertiert ein Buch (`--buch bs1`) oder alle (`--buch alle`) nach MHDBDB-TEI, prüft Gegenproben und validiert gegen `schema/mhdbdb.rng`, im Speicher und nach dem Schreiben aus der Datei. `--trocken` schreibt nichts | `tei/<SIGLE>.tei.xml`, `ingest/cor/<SIGLE>.annotationen.tsv`, bei `alle` auch `quellen.tsv` |
 | `10-lemma.py` | Phase 1, Lemmatisierung je Buch (Abschnitt unten). Nutzt die Helfer aus `scripts/ingest/bre/bre_annot.py` | `@lemmaRef` im TEI, `ingest/cor/phase1/<SIGLE>.lemma-*.tsv` |
 | `11-corresp.py` | Setzt `@corresp` auf den Typ in `variants.xml`, wo es für Lemma und Form genau einen gibt, und trägt die drei `<change>`-Zeilen in den Header ein. Mehrfach ausführbar | `@corresp` und `revisionDesc` im TEI |
-| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Wörter ohne Treffer, Prüfpaket, Abgleich mit der Quelle, Messung), für `11-corresp.py` und für die Sperre in `01` | |
+| `12-sense.py` | Setzt `@ana`, wo das Lemma in `lexicon.xml` genau eine Bedeutung hat (Abschnitt „Phase 3“). Mehrfach ausführbar | `@ana` und `revisionDesc` im TEI |
+| `test_lemma.py` | Mini-Fixtures für `10-lemma.py` (Ausschluss, Einteilung, Übernahme, SPLIT, Prüfung und Korrektur der automatischen Treffer, Wörter ohne Treffer, Prüfpaket, Abgleich mit der Quelle, Messung), für `11-corresp.py`, für `12-sense.py` und für die Sperre in `01` | |
 | `test_cor.py` | Mini-Fixtures für Tokenisierung, Platzierung von `<pb>` und `<note>`, verschachtelte `<ab>`, Worttrennung (`WORTTRENNUNG`), harte Fehler, Text außerhalb von `<w>`, `<pc>` und `<note>` | |
 
 ```bash
@@ -25,7 +26,7 @@ python -P -E scripts/ingest/cor/test_cor.py
 python -P -E scripts/ingest/cor/test_lemma.py
 ```
 
-**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1, BS1 und GR1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu, danach laufen `11-corresp.py` und `scripts/sync/sync_tei_headers.py --works`. Ändert sich `tei/`, folgt der [Data-Change-Lifecycle](../../../docs/DATA-MODEL.md#data-change-lifecycle).
+**Sperre:** `01` ersetzt eine Datei mit `@lemmaRef` nur mit `--ueberschreiben`. Solange M11, W1, BS1 und GR1 annotiert sind, bricht deshalb auch `--buch alle` ab, zum Nachmessen reicht `--trocken`. Nach dem Überschreiben setzen `10-lemma.py assign` und `apply` die Annotation aus `ingest/cor/phase1/` neu, danach laufen `11-corresp.py`, `12-sense.py`, `scripts/update-disambig-status-493.py --sigle <SIGLE> --apply` und `scripts/sync/sync_tei_headers.py --works`. Ändert sich `tei/`, folgt der [Data-Change-Lifecycle](../../../docs/DATA-MODEL.md#data-change-lifecycle).
 
 Die letzte Zeile der Ausgabe (`VERDICT`) nennt je Buch Wörter und Schemastatus. Exit 1 bei Quellfehler, fehlgeschlagener Gegenprobe oder nicht validem Ergebnis.
 
@@ -64,7 +65,7 @@ Gegenprobe im Skript: die Zeilenzahl je `art` ist gleich der Elementzahl in der 
 
 `10-lemma.py` geht buchweise vor, M11 zuerst (entschieden 16.12.2026). Schritte ab W1: `batches --stufe auto`, `autopruefung`, `assign`, `batches` (bulk, instance, split), `uebernehmen`, `apply`, dann für die Wörter ohne Treffer `batches --stufe ohne`, `uebernehmen --stufe ohne`, `assign`, `apply`, zuletzt `quellabgleich` (nur Ausgabe) und `pruefpaket`. M11 lief zuerst ohne die Prüfung der automatischen Treffer und wurde in diesem Zustand mit `messen` gegen GSP gehalten. Korrigiert ist es seit dem 16.12.2026, nach W1, BS1 und GR1. Die Entscheidungen stehen in `ingest/cor/phase1/`. Die Batches entscheidet Claude Sonnet 5.5 als Subagent nach [`anleitungen/ANLEITUNG-lemma.md`](anleitungen/ANLEITUNG-lemma.md), mit der Anweisung, nichts unter `tei/`, `ingest/` und `authority-files/` zu lesen. Nach ihren Transcripts haben sie das auch nicht getan. Dass es eine lemmatisierte Parallele gibt, sagt ihnen weder Prompt noch Anleitung. Anders als bei BRE werden auch die `<w>` in `<head>` lemmatisiert, weil die Rezepttitel zum Text gehören und GSP es ebenso hält.
 
-**Die vier Bücher bestätigen sich nicht selbst.** Nachschlagewerk ist `variants.xml`, und das ist aus `tei/` abgeleitet. Seit dem Umzug stehen dort auch die Lemmata, die diese Bücher erst von hier bekommen haben. Ohne Gegenmaßnahme wäre jedes davon sein eigener Beleg: `assign` bricht dann bei allen vier Büchern ab, weil die Tabellen in `phase1/` nicht mehr zur Einteilung passen. Deshalb zieht `AUSSCHLUSS` für jedes Buch die Belege aller vier ab. Abgezogen wird nur, was `@corresp` trägt, denn nur das zählt `variants.xml`. Mit dem Ausschluss ändern `assign`, `apply`, `pruefpaket` und `11-corresp.py` an TEI und Tabellen nichts (gemessen 17.12.2026, nach der Regeneration von `variants.xml`). Wechselt ein Wort sein Lemma, fällt sein altes `@corresp` weg, und `11-corresp.py` setzt es neu.
+**Die vier Bücher bestätigen sich nicht selbst.** Nachschlagewerk ist `variants.xml`, und das ist aus `tei/` abgeleitet. Seit dem Umzug stehen dort auch die Lemmata, die diese Bücher erst von hier bekommen haben. Ohne Gegenmaßnahme wäre jedes davon sein eigener Beleg: `assign` bricht dann bei allen vier Büchern ab, weil die Tabellen in `phase1/` nicht mehr zur Einteilung passen. Deshalb zieht `AUSSCHLUSS` für jedes Buch die Belege aller vier ab. Abgezogen wird nur, was `@corresp` trägt, denn nur das zählt `variants.xml`. Mit dem Ausschluss ändern `assign`, `apply`, `pruefpaket` und `11-corresp.py` an TEI und Tabellen nichts (gemessen 17.12.2026, nach der Regeneration von `variants.xml`). Wechselt ein Wort sein Lemma, fallen sein altes `@corresp` und `@ana` weg, `11-corresp.py` und `12-sense.py` setzen sie neu.
 
 **Ausschluss für M11.** Zusätzlich sind die Belege aus `GSP` und `DES2` abgezogen. 520 Paare aus Form und Lemma fallen dadurch weg (497 vor den Korrekturen in GSP vom 16.12.2026). Zwei davon (`gyssen`, `hauet`) sind je einmal auch in BRE belegt, `variants.xml` zählt diesen Beleg nicht mit. In M11 kommen beide Formen nicht vor. Der Ausschluss bleibt auch nach der Messung, weil die Entscheidungen in `ingest/cor/phase1/` auf dieser Einteilung beruhen.
 
@@ -262,7 +263,21 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 - **`@corresp`:** gesetzt an 73 714 von 74 702 Wörtern mit Lemma (98,7 %: BS1 23 728, GR1 23 628, M11 7 936, W1 18 422). Dafür sind 2 443 neue Typen angelegt (`type_372982` bis `type_375424`, 5 227 Wörter, `11-corresp.py --neue-typen`), damit die Suche auch Schreibungen findet, die nur hier vorkommen (`czuker`). Das hat chsteiner am 17.12.2026 entschieden, obwohl die Lemmata nicht von Menschen geprüft sind. Ohne Typ bleiben 988 Wörter: 466 Paare aus Schreibung und Lemma (761 Wörter), die in einem Prüfpaket als unsicher stehen, und 168 Paare (227 Wörter), die nur als Teil eines getrennt geschriebenen Worts vorkommen (`er` in `er wallen`). Wird ein unsicheres Lemma bestätigt, legt der nächste Lauf mit `--neue-typen` den Typ an.
 - **Stufe 1 der Schemaprüfung (`tei_all`)** bestehen die vier Dateien nicht, weil der Text eines Elternrezepts nach dem Unterrezept weiterläuft. Die Segmentierung bleibt wie in der Quelle, deshalb stehen sie in der Baseline ([TEI-MODEL.md §10](../../../docs/TEI-MODEL.md)).
 - **Leseansicht:** die editorischen Notizen der Quelle (37) bleiben im TEI und stehen nicht im Lesetext, wie bei den Weingrüßen.
-- **Noch offen:** Wortart (`@pos`) und Bedeutung (`@ana`, mit der Anbindung an `concepts.xml`).
+- **Noch offen:** Wortart (`@pos`) und die Bedeutung der Wörter, deren Lemma mehrere hat (nächster Abschnitt).
+
+## Phase 3: Bedeutung (21.12.2026)
+
+`12-sense.py` setzt `@ana`, wo `lexicon.xml` für das Lemma genau eine Bedeutung führt. Eine Entscheidung am Kontext steckt darin nicht: Ist das Lemma falsch, ist es auch die Bedeutung. Ein Lemma ohne Bedeutung kommt in den vier Büchern nicht vor.
+
+| | Wörter mit Lemma | eine Bedeutung, gesetzt | mehrere, offen |
+|---|---:|---:|---:|
+| BS1 | 23 905 | 16 690 | 7 215 |
+| GR1 | 24 153 | 16 766 | 7 387 |
+| M11 | 8 038 | 5 663 | 2 375 |
+| W1 | 18 606 | 13 110 | 5 496 |
+| zusammen | 74 702 | 52 229 | 22 473 |
+
+Die offenen Wörter entscheidet ein eigener Schritt am Kontext, M11 zuerst. Über die übrigen drei Bücher wird nach diesem Ergebnis entschieden (chsteiner, 21.12.2026, #139). `GSP` hilft dabei kaum: Von den 2 375 offenen Wörtern in M11 hat nur an 239 die formgleiche Stelle in GSP dasselbe Lemma und eine Bedeutung.
 
 ## Entschieden und offen
 
