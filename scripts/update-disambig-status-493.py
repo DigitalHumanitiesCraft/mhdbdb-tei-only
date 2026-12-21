@@ -70,6 +70,7 @@ byte-identisch bleibt.
 Usage:
     python scripts/update-disambig-status-493.py            # Trockenlauf
     python scripts/update-disambig-status-493.py --apply
+    python scripts/update-disambig-status-493.py --sigle COR_M11 COR_W1 --apply   # nur diese Texte
 """
 import argparse
 import csv
@@ -94,7 +95,8 @@ NORM_RE = re.compile(r"<normalization>(.*?)</normalization>", re.S)
 P_RE = re.compile(r"<p>(.*?)</p>", re.S)
 CLOSE_RE = re.compile(r"([ \t]*)</revisionDesc>")
 LAST_CHANGE_RE = re.compile(r"([ \t]*)<change[ >]")
-VORHER_RE = re.compile(r"<change [^>]*>#493: .*?Vorher: &#34;(.*?)&#34;</change>")
+# Beide Schreibweisen: lxml macht beim Zurueckschreiben aus &#34; im Text ein " (scripts/ingest/*)
+VORHER_RE = re.compile(r"<change [^>]*>#493: .*?Vorher: (?:&#34;|\")(.*?)(?:&#34;|\")</change>")
 EIGENE_ZEILE_RE =re.compile(r"[ \t]*<change [^>]*>#493: .*?</change>\r?\n")
 
 EIGEN = re.compile(r"(?P<vor>.*?)(?:[Tt]eilweise semantisch|[Ss]emantisch) disambiguiert(?P<rest>.*)")
@@ -183,9 +185,15 @@ def change_eintragen(text, eintrag, fname):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--sigle", nargs="+", help="nur diese Texte, sonst das ganze Korpus")
     args = ap.parse_args()
 
     dateien = sorted(TEI_DIR.glob("*.tei.xml"))
+    if args.sigle:
+        fehlt = set(args.sigle) - {fp.name[:-8] for fp in dateien}
+        if fehlt:
+            raise SystemExit(f"FEHLER: keine TEI-Datei zu {sorted(fehlt)}, nichts geschrieben")
+        dateien = [fp for fp in dateien if fp.name[:-8] in args.sigle]
     fehler, plan, ersetzt, neu_text = [], [], [], {}
     stat = Counter()
     for fp in dateien:
@@ -217,7 +225,7 @@ def main():
             ersetzt.append(("(kein Satz)", neu))
             eintrag = (f'<change when="{DATUM}" who="#editor">#493: Angabe zur semantischen '
                        f"Disambiguierung in encodingDesc/normalization ergänzt ({ana} von {lem} "
-                       f"lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;&#34;</change>")
+                       f"lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: \"\"</change>")
             neu_text[fp] = change_eintragen(text, eintrag, fp.name)
             continue
         if len(treffer) > 1:
@@ -259,7 +267,7 @@ def main():
         eintrag = (f'<change when="{DATUM}" who="#editor">#493: Angabe zur semantischen '
                    f"Disambiguierung in encodingDesc/normalization an den Stand der Annotation "
                    f"angeglichen ({ana} von {lem} lemmatisierten Tokens tragen einen Begriff "
-                   f"in @ana). Vorher: &#34;{ursprung}&#34;</change>")
+                   f"in @ana). Vorher: \"{ursprung}\"</change>")
         neu_text[fp] = change_eintragen(text, eintrag, fp.name)
 
     if fehler:

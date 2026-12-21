@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_lemma.py: Mini-Fixtures fuer 10-lemma.py, 11-corresp.py und die Ueberschreibsperre in 01 (#139).
+"""test_lemma.py: Mini-Fixtures fuer 10-lemma.py, 11-corresp.py, 12-sense.py und die Ueberschreibsperre in 01 (#139).
 
 Das Skript laeuft gegen einen Temp-Ordner mit erfundenem Nachschlagewerk, Lexikon und Text.
 Aufruf: python -P -E scripts/ingest/cor/test_lemma.py
@@ -22,7 +22,9 @@ def lade(name, datei):
     return m
 
 
-cor = lade("cor", "11-corresp.py")
+sen = lade("sen", "12-sense.py")
+cor = sen.cor
+sta = lade("sta", "../../update-disambig-status-493.py")
 lem = cor.lem
 conv = lade("conv", "01-convert-corema-to-mhdbdb.py")
 ba = lem.ba
@@ -149,10 +151,42 @@ def test_neues_lemma_nimmt_den_typ_mit():
         ba.lade_varianten = lambda: ({"nim": {"lemma_3": 10}, "peter": {"lemma_9": 22}}, {})
         schritt("autopruefung", "w1")
         korrektur(("nim", "lemma_5"))
+        pfad = d / "tei" / "COR_W1.tei.xml"
+        baum = ba.lies(pfad)
+        for w, sense in zip(baum.getroot().iter(ba.T + "w"), ("lemma_3_sense_1", "lemma_9_sense_1")):
+            w.set("ana", f"lexicon.xml#{sense}")
+        ba.schreibe(baum, pfad)
         schritt("assign", "w1")
-        ws = list(ba.lies(d / "tei" / "COR_W1.tei.xml").getroot().iter(ba.T + "w"))
-        assert [(w.get("lemmaRef"), w.get("corresp")) for w in ws] == [
-            ("lexicon.xml#lemma_5", None), ("lexicon.xml#lemma_9", "variants.xml#type_2")]
+        ws = list(ba.lies(pfad).getroot().iter(ba.T + "w"))
+        assert [(w.get("lemmaRef"), w.get("corresp"), w.get("ana")) for w in ws] == [
+            ("lexicon.xml#lemma_5", None, None),
+            ("lexicon.xml#lemma_9", "variants.xml#type_2", "lexicon.xml#lemma_9_sense_1")]
+
+
+def test_bedeutungen():
+    lexikon = {f"lemma_{i}": {"senses": [{"id": f"lemma_{i}_sense_{k}"} for k in range(n)]}
+               for i, n in ((1, 1), (2, 2), (3, 0))}
+
+    def baum(ana=None, refs_=None):
+        b = ba.etree.ElementTree(ba.etree.fromstring(text("a b c d e", refs_ or {1: "lemma_1", 2: "lemma_2", 3: "lemma_3", 5: "lemma_2"})))
+        for i, v in (ana or {}).items():
+            list(b.getroot().iter(ba.T + "w"))[i - 1].set("ana", v)
+        return b
+    b = baum({5: "lexicon.xml#lemma_2_sense_1"})
+    z = sen.setze_bedeutungen(b, lexikon)
+    assert [w.get("ana") for w in b.getroot().iter(ba.T + "w")] == [
+        "lexicon.xml#lemma_1_sense_0", None, None, None, "lexicon.xml#lemma_2_sense_1"]
+    assert (z["eine"], z["mehrere"], z["keine"], z["neu"], z["ana"]) == (1, 2, 1, 1, 2), z
+    assert sen.setze_bedeutungen(b, lexikon)["neu"] == 0, "zweiter Lauf aendert nichts"
+    for falsch, meldung in ((baum({4: "lexicon.xml#lemma_1_sense_0"}), "ohne @lemmaRef"),
+                            (baum({2: "lexicon.xml#lemma_1_sense_0"}), "gehoert nicht zu"),
+                            (baum(refs_={1: "lemma_99"}), "fehlt in lexicon.xml")):
+        try:
+            sen.setze_bedeutungen(falsch, lexikon)
+        except lem.HarterFehler as e:
+            assert meldung in str(e), e
+        else:
+            raise AssertionError(f"{meldung}: harter Fehler erwartet")
 
 
 def test_corresp():
@@ -169,6 +203,45 @@ def test_corresp():
     assert [(w.get("corresp") or "").split("#")[-1] for w in ws] == ["type_1", "", "type_5", "", "", "type_6"], z
     assert (z["gesetzt"], z["mehrere Typen"], z["kein Typ"], z["geaendert"]) == (3, 1, 1, 4), z
     assert cor.setze_typen(baum, typen)["geaendert"] == 0, "zweiter Lauf aendert nichts"
+
+
+def test_disambig_satz_uebersteht_lxml():
+    """12-sense.py schreibt den Header zurueck, den update-disambig-status-493.py gesetzt hat: das darf ihn
+    nicht aendern, und eine Hochstufung muss als Vorher den Altbestand nennen, nicht die eigene Ausgabe."""
+    kopf = ('<teiHeader><encodingDesc><editorialDecl><p>x</p></editorialDecl></encodingDesc><revisionDesc>\n'
+            '  <change when="2026-01-01">a</change>\n</revisionDesc></teiHeader>')
+    echt, argv = (sta.REPO, sta.TEI_DIR, sta.PLAN), sys.argv
+    for alt in (False, True):  # alt: die Schreibweise der Zeilen bis 2026-12-21
+        with tempfile.TemporaryDirectory() as d:
+            sta.REPO, sta.TEI_DIR, sta.PLAN = Path(d), Path(d), Path(d) / "liste.csv"
+            pfad = Path(d) / "X.tei.xml"
+            baum = ba.etree.ElementTree(ba.etree.fromstring(
+                text("a b", {1: "lemma_1", 2: "lemma_2"}).replace("<text>", kopf + "<text>")))
+            ws = list(baum.getroot().iter(ba.T + "w"))
+            ws[0].set("ana", "lexicon.xml#s")
+            ba.schreibe(baum, pfad)
+
+            def lauf():
+                sys.argv = ["x", "--sigle", "X", "--apply"]
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        assert sta.main() == 0
+                finally:
+                    sys.argv = argv
+            lauf()
+            roh = pfad.read_bytes()
+            if alt:
+                assert roh.count(b'Vorher: ""') == 1
+                pfad.write_bytes(roh.replace(b'Vorher: ""', b"Vorher: &#34;&#34;"))
+            else:
+                ba.schreibe(ba.lies(pfad), pfad)
+                assert pfad.read_bytes() == roh, "Zurueckschreiben mit lxml aendert den Header"
+            pfad.write_bytes(pfad.read_bytes().replace(b'<w xml:id="x_2"', b'<w ana="lexicon.xml#s" xml:id="x_2"'))
+            lauf()
+            t = pfad.read_text(encoding="utf-8")
+            assert "<p>Semantisch disambiguiert.</p>" in t and t.count("#493") == 1 and 'Vorher: ""</change>' in t, t
+            assert "X,,Semantisch disambiguiert.,2,2,100.0" in sta.PLAN.read_text(encoding="utf-8")
+    sta.REPO, sta.TEI_DIR, sta.PLAN = echt
 
 
 def test_neue_typen():

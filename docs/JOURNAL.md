@@ -4,6 +4,24 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-21: CoReMA, eindeutige Bedeutungen, und was mit GSP geschieht (#139)
+
+**Was:** Die vier CoReMA-Bücher haben `@ana` an 52.229 von 74.702 Wörtern mit Lemma, überall dort, wo das Lemma genau eine Bedeutung hat (`scripts/ingest/cor/12-sense.py`, ohne Sprachmodell). 22.473 Wörter sind am Kontext zu entscheiden.
+
+**Entschieden (chsteiner):**
+- `GSP` bekommt einen Vermerk als veraltet und fällt aus Suche und Zählungen, die Datei bleibt. Bestehende Links öffnen weiter GSP, mit Hinweis auf `COR_M11`. Der Ausschluss wartet nur auf die eindeutigen Bedeutungen.
+- Die offenen Wörter in `COR_M11` kommen zuerst, über die anderen drei Bücher wird nach diesem Ergebnis entschieden.
+
+**Was über den Einzelfall hinausgilt:**
+- Eine Korrektur am Korpus kann `10-lemma.py` nicht nur durch neue Mehrdeutigkeit anhalten, sondern auch durch neue Eindeutigkeit: `rocken` in GR1 hatte nach #836 nur noch ein mögliches Lemma, und dafür fehlte das Urteil. Nach Korrekturen gehört deshalb ein Lauf von `assign` über alle vier Bücher dazu.
+- Eine reine `@ana`-Änderung ändert auch `lexicon.xml`, weil `extract-variants.py` die Typen der Wörter in `sense/@ana` nachträgt (#753). Die Routing-Tabelle in `DATA-MODEL.md` nannte den Schritt nicht.
+- lxml schreibt `&#34;` im Text als `"` zurück. `update-disambig-status-493.py` erkannte danach seine eigene Zeile nicht mehr und hätte bei der nächsten Hochstufung den eigenen Satz als Altbestand vermerkt. Gefunden hat es das Review, bevor es geschah.
+- Der Satz zur Disambiguierung im Header macht in der Leseansicht den Abschnitt „Editorische Eingriffe“ sichtbar, den die vier Bücher bis dahin nicht hatten.
+
+**Offen:** `update-disambig-status-493.py` würde im Trockenlauf auch 27 andere Texte ändern, 21 ohne den Satz zur Disambiguierung und 6 mit einem überholten. Hier lief es nur für die vier Bücher (`--sigle`).
+
+---
+
 ## 2026-12-18 (Handoff): Issue-Audit, Entscheidungen, Doku-Zahlen
 
 **Was:** Issue-Audit über 83 offene Issues, danach abgearbeitet, was ohne Dritte ging. Gemergt sind #834 (Inventar der Dump-Sicherung, #195), #835 (Zahlen-Nachlauf der Doku nach `DOKU-CHECK.md`, #641) und #836 (#824, eigener Eintrag darunter). Alle offenen Chrome-Prüfungen sind nachgeholt und auf `main` vermerkt. In #44 steht ein Sammelkommentar mit zehn kurzen Fragen an Katharina.

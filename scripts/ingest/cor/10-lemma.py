@@ -141,11 +141,12 @@ def nachschlagewerk(ausschluss):
 
 
 def setze(w, ziel):
-    """@lemmaRef setzen oder (ziel leer) entfernen. Wechselt das Lemma, faellt der Variantentyp in
-    @corresp mit: er gehoert zum alten Lemma. 11-corresp.py setzt den neuen."""
+    """@lemmaRef setzen oder (ziel leer) entfernen. Wechselt das Lemma, fallen der Variantentyp in
+    @corresp und die Bedeutung in @ana mit: sie gehoeren zum alten Lemma. 11-corresp.py und 12-sense.py
+    setzen die neuen."""
     if w.get("lemmaRef") == (ziel or None):
         return
-    for a in ("lemmaRef", "corresp"):
+    for a in ("lemmaRef", "corresp", "ana"):
         w.attrib.pop(a, None)
     if ziel:
         w.set("lemmaRef", ziel)
