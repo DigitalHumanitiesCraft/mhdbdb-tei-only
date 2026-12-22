@@ -4,6 +4,12 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-21: COR_BS1 mit Bedeutungen am Kontext (#139)
+
+**Was:** 7.086 von 7.215 mehrdeutigen Wörtern in `COR_BS1` haben jetzt `@ana` (eines davon ist durch eine Lemmakorrektur eindeutig geworden), 129 bleiben absichtlich offen. Verfahren und Regeln wie bei `COR_W1`, mit 150 blind entschiedenen Wörtern: 135 gleich, neun mit einer anderen vertretbaren Bedeutung, eines anders, fünf ohne Entscheidung. Das Review hat gleichlautende Stellen in den Büchern verglichen und so 87 Wörter geändert, bei GR1 läuft dieser Vergleich vor dem Review. Corpus 4.5.3, Authority 1.11.8. Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
+
+---
+
 ## 2026-12-21: COR_W1 mit Bedeutungen am Kontext (#139)
 
 **Was:** 5.407 von 5.496 mehrdeutigen Wörtern in `COR_W1` haben jetzt `@ana` (fünf davon sind durch eine Lemmakorrektur eindeutig geworden), 89 bleiben absichtlich offen. Verfahren wie bei `COR_M11`, mit 150 blind entschiedenen Wörtern: 140 gleich, fünf mit einer anderen vertretbaren Bedeutung, zwei anders, drei ohne Entscheidung. BS1 und GR1 folgen, je ein PR (chsteiner). Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
