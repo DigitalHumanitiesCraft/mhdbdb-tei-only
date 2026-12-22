@@ -80,6 +80,19 @@ def test_batches_zeigen_jede_offene_stelle():
         assert z[0]["stellen"].split(" ¶ ")[1] == "2: nim saltz [nim] vnd xx nim nim", z[0]
 
 
+def test_batches_anderer_buecher_zeigen_m11():
+    with umgebung() as d:
+        antwort(d, EINS, ZWEI)
+        schritt("uebernehmen")
+        m11 = d / "tei" / f"{SIGLE}.tei.xml"
+        (d / "tei" / "COR_W1.tei.xml").write_bytes(m11.read_bytes())
+        schritt("apply")
+        with contextlib.redirect_stdout(io.StringIO()):
+            kon.batches("COR_W1", None)
+        z = ba.lies_tsv(lem.BATCHES / "COR_W1-sense-01.tsv", kon.EINGABE)
+        assert z[0]["bedeutungen"] == "s11 k=0 m11=2 :: Zeit | s12 k=7 m11=2 :: Zeit", z[0]
+
+
 def test_von_der_antwort_ins_tei():
     with umgebung() as d:
         antwort(d, EINS, ZWEI)

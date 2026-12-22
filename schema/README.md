@@ -124,9 +124,9 @@ Für die 8 XML-Dateien in `authority-files/`, die als kontrollierte Vokabulare d
 | Datei | Inhalt | Body-Struktur |
 |-------|--------|---------------|
 | `lexicon.xml` | 43.713 Lemmata mit Bedeutungen | `<div>/<entry>` |
-| `variants.xml` | 259.506 Wortformen (42.461 Lemma-Gruppen) | `<div>/<entry>/<form>` |
+| `variants.xml` | 259.504 Wortformen (42.461 Lemma-Gruppen) | `<div>/<entry>/<form>` |
 | `persons.xml` | 211 Personen (Autoren, Herausgeber) | `<listPerson>/<person>` |
-| `works.xml` | 585 Werke mit bibliographischen Daten | `<listBibl>/<bibl>` |
+| `works.xml` | 609 Werke mit bibliographischen Daten | `<listBibl>/<bibl>` |
 | `contributors.xml` | 53 MHDBDB-Mitwirkende + 2 Organisationen | `<listOrg>` + `<listPerson>` |
 | `concepts.xml` | 568 semantische Konzepte | `<taxonomy>` in `<encodingDesc>` |
 | `genres.xml` | 615 Gattungskategorien (hierarchisch) | `<taxonomy>` in `<encodingDesc>` |
