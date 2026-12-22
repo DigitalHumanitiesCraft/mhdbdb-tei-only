@@ -8,7 +8,7 @@ brauchen jede Korpusdatei ganz geparst, doc-count-audit.py nur die Dateinamen.
 In jeden Audit-Lauf passen sie nicht. Das Gate laeuft deshalb woechentlich und bei
 Aenderungen unter tei/ (.github/workflows/measured-counts.yml). Seit 22.12.2026
 wird jede Datei nur einmal geparst (vorher dreimal), auf mehreren Prozessen
-(--jobs, @@ZEIT@@).
+(--jobs): rund 10 s auf acht Prozessen, 122 s mit --jobs 1 (lokal gemessen).
 
 Was es prueft: jede Fundstelle in CLAIMS steht als woertlicher Satz mit
 Platzhaltern fuer die gemessenen Zahlen. Das Gate misst, setzt ein, normalisiert

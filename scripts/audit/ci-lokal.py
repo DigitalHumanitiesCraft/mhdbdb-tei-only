@@ -41,11 +41,19 @@ Liste im Kopf entfaellt.
    `ersetzt`-Schritts (`sha` ist der merge-base mit der Basis, `naming_changed`
    wird aus den geaenderten Dateien gerechnet). Jede Ersetzung steht in der
    Ausgabe.
-4. Jeder Lauf ohne `--trocken` legt mit `git worktree add --detach` einen
-   eigenen Worktree des Commits, auf dem HEAD beim Start steht, unter
-   `tempfile.mkdtemp()` an, meldet Pfad und SHA am Anfang und faehrt alle
-   Schritte dort. Am Ende wird er wieder entfernt, auch
-   bei Fehler und bei Ctrl-C. Das Repo des Aufrufers bleibt unberuehrt: die
+4. Jeder Lauf ohne `--trocken` legt mit `git worktree add --detach` eigene
+   Worktrees des Commits, auf dem HEAD beim Start steht, unter
+   `tempfile.mkdtemp()` an und faehrt alle Schritte dort. Jobs laufen
+   gleichzeitig, die Schritte eines Jobs nacheinander: jeder Job mit einem
+   `lokal-lang`-Schritt in der Tabelle hat seinen eigenen Worktree, alle
+   uebrigen Jobs teilen sich einen, denn ihn anzulegen dauert rund 20 s
+   (gemessen 22.12.2026) und damit laenger als ihre Schritte. Jeder Job hat
+   sein eigenes RUNNER_TEMP. `needs` wertet das Skript nicht aus: haengt je
+   ein gefahrener Job an einem anderen, muss `bilde_gruppen` das wissen.
+   `--nacheinander` faehrt alles in einem Worktree. Ein roter Schritt haelt
+   die anderen nicht auf und macht den Lauf rot. Am Ende werden die Worktrees
+   wieder entfernt, auch bei Fehler und bei Ctrl-C, das vorher die laufenden
+   Schritte samt ihren Kindern beendet. Das Repo des Aufrufers bleibt unberuehrt: die
    Freshness-Schritte schreiben (Rebuild, dann `git diff`), und im Main
    Worktree teilen sich parallele Sessions den Working Tree.
    Ein Kill oder ein Timeout der Harness laesst den Worktree trotzdem zurueck
@@ -75,8 +83,9 @@ Liste im Kopf entfaellt.
    hier. Der Exit-Code aendert sich nicht, die Summe nennt die fehlenden
    `lokal-lang`-Schritte wie sonst.
 6. Die Schritte laufen in Git Bash (`bash -e <datei>`, wie der GitHub-Default),
-   mit der `env` aus Workflow, Job und Schritt. Je Schritt eine Zeile, am Ende
-   eine Summe mit Nenner. Exit 1, sobald ein Schritt rot ist, Exit 2 bei
+   mit der `env` aus Workflow, Job und Schritt. Je Schritt eine Zeile, sobald
+   er endet, bei Rot mit den letzten Zeilen seiner Ausgabe direkt darunter. Am
+   Ende die roten Schritte noch einmal, die Laufzeit und eine Summe mit Nenner. Exit 1, sobald ein Schritt rot ist, Exit 2 bei
    hartem Fehler (auch: PyYAML oder Git Bash fehlen).
 
 ## Aufruf
@@ -84,6 +93,7 @@ Liste im Kopf entfaellt.
     python scripts/audit/ci-lokal.py --trocken       # nur auflisten, nichts fahren
     python scripts/audit/ci-lokal.py                 # alles ausser lokal-lang
     python scripts/audit/ci-lokal.py --lang          # auch die Langlaeufer
+    python scripts/audit/ci-lokal.py --lang --nacheinander  # wenn die Maschine sonst belegt ist
     python scripts/audit/ci-lokal.py --workflow no-cdn-check
     python scripts/audit/ci-lokal.py --basis origin/main --ohne-filter
     python scripts/audit/ci-lokal.py --ereignis push # direkter Push auf main ohne PR (push-Trigger,
@@ -1105,7 +1115,7 @@ KLASSEN.extend([
     E('measured-counts.yml', 'measured-counts', 'Install dependencies', '0d62f8ea7c59',
       'ausgelassen', 'pip install: Abhaengigkeiten werden lokal nie installiert (requirements.txt gilt als vorhanden)'),
     E('measured-counts.yml', 'measured-counts', 'Gemessene Zahlen gegen ihre Fundstellen (#414)', '33cf882bc9b2',
-      'lokal-lang', 'parst alle Korpusdateien, rund 263 s (gemessen 10.10.2026, measured-counts.yml:6)'),
+      'lokal-lang', 'parst alle Korpusdateien, 23 s neben den anderen Jobs (gemessen 22.12.2026), allein rund 10 s'),
     E('measured-counts.yml', 'measured-counts', 'Laufzeitbudget (#564)', 'b6ca3c740bcb',
       'ausgelassen', 'Laufzeitbudget liest die Dauern der CI-Schritte ueber die Actions-API (github.token, job.status); lokal ohne Gegenstueck'),
     E('no-cdn-check.yml', 'check', 'Arbeitsbaum vollstaendig ausser den Ausschluessen des sparse-Checkout (#564)', 'c602c94d8d0c',

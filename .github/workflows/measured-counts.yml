@@ -1,10 +1,9 @@
 # Gemessene Verszaehlungs- und div-Zahlen gegen ihre Fundstellen (#414).
 #
 # Eigener, seltener Workflow statt doc-count-audit.py in data-integrity.yml
-# oder no-cdn-check.yml: die beiden Zaehlskripte bauen die Renderreihenfolge
-# bzw. parsen alle 667 Korpusdateien und brauchen zusammen rund vier Minuten
-# (lokal gemessen am 10.10.2026: 263 Sekunden fuer den ganzen Lauf), der
-# bestehende Audit rund fuenf Sekunden. In jeden Lauf passen sie nicht.
+# oder no-cdn-check.yml: die Zaehlskripte brauchen jede Korpusdatei ganz
+# geparst und damit den vollen Checkout, der bestehende Audit nur die
+# Dateinamen. In jeden Lauf passen sie nicht.
 #
 # Wann er laeuft:
 #   - woechentlich (montags), damit eine Drift ohne jeden Anlass irgendwann
