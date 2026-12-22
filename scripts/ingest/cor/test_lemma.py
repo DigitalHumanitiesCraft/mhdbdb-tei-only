@@ -68,11 +68,11 @@ def umgebung(worte, gsp="muos muos muos hecht", gsp_refs=None):
         yield d
 
 
-def alle_passen(sigle):
+def alle_passen(sigle, buch="m11"):
     """lemma-auto.tsv, die jeden Auto-Treffer gelten laesst: fuer Tests, in denen es nicht um ihn geht."""
     ba.schreibe_tsv(lem.tsv(sigle, "auto"), lem.AUTO, [
         {**dict.fromkeys(lem.AUTO, ""), "schluessel": n, "urteil": "passt"}
-        for n in lem.auto_gruppen(sigle, lem.nachschlagewerk(lem.AUSSCHLUSS["m11"])[0])])
+        for n in lem.auto_gruppen(sigle, lem.nachschlagewerk(lem.AUSSCHLUSS[buch])[0])])
 
 
 def schritt(name, buch="m11", **kw):
@@ -598,6 +598,55 @@ def test_messen():
             assert "schon korrigiert" in fehler("messen"), was
             lem.tsv("COR_M11", was).unlink()
         assert lem.tsv("COR_M11", "abweichungen-GSP").read_bytes() == abw
+
+
+def test_mehrere_schritte_in_einem_aufruf():
+    """main() mit mehreren Schritten und --buch alle: gleiche Dateien wie einzeln, Authority-Dateien einmal geladen."""
+    def lauf(*argumente):
+        alt, sys.argv = sys.argv, ["x", *argumente]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                assert lem.main() == 0
+        finally:
+            sys.argv = alt
+
+    def ergebnis(einzeln):
+        with umgebung("nim muos muos muos in in snit neu") as d:
+            for buch, sigle in lem.BUECHER.items():
+                alle_passen(sigle, buch)
+                ba.schreibe_tsv(lem.tsv(sigle, "bulk"), lem.BULK, [
+                    {"schluessel": "muos", "anzahl": 3, "resolved": "lemma_1", "decision_type": "bulk-llm",
+                     "confidence": "high", "reviewer": "llm:test", "begruendung": "a"}])
+                ba.schreibe_tsv(lem.tsv(sigle, "patch"), lem.PATCH, [
+                    {"xml_id": x, "form": "in", "resolved": "lemma_5", "decision_type": "instance-llm",
+                     "confidence": "high", "reviewer": "llm:test", "begruendung": "a", "quelle": "instance"}
+                    for x in ("x_5", "x_6")])
+            zahl, varianten = [], ba.lade_varianten
+
+            def gezaehlt():
+                zahl.append(1)
+                return varianten()
+            ba.lade_varianten = gezaehlt
+            if einzeln:
+                for buch in lem.BUECHER:
+                    for s in ("assign", "apply", "pruefpaket"):
+                        schritt(s, buch)
+            else:
+                lauf("assign", "apply", "pruefpaket", "--buch", "alle")
+            assert refs(d, "COR_W1")["x_2"] == "lemma_1"
+            dateien = {p.relative_to(d).as_posix(): p.read_bytes() for p in d.rglob("*") if p.is_file()}
+            return dateien, len(zahl)
+    (soll, n_einzeln), (ist, n_zusammen) = ergebnis(True), ergebnis(False)
+    assert ist == soll, [k for k in soll if ist.get(k) != soll[k]]
+    assert (n_einzeln, n_zusammen) == (8, 1), (n_einzeln, n_zusammen)
+    with umgebung("nim"):
+        alle_passen("COR_BS1")
+        try:
+            lauf("assign", "--buch", "alle")
+        except lem.HarterFehler as e:
+            assert str(e).startswith("COR_GR1 assign: "), e
+        else:
+            raise AssertionError("GR1 ohne lemma-auto.tsv: harter Fehler erwartet")
 
 
 def test_sperre_in_01():

@@ -53,11 +53,15 @@ Kandidaten fehlen (mues als Speise), dann ist die Antwort der LLM-Stufe ein abst
 ersetzt oder entfernt auch ein schon gesetztes @lemmaRef. Jeder andere Widerspruch zum TEI ist ein
 harter Fehler, auch eine zurueckgenommene Korrektur: dann das TEI aus Git zurueckholen und neu setzen.
 
-Aufruf: python -P -E scripts/ingest/cor/10-lemma.py <schritt> --buch m11
+Aufruf: python -P -E scripts/ingest/cor/10-lemma.py <schritt> [<schritt> ...] --buch m11|...|alle
+Mehrere Schritte und --buch alle laufen nacheinander in einem Prozess, je Buch alle Schritte, und
+laden Lexikon und variants.xml nur einmal. Der erste harte Fehler beendet den Aufruf; was davor
+geschrieben wurde, bleibt.
 """
 import argparse
 import collections
 import difflib
+import functools
 import random
 import re
 import sys
@@ -696,14 +700,23 @@ SCHRITTE = {"assign": assign, "batches": batches, "autopruefung": autopruefung, 
 def main():
     ausgabe_utf8()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("schritt", choices=list(SCHRITTE))
-    ap.add_argument("--buch", choices=list(BUECHER), required=True)
+    ap.add_argument("schritt", nargs="+", choices=list(SCHRITTE))
+    ap.add_argument("--buch", choices=[*BUECHER, "alle"], required=True)
     ap.add_argument("--stufe", choices=["auto", "bulk", "instance", "split", "ohne"], default="bulk",
                     help="batches, bei uebernehmen nur ohne")
     ap.add_argument("--reviewer", help="nur autopruefung, uebernehmen: llm:<modell>")
     ap.add_argument("--trocken", action="store_true", help="assign, apply: nichts schreiben (assign dann auch ohne die Pruefung auf offene Urteile)")
     a = ap.parse_args()
-    SCHRITTE[a.schritt](a.buch, BUECHER[a.buch], a)
+    # Kein Schritt schreibt eine Authority-Datei oder aendert die geladenen Objekte. Die TEI-Dateien
+    # schreiben assign und apply, die liest deshalb jeder Schritt neu.
+    for name in ("lade_varianten", "lade_lexikon", "lade_konzepte"):
+        setattr(ba, name, functools.lru_cache(maxsize=None)(getattr(ba, name)))
+    for buch in BUECHER if a.buch == "alle" else [a.buch]:
+        for schritt in a.schritt:
+            try:
+                SCHRITTE[schritt](buch, BUECHER[buch], a)
+            except HarterFehler as e:
+                raise HarterFehler(f"{BUECHER[buch]} {schritt}: {e}") from e
     return 0
 
 

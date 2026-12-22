@@ -346,17 +346,31 @@ class Gleichzeitig(Basis):
         self.assertIn('2 Schritt(e) in 2 Gruppe(n) (1+1)', out)
         self.nur_ein_worktree()
 
-    def test_roter_schritt_in_jedem_job_macht_den_lauf_rot(self):
-        """Rot im ersten, mittleren und letzten Job, waehrend die anderen noch laufen oder schon fertig sind."""
-        gut = 'sleep 1'
-        for i in range(3):
-            for rot in ('exit 3', 'sleep 2\nexit 3'):  # endet vor den anderen, endet nach ihnen
-                with self.subTest(job='abc'[i], rot=rot):
-                    self.setUp()
-                    code, out = self.lauf(self.jobs(*[rot if j == i else gut for j in range(3)]), '--lang')
-                    self.assertEqual(code, 1, out)
-                    self.assertIn('3 von 3 gelaufen (davon 1 rot)', out)
-                    self.assertIn(f'ROT: [{i + 1}/3] {"abc"[i]}/j  S1', out)
+    # Rot im ersten, mittleren und letzten Job, waehrend die anderen noch laufen (frueh) oder schon fertig
+    # sind (spaet). Je Fall ein Test: zusammen waren sie laenger als alle anderen Tests und hielten die Suite auf.
+    def roter_schritt(self, i, rot):
+        code, out = self.lauf(self.jobs(*[rot if j == i else 'sleep 1' for j in range(3)]), '--lang')
+        self.assertEqual(code, 1, out)
+        self.assertIn('3 von 3 gelaufen (davon 1 rot)', out)
+        self.assertIn(f'ROT: [{i + 1}/3] {"abc"[i]}/j  S1', out)
+
+    def test_roter_schritt_in_job_a_frueh(self):
+        self.roter_schritt(0, 'exit 3')
+
+    def test_roter_schritt_in_job_a_spaet(self):
+        self.roter_schritt(0, 'sleep 2\nexit 3')
+
+    def test_roter_schritt_in_job_b_frueh(self):
+        self.roter_schritt(1, 'exit 3')
+
+    def test_roter_schritt_in_job_b_spaet(self):
+        self.roter_schritt(1, 'sleep 2\nexit 3')
+
+    def test_roter_schritt_in_job_c_frueh(self):
+        self.roter_schritt(2, 'exit 3')
+
+    def test_roter_schritt_in_job_c_spaet(self):
+        self.roter_schritt(2, 'sleep 2\nexit 3')
 
     def test_reihenfolge_im_job_und_gemeinsamer_worktree_je_job(self):
         """Ein spaeterer Schritt sieht, was ein frueherer desselben Jobs geschrieben hat, und nur das."""
@@ -368,13 +382,20 @@ class Gleichzeitig(Basis):
         self.assertNotEqual((self.treff / 'a').read_text(), (self.treff / 'b').read_text())
         self.assertEqual(git(self.tmp, 'status', '--porcelain'), '')
 
+    def runner_temp(self, warte, *flagge):
+        """Jeder Job legt eine Marke in sein RUNNER_TEMP und darf dort nur die eigene finden."""
+        run = ('test "$RUNNER_TEMP" = "${{ runner.temp }}"\ntouch "$RUNNER_TEMP/marke-ICH" "$TREFF/ICH"\n' + warte
+               + '\ntest "$(cd "$RUNNER_TEMP" && echo marke-*)" = marke-ICH')
+        jobs = [run.replace('ICH', ich).replace('ANDERER', anderer) for ich, anderer in ('ab', 'ba')]
+        code, out = self.lauf(self.jobs(*jobs), '--lang', *flagge)
+        self.assertEqual(code, 0, out)
+
     def test_runner_temp_ist_je_job_ein_eigener_ordner(self):
-        run = 'test ! -e "$RUNNER_TEMP/x"\ntest "$RUNNER_TEMP" = "${{ runner.temp }}"\ntouch "$RUNNER_TEMP/x"\nsleep 1'
-        for flagge in ((), ('--nacheinander',)):
-            with self.subTest(flagge=flagge):
-                self.setUp()
-                code, out = self.lauf(self.jobs(run, run), '--lang', *flagge)
-                self.assertEqual(code, 0, out)
+        """Gezaehlt wird erst, wenn beide Marken liegen, sonst saehe ein gemeinsamer Ordner leer aus."""
+        self.runner_temp('for i in $(seq 100); do test -e "$TREFF/ANDERER" && break; sleep 0.2; done\ntest -e "$TREFF/ANDERER"')
+
+    def test_runner_temp_ist_auch_nacheinander_je_job_ein_eigener_ordner(self):
+        self.runner_temp('true', '--nacheinander')
 
     def test_leichte_jobs_teilen_sich_einen_worktree(self):
         tab = self.jobs('pwd > "$TREFF/a"', 'pwd > "$TREFF/b"', klasse='lokal')
