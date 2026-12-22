@@ -35,7 +35,7 @@
       "n": 30,
       "date": "2026-10-10",
       "basis": "p90 der letzten 25 erfolgreichen Laeufe (30 Checkout-Schritte, E2-Pruefzweig eingeschlossen); voller Checkout, ueberwiegend vor dem Merge von E2 (#573) gemessen",
-      "reason": "voller Checkout mit tei/ und data/; streut stark (median 120 s)"
+      "reason": "voller Checkout mit tei/ und data/; streut stark (median 120 s). Nicht nach unten nachkalibrieren: Mit dem Git-Cache (git-cache.yml) dauert der Checkout meist weit kuerzer, ohne Treffer aber so lange wie hier, und das darf keinen PR rot machen"
     },
     "data-integrity.yml/Set up Python": {
       "budget_s": 5,
@@ -119,7 +119,7 @@
       "n": 11,
       "date": "2026-10-14",
       "basis": "p90 der 11 erfolgreichen Laeufe seit 2026-10-10T13:57:23Z (median 215 s, max 270 s); Nachkalibrierung aus #564",
-      "reason": "voller Checkout; streut stark. Bei der vorlaeufigen Messung (n=6) lag der Median bei 111 s, jetzt bei 215 s; Ursache nicht untersucht, kein Lauf ueberschritt die alte Grenze (289 s)"
+      "reason": "voller Checkout; streut stark. Bei der vorlaeufigen Messung (n=6) lag der Median bei 111 s, jetzt bei 215 s; Ursache nicht untersucht, kein Lauf ueberschritt die alte Grenze (289 s). Nicht nach unten nachkalibrieren: Mit dem Git-Cache (git-cache.yml) dauert der Checkout meist weit kuerzer, ohne Treffer aber so lange wie hier, und das darf keinen PR rot machen"
     },
     "measured-counts.yml/Set up Python": {
       "budget_s": 5,

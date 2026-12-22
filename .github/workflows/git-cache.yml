@@ -1,0 +1,54 @@
+# Legt .git vom Stand auf main in den Actions-Cache. Die Jobs mit vollem
+# Checkout (data-integrity.yml, measured-counts.yml) lesen es vor
+# actions/checkout und holen dann nur noch das Delta.
+#
+# Zahlen und Fallen: docs/DEVELOPMENT.md, "CI: Git cache for the full checkouts".
+#
+#   - Der Checkout hier ist immer voll und liest den Cache nicht, sonst wuechse
+#     .git mit jedem Push.
+#   - Der Fetch der Leser braucht einen Ref auf den alten Stand. Ein Push auf
+#     main legt refs/remotes/origin/main an, ein Checkout per SHA nicht: also
+#     kein ref: mit einem SHA eintragen.
+#   - persist-credentials: false, weil .git in den Cache geht.
+#   - Alte Eintraege raeumt GitHub weg (7 Tage ungenutzt oder ueber 10 GB).
+
+name: git-cache
+
+on:
+  push:
+    branches:
+      - main
+    # Die grossen Ordner. Was sonst auf main kommt, ist ein kleines Delta.
+    paths:
+      - 'tei/**'
+      - 'authority-files/**'
+      - 'data/**'
+      - 'api/**'
+      - 'ingest/**'
+      - 'sources/**'
+      - '.github/workflows/git-cache.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Laufende nicht abbrechen: bei dichten Pushes kaeme sonst nie einer zu Ende.
+concurrency:
+  group: git-cache-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  schreiben:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Git-Cache schreiben
+        uses: actions/cache/save@v6
+        with:
+          path: .git
+          key: git-main-${{ github.sha }}

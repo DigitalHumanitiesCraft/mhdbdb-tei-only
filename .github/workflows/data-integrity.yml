@@ -21,7 +21,7 @@ name: Data Integrity
 # sondern kommentiert bei Zustandswechsel in #653, nur auf schedule und
 # workflow_dispatch und nur auf refs/heads/main.
 # Rot ist, wenn ein Pruefjob rot ist. Jede Pruefung steht in genau einem Job;
-# Checkout, Python-Setup, Dependency-Install und der Budgetschritt am Ende
+# Git-Cache, Checkout, Python-Setup, Dependency-Install und der Budgetschritt am Ende
 # stehen in beiden (voller Baum: sparse war hier langsamer). Zahlen: Dauer je Schritt aus der Actions-
 # API (completed_at minus started_at je Job), letzte 25 Laeufe mit
 # conclusion=success am 10.10.2026, Median.
@@ -265,11 +265,22 @@ jobs:
       actions: read
       issues: write
     steps:
+      - name: Git-Cache lesen
+        # .git vom letzten Stand auf main, geschrieben von git-cache.yml (Gruende dort).
+        # Der Checkout holt dann nur das Delta, ohne Treffer alles wie sonst.
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+        with:
+          path: .git
+          key: git-main-${{ github.sha }}
+          restore-keys: git-main-
+
       - name: Checkout
         # Voller Baum, ohne History: dieser Job liest tei/, authority-files/ und
         # schema/ ganz. Ein sparse-Checkout war hier langsamer (#564, E1).
         uses: actions/checkout@v6
-
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -437,6 +448,18 @@ jobs:
       actions: read
       issues: write
     steps:
+      - name: Git-Cache lesen
+        # .git vom letzten Stand auf main, geschrieben von git-cache.yml (Gruende dort).
+        # Der Checkout holt dann nur das Delta, ohne Treffer alles wie sonst.
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+        with:
+          path: .git
+          key: git-main-${{ github.sha }}
+          restore-keys: git-main-
+
       - name: Checkout
         # fetch-depth: 2, damit der Diff-Base-Schritt unten den ersten
         # Elternteil des Merge-Refs lesen kann. Mit der Voreinstellung 1
