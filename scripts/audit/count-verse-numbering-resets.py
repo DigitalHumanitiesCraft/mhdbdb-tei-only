@@ -112,7 +112,26 @@ def div_restarts_numbering(div_el):
     return a and b
 
 
-def simulate(body, with_reset, ignore_condition_b=False):
+def render_events(body):
+    """Die <div> und <l> von body in Renderreihenfolge, einmal je Text.
+
+    Je <div> ein Paar (Bedingung a, Bedingung b), je numerischer <l> ihre Zahl.
+    simulate() laeuft dreimal ueber diese Liste statt dreimal ueber den Baum:
+    div_conditions() geht je <div> durch den ganzen Teilbaum und war der teure
+    Teil. {*} wie vorher ueber localname: jeder Namespace zaehlt.
+    """
+    events = []
+    for el in body.iter('{*}div', '{*}l'):
+        if etree.QName(el).localname == 'div':
+            events.append(div_conditions(el))
+        else:
+            n = el.get('n')
+            if n is not None and NUMERIC.match(n):
+                events.append(int(n))
+    return events
+
+
+def simulate(events, with_reset, ignore_condition_b=False):
     """Randnummern zaehlen, die der Reader sichtbar rendert.
 
     Gibt (sichtbare Nummern, Reset-Ereignisse) zurueck. Ein Reset-Ereignis
@@ -122,26 +141,25 @@ def simulate(body, with_reset, ignore_condition_b=False):
     anchor_shown = False
     visible = 0
     resets = 0
-    for el in body.iter():
-        tag = etree.QName(el).localname if isinstance(el.tag, str) else None
-        if tag == 'div':
-            a, b = div_conditions(el)
+    for event in events:
+        if isinstance(event, tuple):
+            a, b = event
             if a and (b or ignore_condition_b):
                 resets += 1
                 if with_reset:
                     anchor_shown = False
-        elif tag == 'l':
-            n = el.get('n')
-            if n is None or not NUMERIC.match(n):
-                continue
-            if not anchor_shown or int(n) % 5 == 0:
-                visible += 1
-                anchor_shown = True
+        elif not anchor_shown or event % 5 == 0:
+            visible += 1
+            anchor_shown = True
     return visible, resets
 
 
 def analyse(path):
-    tree = etree.parse(str(path))
+    return analyse_tree(etree.parse(str(path)), path.name.replace('.tei.xml', ''))
+
+
+def analyse_tree(tree, sigle):
+    """Die Zahlen eines Textes aus seinem geparsten Baum; None ohne <body>."""
     body = tree.find(f'.//{{{TEI_NS}}}body')
     if body is None:
         return None
@@ -162,12 +180,13 @@ def analyse(path):
             rejected_by_b += 1
 
     qualifying = sum(types.values())
-    mit, _ = simulate(body, with_reset=True)
-    ohne, _ = simulate(body, with_reset=False)
-    nur_a, _ = simulate(body, with_reset=True, ignore_condition_b=True)
+    events = render_events(body)
+    mit, _ = simulate(events, with_reset=True)
+    ohne, _ = simulate(events, with_reset=False)
+    nur_a, _ = simulate(events, with_reset=True, ignore_condition_b=True)
 
     return {
-        'sigle': path.name.replace('.tei.xml', ''),
+        'sigle': sigle,
         'divs_total': divs_total,
         'starts_at_one': starts_at_one,
         'qualifying': qualifying,
@@ -207,7 +226,11 @@ def summarize(results):
 
 
 def measure():
-    """Korpusweite Messung ohne Ausgabe (fuer check-measured-counts.py)."""
+    """Korpusweite Messung ohne Ausgabe (fuer --json).
+
+    check-measured-counts.py ruft stattdessen analyse_tree() in seinen Workern
+    und summarize() ueber die Ergebnisse.
+    """
     results = [r for r in (analyse(f) for f in corpus_files()) if r]
     return summarize(results)
 

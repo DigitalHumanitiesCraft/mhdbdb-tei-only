@@ -7,10 +7,16 @@ Basis (Workflows, README) und die "Aenderung" (die Dateien, gegen die der
 paths-Filter laeuft). Geprueft wird nur HEAD.
 
 Aufruf:
-    python scripts/audit/test_ci_lokal.py
+    python scripts/audit/test_ci_lokal.py                 alle, hoechstens acht gleichzeitig
+    python scripts/audit/test_ci_lokal.py Klasse[.test]   diese, nacheinander in einem Prozess
+
+Ohne Argument faehrt jeder Test in einem eigenen Prozess (die Tests setzen
+os.environ, stdout und Modulattribute, Threads kaemen sich dabei in die Quere).
 
 Braucht git, PyYAML und Git Bash (wie ci-lokal.py selbst).
 """
+import _thread
+import concurrent.futures
 import contextlib
 import importlib.util
 import io
@@ -20,6 +26,8 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -62,12 +70,13 @@ def git(repo, *args):
 class Basis(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix='ci-lokal-test-'))
-        self.addCleanup(self.aufraeumen)
+        self.addCleanup(self.aufraeumen, self.tmp)  # als Wert: manche Tests rufen setUp() mehrfach
 
-    def aufraeumen(self):
-        subprocess.run(['git', '-C', str(self.tmp), 'worktree', 'prune'], capture_output=True)
+    @staticmethod
+    def aufraeumen(tmp):
+        subprocess.run(['git', '-C', str(tmp), 'worktree', 'prune'], capture_output=True)
         # Git-Objekte sind schreibgeschuetzt, unter Windows scheitert rmtree sonst still
-        shutil.rmtree(self.tmp, onerror=lambda f, p, e: (os.chmod(p, stat.S_IWRITE), f(p)))
+        shutil.rmtree(tmp, onerror=lambda f, p, e: (os.chmod(p, stat.S_IWRITE), f(p)))
 
     def repo(self, workflows, geaendert=('docs/x.md',), extra_basis=None):
         """Git-Repo: Commit 1 = Workflows und README, Commit 2 = `geaendert`."""
@@ -245,7 +254,7 @@ class Isolation(Basis):
         self.assertFalse((self.tmp / 'geschrieben.txt').exists())
         self.assertEqual(len(git(self.tmp, 'worktree', 'list').strip().splitlines()), 1,
                          'der temporaere Worktree ist nicht entfernt')
-        self.assertIn(f'Worktree von HEAD ({git(self.tmp, "rev-parse", "HEAD").strip()[:12]}) fuer den Lauf:', out)
+        self.assertIn(f'Worktree von HEAD ({git(self.tmp, "rev-parse", "HEAD").strip()[:12]}) fuer den Lauf', out)
 
     def test_git_im_repo_des_aufrufers_nimmt_keine_optionalen_locks(self):
         self.repo({'t.yml': wf('echo hallo')})
@@ -301,6 +310,139 @@ class Isolation(Basis):
         with mock.patch.object(cl, 'lege_worktree_an', side_effect=AssertionError('Worktree bei --trocken')):
             code, out = self.lauf([eintrag(text)], '--trocken')
         self.assertEqual(code, 0, out)
+
+
+class Gleichzeitig(Basis):
+    """Jobs mit einem lokal-lang-Schritt laufen gleichzeitig, jeder in seinem Worktree."""
+
+    def jobs(self, *runs, klasse='lokal-lang'):
+        """Je Eintrag ein Workflow `<a|b|c>.yml`; ein Eintrag ist ein run-Text oder eine Liste davon."""
+        texte, tabelle = {}, []
+        for buchstabe, run in zip('abcdef', runs):
+            schritte = [run] if isinstance(run, str) else run
+            text = WF_KOPF + ''.join(wf(r, f'S{i}', kopf='') for i, r in enumerate(schritte, 1))
+            texte[f'{buchstabe}.yml'] = text
+            tabelle += [eintrag(text, f'S{i}', klasse, f'{buchstabe}.yml') for i in range(1, len(schritte) + 1)]
+        self.repo(texte)
+        self.treff = Path(tempfile.mkdtemp(prefix='ci-lokal-treff-'))
+        self.addCleanup(shutil.rmtree, self.treff, True)
+        umgebung = mock.patch.dict(os.environ, {'TREFF': self.treff.as_posix()})
+        umgebung.start()
+        self.addCleanup(umgebung.stop)
+        return tabelle
+
+    def nur_ein_worktree(self):
+        self.assertEqual(len(git(self.tmp, 'worktree', 'list').strip().splitlines()), 1,
+                         'ein temporaerer Worktree ist nicht entfernt')
+
+    # wartet bis zu 20 s auf die Datei eines anderen Jobs, sonst rot
+    WARTE = 'for i in $(seq 100); do test -e "$TREFF/{0}" && exit 0; sleep 0.2; done; exit 1'
+
+    def test_jobs_laufen_gleichzeitig(self):
+        """Jeder wartet auf den anderen: nacheinander gefahren wird der erste rot."""
+        tab = self.jobs('touch "$TREFF/a"\n' + self.WARTE.format('b'), 'touch "$TREFF/b"\n' + self.WARTE.format('a'))
+        code, out = self.lauf(tab, '--lang')
+        self.assertEqual(code, 0, out)
+        self.assertIn('2 Schritt(e) in 2 Gruppe(n) (1+1)', out)
+        self.nur_ein_worktree()
+
+    def test_roter_schritt_in_jedem_job_macht_den_lauf_rot(self):
+        """Rot im ersten, mittleren und letzten Job, waehrend die anderen noch laufen oder schon fertig sind."""
+        gut = 'sleep 1'
+        for i in range(3):
+            for rot in ('exit 3', 'sleep 2\nexit 3'):  # endet vor den anderen, endet nach ihnen
+                with self.subTest(job='abc'[i], rot=rot):
+                    self.setUp()
+                    code, out = self.lauf(self.jobs(*[rot if j == i else gut for j in range(3)]), '--lang')
+                    self.assertEqual(code, 1, out)
+                    self.assertIn('3 von 3 gelaufen (davon 1 rot)', out)
+                    self.assertIn(f'ROT: [{i + 1}/3] {"abc"[i]}/j  S1', out)
+
+    def test_reihenfolge_im_job_und_gemeinsamer_worktree_je_job(self):
+        """Ein spaeterer Schritt sieht, was ein frueherer desselben Jobs geschrieben hat, und nur das."""
+        eins = 'test ! -e spur.txt\necho $PWD > spur.txt\ncp spur.txt "$TREFF/{0}"'
+        zwei = 'test "$(cat spur.txt)" = "$PWD"'
+        tab = self.jobs([eins.format('a'), zwei], [eins.format('b'), zwei])
+        code, out = self.lauf(tab, '--lang')
+        self.assertEqual(code, 0, out)
+        self.assertNotEqual((self.treff / 'a').read_text(), (self.treff / 'b').read_text())
+        self.assertEqual(git(self.tmp, 'status', '--porcelain'), '')
+
+    def test_runner_temp_ist_je_job_ein_eigener_ordner(self):
+        run = 'test ! -e "$RUNNER_TEMP/x"\ntest "$RUNNER_TEMP" = "${{ runner.temp }}"\ntouch "$RUNNER_TEMP/x"\nsleep 1'
+        for flagge in ((), ('--nacheinander',)):
+            with self.subTest(flagge=flagge):
+                self.setUp()
+                code, out = self.lauf(self.jobs(run, run), '--lang', *flagge)
+                self.assertEqual(code, 0, out)
+
+    def test_leichte_jobs_teilen_sich_einen_worktree(self):
+        tab = self.jobs('pwd > "$TREFF/a"', 'pwd > "$TREFF/b"', klasse='lokal')
+        code, out = self.lauf(tab)
+        self.assertEqual(code, 0, out)
+        self.assertIn('2 Schritt(e) in 1 Gruppe(n) (2)', out)
+        self.assertEqual((self.treff / 'a').read_text(), (self.treff / 'b').read_text())
+
+    def test_nacheinander_faehrt_alles_in_einem_worktree(self):
+        tab = self.jobs('pwd > "$TREFF/a"', 'pwd > "$TREFF/b"')
+        code, out = self.lauf(tab, '--lang', '--nacheinander')
+        self.assertEqual(code, 0, out)
+        self.assertEqual((self.treff / 'a').read_text(), (self.treff / 'b').read_text())
+
+    def test_fehlermeldungen_mischen_sich_nicht(self):
+        run = 'for i in $(seq 25); do echo "{0} $i"; done; exit 1'
+        code, out = self.lauf(self.jobs(run.format('AAA'), run.format('BBB')), '--lang')
+        self.assertEqual(code, 1, out)
+        folge = [z.split()[1] for z in out.splitlines() if z.strip().startswith('| ')]
+        self.assertEqual(len(folge), 50, out)
+        self.assertIn(folge, (['AAA'] * 25 + ['BBB'] * 25, ['BBB'] * 25 + ['AAA'] * 25))
+
+    def test_ctrl_c_beendet_laufende_schritte_und_raeumt_jeden_worktree(self):
+        """Echter KeyboardInterrupt im Hauptthread, waehrend in zwei Jobs ein Enkelprozess laeuft."""
+        prog = ("import os,sys,time; p=os.path.join(os.environ['TREFF'], sys.argv[1]); "
+                "open(p+'.tmp','w').write(str(os.getpid())); os.replace(p+'.tmp', p); time.sleep(120)")
+        tab = self.jobs(*[f'"{Path(sys.executable).as_posix()}" -c "{prog}" {b}' for b in 'ab'])
+
+        def unterbrich():
+            ende = time.time() + 60
+            while time.time() < ende and not all((self.treff / b).exists() for b in 'ab'):
+                time.sleep(0.1)
+            _thread.interrupt_main()
+        threading.Thread(target=unterbrich, daemon=True).start()
+        start = time.time()
+        code, out = self.lauf(tab, '--lang')
+        self.assertEqual(code, 130, out)
+        self.assertLess(time.time() - start, 100, 'der Lauf hat auf die Schritte gewartet')
+        for b in 'ab':
+            self.assertEqual(cl.pid_status(int((self.treff / b).read_text()))[0], 'tot', f'Schritt {b} laeuft weiter')
+        self.nur_ein_worktree()
+
+    def test_harter_fehler_in_einer_gruppe_beendet_die_anderen(self):
+        """Der zweite Worktree laesst sich nicht anlegen: Exit 2, nichts bleibt liegen."""
+        tab = self.jobs('sleep 60', 'sleep 60')
+        echt, zahl = cl.lege_worktree_an, []
+
+        def nur_einmal(repo, rev):
+            zahl.append(1)
+            if len(zahl) == 2:
+                raise cl.HartFehler('kein Platz')
+            return echt(repo, rev)
+        start = time.time()
+        with mock.patch.object(cl, 'lege_worktree_an', nur_einmal):
+            code, out = self.lauf(tab, '--lang')
+        self.assertEqual(code, 2, out)
+        self.assertIn('kein Platz', out)
+        self.assertLess(time.time() - start, 50, 'der Lauf hat auf den Schritt gewartet')
+        self.nur_ein_worktree()
+
+    def test_timeout_beendet_auch_die_kinder_des_schritts(self):
+        prog = "import os,time; open(os.environ['TREFF']+'/a','w').write(str(os.getpid())); time.sleep(120)"
+        tab = self.jobs(f'"{Path(sys.executable).as_posix()}" -c "{prog}"')
+        code, out = self.lauf(tab, '--lang', '--timeout', '5')
+        self.assertEqual(code, 1, out)
+        self.assertIn('Timeout nach 5 s', out)
+        self.assertEqual(cl.pid_status(int((self.treff / 'a').read_text()))[0], 'tot')
+        self.nur_ein_worktree()
 
 
 def toter_pid():
@@ -544,5 +686,37 @@ class Ereignis(Basis):
         self.assertEqual(code, 1, out)
 
 
+def testnamen(suite):
+    for t in suite:
+        if isinstance(t, unittest.TestSuite):
+            yield from testnamen(t)
+        else:
+            yield t.id().split('.', 1)[1]
+
+
+def alle_gleichzeitig():
+    """Gruen ist nur ein Prozess mit Exit 0, der genau einen Test gefahren hat."""
+    namen = list(testnamen(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])))
+    start, rot = time.time(), []
+
+    def einer(name):
+        return subprocess.run([sys.executable, __file__, name], capture_output=True, text=True,
+                              encoding='utf-8', errors='replace', env=dict(os.environ, PYTHONUTF8='1'))
+    with concurrent.futures.ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
+        laeufe = {pool.submit(einer, n): n for n in namen}
+        for fertig in concurrent.futures.as_completed(laeufe):
+            name, erg = laeufe[fertig], fertig.result()
+            ok = erg.returncode == 0 and 'Ran 1 test ' in erg.stderr
+            print('ok   ' if ok else 'ROT  ', name, flush=True)
+            if not ok:
+                rot.append(name)
+                print(erg.stdout + erg.stderr, flush=True)
+    print(f'{len(namen) - len(rot)} von {len(namen)} Tests gruen in {time.time() - start:.0f} s'
+          + (f', ROT: {", ".join(sorted(rot))}' if rot else ''))
+    return 1 if rot or not namen else 0
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 1:
+        sys.exit(alle_gleichzeitig())
     unittest.main(verbosity=2)

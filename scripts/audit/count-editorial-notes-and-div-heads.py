@@ -151,23 +151,38 @@ def labelled_divs_with_head(tree):
     return out
 
 
+def sigle_of(f):
+    return Path(f).name.split('.')[0]
+
+
+def div_heads_of(tree):
+    """Teil B und C fuer einen Text: (typisierte divs, je Typ; divs mit <head>)."""
+    labelled = Counter(div.get('type') for div in tree.iter(f'{{{TEI}}}div')
+                       if div.get('type', '') in DIV_LABELS)
+    return labelled, labelled_divs_with_head(tree)
+
+
 def measure_div_heads(files):
     """Teil B und C ueber die Dateien, ohne Ausgabe.
 
     Eine Stelle fuer den Report und fuer --json; Teil A (editorialDecl) gehoert
     nicht dazu, weil keine der gegateten Fundstellen eine Zahl daraus fuehrt.
     """
+    return summarize_div_heads((sigle_of(f), div_heads_of(etree.parse(f))) for f in files)
+
+
+def summarize_div_heads(per_text):
+    """Korpuszahlen aus Paaren (Sigle, div_heads_of(tree)), in Dateireihenfolge.
+
+    Die Reihenfolge entscheidet bei Gleichstand in 'top_texts'.
+    """
     per_type = defaultdict(Counter)
     texts = Counter()
     total_labelled = Counter()
     first_child = Counter()
-    for f in files:
-        tree = etree.parse(f)
-        sig = Path(f).name.split('.')[0]
-        for div in tree.iter(f'{{{TEI}}}div'):
-            if div.get('type', '') in DIV_LABELS:
-                total_labelled[div.get('type')] += 1
-        for div_type, n, head, is_first in labelled_divs_with_head(tree):
+    for sig, (labelled, with_head) in per_text:
+        total_labelled.update(labelled)
+        for div_type, n, head, is_first in with_head:
             texts[sig] += 1
             first_child[is_first] += 1
             if not n:
@@ -191,28 +206,43 @@ def measure_div_heads(files):
     }
 
 
-def measure_skipped_notes(files):
-    """Teil D: Notes, die der Reader ueberspringt, und <w> darin.
+def skipped_notes_of(tree):
+    """Teil D fuer einen Text: (uebersprungene Notes, xml:id der <w> darin).
 
     <w> werden je Datei als Menge gezaehlt, damit ein <w> in zwei
-    verschachtelten Notes nur einmal zaehlt. 'w_where' nennt Datei und xml:id.
+    verschachtelten Notes nur einmal zaehlt.
+    """
+    notes = 0
+    ws = {}
+    for body in tree.iter(f'{{{TEI}}}body'):
+        for note in body.iter(f'{{{TEI}}}note'):
+            if note.get('type') not in SKIPPED_NOTE_TYPES:
+                continue
+            notes += 1
+            for w in note.iter(f'{{{TEI}}}w'):
+                ws[w] = w.get(XML_ID) or '(ohne xml:id)'
+    return notes, list(ws.values())
+
+
+def measure_skipped_notes(files):
+    """Teil D: Notes, die der Reader ueberspringt, und <w> darin."""
+    return summarize_skipped_notes(
+        (sigle_of(f), skipped_notes_of(etree.parse(f))) for f in files)
+
+
+def summarize_skipped_notes(per_text):
+    """Korpuszahlen aus Paaren (Sigle, skipped_notes_of(tree)), in Dateireihenfolge.
+
+    'skipped_note_w_where' nennt Datei und xml:id.
     """
     notes = 0
     note_files = set()
     w_where = []
-    for f in files:
-        tree = etree.parse(f)
-        sig = Path(f).name.split('.')[0]
-        ws = {}
-        for body in tree.iter(f'{{{TEI}}}body'):
-            for note in body.iter(f'{{{TEI}}}note'):
-                if note.get('type') not in SKIPPED_NOTE_TYPES:
-                    continue
-                notes += 1
-                note_files.add(sig)
-                for w in note.iter(f'{{{TEI}}}w'):
-                    ws[w] = w.get(XML_ID) or '(ohne xml:id)'
-        w_where.extend((sig, xid) for xid in ws.values())
+    for sig, (n, xids) in per_text:
+        notes += n
+        if n:
+            note_files.add(sig)
+        w_where.extend((sig, xid) for xid in xids)
     return {
         'skipped_notes': notes,
         'skipped_note_files': len(note_files),

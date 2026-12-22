@@ -106,15 +106,18 @@ Tests: python scripts/audit/test_ci_lokal.py
   eigener Leser gebaut wird.
 """
 import argparse
+import concurrent.futures
 import hashlib
 import io
 import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from collections import namedtuple
 from dataclasses import dataclass, field
@@ -544,8 +547,13 @@ def plane(workflows, tabelle, mb, dateien, optionen):
     return plan
 
 
+def job_ordner(s):
+    """Name des Ordners, der im Lauf das RUNNER_TEMP dieses Jobs ist."""
+    return f'{Path(s.datei).stem}-{s.job}'
+
+
 def _plane_lokal(plan, s, e, steps_ctx, rt, optionen):
-    ctx = {'github.event_name': optionen['ereignis'], 'runner.temp': rt}
+    ctx = {'github.event_name': optionen['ereignis'], 'runner.temp': f'{rt}/{job_ordner(s)}'}
     for (d, j, sid), ausgaben in steps_ctx.items():
         if d == s.datei and j == s.job:
             for n, v in ausgaben.items():
@@ -605,7 +613,56 @@ def finde_bash():
     raise HartFehler('keine Git Bash gefunden (CI_LOKAL_BASH setzen)')
 
 
-def fahre(s, aktion, repo, rt, nr, timeout):
+class Abgebrochen(Exception):
+    """Der Lauf endet gerade (Ctrl-C oder harter Fehler), es startet kein Schritt mehr."""
+
+
+class Prozesse:
+    """Die laufenden Schritte aller Gruppen, damit ein Abbruch jeden beenden kann.
+
+    Ohne das hielte ein laufender Schritt nach Ctrl-C seinen Worktree offen, und Windows
+    liesse ihn nicht loeschen."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.abbruch = False
+        self.laufend = set()
+
+    def starte(self, *args, **kw):
+        with self.lock:
+            if self.abbruch:
+                raise Abgebrochen
+            if sys.platform != 'win32':
+                kw['start_new_session'] = True  # eigene Prozessgruppe fuer killpg
+            p = subprocess.Popen(*args, **kw)
+            self.laufend.add(p)
+            return p
+
+    def fertig(self, p):
+        with self.lock:
+            self.laufend.discard(p)
+
+    def brich_ab(self):
+        with self.lock:
+            self.abbruch = True
+            laufend = list(self.laufend)
+        for p in laufend:
+            beende_baum(p)
+
+
+def beende_baum(p):
+    """Den Schritt samt seinen Kindern beenden: `p` ist die Bash, die Arbeit tun ihre Kinder."""
+    if sys.platform == 'win32':
+        subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], capture_output=True)
+    else:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    p.kill()
+
+
+def fahre(s, aktion, repo, rt, nr, timeout, prozesse):
     """(gruen: bool, Dauer, Ausgabe)."""
     skript = Path(rt) / f'schritt{nr}.sh'
     skript.write_text(aktion['text'], encoding='utf-8', newline='\n')
@@ -618,13 +675,25 @@ def fahre(s, aktion, repo, rt, nr, timeout):
     env.update(aktion['env'])
     cwd = Path(repo) / aktion['wd'] if aktion['wd'] else Path(repo)
     start = time.time()
-    try:
-        res = subprocess.run([finde_bash(), '-e', skript.as_posix()], cwd=str(cwd), env=env,
-                             capture_output=True, timeout=timeout)
-        ausgabe = (res.stdout + res.stderr).decode('utf-8', 'replace')
-        return res.returncode == 0, time.time() - start, ausgabe
-    except subprocess.TimeoutExpired:
-        return False, time.time() - start, f'Timeout nach {timeout} s'
+    # Dateien statt Pipes: ein Enkelprozess, der einen Abbruch ueberlebt, hielte die Pipe offen
+    # und damit den ganzen Lauf.
+    aus, err = Path(rt) / f'schritt{nr}.out', Path(rt) / f'schritt{nr}.err'
+    zusatz = ''
+    with open(aus, 'wb') as f_aus, open(err, 'wb') as f_err:
+        p = prozesse.starte([finde_bash(), '-e', skript.as_posix()], cwd=str(cwd), env=env,
+                            stdin=subprocess.DEVNULL, stdout=f_aus, stderr=f_err)
+        try:
+            gruen = p.wait(timeout=timeout) == 0
+        except subprocess.TimeoutExpired:
+            beende_baum(p)
+            p.wait()
+            gruen, zusatz = False, f'\nTimeout nach {timeout} s'
+        finally:
+            prozesse.fertig(p)
+    if prozesse.abbruch:
+        raise Abgebrochen
+    ausgabe = (aus.read_bytes() + err.read_bytes()).decode('utf-8', 'replace') + zusatz
+    return gruen, time.time() - start, ausgabe
 
 
 def sek(x):
@@ -637,9 +706,84 @@ def melde_fehler(plan):
         print(f'  - {f}')
 
 
-def bericht(plan, trocken, repo, timeout, rt, verbose):
+def bilde_gruppen(laeufe, tabelle, nacheinander):
+    """Schritte auf Gruppen verteilen: Gruppen laufen gleichzeitig, jede in ihrem eigenen Worktree,
+    innerhalb einer Gruppe laeuft alles nacheinander.
+
+    Ein Job mit einem `lokal-lang`-Schritt in der Tabelle bekommt seine eigene Gruppe, auch wenn
+    dieser Schritt gerade nicht laeuft: es sind die Jobs, die das Korpus lesen. Alle uebrigen teilen
+    sich eine, denn ein Worktree kostet mehr Zeit, als ihre Schritte brauchen."""
+    if nacheinander:
+        return [laeufe] if laeufe else []
+    schwer = {(e.datei, e.job) for e in tabelle if e.klasse == 'lokal-lang'}
+    gruppen = {}
+    for lauf in laeufe:
+        s = lauf[1]
+        job = (s.datei, s.job)
+        gruppen.setdefault(job if job in schwer else None, []).append(lauf)
+    return list(gruppen.values())
+
+
+def fahre_gruppen(gruppen, repo, rev, rt, timeout, melde, worktrees):
+    """Je Gruppe ein Thread mit eigenem Worktree. `melde(lauf, ergebnis)` je fertigem Schritt.
+
+    Jeder angelegte Worktree steht in `worktrees`, bis er entfernt ist. Endet eine Gruppe mit einer
+    Exception oder kommt Ctrl-C, werden die Schritte der anderen beendet und die Exception geht an
+    den Aufrufer. Ein roter Schritt ist keine Exception: alle Gruppen laufen zu Ende."""
+    prozesse = Prozesse()
+
+    def gruppe(laeufe):
+        wt = lege_worktree_an(repo, rev)
+        worktrees.append(wt)
+        try:
+            for lauf in laeufe:
+                nr, s, _, _, aktion = lauf
+                job_rt = Path(rt) / job_ordner(s)
+                job_rt.mkdir(exist_ok=True)
+                melde(lauf, fahre(s, aktion, wt, job_rt, nr, timeout, prozesse))
+        finally:
+            entferne_worktree(repo, wt)
+            worktrees.remove(wt)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(gruppen))) as pool:
+        offen = {pool.submit(gruppe, g) for g in gruppen}
+        try:
+            while offen:
+                # kurzer Timeout: unter Windows unterbricht Ctrl-C ein unbefristetes Warten nicht
+                fertig, offen = concurrent.futures.wait(
+                    offen, timeout=0.5, return_when=concurrent.futures.FIRST_COMPLETED)
+                for f in fertig:
+                    f.result()
+        except BaseException:
+            prozesse.brich_ab()
+            raise
+
+
+def bericht(plan, trocken, repo, rev, timeout, rt, verbose, tabelle, nacheinander, worktrees):
     zaehler = {'lauf': 0, 'rot': 0, 'aus': 0, 'ersetzt': 0, 'lang': 0, 'skip': 0}
     gesamt = len(plan.zeilen)
+    laeufe, rote, summe = [], [], [0.0]
+    lock = threading.Lock()
+
+    def melde(lauf, ergebnis):
+        nr, s, _, ers, _ = lauf
+        gruen, dauer, ausgabe = ergebnis
+        kopf = f'{s.datei[:-4]}/{s.job}  {s.schluessel}'
+        ist_rot = (not gruen) and not s.weiter
+        zeilen = [f'  [{nr}/{gesamt}] {kopf} {"OK" if gruen else ("ROT" if ist_rot else "rot, continue-on-error")} '
+                  f'({sek(dauer)})']
+        zeilen += [f'               Ersetzung: ${{{{ {a} }}}} -> {w}' for a, w in ers]
+        if (not gruen) or verbose:
+            roh = ausgabe.rstrip().splitlines()
+            zeilen += [f'               | {z}' for z in (roh if verbose else roh[-30:])]
+        with lock:  # ein Block je Schritt, auch wenn zwei gleichzeitig enden
+            zaehler['lauf'] += 1
+            summe[0] += dauer
+            if ist_rot:
+                zaehler['rot'] += 1
+                rote.append((nr, kopf))
+            print('\n'.join(zeilen), flush=True)
+
     for i, (art, s, e, ers, aktion) in enumerate(plan.zeilen, 1):
         kopf = f'{s.datei[:-4]}/{s.job}  {s.schluessel}'
         if art == 'aus':
@@ -661,19 +805,17 @@ def bericht(plan, trocken, repo, timeout, rt, verbose):
             for a, w in ers:
                 print(f'               Ersetzung: ${{{{ {a} }}}} -> {w}')
         else:
-            print(f'  [{i}/{gesamt}] {kopf} ...', end='', flush=True)
-            gruen, dauer, ausgabe = fahre(s, aktion, repo, rt, i, timeout)
-            zaehler['lauf'] += 1
-            ist_rot = (not gruen) and not s.weiter
-            if not gruen:
-                zaehler['rot'] += 1 if ist_rot else 0
-            print(f' {"OK" if gruen else ("ROT" if ist_rot else "rot, continue-on-error")} ({sek(dauer)})')
-            for a, w in ers:
-                print(f'               Ersetzung: ${{{{ {a} }}}} -> {w}')
-            if (not gruen) or verbose:
-                zeilen = ausgabe.rstrip().splitlines()
-                for z in (zeilen if verbose else zeilen[-30:]):
-                    print(f'               | {z}')
+            laeufe.append((i, s, e, ers, aktion))
+    if laeufe:
+        gruppen = bilde_gruppen(laeufe, tabelle, nacheinander)
+        print(f'{len(laeufe)} Schritt(e) in {len(gruppen)} Gruppe(n) ({"+".join(str(len(g)) for g in gruppen)}), '
+              f'je Gruppe ein Worktree von HEAD ({rev[:12]}) fuer den Lauf unter {tempfile.gettempdir()} '
+              '(wird am Ende entfernt). Zeilen in der Reihenfolge, in der die Schritte enden:', flush=True)
+        start = time.time()
+        fahre_gruppen(gruppen, repo, rev, rt, timeout, melde, worktrees)
+        for nr, kopf in sorted(rote):
+            print(f'ROT: [{nr}/{gesamt}] {kopf}')
+        print(f'Laufzeit: {sek(time.time() - start)}, Summe der {zaehler["lauf"]} Schrittzeiten {sek(summe[0])}')
     n = plan.nenner
     verb = 'wuerden laufen' if trocken else 'gelaufen'
     teile = [f'{zaehler["lauf"]} von {n} {verb}' + ('' if trocken else f' (davon {zaehler["rot"]} rot)')]
@@ -696,6 +838,8 @@ def main(argv=None, tabelle=None):
     p.add_argument('--push-branch', default='main', help=argparse.SUPPRESS)
     p.add_argument('--ohne-filter', action='store_true', help='paths-Filter ignorieren, alle Workflows des Ereignisses nehmen')
     p.add_argument('--timeout', type=int, default=1800, help='Sekunden je Schritt (Default 1800)')
+    p.add_argument('--nacheinander', action='store_true',
+                   help='alle Schritte nacheinander in einem Worktree, wenn die Maschine sonst belegt ist')
     p.add_argument('-v', '--ausfuehrlich', action='store_true', help='Ausgabe auch gruener Schritte zeigen')
     p.add_argument('--repo', default=str(REPO), help=argparse.SUPPRESS)
     p.add_argument('--workflows', default=None, help=argparse.SUPPRESS)
@@ -821,6 +965,11 @@ def entferne_worktree(repo, wt):
             admin = kandidat
     git(repo, 'worktree', 'remove', '--force', wt, check=False)
     shutil.rmtree(wt, ignore_errors=True)
+    for _ in range(20):  # ein eben beendeter Prozess haelt unter Windows kurz noch Dateien offen
+        if not os.path.isdir(wt):
+            break
+        time.sleep(0.25)
+        shutil.rmtree(wt, ignore_errors=True)
     ziel = os.path.normcase(os.path.realpath(wt))
     if admin is not None and any(os.path.normcase(os.path.realpath(x)) == ziel for x in worktree_pfade(repo)):
         shutil.rmtree(admin, ignore_errors=True)
@@ -835,7 +984,7 @@ def _lauf(args, repo, tabelle):
     if not args.trocken:
         finde_bash()  # fehlt Git Bash, endet der Lauf vor dem Worktree mit Exit 2
     rt = tempfile.mkdtemp(prefix='ci-lokal-')
-    wt = None
+    worktrees = []
     try:
         opt = {'workflow': args.workflow, 'ohne_filter': args.ohne_filter, 'lang': args.lang,
                'ereignis': args.ereignis, 'branch': args.push_branch,
@@ -859,13 +1008,11 @@ def _lauf(args, repo, tabelle):
             return 2
         for datei, grund in plan.nicht_betroffen:
             print(f'  nicht betroffen: {datei} ({grund})')
-        if not args.trocken:
-            wt = lege_worktree_an(repo, rev)
-            print(f'Worktree von HEAD ({rev[:12]}) fuer den Lauf: {wt} (wird am Ende entfernt)')
-        zaehler = bericht(plan, args.trocken, wt or repo, args.timeout, rt, args.ausfuehrlich)
+        zaehler = bericht(plan, args.trocken, repo, rev, args.timeout, rt, args.ausfuehrlich, tabelle,
+                          args.nacheinander, worktrees)
         return 1 if zaehler['rot'] else 0
     finally:
-        if wt:
+        for wt in list(worktrees):  # sonst leer: jede Gruppe entfernt ihren Worktree selbst
             entferne_worktree(repo, wt)
         shutil.rmtree(rt, ignore_errors=True)
 
