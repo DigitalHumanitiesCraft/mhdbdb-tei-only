@@ -83,7 +83,11 @@ def _measure_file(job):
     Zahlen und Strings: lxml-Objekte ueberleben keine Prozessgrenze."""
     path, with_verse = job
     verse_mod, heads_mod = _MODS
-    tree = etree.parse(path)
+    try:
+        tree = etree.parse(path)
+    except etree.XMLSyntaxError as e:
+        # als ValueError: die lxml-Exception selbst kommt nicht aus dem Pool heraus
+        raise ValueError(f'{path} ist nicht wohlgeformt: {e}') from None
     v = verse_mod.analyse_tree(tree, heads_mod.sigle_of(path)) if with_verse else None
     return v, heads_mod.div_heads_of(tree), heads_mod.skipped_notes_of(tree)
 

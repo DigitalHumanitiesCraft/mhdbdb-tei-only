@@ -756,8 +756,8 @@ def fahre_gruppen(gruppen, repo, rev, rt, timeout, melde, worktrees):
             worktrees.remove(wt)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(gruppen))) as pool:
-        offen = {pool.submit(gruppe, g) for g in gruppen}
         try:
+            offen = {pool.submit(gruppe, g) for g in gruppen}
             while offen:
                 # kurzer Timeout: unter Windows unterbricht Ctrl-C ein unbefristetes Warten nicht
                 fertig, offen = concurrent.futures.wait(
