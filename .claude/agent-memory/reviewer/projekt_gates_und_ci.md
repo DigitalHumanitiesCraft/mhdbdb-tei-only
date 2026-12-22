@@ -8,7 +8,7 @@ metadata:
 - Läuft in data-integrity.yml früh (nach `check-index-versions.py`), in no-cdn-check.yml als letzter Schritt. Prüft je Datei nur die Schlüssel aus `DOC_TARGETS`, `count_xml_elements` erlaubt nur `//tei:<tag>[@xml:id|@corresp]`. Ein Anker bindet nur seine Zeile, Katalogzahlen in Prosa sind ungegatet (#451).
 - Bei geänderter Zahl: Gate laufen UND `grep -rn` über die alte Zahl (auch `hilfe-*.html`). Lemma-Löschung berührt `lexicon_entries` und `variants_*`, ein neuer `type_N` oder ein neues Lemma hebt `variants_forms`. Basis ohne Worktree: `git archive origin/main -- . ':!data' ':!api' ':!sources' | tar -x -C <scratch>`, dort `--check`.
 - **Wer den gegateten Nenner nachzieht, lässt den ungegateten Zähler daneben stehen** (#216): Zeilen des Nachzugs nach einer zweiten Zahl absuchen. Das Gate meldet auch datierte Sätze, nur Vor-Marker wie „time of the audit" und nachgestelltes „not today's" schirmen ab.
-- **Grün auch bei einer Zahl, die zu WEIT daneben liegt:** gemeldet wird nur innerhalb von max(2, 2 %) um den Sollwert (`variants_*` 50 %). `schema/README.md` nannte am 21.12.2026 585 Werke bei 609, `works` gegatet, Exit 0. Nach einem Ingest die Bestandstabellen selbst gegen die Zählung halten.
+- **Grün auch bei einer Zahl, die zu WEIT daneben liegt:** gemeldet wird nur innerhalb von max(2, 2 %) um den Sollwert (`variants_*` 50 %). Nach einem Ingest die Bestandstabellen selbst gegen die Zählung halten.
 - Neue Person in `contributors.xml`: gegatet ist die Zahl in `schema/README.md`, ungegatet `CITATION.cff` (identifiers-description) und die Personenliste in `.zenodo.json` (Regel #91).
 - Cwd-relativ sind `enhance_works_with_zotero.py`, `find-mentions.py`, die archivierten apply-Skripte: im Worktree mit `env -C <wt>` starten, sonst messen sie still den Main Worktree. Ein Skript, das aus fremdem cwd null Dateien findet, meldet grün: `grep -c __file__` je Skript.
 
@@ -31,7 +31,7 @@ metadata:
 
 **validate-corpus.py:** `--corpus-only`, `--authority-only` und `--sample` überspringen den NEW/GONE-Abgleich gegen `KNOWN_TEI_ALL_BASELINE` (`is_full_run`): nur der volle Lauf belegt die Menge. NEW ist rot, GONE ein Hinweis. Eine Datei mit erstem `@reason` an `<w>` braucht den Baseline-Eintrag. Die Baselinezahl steht auch in `schema/README.md`, `hilfe-daten-beitragen.html`, TEI-MODEL.md §10 und DECISIONS.md: `git grep -n -E "\b<alt>\b" -- '*.md' '*.html' schema/`.
 
-**extract-variants.py:** „Typ mit >1 Lemma" endet mit return 0, kein Gate. Ohne `--apply` (auch bei `--help`) schreibt es `authority-files/variants.regen.xml`, gitignoriert (gemessen 15.12.2026, `.gitignore` Z. 92), also in `git status` unsichtbar: trotzdem löschen. Im geprüften Worktree nur `--check` (schreibt nichts, prüft nur K ohne L), Zähler im Archiv oder Clone. `--apply` bereinigt auch sense/@ana, der Textanker-Abbruch kommt erst NACH dem variants-Write. Die Zähler des Dry Runs sehen nur `<w>` mit `@lemmaRef` UND `@corresp`: alle 0 entscheidet nur Schritt 5 der Routing-Tabelle (DATA-MODEL.md).
+**extract-variants.py:** „Typ mit >1 Lemma" endet mit return 0, kein Gate. Ohne `--apply` (auch bei `--help`) schreibt es `authority-files/variants.regen.xml`, gitignoriert, also in `git status` unsichtbar: trotzdem löschen. Im geprüften Worktree nur `--check` (schreibt nichts, prüft nur K ohne L), Zähler im Archiv oder Clone. `--apply` bereinigt auch sense/@ana, der Textanker-Abbruch kommt erst NACH dem variants-Write. Die Zähler des Dry Runs sehen nur `<w>` mit `@lemmaRef` UND `@corresp`: alle 0 entscheidet nur Schritt 5 der Routing-Tabelle (DATA-MODEL.md).
 
 **build-issue-matrix.py**
 - Proben in-process per importlib mit gesetztem `GH_REPO`.
@@ -49,9 +49,9 @@ metadata:
 - Übersprungene Jobs auf PRs: nur die `melden`-Jobs (data-integrity, link-check, nur `main`) und `claude-review` auf Drafts.
 
 **check-runtime-budget.py (#564)**
-- Neuer Workflow-Schritt ohne Eintrag in `runtime-budget.json` hat die Grenze `floor_s`. Datierte Abfolge: bis 14.10.2026 ersetzte der Floor die Grenze, seither max(Budget × Faktor, floor_s).
+- Neuer Workflow-Schritt ohne Eintrag in `runtime-budget.json` hat die Grenze `floor_s`, sonst gilt max(Budget × Faktor, floor_s).
 - Nachkalibrierung: Grundmenge gegen `docs/DEVELOPMENT.md` „Where the numbers come from" (p90 der erfolgreichen Läufe). Läufe ohne `status=`-Filter holen, `run.conclusion` und `job.conclusion` mitdrucken.
-- `erinnere()` gruppiert über `faellige_kalibrierung` nach `provisional_since`, der Substring "vorlaeufig" in `basis` lässt nur `lade_budget` einen Eintrag ohne das Feld ablehnen (gemessen 15.12.2026, Z. 168 und 185).
+- `erinnere()` gruppiert über `faellige_kalibrierung` nach `provisional_since`, der Substring "vorlaeufig" in `basis` lässt nur `lade_budget` einen Eintrag ohne das Feld ablehnen.
 - `gh api .../actions/runs/<id>/jobs` liefert nur den letzten Attempt, `jobs?filter=all` alle: zwei Dauern können zwei Attempts eines Laufs sein.
 
 **Workflow-Semantik, lokal probbar**
@@ -63,7 +63,7 @@ metadata:
 - Liest ein Seitengenerator eine neue Eingabedatei, die `paths:` von `no-cdn-check.yml` dagegen halten: data-integrity.yml fährt keine Seiten-`--check`. Bei jeder neuen Spec oder jedem Audit-Skript `python scripts/audit/check-doc-inventories.py` (rot ohne Zeile in `docs/DEVELOPMENT.md`), `npm test` deckt das nicht.
 - Sparse-Checkout von `no-cdn-check.yml`: bei jeder Musteränderung `docs/DEVELOPMENT.md` „CI: Slim checkout" mitlesen, er zählt die Ausschlüsse. Mutationen billig: einmal `git clone --no-checkout` ins Scratchpad, je Mutation `.git/info/sparse-checkout` neu schreiben und `read-tree -mu HEAD`. Liest ein Jobskript `ingest/`, vorher die Skripte des Jobs greppen.
 - Die Ausschlussliste fängt nur `tei/`, `data/` und `ingest/`-Daten: ein großer Datenordner anderswo landet still im Checkout. Bei Zuwachs die Summe des Sparse-Sets vorher/nachher aus `git ls-tree -r -l -z <rev>` mit der Regex des Kontrollschritts rechnen.
-- `.git` aus einem Cache spart `actions/checkout` den Download nur, wenn darin ein **Ref** auf dem alten Stand liegt: `ref: <sha>` legt keinen an, und `git fetch` bietet HEAD nicht als `have` an. Kein `remote: Total` im CI-Log, die Fetch-Zeit zeigt es.
+- Git-Cache der vollen Checkouts (#852): Fallen (Ref nötig, Timeout endet grün, eigenes Budget) in `docs/DEVELOPMENT.md` „CI: Git cache". Die Diff-Base bleibt mit restauriertem shallow `.git` und `--depth=2` richtig (nachgestellt über `file:///`). Kein `remote: Total` im CI-Log, die Fetch-Zeit zeigt es.
 
 **Playwright in der CI:** nur `nightly-tests.yml` fährt `npm test` (Gegenprobe `rg -l "playwright|npm test|run-tests" .github/workflows`), Trigger `schedule` und `workflow_dispatch`. Ein PR-Push prüft keinen Spec, ein CI-only-Fehler ist vor dem Merge nur per Dispatch auf dem Branch belegbar.
 
@@ -73,15 +73,15 @@ metadata:
 
 **`scripts/audit/ci-lokal.py` (#726)**
 - `lokal` sind auch Schreiber: `extract-variants.py --apply`, `build-api.py`, `build-begriffshilfe.py`, `rnc2rng`. Die Dateiliste nimmt fremde uncommittete und untracked Dateien mit. Proben über `git archive` der Skripte plus `--repo <wt> --workflows <kopie> --trocken`.
-- `Schritt.hash` deckt run, Schritt-if, Job-if, env, job_env, wf_env, shell, wd, continue_on_error und beide defaults (Z. 314-318), `uses`-Schritte haben keinen Eintrag. Probe in-process: `workflow_texte(wt, rev=<sha>)`, `lade_workflows`, `s.hash` gegen `KLASSEN` (Tupel, `[2]` Schlüssel, `[3]` Hash), Tabelle gegen die Workflows zählen.
+- `Schritt.hash` deckt run, Schritt-if, Job-if, env, job_env, wf_env, shell, wd, continue_on_error und beide defaults, `uses`-Schritte haben keinen Eintrag. Probe in-process: `workflow_texte(wt, rev=<sha>)`, `lade_workflows`, `s.hash` gegen `KLASSEN` (Tupel, `[2]` Schlüssel, `[3]` Hash), Tabelle gegen die Workflows zählen.
 - **Jeder Diff, der `run:`, `env` oder `if` in `.github/workflows/` ändert, braucht den neuen Hash in `KLASSEN`**, sonst endet `ci-lokal.py` für jeden Diff mit Exit 2 (`plane()` klassifiziert alle Workflows). Auch wenn ich die Workflow-Änderung selbst als Fix vorschlage, die Hash-Zeile in die fünfte Zeile des Befunds. Probe gegen Basis, Vorrunde und Ziel.
 - **Gleichzeitige Jobs (22.12.2026):** Abbruchproben als Unterklasse von `Basis` aus `test_ci_lokal.py` im Scratchpad (Testmodul per importlib, `jobs = Gleichzeitig.jobs`), Schritte mit `$(…)`, Pipe, `if !` und Subshell, danach PID-Status und `ci-lokal-wt-*` im Temp vorher/nachher. Echtes Ctrl-C (Rezept in `querschnitt_messen.md`, Abbruch eines Runners) trifft auch die git-Kindprozesse, `_thread.interrupt_main` nicht.
 - Bei Rot zeigt das Skript nur die letzten 30 Zeilen: ein Pool-Schritt mit kaputter TEI-Datei endet auf `cannot pickle '_ListErrorLog'` ohne Dateinamen, wenn er `XMLSyntaxError` nicht selbst abfängt (`check-measured-counts.py` tut es). Probe: TEI-Datei im Scratchpad-Clone kürzen, `--jobs 8` und `--jobs 1`.
-- „Liest das ganze Korpus" trennt `lokal` nicht von `lokal-lang`: auch vier `lokal`-Schritte lesen jede Datei (`extract-variants.py`, `check-authority-cross-refs.py`, `build-lemma-pos.py`, `build-begriffshilfe.py`; gemessen 22.12.2026).
+- „Liest das ganze Korpus" trennt `lokal` nicht von `lokal-lang`: auch vier `lokal`-Schritte lesen jede Datei (`extract-variants.py`, `check-authority-cross-refs.py`, `build-lemma-pos.py`, `build-begriffshilfe.py`).
 
 **naming-index-update.yml (#59):** nur schedule/dispatch, `ci-lokal.py` sieht es nicht. Der Build ruft ohne `--ref`, `source.ref` ist in jedem committeten Index `master` (Freshness-Step baut mit `--ref <Pin>` und normalisiert ref weg). Gelesen werden nur `CITATION.cff`, `data/instance_types.json`, `data/lemma_normalization.json`, `data/<Buch>/categorization_<Buch>.json` (`grep -n "fetch(" 01-fetch-and-build-index.py`). Eine Bedingung, die den PR-Schritt auslässt, auch auf einen offenen PR von `chore/naming-index-update` prüfen.
 
-**Datengetriebene Specs verlieren ihren Fall still:** `hilfe-unterseiten.spec.js` (Reihenfolge im selben Quartal, #537) unterscheidet nur, solange zwei freigegebene Einträge ein Quartal teilen. Seit 07.12.2026 hat jedes Quartal einen Eintrag, die Regel prüft nur noch `build-demnaechst.py --selftest`, das in `no-cdn-check.yml` läuft (gemessen 15.12.2026, Z. 262). Bei jeder Änderung an `demnaechst-zeitplan.json` die Gruppengrößen je Quartal zählen.
+**Datengetriebene Specs verlieren ihren Fall still:** `hilfe-unterseiten.spec.js` (Reihenfolge im selben Quartal, #537) unterscheidet nur, solange zwei freigegebene Einträge ein Quartal teilen. Seit 07.12.2026 hat jedes Quartal einen Eintrag, die Regel prüft nur noch `build-demnaechst.py --selftest`, das in `no-cdn-check.yml` läuft. Bei jeder Änderung an `demnaechst-zeitplan.json` die Gruppengrößen je Quartal zählen.
 
 **Ein Skript, das neu in einen Workflow kommt, auf `^::` im Output prüfen:** GitHub liest `::warning::`/`::error::` aus jedem stdout als Annotation, auch aus Fixture-Daten eines `--selftest` (`build-demnaechst.py` ruft den Selbsttest deshalb mit `melden=False`).
 
