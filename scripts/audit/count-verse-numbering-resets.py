@@ -116,9 +116,8 @@ def render_events(body):
     """Die <div> und <l> von body in Renderreihenfolge, einmal je Text.
 
     Je <div> ein Paar (Bedingung a, Bedingung b), je numerischer <l> ihre Zahl.
-    simulate() laeuft dreimal ueber diese Liste statt dreimal ueber den Baum:
-    div_conditions() geht je <div> durch den ganzen Teilbaum und war der teure
-    Teil. {*} wie vorher ueber localname: jeder Namespace zaehlt.
+    simulate() laeuft dreimal ueber diese Liste statt dreimal ueber den Baum.
+    {*} wie vorher ueber localname: jeder Namespace zaehlt.
     """
     events = []
     for el in body.iter('{*}div', '{*}l'):

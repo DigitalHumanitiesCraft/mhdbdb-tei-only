@@ -1,9 +1,9 @@
 # Gemessene Verszaehlungs- und div-Zahlen gegen ihre Fundstellen (#414).
 #
 # Eigener, seltener Workflow statt doc-count-audit.py in data-integrity.yml
-# oder no-cdn-check.yml: die Zaehlskripte brauchen jede Korpusdatei ganz
-# geparst und damit den vollen Checkout, der bestehende Audit nur die
-# Dateinamen. In jeden Lauf passen sie nicht.
+# oder no-cdn-check.yml: die Zaehlskripte parsen jede Korpusdatei, und das
+# dauerte bei der Einfuehrung rund vier Minuten (263 s am 10.10.2026). Seit
+# 22.12.2026 parst das Gate jede Datei nur einmal, auf mehreren Prozessen.
 #
 # Wann er laeuft:
 #   - woechentlich (montags), damit eine Drift ohne jeden Anlass irgendwann

@@ -31,8 +31,9 @@ Liste im Kopf entfaellt.
    FEHLER (Exit 2, nichts laeuft). Das ist der Zweck: ein neuer oder
    geaenderter CI-Schritt darf nicht still durchrutschen. Verwaiste Eintraege
    (Schritt gibt es nicht mehr) werden nur gemeldet.
-3. Klassen: `lokal` (wird gefahren), `lokal-lang` (ueber etwa eine Minute,
-   laeuft nur mit `--lang`), `ersetzt` (das Skript liefert die Ausgaben des
+3. Klassen: `lokal` (wird gefahren), `lokal-lang` (liest das ganze
+   Korpus oder braucht ueber etwa eine Minute; laeuft nur mit `--lang`, und
+   sein Job bekommt einen eigenen Worktree, siehe 4), `ersetzt` (das Skript liefert die Ausgaben des
    Schritts selbst, hier der Diff-Base-Schritt), `ausgelassen` (mit Grund).
    Ein `lokal`-Schritt darf keinen `${{ }}`-Ausdruck behalten, der sich nicht
    ersetzen laesst: das ist ein harter Fehler, die Klasse muss dann
