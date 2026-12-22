@@ -139,8 +139,9 @@
       "budget_s": 127,
       "n": 11,
       "date": "2026-10-14",
-      "basis": "p90 der 11 erfolgreichen Laeufe seit 2026-10-10T13:57:23Z (median 108 s, max 128 s); Nachkalibrierung aus #564",
-      "reason": "Zaehlskripte ueber das ganze Korpus"
+      "basis": "vorlaeufig, noch der Wert vor #848: p90 der 11 erfolgreichen Laeufe seit 2026-10-10T13:57:23Z (median 108 s, max 128 s)",
+      "reason": "Zaehlskripte ueber das ganze Korpus. Seit #848 parst der Schritt jede Datei nur einmal, auf mehreren Prozessen (erster Lauf auf main 14 s statt 107 s im Lauf davor); gesenkt wird nach zehn Laeufen mit --measure",
+      "provisional_since": "2026-12-22T09:08:45Z"
     },
     "doc-health.yml/Checkout": {
       "budget_s": 60,
