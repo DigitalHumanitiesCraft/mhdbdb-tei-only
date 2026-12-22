@@ -62,6 +62,18 @@ jobs:
       actions: read
       issues: write
     steps:
+      - name: Git-Cache lesen
+        # .git vom letzten Stand auf main, geschrieben von git-cache.yml (Gruende dort).
+        # Der Checkout holt dann nur das Delta, ohne Treffer alles wie sonst.
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+        with:
+          path: .git
+          key: git-main-${{ github.sha }}
+          restore-keys: git-main-
+
       - name: Checkout
         uses: actions/checkout@v6
 

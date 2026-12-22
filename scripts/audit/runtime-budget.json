@@ -30,12 +30,19 @@
       "basis": "p90 aller 57 erfolgreichen Laeufe seit 2026-10-10T13:57:23Z (median 2 s, max 3 s; --max-runs 100); Nachkalibrierung aus #564",
       "reason": "Checkout nur eines Skripts; die Grenze ist die Untergrenze 10 s"
     },
+    "data-integrity.yml/Git-Cache lesen": {
+      "budget_s": 160,
+      "n": 10,
+      "date": "2026-12-22",
+      "basis": "gesetzt, nicht p90: 160 mal 1,5 = 240 s, das sind 2 Segmente zu je 2 Minuten Timeout. Gemessen 1 bis 4 s in den 10 Cache-Laeufen der Messung vom 22.12.",
+      "reason": "Nicht nach unten nachkalibrieren: Ein haengender Download endet nach dem Timeout gruen, danach laeuft der volle Checkout. Das darf keinen PR rot machen. Der Timeout gilt je Segment von 128 MiB, der Cache hat 242 MiB; waechst er ueber 256 MiB, kommt ein drittes dazu"
+    },
     "data-integrity.yml/Checkout": {
       "budget_s": 226,
       "n": 30,
       "date": "2026-10-10",
       "basis": "p90 der letzten 25 erfolgreichen Laeufe (30 Checkout-Schritte, E2-Pruefzweig eingeschlossen); voller Checkout, ueberwiegend vor dem Merge von E2 (#573) gemessen",
-      "reason": "voller Checkout mit tei/ und data/; streut stark (median 120 s)"
+      "reason": "voller Checkout mit tei/ und data/; streut stark (median 120 s). Nicht nach unten nachkalibrieren: Mit dem Git-Cache (git-cache.yml) dauert der Checkout meist weit kuerzer, ohne Treffer aber so lange wie hier, und das darf keinen PR rot machen"
     },
     "data-integrity.yml/Set up Python": {
       "budget_s": 5,
@@ -114,12 +121,19 @@
       "basis": "p90 der letzten 25 erfolgreichen Laeufe",
       "reason": "Rebuild von variants.xml aus dem Korpus"
     },
+    "measured-counts.yml/Git-Cache lesen": {
+      "budget_s": 160,
+      "n": 10,
+      "date": "2026-12-22",
+      "basis": "gesetzt, nicht p90: 160 mal 1,5 = 240 s, das sind 2 Segmente zu je 2 Minuten Timeout. Gemessen 1 bis 4 s in den 10 Cache-Laeufen der Messung vom 22.12.",
+      "reason": "Nicht nach unten nachkalibrieren: Ein haengender Download endet nach dem Timeout gruen, danach laeuft der volle Checkout. Das darf keinen PR rot machen. Der Timeout gilt je Segment von 128 MiB, der Cache hat 242 MiB; waechst er ueber 256 MiB, kommt ein drittes dazu"
+    },
     "measured-counts.yml/Checkout": {
       "budget_s": 267,
       "n": 11,
       "date": "2026-10-14",
       "basis": "p90 der 11 erfolgreichen Laeufe seit 2026-10-10T13:57:23Z (median 215 s, max 270 s); Nachkalibrierung aus #564",
-      "reason": "voller Checkout; streut stark. Bei der vorlaeufigen Messung (n=6) lag der Median bei 111 s, jetzt bei 215 s; Ursache nicht untersucht, kein Lauf ueberschritt die alte Grenze (289 s)"
+      "reason": "voller Checkout; streut stark. Bei der vorlaeufigen Messung (n=6) lag der Median bei 111 s, jetzt bei 215 s; Ursache nicht untersucht, kein Lauf ueberschritt die alte Grenze (289 s). Nicht nach unten nachkalibrieren: Mit dem Git-Cache (git-cache.yml) dauert der Checkout meist weit kuerzer, ohne Treffer aber so lange wie hier, und das darf keinen PR rot machen"
     },
     "measured-counts.yml/Set up Python": {
       "budget_s": 5,
