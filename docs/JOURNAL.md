@@ -4,6 +4,12 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-22: Variantentypen zu den berichtigten Lemmata (#139)
+
+**Was:** Phase 3 hat in `COR_BS1`, `COR_GR1` und `COR_W1` falsche Lemmata berichtigt, und 15 Wörter hatten danach keinen Variantentyp. Sie haben jetzt einen, angelegt in einem Lauf für alle Bücher statt dreimal einzeln. 992 von 74.702 Wörtern mit Lemma bleiben ohne Typ, weil das Lemma unsicher oder das Wort getrennt geschrieben ist. Authority 1.11.10, Corpus unverändert.
+
+---
+
 ## 2026-12-21: COR_GR1 mit Bedeutungen am Kontext (#139)
 
 **Was:** 7.226 von 7.387 mehrdeutigen Wörtern in `COR_GR1` haben jetzt `@ana` (vier davon sind durch eine Lemmakorrektur eindeutig geworden), 161 bleiben absichtlich offen. Damit sind alle vier Bücher durch, 74.265 von 74.702 Wörtern mit Lemma haben eine Bedeutung. Verfahren wie bei `COR_BS1`, mit 150 blind entschiedenen Wörtern: 142 gleich, fünf mit einer anderen vertretbaren Bedeutung, eines anders, zwei ohne Entscheidung. Der Vergleich gleichlautender Stellen lief diesmal vor dem Review, aber nur gegen die anderen Bücher: Zwei Fassungen eines Rezepts im selben Buch fielen erst dort auf. Corpus 4.5.4, Authority 1.11.9. Zahlen und offene Wörter: `scripts/ingest/cor/README.md`, „Phase 3“.
