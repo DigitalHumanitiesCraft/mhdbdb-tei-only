@@ -49,7 +49,7 @@ EINGABE = ["lemma_id", "lemma", "anzahl", "bedeutungen", "stellen"]
 ANTWORT = ["lemma_id", "resolved_sense", "confidence", "ausnahmen", "begruendung"]
 FELDER = ["xml_id", "form", "lemma_id", "lemma", "kontext", "resolved", "decision_type", "confidence", "reviewer",
           "begruendung"]
-MODELLE = {"COR_BS1": "Claude Sonnet 5.5, Claude Opus 5.5, Claude Opus 5.6"}  # sonst die ersten beiden
+MODELLE = {"COR_BS1": "Claude Sonnet 5.5, Claude Opus 5.5, Claude Opus 5.6", "COR_GR1": "Claude Sonnet 5.5, Claude Opus 5.6"}  # sonst die ersten beiden
 AENDERUNG = ("2026-12-21", "Bedeutungen (ana) am Kontext bestimmt, wo das Lemma in lexicon.xml mehrere hat, mit Sprachmodellen "
                            "({modelle}), noch nicht von Menschen geprüft. Unsichere Wörter sind "
                            "offen: ingest/cor/phase3/ (#139, scripts/ingest/cor/13-sense-kontext.py).")
