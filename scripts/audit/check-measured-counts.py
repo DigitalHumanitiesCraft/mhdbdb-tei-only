@@ -4,10 +4,11 @@ Fundstellen halten, auch in .js-Kommentaren.
 
 Warum ein eigenes Gate neben doc-count-audit.py: die beiden Zaehlskripte
 (count-verse-numbering-resets.py, count-editorial-notes-and-div-heads.py)
-bauen die Renderreihenfolge bzw. parsen alle Korpusdateien; der ganze Lauf
-braucht rund vier Minuten (263 s, ein Lauf am 10.10.2026), doc-count-audit.py
-rund fuenf Sekunden. In jeden Audit-Lauf passen sie nicht. Das Gate laeuft deshalb woechentlich und bei
-Aenderungen unter tei/ (.github/workflows/measured-counts.yml).
+brauchen jede Korpusdatei ganz geparst, doc-count-audit.py nur die Dateinamen.
+In jeden Audit-Lauf passen sie nicht. Das Gate laeuft deshalb woechentlich und bei
+Aenderungen unter tei/ (.github/workflows/measured-counts.yml). Seit 22.12.2026
+wird jede Datei nur einmal geparst (vorher dreimal), auf mehreren Prozessen
+(--jobs): rund 10 s auf acht Prozessen, 122 s mit --jobs 1 (lokal gemessen).
 
 Was es prueft: jede Fundstelle in CLAIMS steht als woertlicher Satz mit
 Platzhaltern fuer die gemessenen Zahlen. Das Gate misst, setzt ein, normalisiert
@@ -34,8 +35,10 @@ zweite Skip-Bedingung in anderer Schreibweise (gemessen in der Review, 30.11.).
 Usage:
     python scripts/audit/check-measured-counts.py            # messen und pruefen
     python scripts/audit/check-measured-counts.py --measured  # nur die Messwerte
+    python scripts/audit/check-measured-counts.py --jobs 1    # ohne Prozess-Pool
 """
 import argparse
+import concurrent.futures
 import importlib.util
 import json
 import os
@@ -43,8 +46,13 @@ import re
 import sys
 from pathlib import Path
 
+from lxml import etree
+
 REPO = Path(__file__).resolve().parents[2]
 AUDIT = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(AUDIT.parent))
+from corpus_files import corpus_files, default_jobs  # noqa: E402
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ('utf-8', 'utf8'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -55,20 +63,67 @@ def load_module(filename):
     spec = importlib.util.spec_from_file_location(
         filename.replace('-', '_').removesuffix('.py'), AUDIT / filename)
     mod = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, str(AUDIT.parent))
     spec.loader.exec_module(mod)
     return mod
 
 
-def measure():
-    """Alle Messwerte, flach, unter den Namen der Platzhalter."""
+# Die beiden Zaehlmodule, je Prozess einmal geladen: Funktionen aus
+# spec_from_file_location ueberleben keine Prozessgrenze.
+_MODS = None
+
+
+def _worker_init():
+    global _MODS
+    _MODS = (load_module('count-verse-numbering-resets.py'),
+             load_module('count-editorial-notes-and-div-heads.py'))
+
+
+def _measure_file(job):
+    """Eine Datei einmal parsen, alle drei Messungen darauf. Zurueck gehen nur
+    Zahlen und Strings: lxml-Objekte ueberleben keine Prozessgrenze."""
+    path, with_verse = job
+    verse_mod, heads_mod = _MODS
+    try:
+        tree = etree.parse(path)
+    except etree.XMLSyntaxError as e:
+        # als ValueError: die lxml-Exception selbst kommt nicht aus dem Pool heraus
+        raise ValueError(f'{path} ist nicht wohlgeformt: {e}') from None
+    v = verse_mod.analyse_tree(tree, heads_mod.sigle_of(path)) if with_verse else None
+    return v, heads_mod.div_heads_of(tree), heads_mod.skipped_notes_of(tree)
+
+
+def scan(files, verse_files, jobs):
+    """{Pfad: Ergebnis}. Die grossen Dateien zuerst: laege eine am Ende der
+    Liste, wartete der ganze Lauf auf einen einzelnen Prozess."""
+    todo = sorted(files, key=os.path.getsize, reverse=True)
+    args = [(f, f in verse_files) for f in todo]
+    if jobs <= 1:
+        return dict(zip(todo, map(_measure_file, args)))
+    with concurrent.futures.ProcessPoolExecutor(max_workers=jobs,
+                                                initializer=_worker_init) as pool:
+        return dict(zip(todo, pool.map(_measure_file, args, chunksize=1)))
+
+
+def measure(jobs=1):
+    """Alle Messwerte, flach, unter den Namen der Platzhalter.
+
+    Mit jobs > 1 nur aus diesem Skript als Hauptprogramm: ein Worker findet
+    _measure_file ueber dessen Pfad wieder.
+    """
     os.chdir(REPO)
-    verse_mod = load_module('count-verse-numbering-resets.py')
-    heads_mod = load_module('count-editorial-notes-and-div-heads.py')
-    v = verse_mod.measure()
+    _worker_init()
+    verse_mod, heads_mod = _MODS
+    # Zwei Dateimengen, wie vor dem Umbau: die Verszaehlung ohne die ersetzten
+    # Texte (corpus_files), die Kopf- und Notenzaehlung ueber jede Datei in tei/.
     files = heads_mod.corpus_file_list()
-    h = heads_mod.measure_div_heads(files)
-    d = heads_mod.measure_skipped_notes(files)
+    verse_files = [str(f.relative_to(REPO)) for f in corpus_files()]
+    fehlend = set(verse_files) - set(files)
+    if fehlend:
+        sys.exit(f'{len(fehlend)} Korpusdateien fehlen in corpus_file_list(): {sorted(fehlend)[:5]}')
+    res = scan(files, set(verse_files), jobs)
+    v = verse_mod.summarize([r for r in (res[f][0] for f in verse_files) if r])
+    h = heads_mod.summarize_div_heads((heads_mod.sigle_of(f), res[f][1]) for f in files)
+    d = heads_mod.summarize_skipped_notes((heads_mod.sigle_of(f), res[f][2]) for f in files)
 
     m = {
         'divs_total': v['divs_total'],
@@ -360,13 +415,17 @@ def main():
                     help='nur die Messwerte als JSON ausgeben')
     ap.add_argument('--use-measured', metavar='JSON',
                     help='Messwerte aus einer frueheren --measured-Ausgabe lesen, '
-                         'statt rund vier Minuten neu zu messen (Mutationsproben)')
+                         'statt neu zu messen (Mutationsproben)')
+    ap.add_argument('--jobs', type=int, default=default_jobs(),
+                    help='Prozesse zum Parsen (Default: %(default)s, 1 = ohne Pool)')
     args = ap.parse_args()
+    if args.jobs < 1:
+        ap.error('--jobs muss mindestens 1 sein')
 
     if args.use_measured:
         m = json.loads(Path(args.use_measured).read_text(encoding='utf-8'))
     else:
-        m = measure()
+        m = measure(args.jobs)
     if args.measured:
         print(json.dumps(m, ensure_ascii=False, indent=2, sort_keys=True))
         return
