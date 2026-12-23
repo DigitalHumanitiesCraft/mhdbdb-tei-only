@@ -150,6 +150,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 43 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 1 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
       <change when="2026-09-06" who="#editor">#387 (fro): 3 homographie-ambige Tokens der Form fro kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu vrouwe NOM (lemma_7260) bzw. vrô ADJ/ADV (lemma_7250); LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/387-fro/).</change>
@@ -2300,7 +2301,7 @@
             <hi rend="initial">
               <w xml:id="NAR_103100_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             </hi>
-            <w xml:id="NAR_103100_1" lemmaRef="lexicon.xml#lemma_7549" pos="NOM ADJ" corresp="variants.xml#type_89328">weyß</w>
+            <w xml:id="NAR_103100_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_263364">weyß</w>
             <w xml:id="NAR_103100_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
             <w xml:id="NAR_103100_3" lemmaRef="lexicon.xml#lemma_27088" pos="NOM" ana="lexicon.xml#lemma_27088_sense_43067" corresp="variants.xml#type_261443">vinun</w>
             <w xml:id="NAR_103100_4" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" corresp="variants.xml#type_243532">heysset</w>

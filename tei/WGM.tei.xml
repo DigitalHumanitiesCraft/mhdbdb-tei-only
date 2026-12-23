@@ -136,6 +136,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 7 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 16 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 35 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 1 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
@@ -15957,7 +15958,7 @@
               <w xml:id="WGM_15760_0" lemmaRef="lexicon.xml#lemma_4470" pos="CNJ" ana="lexicon.xml#lemma_4470_sense_6973" corresp="variants.xml#type_15544">oder</w>
             </hi>
             <w xml:id="WGM_15760_1" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
-            <w xml:id="WGM_15760_2" lemmaRef="lexicon.xml#lemma_7385" pos="ADV CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26640">wan</w>
+            <w xml:id="WGM_15760_2" lemmaRef="lexicon.xml#lemma_9209" pos="IPA" ana="lexicon.xml#lemma_9209_sense_13741" corresp="variants.xml#type_375604">wan</w>
             <w xml:id="WGM_15760_3" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11723">kumpt</w>
             <w xml:id="WGM_15760_4">ir</w>
             <w xml:id="WGM_15760_5" lemmaRef="lexicon.xml#lemma_4885" pos="VRB" ana="lexicon.xml#lemma_4885_sense_7583" corresp="variants.xml#type_45132">geritten</w>
@@ -30856,7 +30857,7 @@
             <w xml:id="WGM_31000_1">sol</w>
             <w xml:id="WGM_31000_2">mein</w>
             <w xml:id="WGM_31000_3">werden</w>
-            <w xml:id="WGM_31000_4" lemmaRef="lexicon.xml#lemma_2551" pos="NOM" ana="lexicon.xml#lemma_2551_sense_4091" corresp="variants.xml#type_46218">güt</w>
+            <w xml:id="WGM_31000_4" lemmaRef="lexicon.xml#lemma_2573" pos="ADJ" corresp="variants.xml#type_375521">güt</w>
             <w xml:id="WGM_31000_5" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" corresp="variants.xml#type_79325">rat</w>
             <pc xml:id="WGM_31000_6" join="left">!</pc>
             <pc xml:id="WGM_31000_7" join="left">&gt;</pc>
@@ -32764,7 +32765,7 @@
             <hi rend="initial">
               <w xml:id="WGM_32960_0" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
             </hi>
-            <w xml:id="WGM_32960_1" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20941">waz</w>
+            <w xml:id="WGM_32960_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_256607">waz</w>
             <w xml:id="WGM_32960_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="WGM_32960_3" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_117852">streyt</w>
             <w xml:id="WGM_32960_4" lemmaRef="lexicon.xml#lemma_1556" pos="VRB" corresp="variants.xml#type_5199">ergangen</w>
@@ -40803,7 +40804,7 @@
               <w xml:id="WGM_41050_1">wa</w>
             </hi>
             <w xml:id="WGM_41050_2">du</w>
-            <w xml:id="WGM_41050_3" lemmaRef="lexicon.xml#lemma_7615" pos="NOM ADJ" corresp="variants.xml#type_58809">wild</w>
+            <w xml:id="WGM_41050_3" lemmaRef="lexicon.xml#lemma_7473" pos="VRB" corresp="variants.xml#type_260243">wild</w>
             <pc xml:id="WGM_41050_4" join="left">,</pc>
             <w xml:id="WGM_41050_5" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
             <w xml:id="WGM_41050_6" lemmaRef="lexicon.xml#lemma_3266" pos="NOM VRB" ana="lexicon.xml#lemma_3266_sense_5134" corresp="variants.xml#type_11148">ker</w>
@@ -45326,7 +45327,7 @@
             <hi rend="initial">
               <w xml:id="WGM_45710_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             </hi>
-            <w xml:id="WGM_45710_1" lemmaRef="lexicon.xml#lemma_10833" pos="VRB" ana="lexicon.xml#lemma_10833_sense_17335" corresp="variants.xml#type_38629">heren</w>
+            <w xml:id="WGM_45710_1" lemmaRef="lexicon.xml#lemma_2684" pos="NOM" corresp="variants.xml#type_95880">heren</w>
             <w xml:id="WGM_45710_2" lemmaRef="lexicon.xml#lemma_1844" pos="VRB" corresp="variants.xml#type_6317">giengen</w>
             <w xml:id="WGM_45710_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
             <w xml:id="WGM_45710_4">jr</w>
@@ -48660,7 +48661,7 @@
             </hi>
             <w xml:id="WGM_49160_1" lemmaRef="lexicon.xml#lemma_4317" pos="NOM" corresp="variants.xml#type_170256">nesslin</w>
             <w xml:id="WGM_49160_2" lemmaRef="lexicon.xml#lemma_1913" pos="ADJ ADV" ana="lexicon.xml#lemma_1913_sense_2938" corresp="variants.xml#type_6476">gar</w>
-            <w xml:id="WGM_49160_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+            <w xml:id="WGM_49160_3" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
             <w xml:id="WGM_49160_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
             <w xml:id="WGM_49160_5" lemmaRef="lexicon.xml#lemma_4046" pos="NOM" corresp="variants.xml#type_99004">mayl</w>
           </l>
@@ -58792,7 +58793,7 @@
             <w xml:id="WGM_59180_2">ir</w>
             <w xml:id="WGM_59180_3" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_59078">wissen</w>
             <w xml:id="WGM_59180_4">ane</w>
-            <w xml:id="WGM_59180_5" lemmaRef="lexicon.xml#lemma_7385" pos="ADV CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26640">wan</w>
+            <w xml:id="WGM_59180_5" lemmaRef="lexicon.xml#lemma_7336" pos="NOM" corresp="variants.xml#type_81485">wan</w>
             <pc xml:id="WGM_59180_6" join="left">,</pc>
           </l>
           <l n="5919">

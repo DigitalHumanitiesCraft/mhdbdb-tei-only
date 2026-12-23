@@ -135,6 +135,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-17" who="#editor">#139: 58 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 1 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -487,7 +488,7 @@
         <w xml:id="MBS2_4060_2">wer</w>
         <w xml:id="MBS2_4060_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_372876">alz</w>
         <w xml:id="MBS2_4060_4">ein</w>
-        <w xml:id="MBS2_4060_5" lemmaRef="lexicon.xml#lemma_5829" pos="VRB" corresp="variants.xml#type_102534">strauben</w>
+        <w xml:id="MBS2_4060_5" lemmaRef="lexicon.xml#lemma_26786" pos="NOM" corresp="variants.xml#type_374949">strauben</w>
         <w xml:id="MBS2_4060_6" lemmaRef="lexicon.xml#lemma_6040" pos="NOM" corresp="variants.xml#type_129338">taig</w>
         <pc xml:id="MBS2_4060_7" join="left">.</pc>
         <w xml:id="MBS2_4060_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>

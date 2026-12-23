@@ -156,6 +156,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 5 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 1 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -904,7 +905,7 @@
           </hi>
           <w xml:id="EID_17610_1" lemmaRef="lexicon.xml#lemma_6256" pos="NOM" ana="lexicon.xml#lemma_6256_sense_9869" corresp="variants.xml#type_43275">trogsessin</w>
           <w xml:id="EID_17610_2" lemmaRef="lexicon.xml#lemma_5884" pos="ADJ CNJ" corresp="variants.xml#type_20766">sunder</w>
-          <w xml:id="EID_17610_3" lemmaRef="lexicon.xml#lemma_7385" pos="ADV CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26640">wan</w>
+          <w xml:id="EID_17610_3" lemmaRef="lexicon.xml#lemma_7336" pos="NOM" corresp="variants.xml#type_81485">wan</w>
           <pc xml:id="EID_17610_4" join="left">.</pc>
         </l>
         <l n="1762">
@@ -6595,7 +6596,7 @@
           <hi rend="initial">
             <w xml:id="EID_71270_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
           </hi>
-          <w xml:id="EID_71270_1" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20941">waz</w>
+          <w xml:id="EID_71270_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_256607">waz</w>
           <w xml:id="EID_71270_2" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           <w xml:id="EID_71270_3" lemmaRef="lexicon.xml#lemma_1926" pos="NOM" ana="lexicon.xml#lemma_1926_sense_2951" corresp="variants.xml#type_44326">garzin</w>
           <w xml:id="EID_71270_4">in</w>
@@ -7187,7 +7188,7 @@
           <hi rend="initial">
             <w xml:id="EID_71990_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           </hi>
-          <w xml:id="EID_71990_1" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20941">waz</w>
+          <w xml:id="EID_71990_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_256607">waz</w>
           <w xml:id="EID_71990_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="EID_71990_3" lemmaRef="lexicon.xml#lemma_1308" pos="NOM ADJ" ana="lexicon.xml#lemma_1308_sense_2042" corresp="variants.xml#type_4247">edele</w>
           <w xml:id="EID_71990_4">here</w>
@@ -8782,7 +8783,7 @@
           <hi rend="initial">
             <w xml:id="EID_73750_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
           </hi>
-          <w xml:id="EID_73750_1" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20941">waz</w>
+          <w xml:id="EID_73750_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_256607">waz</w>
         </l>
         <l n="7376">
           <w xml:id="EID_73760_0" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>

@@ -134,6 +134,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 55 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 19 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-11" who="#editor">#198 Schritt 2: Token JT_6192000_1 (habe) verbal gelesen, @pos NOM VRB VEX zu VRB VEX; @lemmaRef und @ana unveraendert. Grundlage: Konjunktiv mit Akkusativobjekt (diu werch).</change>
@@ -3359,7 +3360,7 @@
             <w xml:id="JT_554000_6" lemmaRef="lexicon.xml#lemma_7494" pos="NOM" ana="lexicon.xml#lemma_7494_sense_12223" corresp="variants.xml#type_27110">werlt</w>
             <pc xml:id="JT_554000_7" join="left">,</pc>
             <w xml:id="JT_554000_8" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_554000_9" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_554000_9" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_554000_10" join="left">,</pc>
             <w xml:id="JT_554000_11" lemmaRef="lexicon.xml#lemma_56116" pos="PRO" ana="lexicon.xml#lemma_56116_sense_90960" corresp="variants.xml#type_304743">si</w>
             <w xml:id="JT_554000_12" lemmaRef="lexicon.xml#lemma_5085" pos="ADV CNJ" ana="lexicon.xml#lemma_5085_sense_7916" corresp="variants.xml#type_17621">sam</w>
@@ -4160,7 +4161,7 @@
           <l n="2">
             <w xml:id="JT_692000_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="JT_692000_1" lemmaRef="lexicon.xml#lemma_3004" pos="ADV" ana="lexicon.xml#lemma_3004_sense_4808" corresp="variants.xml#type_10247">ie</w>
-            <w xml:id="JT_692000_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+            <w xml:id="JT_692000_2" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
             <w xml:id="JT_692000_3" lemmaRef="lexicon.xml#lemma_214" pos="NOM" ana="lexicon.xml#lemma_214_sense_271" corresp="variants.xml#type_574">anegenge</w>
             <caesura/>
             <w xml:id="JT_692000_4" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3966">du</w>
@@ -5545,7 +5546,7 @@
           </l>
           <l n="4">
             <w xml:id="JT_924000_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_924000_1" lemmaRef="lexicon.xml#lemma_7480" pos="VRB" ana="lexicon.xml#lemma_7480_sense_12179" corresp="variants.xml#type_26991">wene</w>
+            <w xml:id="JT_924000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_82453">wene</w>
             <pc xml:id="JT_924000_2" join="left">,</pc>
             <w xml:id="JT_924000_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="JT_924000_4" lemmaRef="lexicon.xml#lemma_3004" pos="ADV" ana="lexicon.xml#lemma_3004_sense_4808" corresp="variants.xml#type_10247">ie</w>
@@ -6826,7 +6827,7 @@
           </l>
           <l n="4">
             <w xml:id="JT_1134000_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_1134000_1" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_1134000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_1134000_2" join="left">,</pc>
             <w xml:id="JT_1134000_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="JT_1134000_4" lemmaRef="lexicon.xml#lemma_5434" pos="ADV PRP CNJ" ana="lexicon.xml#lemma_5434_sense_8481" corresp="variants.xml#type_79335">sit</w>
@@ -7438,7 +7439,7 @@
             <w xml:id="JT_1234000_4" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5024">siner</w>
             <w xml:id="JT_1234000_5" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8899">hant</w>
             <w xml:id="JT_1234000_6" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
-            <w xml:id="JT_1234000_7" lemmaRef="lexicon.xml#lemma_5818" pos="VRB" ana="lexicon.xml#lemma_5818_sense_9199" corresp="variants.xml#type_20509">strite</w>
+            <w xml:id="JT_1234000_7" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_78763">strite</w>
             <w xml:id="JT_1234000_8" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
             <w xml:id="JT_1234000_9" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
             <w xml:id="JT_1234000_10" lemmaRef="lexicon.xml#lemma_5295" pos="VRB" ana="lexicon.xml#lemma_5295_sense_8253" corresp="variants.xml#type_18426">schoute</w>
@@ -11884,7 +11885,7 @@
             <pc xml:id="JT_2001000_5" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_2001000_6" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_19043">si</w>
-            <w xml:id="JT_2001000_7" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" ana="lexicon.xml#lemma_7479_sense_12174" corresp="variants.xml#type_26981">wanden</w>
+            <w xml:id="JT_2001000_7" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80589">wanden</w>
             <pc xml:id="JT_2001000_8" join="left">,</pc>
             <w xml:id="JT_2001000_9" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="JT_2001000_10" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
@@ -25221,7 +25222,7 @@
             <pc xml:id="JT_4264000_5" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_4264000_6" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_4264000_7" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_4264000_7" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_4264000_8" join="left">,</pc>
             <w xml:id="JT_4264000_9" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
             <w xml:id="JT_4264000_10" lemmaRef="lexicon.xml#lemma_5387" pos="ADJ ADV" ana="lexicon.xml#lemma_5387_sense_8408" corresp="variants.xml#type_18773">selten</w>
@@ -29742,7 +29743,7 @@
           </l>
           <l n="2">
             <w xml:id="JT_4622000_0" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3966">du</w>
-            <w xml:id="JT_4622000_1" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" ana="lexicon.xml#lemma_3917_sense_6181" corresp="variants.xml#type_13691">macht</w>
+            <w xml:id="JT_4622000_1" lemmaRef="lexicon.xml#lemma_4240" pos="VEM" corresp="variants.xml#type_126072">macht</w>
             <w xml:id="JT_4622000_2" lemmaRef="lexicon.xml#lemma_56116" pos="PRO" ana="lexicon.xml#lemma_56116_sense_90960" corresp="variants.xml#type_304743">si</w>
             <w xml:id="JT_4622000_3" lemmaRef="lexicon.xml#lemma_5407" pos="ADJ ADV" ana="lexicon.xml#lemma_5407_sense_8436" corresp="variants.xml#type_68017">senfticliche</w>
             <caesura/>
@@ -32896,7 +32897,7 @@
             <w xml:id="JT_5102000_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="JT_5102000_1" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
             <w xml:id="JT_5102000_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-            <w xml:id="JT_5102000_3" lemmaRef="lexicon.xml#lemma_10833" pos="VRB" ana="lexicon.xml#lemma_10833_sense_17335" corresp="variants.xml#type_38629">heren</w>
+            <w xml:id="JT_5102000_3" lemmaRef="lexicon.xml#lemma_2682" pos="ADJ" corresp="variants.xml#type_80248">heren</w>
             <w xml:id="JT_5102000_4" lemmaRef="lexicon.xml#lemma_2044" pos="NOM" ana="lexicon.xml#lemma_2044_sense_13840" corresp="variants.xml#type_6894">geiste</w>
             <caesura/>
             <w xml:id="JT_5102000_5" lemmaRef="lexicon.xml#lemma_2825" pos="ADV" ana="lexicon.xml#lemma_2825_sense_4541" corresp="variants.xml#type_9561">hie</w>
@@ -40816,7 +40817,7 @@
             <w xml:id="JT_6452000_5" lemmaRef="lexicon.xml#lemma_4330" pos="VRB" ana="lexicon.xml#lemma_4330_sense_6769" corresp="variants.xml#type_66163">nemende</w>
             <caesura/>
             <w xml:id="JT_6452000_6" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-            <w xml:id="JT_6452000_7" lemmaRef="lexicon.xml#lemma_7537" pos="ADJ ADV" ana="lexicon.xml#lemma_7537_sense_12305" corresp="variants.xml#type_80243">wis</w>
+            <w xml:id="JT_6452000_7" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_27180">wis</w>
             <w xml:id="JT_6452000_8" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
             <w xml:id="JT_6452000_9" lemmaRef="lexicon.xml#lemma_4127" pos="NOM ADJ" ana="lexicon.xml#lemma_4127_sense_6480" corresp="variants.xml#type_44309">milt</w>
             <pc xml:id="JT_6452000_10" join="left">,</pc>
@@ -52288,7 +52289,7 @@
         <lg type="stanza" n="834">
           <l n="1">
             <w xml:id="JT_8341000_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
-            <w xml:id="JT_8341000_1" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" ana="lexicon.xml#lemma_7479_sense_12173" corresp="variants.xml#type_26982">want</w>
+            <w xml:id="JT_8341000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_81545">want</w>
             <w xml:id="JT_8341000_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
             <w xml:id="JT_8341000_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3567">di</w>
             <w xml:id="JT_8341000_4" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
@@ -55245,7 +55246,7 @@
             <w xml:id="JT_8852000_8" lemmaRef="lexicon.xml#lemma_3659" pos="VRB" ana="lexicon.xml#lemma_3659_sense_5776" corresp="variants.xml#type_12729">lebten</w>
             <w xml:id="JT_8852000_9" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
             <w xml:id="JT_8852000_10" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-            <w xml:id="JT_8852000_11" lemmaRef="lexicon.xml#lemma_2863" pos="ADV" ana="lexicon.xml#lemma_2863_sense_4593" corresp="variants.xml#type_66314">huete</w>
+            <w xml:id="JT_8852000_11" lemmaRef="lexicon.xml#lemma_2939" pos="NOM" corresp="variants.xml#type_93765">huete</w>
             <pc xml:id="JT_8852000_12" join="left">,</pc>
           </l>
           <l n="3">
@@ -61555,7 +61556,7 @@
           </l>
           <l n="2">
             <w xml:id="JT_9912000_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_9912000_1" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_9912000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_9912000_2" join="left">,</pc>
             <w xml:id="JT_9912000_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
             <w xml:id="JT_9912000_4" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" ana="lexicon.xml#lemma_7489_sense_12208" corresp="variants.xml#type_49215">wart</w>
@@ -64683,7 +64684,7 @@
         <lg type="stanza" n="1043">
           <l n="1">
             <w xml:id="JT_10431000_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
-            <w xml:id="JT_10431000_1" lemmaRef="lexicon.xml#lemma_56116" pos="PRO" ana="lexicon.xml#lemma_56116_sense_90960" corresp="variants.xml#type_304743">si</w>
+            <w xml:id="JT_10431000_1" lemmaRef="lexicon.xml#lemma_5454" pos="PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_19043">si</w>
             <w xml:id="JT_10431000_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3567">di</w>
             <w xml:id="JT_10431000_3" lemmaRef="lexicon.xml#lemma_1839" pos="NOM" ana="lexicon.xml#lemma_1839_sense_2839" corresp="variants.xml#type_80556">gab</w>
             <w xml:id="JT_10431000_4" lemmaRef="lexicon.xml#lemma_1436" pos="VRB" ana="lexicon.xml#lemma_1436_sense_2213" corresp="variants.xml#type_4716">enpfiengen</w>
@@ -81372,7 +81373,7 @@
             <w xml:id="JT_13171000_2" lemmaRef="lexicon.xml#lemma_1205" pos="ADV" ana="lexicon.xml#lemma_1205_sense_1899" corresp="variants.xml#type_3811">dort</w>
             <w xml:id="JT_13171000_3" lemmaRef="lexicon.xml#lemma_2762" pos="ADV" ana="lexicon.xml#lemma_2762_sense_4456" corresp="variants.xml#type_9356">her</w>
             <w xml:id="JT_13171000_4" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-            <w xml:id="JT_13171000_5" lemmaRef="lexicon.xml#lemma_5274" pos="ADV" ana="lexicon.xml#lemma_5274_sense_14807" corresp="variants.xml#type_288219">schone</w>
+            <w xml:id="JT_13171000_5" lemmaRef="lexicon.xml#lemma_5280" pos="ADV" ana="lexicon.xml#lemma_5280_sense_8229" corresp="variants.xml#type_31440">schone</w>
             <caesura/>
             <w xml:id="JT_13171000_6" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="JT_13171000_7" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4321">einem</w>
@@ -86000,7 +86001,7 @@
           </l>
           <l n="4">
             <w xml:id="JT_13934000_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_13934000_1" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_13934000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_13934000_2" join="left">,</pc>
             <w xml:id="JT_13934000_3" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_15677">ouch</w>
             <w xml:id="JT_13934000_4" lemmaRef="lexicon.xml#lemma_1517" pos="POS PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_67997">sin</w>
@@ -89631,7 +89632,7 @@
             <pc xml:id="JT_14532000_4" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_14532000_5" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="JT_14532000_6" lemmaRef="lexicon.xml#lemma_3957" pos="NOM" ana="lexicon.xml#lemma_3957_sense_6236" corresp="variants.xml#type_13798">man</w>
+            <w xml:id="JT_14532000_6" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
             <w xml:id="JT_14532000_7" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
             <w xml:id="JT_14532000_8" lemmaRef="lexicon.xml#lemma_7500" pos="ADJ GRA" ana="lexicon.xml#lemma_7500_sense_12237" corresp="variants.xml#type_27152">werder</w>
             <w xml:id="JT_14532000_9" lemmaRef="lexicon.xml#lemma_7534" pos="NOM" ana="lexicon.xml#lemma_7534_sense_12299" corresp="variants.xml#type_41951">wib</w>
@@ -90489,7 +90490,7 @@
           <l n="4">
             <pc xml:id="JT_14674000_0" join="right">&lt;</pc>
             <w xml:id="JT_14674000_1" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_14674000_2" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_14674000_2" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_14674000_3" join="left">,</pc>
             <w xml:id="JT_14674000_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="JT_14674000_5" lemmaRef="lexicon.xml#lemma_2957" pos="NOM" ana="lexicon.xml#lemma_2957_sense_4749" corresp="variants.xml#type_10068">hunt</w>
@@ -100094,7 +100095,7 @@
             <pc xml:id="JT_16312000_4" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_16312000_5" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="JT_16312000_6" lemmaRef="lexicon.xml#lemma_7480" pos="VRB" ana="lexicon.xml#lemma_7480_sense_12179" corresp="variants.xml#type_26991">wene</w>
+            <w xml:id="JT_16312000_6" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_82453">wene</w>
             <w xml:id="JT_16312000_7" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="JT_16312000_8" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
             <pc xml:id="JT_16312000_9" join="left">,</pc>
@@ -118806,7 +118807,7 @@
           </l>
           <l n="4">
             <w xml:id="JT_19464000_0" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
-            <w xml:id="JT_19464000_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_42770">si</w>
+            <w xml:id="JT_19464000_1" lemmaRef="lexicon.xml#lemma_56116" pos="PRO" ana="lexicon.xml#lemma_56116_sense_90960" corresp="variants.xml#type_304743">si</w>
             <w xml:id="JT_19464000_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
             <w xml:id="JT_19464000_3" lemmaRef="lexicon.xml#lemma_3009" pos="ADV" ana="lexicon.xml#lemma_3009_sense_4813" corresp="variants.xml#type_10286">immer</w>
             <w xml:id="JT_19464000_4" lemmaRef="lexicon.xml#lemma_6099" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_6099_sense_9625" corresp="variants.xml#type_21436">tiure</w>
@@ -122489,7 +122490,7 @@
             <w xml:id="JT_20051000_1" lemmaRef="lexicon.xml#lemma_8321" pos="ADJ NEG" ana="lexicon.xml#lemma_8321_sense_81886" corresp="variants.xml#type_71381">ungezalde</w>
             <caesura/>
             <w xml:id="JT_20051000_2" lemmaRef="lexicon.xml#lemma_2885" pos="VRB" ana="lexicon.xml#lemma_2885_sense_4625" corresp="variants.xml#type_9849">horte</w>
-            <w xml:id="JT_20051000_3" lemmaRef="lexicon.xml#lemma_3957" pos="NOM" ana="lexicon.xml#lemma_3957_sense_18816" corresp="variants.xml#type_13798">man</w>
+            <w xml:id="JT_20051000_3" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
             <w xml:id="JT_20051000_4" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
             <w xml:id="JT_20051000_5" lemmaRef="lexicon.xml#lemma_3434" pos="VRB" ana="lexicon.xml#lemma_3434_sense_5409" corresp="variants.xml#type_11843">krachen</w>
             <pc xml:id="JT_20051000_6" join="left">,</pc>
@@ -122633,7 +122634,7 @@
           <l n="3">
             <w xml:id="JT_20073000_0" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
             <w xml:id="JT_20073000_1" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-            <w xml:id="JT_20073000_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
+            <w xml:id="JT_20073000_2" lemmaRef="lexicon.xml#lemma_5454" pos="PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_305666">in</w>
             <w xml:id="JT_20073000_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
             <w xml:id="JT_20073000_4" lemmaRef="lexicon.xml#lemma_3797" pos="NOM" ana="lexicon.xml#lemma_3797_sense_5997" corresp="variants.xml#type_13234">lit</w>
             <w xml:id="JT_20073000_5" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
@@ -122819,7 +122820,7 @@
             <w xml:id="JT_20103000_2" lemmaRef="lexicon.xml#lemma_30703" pos="ADV" ana="lexicon.xml#lemma_30703_sense_48076" corresp="variants.xml#type_157718">darumbe</w>
             <w xml:id="JT_20103000_3" lemmaRef="lexicon.xml#lemma_2681" pos="NOM VRB" ana="lexicon.xml#lemma_2681_sense_4312" corresp="variants.xml#type_8997">hazzen</w>
             <w xml:id="JT_20103000_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22826">unde</w>
-            <w xml:id="JT_20103000_5" lemmaRef="lexicon.xml#lemma_4357" pos="ADV" ana="lexicon.xml#lemma_4357_sense_6809" corresp="variants.xml#type_15209">niden</w>
+            <w xml:id="JT_20103000_5" lemmaRef="lexicon.xml#lemma_4348" pos="VRB" ana="lexicon.xml#lemma_4348_sense_6798" corresp="variants.xml#type_375446">niden</w>
           </l>
           <l n="4">
             <w xml:id="JT_20104000_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
@@ -130596,7 +130597,7 @@
             </hi>
             <caesura/>
             <w xml:id="JT_21382000_6" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-            <w xml:id="JT_21382000_7" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11716">kume</w>
+            <w xml:id="JT_21382000_7" lemmaRef="lexicon.xml#lemma_3494" pos="ADV" corresp="variants.xml#type_79632">kume</w>
             <w xml:id="JT_21382000_8" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_32074">was</w>
             <w xml:id="JT_21382000_9" lemmaRef="lexicon.xml#lemma_5507" pos="VRB" ana="lexicon.xml#lemma_5507_sense_8578" corresp="variants.xml#type_19227">gesezzen</w>
             <pc xml:id="JT_21382000_10" join="left">,</pc>
@@ -137868,7 +137869,7 @@
             <w xml:id="JT_22614000_8" lemmaRef="lexicon.xml#lemma_1155" pos="NOM" ana="lexicon.xml#lemma_1155_sense_1824" corresp="variants.xml#type_3644">diet</w>
             <pc xml:id="JT_22614000_9" join="left">.</pc>
             <w xml:id="JT_22614000_10" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
-            <w xml:id="JT_22614000_11" lemmaRef="lexicon.xml#lemma_6215" pos="NOM ADJ" corresp="variants.xml#type_257546">truwe</w>
+            <w xml:id="JT_22614000_11" lemmaRef="lexicon.xml#lemma_6250" pos="VRB" corresp="variants.xml#type_375556">truwe</w>
             <w xml:id="JT_22614000_12" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="JT_22614000_13" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5022">sinem</w>
             <w xml:id="JT_22614000_14" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ" ana="lexicon.xml#lemma_4840_sense_7495" corresp="variants.xml#type_16636">rechte</w>
@@ -142372,7 +142373,7 @@
             <pc xml:id="JT_23374000_5" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_23374000_6" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="JT_23374000_7" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_23374000_7" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_23374000_8" join="left">,</pc>
             <w xml:id="JT_23374000_9" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="JT_23374000_10" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
@@ -179394,7 +179395,7 @@
             <w xml:id="JT_29592000_1" lemmaRef="lexicon.xml#lemma_5608" pos="VRB VEM" ana="lexicon.xml#lemma_5608_sense_8771" corresp="variants.xml#type_19651">sol</w>
             <w xml:id="JT_29592000_2" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
             <w xml:id="JT_29592000_3" lemmaRef="lexicon.xml#lemma_2175" pos="ADV" ana="lexicon.xml#lemma_2175_sense_3405" corresp="variants.xml#type_7388">gerne</w>
-            <w xml:id="JT_29592000_4" lemmaRef="lexicon.xml#lemma_6761" pos="VRB" ana="lexicon.xml#lemma_6761_sense_10748" corresp="variants.xml#type_23647">varen</w>
+            <w xml:id="JT_29592000_4" lemmaRef="lexicon.xml#lemma_6727" pos="VRB" corresp="variants.xml#type_80265">varen</w>
             <pc xml:id="JT_29592000_5" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_29592000_6" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -183521,7 +183522,7 @@
             <caesura/>
             <w xml:id="JT_30301000_5" lemmaRef="lexicon.xml#lemma_7948" pos="PRP" ana="lexicon.xml#lemma_7948_sense_13034" corresp="variants.xml#type_28873">zwischen</w>
             <w xml:id="JT_30301000_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="JT_30301000_7" lemmaRef="lexicon.xml#lemma_10833" pos="VRB" ana="lexicon.xml#lemma_10833_sense_17335" corresp="variants.xml#type_38629">heren</w>
+            <w xml:id="JT_30301000_7" lemmaRef="lexicon.xml#lemma_2761" pos="NOM" ana="lexicon.xml#lemma_2761_sense_4454" corresp="variants.xml#type_83257">heren</w>
             <w xml:id="JT_30301000_8" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_1338">beiden</w>
             <pc xml:id="JT_30301000_9" join="left">,</pc>
           </l>
@@ -185663,7 +185664,7 @@
             <caesura/>
             <w xml:id="JT_30662000_6" lemmaRef="lexicon.xml#lemma_5918" pos="CNJ IPA" ana="lexicon.xml#lemma_5918_sense_9371" corresp="variants.xml#type_87499">swar</w>
             <w xml:id="JT_30662000_7">ir</w>
-            <w xml:id="JT_30662000_8" lemmaRef="lexicon.xml#lemma_7474" pos="VRB" ana="lexicon.xml#lemma_7474_sense_12166" corresp="variants.xml#type_26951">welt</w>
+            <w xml:id="JT_30662000_8" lemmaRef="lexicon.xml#lemma_7473" pos="VRB" corresp="variants.xml#type_26920">welt</w>
             <pc xml:id="JT_30662000_9" join="left">,</pc>
             <w xml:id="JT_30662000_10" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="JT_30662000_11">sol</w>
@@ -206007,7 +206008,7 @@
         <lg type="stanza" n="3399">
           <l n="1">
             <w xml:id="JT_33991000_0" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
-            <w xml:id="JT_33991000_1" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8899">hant</w>
+            <w xml:id="JT_33991000_1" lemmaRef="lexicon.xml#lemma_2598" pos="VEX" corresp="variants.xml#type_80545">hant</w>
             <w xml:id="JT_33991000_2" lemmaRef="lexicon.xml#lemma_5445" pos="PRO" ana="lexicon.xml#lemma_5445_sense_8495" corresp="variants.xml#type_19017">sich</w>
             <w xml:id="JT_33991000_3" lemmaRef="lexicon.xml#lemma_7615" pos="NOM ADJ" ana="lexicon.xml#lemma_7615_sense_12475" corresp="variants.xml#type_27528">wilde</w>
             <w xml:id="JT_33991000_4" lemmaRef="lexicon.xml#lemma_2510" pos="NOM" ana="lexicon.xml#lemma_2510_sense_4024" corresp="variants.xml#type_78762">grifen</w>
@@ -231038,7 +231039,7 @@
             <w xml:id="JT_38202000_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="JT_38202000_6" lemmaRef="lexicon.xml#lemma_7500" pos="NOM ADJ" ana="lexicon.xml#lemma_7500_sense_12237" corresp="variants.xml#type_27149">werde</w>
             <w xml:id="JT_38202000_7" lemmaRef="lexicon.xml#lemma_6118" pos="NOM ADJ" ana="lexicon.xml#lemma_6118_sense_9650" corresp="variants.xml#type_68170">tot</w>
-            <w xml:id="JT_38202000_8" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+            <w xml:id="JT_38202000_8" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
             <w xml:id="JT_38202000_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
             <w xml:id="JT_38202000_10" lemmaRef="lexicon.xml#lemma_7720" pos="NOM" ana="lexicon.xml#lemma_7720_sense_12648" corresp="variants.xml#type_27966">wunden</w>
             <w xml:id="JT_38202000_11" lemmaRef="lexicon.xml#lemma_4650" pos="NOM" ana="lexicon.xml#lemma_4650_sense_7223" corresp="variants.xml#type_65614">pflichte</w>
@@ -240277,7 +240278,7 @@
         <lg type="stanza" n="3977">
           <l n="1">
             <w xml:id="JT_39771000_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_39771000_1" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_39771000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_39771000_2" join="left">,</pc>
             <w xml:id="JT_39771000_3" lemmaRef="lexicon.xml#lemma_1517" pos="POS PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_67997">sin</w>
             <w xml:id="JT_39771000_4" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_4840_sense_7495" corresp="variants.xml#type_42728">recht</w>
@@ -244610,7 +244611,7 @@
             <w xml:id="JT_40494000_1">in</w>
             <w xml:id="JT_40494000_2" lemmaRef="lexicon.xml#lemma_2071" pos="VRB" ana="lexicon.xml#lemma_2071_sense_3207" corresp="variants.xml#type_6974">gelanc</w>
             <w xml:id="JT_40494000_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
-            <w xml:id="JT_40494000_4" lemmaRef="lexicon.xml#lemma_5818" pos="VRB" ana="lexicon.xml#lemma_5818_sense_9199" corresp="variants.xml#type_20509">strite</w>
+            <w xml:id="JT_40494000_4" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_78763">strite</w>
             <pc xml:id="JT_40494000_5" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_40494000_6" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -245319,7 +245320,7 @@
             <pc xml:id="JT_40614000_4" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_40614000_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_40614000_6" lemmaRef="lexicon.xml#lemma_7480" pos="VRB" ana="lexicon.xml#lemma_7480_sense_12179" corresp="variants.xml#type_26991">wene</w>
+            <w xml:id="JT_40614000_6" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_82453">wene</w>
             <pc xml:id="JT_40614000_7" join="left">,</pc>
             <w xml:id="JT_40614000_8">ir</w>
             <w xml:id="JT_40614000_9" lemmaRef="lexicon.xml#lemma_3884" pos="ADJ ADV" ana="lexicon.xml#lemma_3884_sense_6133" corresp="variants.xml#type_39984">lutzel</w>
@@ -245342,7 +245343,7 @@
           </l>
           <l n="2">
             <w xml:id="JT_40622000_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-            <w xml:id="JT_40622000_1" lemmaRef="lexicon.xml#lemma_7659" pos="NOM" ana="lexicon.xml#lemma_7659_sense_12565" corresp="variants.xml#type_27727">wise</w>
+            <w xml:id="JT_40622000_1" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_38709">wise</w>
             <pc xml:id="JT_40622000_2" join="left">,</pc>
             <w xml:id="JT_40622000_3" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
             <w xml:id="JT_40622000_4" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
@@ -249631,7 +249632,7 @@
             <pc xml:id="JT_41352000_7" join="left">?</pc>
             <caesura/>
             <w xml:id="JT_41352000_8" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="JT_41352000_9" lemmaRef="lexicon.xml#lemma_7211" pos="VRB" ana="lexicon.xml#lemma_7211_sense_11684" corresp="variants.xml#type_45888">frage</w>
+            <w xml:id="JT_41352000_9" lemmaRef="lexicon.xml#lemma_7210" pos="NOM" ana="lexicon.xml#lemma_7210_sense_11683" corresp="variants.xml#type_375532">frage</w>
             <w xml:id="JT_41352000_10" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" ana="lexicon.xml#lemma_3567_sense_20466" corresp="variants.xml#type_12435">lat</w>
             <pc xml:id="JT_41352000_11" join="left">!</pc>
             <w xml:id="JT_41352000_12">si</w>
@@ -253141,7 +253142,7 @@
           </l>
           <l n="3">
             <w xml:id="JT_41943000_0" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-            <w xml:id="JT_41943000_1" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" ana="lexicon.xml#lemma_7479_sense_23596" corresp="variants.xml#type_26982">want</w>
+            <w xml:id="JT_41943000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_81545">want</w>
             <pc xml:id="JT_41943000_2" join="left">,</pc>
             <w xml:id="JT_41943000_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
             <w xml:id="JT_41943000_4" lemmaRef="lexicon.xml#lemma_5608" pos="VRB VEM" ana="lexicon.xml#lemma_5608_sense_8771" corresp="variants.xml#type_19652">sold</w>
@@ -256701,7 +256702,7 @@
           </l>
           <l n="3">
             <w xml:id="JT_42533000_0">si</w>
-            <w xml:id="JT_42533000_1" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" ana="lexicon.xml#lemma_7479_sense_25682" corresp="variants.xml#type_26981">wanden</w>
+            <w xml:id="JT_42533000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80589">wanden</w>
             <pc xml:id="JT_42533000_2" join="left">,</pc>
             <w xml:id="JT_42533000_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="JT_42533000_4" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_15677">ouch</w>
@@ -262189,7 +262190,7 @@
           </l>
           <l n="3">
             <w xml:id="JT_43393000_0" lemmaRef="lexicon.xml#lemma_5608" pos="VRB VEM" ana="lexicon.xml#lemma_5608_sense_8771" corresp="variants.xml#type_19662">solten</w>
-            <w xml:id="JT_43393000_1" lemmaRef="lexicon.xml#lemma_1517" pos="POS PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_67997">sin</w>
+            <w xml:id="JT_43393000_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_76844">sin</w>
             <pc xml:id="JT_43393000_2" join="left">,</pc>
             <w xml:id="JT_43393000_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="JT_43393000_4" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" ana="lexicon.xml#lemma_4240_sense_6637" corresp="variants.xml#type_14772">mohten</w>
@@ -273021,7 +273022,7 @@
           </l>
           <l n="4">
             <w xml:id="JT_45204000_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-            <w xml:id="JT_45204000_1" lemmaRef="lexicon.xml#lemma_6916" pos="VRB" ana="lexicon.xml#lemma_6916_sense_11089" corresp="variants.xml#type_24394">virre</w>
+            <w xml:id="JT_45204000_1" lemmaRef="lexicon.xml#lemma_6913" pos="NOM" corresp="variants.xml#type_78734">virre</w>
             <w xml:id="JT_45204000_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
             <w xml:id="JT_45204000_3" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_546">andriu</w>
             <w xml:id="JT_45204000_4" lemmaRef="lexicon.xml#lemma_4872" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_4872_sense_7549" corresp="variants.xml#type_78765">riche</w>
@@ -273420,7 +273421,7 @@
             <w xml:id="JT_45272000_7" lemmaRef="lexicon.xml#lemma_7505" pos="NOM VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_27174">wesen</w>
             <w xml:id="JT_45272000_8" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2055">bi</w>
             <w xml:id="JT_45272000_9" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="JT_45272000_10" lemmaRef="lexicon.xml#lemma_3066" pos="NOM ADJ" corresp="variants.xml#type_82761">erren</w>
+            <w xml:id="JT_45272000_10" lemmaRef="lexicon.xml#lemma_1281" pos="ADJ" ana="lexicon.xml#lemma_1281_sense_2010" corresp="variants.xml#type_85584">erren</w>
             <pc xml:id="JT_45272000_11" join="left">.</pc>
           </l>
           <l n="3">
@@ -274138,7 +274139,7 @@
             <pc xml:id="JT_45392000_4" join="left">,</pc>
             <caesura/>
             <w xml:id="JT_45392000_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_45392000_6" lemmaRef="lexicon.xml#lemma_5961" pos="PRO IPA" ana="lexicon.xml#lemma_5961_sense_9448" corresp="variants.xml#type_21020">wen</w>
+            <w xml:id="JT_45392000_6" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80221">wen</w>
             <pc xml:id="JT_45392000_7" join="left">,</pc>
             <w xml:id="JT_45392000_8" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
             <w xml:id="JT_45392000_9" lemmaRef="lexicon.xml#lemma_2881" pos="NOM" ana="lexicon.xml#lemma_2881_sense_4620" corresp="variants.xml#type_9810">hoehe</w>
@@ -276625,7 +276626,7 @@
             <pc xml:id="JT_45802000_3" join="left">.</pc>
             <caesura/>
             <w xml:id="JT_45802000_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-            <w xml:id="JT_45802000_5" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" ana="lexicon.xml#lemma_7479_sense_23596" corresp="variants.xml#type_26979">wande</w>
+            <w xml:id="JT_45802000_5" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80588">wande</w>
             <pc xml:id="JT_45802000_6" join="left">,</pc>
             <w xml:id="JT_45802000_7" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
             <w xml:id="JT_45802000_8" lemmaRef="lexicon.xml#lemma_5608" pos="VRB VEM" ana="lexicon.xml#lemma_5608_sense_8771" corresp="variants.xml#type_19661">solte</w>
@@ -279280,7 +279281,7 @@
           </l>
           <l n="3">
             <w xml:id="JT_46243000_0" lemmaRef="lexicon.xml#lemma_5978" pos="ADV" ana="lexicon.xml#lemma_5978_sense_9474" corresp="variants.xml#type_21099">swie</w>
-            <w xml:id="JT_46243000_1" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11716">kume</w>
+            <w xml:id="JT_46243000_1" lemmaRef="lexicon.xml#lemma_3494" pos="ADV" corresp="variants.xml#type_79632">kume</w>
             <w xml:id="JT_46243000_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="JT_46243000_3" lemmaRef="lexicon.xml#lemma_1185" pos="CNJ" ana="lexicon.xml#lemma_1185_sense_1872" corresp="variants.xml#type_3758">doch</w>
             <w xml:id="JT_46243000_4">ir</w>
@@ -281215,7 +281216,7 @@
           </l>
           <l n="2">
             <w xml:id="JT_46562000_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-            <w xml:id="JT_46562000_1" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+            <w xml:id="JT_46562000_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
             <w xml:id="JT_46562000_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
             <w xml:id="JT_46562000_3" lemmaRef="lexicon.xml#lemma_4130" pos="NOM" ana="lexicon.xml#lemma_4130_sense_6485" corresp="variants.xml#type_14385">minne</w>
             <w xml:id="JT_46562000_4" lemmaRef="lexicon.xml#lemma_5810" pos="NOM ADJ" ana="lexicon.xml#lemma_5810_sense_9174" corresp="variants.xml#type_20449">strenge</w>
@@ -283848,7 +283849,7 @@
             <w xml:id="JT_46992000_7" lemmaRef="lexicon.xml#lemma_3972" pos="NOM" ana="lexicon.xml#lemma_3972_sense_6256" corresp="variants.xml#type_44559">manhait</w>
             <pc xml:id="JT_46992000_8" join="left">,</pc>
             <w xml:id="JT_46992000_9" lemmaRef="lexicon.xml#lemma_7388" pos="NOM" ana="lexicon.xml#lemma_7388_sense_12002" corresp="variants.xml#type_26652">wandels</w>
-            <w xml:id="JT_46992000_10" lemmaRef="lexicon.xml#lemma_7227" pos="VRB" ana="lexicon.xml#lemma_7227_sense_11717" corresp="variants.xml#type_25753">vrie</w>
+            <w xml:id="JT_46992000_10" lemmaRef="lexicon.xml#lemma_7226" pos="ADJ" corresp="variants.xml#type_80346">vrie</w>
             <pc xml:id="JT_46992000_11" join="left">,</pc>
           </l>
           <l n="3">
@@ -294761,7 +294762,7 @@
           </l>
           <l n="2">
             <w xml:id="JT_48812000_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-            <w xml:id="JT_48812000_1" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8899">hant</w>
+            <w xml:id="JT_48812000_1" lemmaRef="lexicon.xml#lemma_2598" pos="VEX" corresp="variants.xml#type_80545">hant</w>
             <w xml:id="JT_48812000_2">si</w>
             <w xml:id="JT_48812000_3" lemmaRef="lexicon.xml#lemma_1205" pos="ADV" ana="lexicon.xml#lemma_1205_sense_1899" corresp="variants.xml#type_3811">dort</w>
             <w xml:id="JT_48812000_4" lemmaRef="lexicon.xml#lemma_483" pos="VRB" ana="lexicon.xml#lemma_483_sense_681" corresp="variants.xml#type_1401">bekennet</w>
@@ -296412,7 +296413,7 @@
           <l n="3">
             <w xml:id="JT_49093000_0" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_22478">uf</w>
             <w xml:id="JT_49093000_1" lemmaRef="lexicon.xml#lemma_3765" pos="ADJ" ana="lexicon.xml#lemma_3765_sense_5955" corresp="variants.xml#type_13107">lieben</w>
-            <w xml:id="JT_49093000_2" lemmaRef="lexicon.xml#lemma_7385" pos="ADV CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26640">wan</w>
+            <w xml:id="JT_49093000_2" lemmaRef="lexicon.xml#lemma_7336" pos="NOM" corresp="variants.xml#type_81485">wan</w>
             <pc xml:id="JT_49093000_3" join="left">.</pc>
             <w xml:id="JT_49093000_4" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="JT_49093000_5" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" ana="lexicon.xml#lemma_7355_sense_11933" corresp="variants.xml#type_26517">waen</w>
@@ -301340,7 +301341,7 @@
               <w xml:id="JT_49911000_4" lemmaRef="lexicon.xml#lemma_1320" pos="NAM" ana="lexicon.xml#lemma_1320_sense_2054" corresp="variants.xml#type_69901">ekunat</w>
             </hi>
             <w xml:id="JT_49911000_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-            <w xml:id="JT_49911000_6" lemmaRef="lexicon.xml#lemma_3162" pos="VRB" ana="lexicon.xml#lemma_3162_sense_4997" corresp="variants.xml#type_77810">jungen</w>
+            <w xml:id="JT_49911000_6" lemmaRef="lexicon.xml#lemma_3157" pos="ADJ" corresp="variants.xml#type_10830">jungen</w>
           </l>
           <l n="2">
             <w xml:id="JT_49912000_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -306346,7 +306347,7 @@
             <w xml:id="JT_50752000_8" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
             <w xml:id="JT_50752000_9" lemmaRef="lexicon.xml#lemma_4918" pos="ADJ ADV" ana="lexicon.xml#lemma_4918_sense_7652" corresp="variants.xml#type_16984">ringe</w>
             <w xml:id="JT_50752000_10">si</w>
-            <w xml:id="JT_50752000_11" lemmaRef="lexicon.xml#lemma_7358" pos="VRB" ana="lexicon.xml#lemma_7358_sense_11939" corresp="variants.xml#type_26552">wagen</w>
+            <w xml:id="JT_50752000_11" lemmaRef="lexicon.xml#lemma_7613" pos="VRB" corresp="variants.xml#type_81066">wagen</w>
             <pc xml:id="JT_50752000_12" join="left">,</pc>
           </l>
           <l n="3">
@@ -309529,7 +309530,7 @@
             <w xml:id="JT_51274000_0" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
             <w xml:id="JT_51274000_1" lemmaRef="lexicon.xml#lemma_3376" pos="NOM" ana="lexicon.xml#lemma_3376_sense_5316" corresp="variants.xml#type_11607">knappe</w>
             <w xml:id="JT_51274000_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
-            <w xml:id="JT_51274000_3" lemmaRef="lexicon.xml#lemma_9255" pos="NOM" ana="lexicon.xml#lemma_9255_sense_14533" corresp="variants.xml#type_31390">toren</w>
+            <w xml:id="JT_51274000_3" lemmaRef="lexicon.xml#lemma_6113" pos="NOM" corresp="variants.xml#type_80982">toren</w>
             <w xml:id="JT_51274000_4" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" ana="lexicon.xml#lemma_7538_sense_12306" corresp="variants.xml#type_38709">wise</w>
             <caesura/>
             <w xml:id="JT_51274000_5" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -332322,7 +332323,7 @@
             <w xml:id="JT_55103000_2">ob</w>
             <w xml:id="JT_55103000_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
             <w xml:id="JT_55103000_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-            <w xml:id="JT_55103000_5" lemmaRef="lexicon.xml#lemma_813" pos="NOM" ana="lexicon.xml#lemma_813_sense_1322" corresp="variants.xml#type_2551">bote</w>
+            <w xml:id="JT_55103000_5" lemmaRef="lexicon.xml#lemma_814" pos="NOM" corresp="variants.xml#type_2554">bote</w>
             <w xml:id="JT_55103000_6" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11701">kom</w>
             <w xml:id="JT_55103000_7" lemmaRef="lexicon.xml#lemma_7778" pos="ADV PRP" ana="lexicon.xml#lemma_7778_sense_12747" corresp="variants.xml#type_48565">zehande</w>
             <pc xml:id="JT_55103000_8" join="left">.</pc>
@@ -334657,7 +334658,7 @@
           </l>
           <l n="4">
             <w xml:id="JT_55494000_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-            <w xml:id="JT_55494000_1" lemmaRef="lexicon.xml#lemma_5085" pos="ADV CNJ" ana="lexicon.xml#lemma_5085_sense_7916" corresp="variants.xml#type_17622">same</w>
+            <w xml:id="JT_55494000_1" lemmaRef="lexicon.xml#lemma_5039" pos="NOM" corresp="variants.xml#type_81400">same</w>
             <w xml:id="JT_55494000_2" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" ana="lexicon.xml#lemma_7489_sense_12208" corresp="variants.xml#type_27067">wurde</w>
             <w xml:id="JT_55494000_3" lemmaRef="lexicon.xml#lemma_64239" pos="ADJ" ana="lexicon.xml#lemma_64239_sense_101081" corresp="variants.xml#type_331688">bernde</w>
             <pc xml:id="JT_55494000_4" join="left">,</pc>
@@ -350943,7 +350944,7 @@
             <caesura/>
             <w xml:id="JT_58211000_6" lemmaRef="lexicon.xml#lemma_1185" pos="CNJ" ana="lexicon.xml#lemma_1185_sense_1872" corresp="variants.xml#type_3758">doch</w>
             <w xml:id="JT_58211000_7" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-            <w xml:id="JT_58211000_8" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11716">kume</w>
+            <w xml:id="JT_58211000_8" lemmaRef="lexicon.xml#lemma_3494" pos="ADV" corresp="variants.xml#type_79632">kume</w>
             <pc xml:id="JT_58211000_9" join="left">,</pc>
           </l>
           <l n="2">
@@ -352342,7 +352343,7 @@
           </l>
           <l n="2">
             <w xml:id="JT_58442000_0">si</w>
-            <w xml:id="JT_58442000_1" lemmaRef="lexicon.xml#lemma_3604" pos="NOM" ana="lexicon.xml#lemma_3604_sense_5708" corresp="variants.xml#type_12561">lant</w>
+            <w xml:id="JT_58442000_1" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_81473">lant</w>
             <w xml:id="JT_58442000_2" lemmaRef="lexicon.xml#lemma_5445" pos="PRO" ana="lexicon.xml#lemma_5445_sense_8495" corresp="variants.xml#type_19017">sich</w>
             <w xml:id="JT_58442000_3" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
             <w xml:id="JT_58442000_4" lemmaRef="lexicon.xml#lemma_6894" pos="VRB" ana="lexicon.xml#lemma_6894_sense_11040" corresp="variants.xml#type_24287">vermaeren</w>

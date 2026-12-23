@@ -148,6 +148,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 9 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-23" who="#editor">#252 zweiter Durchgang: 10 Stellen des Auslassungsmusters ( caesura ) innerhalb einer Zeile mit Wortlaut auf &lt;gap reason="lost"/&gt; migriert, nach der Freigabe von KZW vom 22.09.2026. Nur das Muster ersetzt, umliegender Text sowie Satz- und Redezeichen unverändert.</change>
       <change when="2026-10-06" who="#editor">#252: 1 wortloser Vers mit vollständigem Auslassungsmuster ( caesura ) und einem weiteren Zeichen auf &lt;gap reason="lost"/&gt; migriert, nach der Freigabe von KZW vom 02.10.2026. Das Zeichen daneben unverändert.</change>
@@ -3758,7 +3759,7 @@
               <w xml:id="NEIR_507060_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
               <w xml:id="NEIR_507060_1" lemmaRef="lexicon.xml#lemma_28754" pos="PRO VRB" ana="lexicon.xml#lemma_28754_sense_722" corresp="variants.xml#type_278197">belibets</w>
               <w xml:id="NEIR_507060_2" lemmaRef="lexicon.xml#lemma_13" pos="ADV NEG" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_42">ane</w>
-              <w xml:id="NEIR_507060_3" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_158951">nit</w>
+              <w xml:id="NEIR_507060_3" lemmaRef="lexicon.xml#lemma_4350" pos="NOM" corresp="variants.xml#type_375437">nit</w>
               <pc xml:id="NEIR_507060_4" join="left">.</pc>
             </l>
             <l n="7">
@@ -8930,7 +8931,7 @@
               <w xml:id="NEIR_1507050_7" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
               <w xml:id="NEIR_1507050_8" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
               <w xml:id="NEIR_1507050_9" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
-              <w xml:id="NEIR_1507050_10" lemmaRef="lexicon.xml#lemma_3815" pos="NOM" ana="lexicon.xml#lemma_3815_sense_6024" corresp="variants.xml#type_13295">lone</w>
+              <w xml:id="NEIR_1507050_10" lemmaRef="lexicon.xml#lemma_3817" pos="VRB" corresp="variants.xml#type_13312">lone</w>
               <pc xml:id="NEIR_1507050_11" join="left">.</pc>
             </l>
             <l n="6">
@@ -9722,7 +9723,7 @@
               <w xml:id="NEIR_1702030_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
               <w xml:id="NEIR_1702030_3" lemmaRef="lexicon.xml#lemma_3691" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_3691_sense_5847" corresp="variants.xml#type_12841">leider</w>
               <w xml:id="NEIR_1702030_4" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_378">also</w>
-              <w xml:id="NEIR_1702030_5" lemmaRef="lexicon.xml#lemma_4290" pos="VRB" ana="lexicon.xml#lemma_4290_sense_6707" corresp="variants.xml#type_14945">nahen</w>
+              <w xml:id="NEIR_1702030_5" lemmaRef="lexicon.xml#lemma_4281" pos="ADV" corresp="variants.xml#type_79970">nahen</w>
               <pc xml:id="NEIR_1702030_6" join="left">,</pc>
             </l>
             <l n="4">
@@ -11338,7 +11339,7 @@
               <w xml:id="NEIR_2004010_1" lemmaRef="lexicon.xml#lemma_7260" pos="NOM" ana="lexicon.xml#lemma_7260_sense_11763" corresp="variants.xml#type_26000">vrowe</w>
               <pc xml:id="NEIR_2004010_2" join="left">,</pc>
               <w xml:id="NEIR_2004010_3" lemmaRef="lexicon.xml#lemma_5941" pos="PRO IPA" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_20941">waz</w>
-              <w xml:id="NEIR_2004010_4" lemmaRef="lexicon.xml#lemma_7474" pos="VRB" ana="lexicon.xml#lemma_7474_sense_12166" corresp="variants.xml#type_26951">welt</w>
+              <w xml:id="NEIR_2004010_4" lemmaRef="lexicon.xml#lemma_7473" pos="VRB" corresp="variants.xml#type_26920">welt</w>
               <w xml:id="NEIR_2004010_5">ir</w>
               <w xml:id="NEIR_2004010_6" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10229">min</w>
               <pc xml:id="NEIR_2004010_7" join="left">?</pc>
@@ -11424,7 +11425,7 @@
               <w xml:id="NEIR_2004090_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
               <w xml:id="NEIR_2004090_1" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10226">mich</w>
               <w xml:id="NEIR_2004090_2" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-              <w xml:id="NEIR_2004090_3" lemmaRef="lexicon.xml#lemma_42447" pos="VRB" ana="lexicon.xml#lemma_42447_sense_65687" corresp="variants.xml#type_224663">herren</w>
+              <w xml:id="NEIR_2004090_3" lemmaRef="lexicon.xml#lemma_2684" pos="NOM" corresp="variants.xml#type_9040">herren</w>
               <w xml:id="NEIR_2004090_4" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
               <w xml:id="NEIR_2004090_5" lemmaRef="lexicon.xml#lemma_8323" pos="NEG VRB" ana="lexicon.xml#lemma_8323_sense_75567" corresp="variants.xml#type_278472">enzoh</w>
               <pc xml:id="NEIR_2004090_6" join="left">,</pc>
@@ -13004,7 +13005,7 @@
             </l>
             <l n="3">
               <w xml:id="NEIR_2201030_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-              <w xml:id="NEIR_2201030_1" lemmaRef="lexicon.xml#lemma_4786" pos="NOM" ana="lexicon.xml#lemma_4786_sense_17340" corresp="variants.xml#type_16451">rate</w>
+              <w xml:id="NEIR_2201030_1" lemmaRef="lexicon.xml#lemma_4787" pos="VRB" corresp="variants.xml#type_85583">rate</w>
               <pc xml:id="NEIR_2201030_2" join="left">,</pc>
               <w xml:id="NEIR_2201030_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
               <w xml:id="NEIR_2201030_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -21638,7 +21639,7 @@
               <pc xml:id="NEIR_3604010_2" join="left">,</pc>
               <w xml:id="NEIR_3604010_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
               <w xml:id="NEIR_3604010_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-              <w xml:id="NEIR_3604010_5" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
+              <w xml:id="NEIR_3604010_5" lemmaRef="lexicon.xml#lemma_3957" pos="NOM" corresp="variants.xml#type_13798">man</w>
               <w xml:id="NEIR_3604010_6">si</w>
               <w xml:id="NEIR_3604010_7" lemmaRef="lexicon.xml#lemma_2705" pos="VRB" ana="lexicon.xml#lemma_2705_sense_4354" corresp="variants.xml#type_288394">hie</w>
               <pc xml:id="NEIR_3604010_8" join="left">,</pc>
@@ -26121,7 +26122,7 @@
               <w xml:id="NEIR_4207030_3" lemmaRef="lexicon.xml#lemma_4059" pos="NOM" ana="lexicon.xml#lemma_4059_sense_6371" corresp="variants.xml#type_147821">maisters</w>
               <w xml:id="NEIR_4207030_4" lemmaRef="lexicon.xml#lemma_51" pos="NOM" ana="lexicon.xml#lemma_51_sense_65" corresp="variants.xml#type_132">acker</w>
               <w xml:id="NEIR_4207030_5" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
-              <w xml:id="NEIR_4207030_6" lemmaRef="lexicon.xml#lemma_1919" pos="NOM" ana="lexicon.xml#lemma_1919_sense_2944" corresp="variants.xml#type_6490">garn</w>
+              <w xml:id="NEIR_4207030_6" lemmaRef="lexicon.xml#lemma_1623" pos="VRB" corresp="variants.xml#type_375577">garn</w>
               <pc xml:id="NEIR_4207030_7" join="left">.</pc>
             </l>
             <l n="4">
@@ -27501,7 +27502,7 @@
               <pc xml:id="NEIR_4601030_6" join="left">!</pc>
             </l>
             <l n="4">
-              <w xml:id="NEIR_4601040_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_168108">du</w>
+              <w xml:id="NEIR_4601040_0" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3966">du</w>
               <w xml:id="NEIR_4601040_1" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" ana="lexicon.xml#lemma_2598_sense_77622" corresp="variants.xml#type_8756">hast</w>
               <w xml:id="NEIR_4601040_2" lemmaRef="lexicon.xml#lemma_7154" pos="NOM" ana="lexicon.xml#lemma_7154_sense_11604" corresp="variants.xml#type_25385">vogel</w>
               <w xml:id="NEIR_4601040_3" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>

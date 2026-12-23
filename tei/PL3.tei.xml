@@ -127,6 +127,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 15 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 182 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -101051,7 +101052,7 @@
           <w xml:id="PL3_328312_7" lemmaRef="lexicon.xml#lemma_3048" pos="NOM" ana="lexicon.xml#lemma_3048_sense_4861" corresp="variants.xml#type_97307">inseln</w>
           <w xml:id="PL3_328312_8" lemmaRef="lexicon.xml#lemma_20857" pos="NAM" ana="lexicon.xml#lemma_20857_sense_34400" corresp="variants.xml#type_92052">tornoant</w>
           <w xml:id="PL3_328312_9" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="PL3_328312_10" lemmaRef="lexicon.xml#lemma_7324" pos="NOM" ana="lexicon.xml#lemma_7324_sense_11873" corresp="variants.xml#type_26330">furt</w>
+          <w xml:id="PL3_328312_10" lemmaRef="lexicon.xml#lemma_7283" pos="VRB" corresp="variants.xml#type_92594">furt</w>
           <w xml:id="PL3_328312_11" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_68184">yne</w>
           <w xml:id="PL3_328312_12">in</w>
           <w xml:id="PL3_328312_13">ein</w>
@@ -216580,7 +216581,7 @@
           <w xml:id="PL3_365203_13" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
         
         <lb n="4"/>
-          <w xml:id="PL3_365204_0" lemmaRef="lexicon.xml#lemma_6250" pos="VRB" corresp="variants.xml#type_22088">getruwet</w>
+          <w xml:id="PL3_365204_0" lemmaRef="lexicon.xml#lemma_2282" pos="VRB" corresp="variants.xml#type_375594">getruwet</w>
           <w xml:id="PL3_365204_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="PL3_365204_2" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
           <w xml:id="PL3_365204_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>

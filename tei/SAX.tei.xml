@@ -132,6 +132,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 148 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (28291 von 36939 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Nur teilweise lemmatisiert, noch nicht disambiguiert.&#34;</change>
@@ -67051,7 +67052,7 @@
             <w xml:id="SAX_804200_1">sy</w>
             <w xml:id="SAX_804200_2" lemmaRef="lexicon.xml#lemma_3690" pos="VRB" ana="lexicon.xml#lemma_3690_sense_5846" corresp="variants.xml#type_117898">laisten</w>
             <w xml:id="SAX_804200_3">sein</w>
-            <w xml:id="SAX_804200_4" lemmaRef="lexicon.xml#lemma_1971" pos="VRB" corresp="variants.xml#type_117807">gepot</w>
+            <w xml:id="SAX_804200_4" lemmaRef="lexicon.xml#lemma_1978" pos="NOM" corresp="variants.xml#type_263403">gepot</w>
             <pc xml:id="SAX_804200_5" join="left">,</pc>
           </l>
           <l n="8043">
@@ -72091,7 +72092,7 @@
           </l>
           <l n="8655">
             <w xml:id="SAX_865500_0">man</w>
-            <w xml:id="SAX_865500_1" lemmaRef="lexicon.xml#lemma_3794" pos="NOM" corresp="variants.xml#type_13219">list</w>
+            <w xml:id="SAX_865500_1" lemmaRef="lexicon.xml#lemma_3720" pos="VRB" corresp="variants.xml#type_166598">list</w>
             <w xml:id="SAX_865500_2">an</w>
             <w xml:id="SAX_865500_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
             <w xml:id="SAX_865500_4" lemmaRef="lexicon.xml#lemma_2703" pos="ADJ" ana="lexicon.xml#lemma_2703_sense_4351" corresp="variants.xml#type_157195">haidnischen</w>
