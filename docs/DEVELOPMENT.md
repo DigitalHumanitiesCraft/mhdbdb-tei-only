@@ -108,9 +108,9 @@ Pre-built indexes are included in repository. Rebuild only when modifying source
 python scripts/build-corpus-index.py
 # Output: data/corpus-index.json.gz (~42 MB; current version in TEI-MODEL.md §11)
 
-# Regenerate the corpus-derived variants.xml (#44/#115); also drops orphaned #type_N from lexicon.xml sense/@ana
+# Regenerate the corpus-derived variants.xml (#44/#115); also syncs lexicon.xml sense/@ana (drops orphaned #type_N, adds attested ones, #753)
 python scripts/sync/extract-variants.py --apply
-# Output: authority-files/variants.xml (and lexicon.xml where tokens drop out). Run it after the corpus index
+# Output: authority-files/variants.xml (and lexicon.xml where its lists change). Run it after the corpus index
 # when the Data-Change-Lifecycle calls for it (step 5 of its `tei/` table); the authority build below reads variants.xml.
 
 # Count the parts of speech per lemma in the corpus (#462); build-authority-index.py aborts without the result
@@ -354,7 +354,7 @@ Browser tests for the archived newer examples: `npm test -- review-364.spec.js r
 6. **Index budget** (#111, ADR-019) – gz size for the wire and the cache, uncompressed size for RAM after `JSON.parse`. **A breach warns and never turns the run red** (Chris, 2026-08-08): the index grows through legitimate annotation work, and a red gate would block the next backfill until somebody has built a splitting. The step does go red when the **measurement itself** fails (`exit 2`), which is why it belongs in this list at all. Locally: `python scripts/audit/check-index-budget.py`.
 7. **RNC→RNG sync check** (P2-14) – regenerates `.rng` from `.rnc`, any diff fails.
 8. **TEI P5 pin** – the committed `tei_all.rng` is checked against the pinned version (4.11.0).
-9. **Freshness of variants.xml** (#125) – `extract-variants.py --apply` has to reproduce the committed file byte for byte („corpus changed, variants.xml forgotten"). Blocking and BEFORE check 12: the index comparison alone cannot detect variants drift. The same run prunes orphaned `#type_N` from `sense/@ana` in `lexicon.xml`, and that file has to come out unchanged as well.
+9. **Freshness of variants.xml** (#125) – `extract-variants.py --apply` has to reproduce the committed file byte for byte („corpus changed, variants.xml forgotten"). Blocking and BEFORE check 12: the index comparison alone cannot detect variants drift. The same run syncs `sense/@ana` in `lexicon.xml` in both directions: it prunes orphaned `#type_N` and adds the types attested in the corpus (#753). That file has to come out unchanged as well.
 10. **Freshness of the API** (#45) – `build-api.py` has to reproduce the committed `api/` byte for byte (plain JSON, `git diff` suffices). Before the index gate, because the CI index rebuild leaves `data/` gz-dirty.
 11. **Freshness of the Begriffshilfe** (#498) – `build-begriffshilfe.py` has to reproduce the committed `assets/downloads/mhdbdb-begriffshilfe.md` byte for byte. It reads `concepts.xml`, `lexicon.xml` and `w/@ana` in the corpus, so a new or changed concept, sense or sense annotation turns it red; a pure `@pos` or `@lemmaRef` change does not. Deterministic by construction: no date, no commit hash, only the SHA-256 of `concepts.xml`. In its own workflow step directly after it runs the **freshness of the part-of-speech counts** (#462, `python scripts/build-lemma-pos.py --check`): the committed `data/lemma-pos.json.gz` has to equal a fresh count over `tei/` after decompression, because the authority build reads that file instead of the corpus and cannot notice that it is stale. It is listed here rather than as a numbered check of its own so that the numbers of the checks below stay as they are.
 12. **Freshness of the indexes** (#125, rebuild-and-compare) – both indexes are built fresh and compared decompressed against the committed state („source or build script changed, rebuild forgotten"). This works only because the builds are deterministic.
