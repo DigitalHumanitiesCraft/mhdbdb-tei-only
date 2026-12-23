@@ -27,7 +27,7 @@ Kein Mensch hat die Korrekturen geprüft.
 ## Verfahren der zweiten Lesung (23.12.2026)
 
 1. Dieselbe Suche mit einem Wort davor und danach (`--fenster 1`) gab am Korpus nach der ersten Lesung 3.257 Wortfolgen.
-2. Vor dem Lesen abgezogen sind Wörter, die schon in den Listen vom 18.12. stehen, GSP und die Weingrüße, *sine* unter `lemma_8699`, *stat* (#371) und die Lemmata aus #216, #460, #461 und #560. Es blieben 3.558 Stellen, jede mit einer Vergleichsstelle aus einem anderen Text. Für die Vergleichsstellen galt der Abzug nicht: 19 von ihnen lagen schon in der offenen Liste vom 18.12. Sie bleiben dort und sind weder korrigiert noch neu gefragt.
+2. Vor dem Lesen abgezogen sind Wörter, die schon in den Listen vom 18.12. stehen, GSP und die Weingrüße, *sine* unter `lemma_8699`, *stat* (#371, nur das Paar Ort und Stadt) und die Lemmata aus #216, #460, #461 und #560. Es blieben 3.558 Stellen, jede mit einer Vergleichsstelle aus einem anderen Text. Der Abzug der Listen vom 18.12. galt nicht für die Vergleichsstellen: 19 von ihnen lagen schon in der offenen Liste. Sie bleiben dort und sind weder korrigiert noch neu gefragt.
 3. Alle 3.558 sind am Kontext gelesen (Claude Opus 5.6, Vorschläge aus Subagenten, jede Korrektur von der Session gegengelesen). Falsch waren 1.140 der 3.558 Stellen (32 %) und 692 weitere Vergleichsstellen. In 2.117 der 3.558 Paare ist mindestens eine Seite korrigiert, in den übrigen heißt derselbe Wortlaut Verschiedenes oder die Stelle ist offen.
 4. Korrigiert ist nur, was am Satz eindeutig ist, und nur das gelesene Wort selbst. Anders als bei der ersten Lesung sind die übrigen Stellen derselben Form im selben Text nicht nachgelesen. Sie stehen gezählt in `lemma-rest-2026-12-23.tsv`.
 5. Eingetragen mit demselben Skript, `--verfahren "Vergleich gleicher Wortfolgen"`.
@@ -67,6 +67,6 @@ Auch diese Korrekturen hat kein Mensch geprüft.
 
 ## Nicht angefasst
 
-- Formen mit eigenem Issue: #139 (Rest von GSP), #216, #371, #460, #461, #492, #560, #788, #797, dazu die Weingrüße (`BRE_*`).
+- Formen mit eigenem Issue: #139 (Rest von GSP), #216, #371, #460, #461, #492, #560, #788, #797, dazu die Weingrüße (`BRE_*`). Eine Ausnahme ist `TRU_90700_5` *stat* („Ufer“): Das Wort steht jetzt unter `lemma_5712`, wie in #371 für diese Bedeutung entschieden.
 - Wörter ohne Lemma.
 - Ansatzfragen, die viele Stellen zugleich betreffen, etwa *sine* unter `lemma_8699`. Sie stehen mit Beispielen in der offenen Liste.
