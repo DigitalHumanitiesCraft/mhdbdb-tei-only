@@ -513,7 +513,7 @@ Three-layer stack (load order):
 |-------|------|----------|
 | 1 | `tailwind-output.css` | Utility classes (layout, typography, color, spacing, responsive) |
 | 2 | `assets/css/shared.css` | Design tokens (CSS vars), spinner, buttons, loading screen, animations |
-| 3 | Page-specific CSS | `korpus.css`, `assets/css/hilfe.css` (the help pages), `playground/css/style.css` plus `playground/css/onama.css` (ONAMA explorer, `on-` prefix), `textreihen/textreihen.css` (`tr-` prefix), or inline `<style>` (lemma) |
+| 3 | Page-specific CSS | `korpus.css`, `assets/css/hilfe.css` (the help pages), `assets/css/projekte.css` (`projekte.html`), `playground/css/style.css` plus `playground/css/onama.css` (ONAMA explorer, `on-` prefix), `textreihen/textreihen.css` (`tr-` prefix), or inline `<style>` (`lemma/index.html`, `woerterbuch.html`, `api/index.html`) |
 
 **Rule**: Semantic tokens in CSS vars. Layout and one-off styling in Tailwind utilities. Page-specific components in dedicated CSS. JS-generated HTML uses Tailwind classes in template literals.
 
@@ -567,5 +567,5 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 ## Known Inconsistencies
 
 - Multi-lemma highlight colors live in three places that do not fully agree: `this.lemmaColors` in `tei-text-reader.js` (authoritative), the JS array `LEMMA_COLORS` in `ui-helpers.js`, and the unused `.multi-lemma-*` CSS in `playground/css/style.css`. (A further copy, in `korpus.css`, is gone since `6a9849314`.)
-- Lemma page uses inline `<style>` instead of a dedicated CSS file
+- The lemma page, `woerterbuch.html` and `api/index.html` use inline `<style>` instead of a dedicated CSS file
 - `#3b75d8` hardcoded in some places instead of using `--accent-primary` or `brand-500`
