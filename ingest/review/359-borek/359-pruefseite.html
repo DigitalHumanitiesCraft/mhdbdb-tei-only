@@ -1984,7 +1984,10 @@ footer.page p { margin: 0 0 6px; }
       Object.keys(zustand.faelle).forEach(function (k) {
         if (bearbeitet(zustand.faelle[k])) { vorher += 1; }
       });
-      zustand.faelle = neu;
+      /* Nachgetragen am 23.12.2026: in die vorhandenen Objekte schreiben, an
+         ihnen haengen die Eingabefelder. Vorher ging nach einem Import jede
+         weitere Eingabe still verloren. */
+      DATEN.faelle.forEach(function (f) { Object.assign(fall(f.id), neu[f.id] || leer(f.id)); });
       zustand.name = d.bearbeiterin || zustand.name;
       document.getElementById("name").value = zustand.name;
       DATEN.faelle.forEach(function (f) {
