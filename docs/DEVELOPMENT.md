@@ -327,6 +327,10 @@ Completeness against `testing/tests/` is gated by `scripts/audit/check-doc-inven
 | `corpus.spec.js` | Data integrity | Corpus index structure validation |
 | `visual-mobile-test.spec.js` | Visual | Responsive screenshots + touch target size across several viewports (iPhone SE 375px … desktop 1440px) |
 
+### Python tests
+
+Some ingest, sync and audit scripts carry their own tests next to the code (`scripts/**/test_*.py`). Each runs directly with `python <file>`. No workflow and no `npm` command calls them, so run them after changing the script beside them. `scripts/ingest/bre/test_bre.py` also needs the local wiki cache (`temp/bre-wiki/`, written by `00-fetch-wiki.py`) and aborts without it.
+
 ### Review pages: generators and tests
 
 The archived example review pages, their scope and what each returns are listed in [INDEX.md → Example review pages](INDEX.md#example-review-pages). How they are built and tested (moved here from INDEX.md on 2026-11-30):
