@@ -11,6 +11,8 @@ Nummer, ausser:
 - das Paar steht mit diesem Lemma in einem der vier Pruefpakete (unsicher), gleich an welcher Stelle,
 - alle seine Belege sind Teil eines getrennt geschriebenen Worts (`er wallen`, beide Teile tragen dasselbe
   Lemma): `er` ist keine Schreibung von erwallen.
+Fehlt in den Pruefpaketen ein Wort, dessen Entscheidung in lemma-korrektur.tsv oder lemma-ohne.tsv unsicher ist und
+das noch keinen Typ hat, bricht es ab und schreibt nichts (chsteiner, 23.12.2026).
 Danach muessen scripts/sync/extract-variants.py --apply und der Rest des Data-Change-Lifecycle laufen.
 
 Es rechnet jedes Wort neu: ein @corresp, das nicht mehr zum Lemma passt, wird ersetzt oder entfernt.
@@ -59,6 +61,23 @@ def lade_unsichere():
     """(normalisierte Schreibung, Lemma) aus den Pruefpaketen aller vier Buecher."""
     return {(r["form"], r["lemma"].split()[0]) for sigle in lem.BUECHER.values()
             for r in ba.lies_tsv(lem.tsv(sigle, "pruefpaket"), lem.PAKET) if r["lemma"]}
+
+
+def fehlende_unsichere(sigle, baum, typen, unsicher):
+    """Woerter, die ihr Lemma aus einer unsicheren Entscheidung haben, ohne dass ein Pruefpaket das Paar nennt, und
+    die noch keinen Typ haben (auch Wortteile): neue_typen() hielte sie fuer sicher. Unsicher heisst wie in pruefpaket() low, bei einer
+    Korrektur alles ausser high."""
+    lexikon, aus = ba.lade_lexikon(), []
+    korr, nachtrag = lem.korrekturen(sigle, lexikon), lem.korrekturen(sigle, lexikon, "ohne")
+    for t in ba.tokens(baum):
+        n, lid = ba.norm(t["form"]), (t["w"].get("lemmaRef") or "").split("#")[-1]
+        k = korr.get(t["id"]) or korr.get(n)
+        e = k or nachtrag.get(t["id"]) or nachtrag.get(n)
+        if not e or not lid or e["resolved"] != lid or (n, lid) in unsicher or typen.get((schluessel(t["form"]), lid)):
+            continue
+        if e["confidence"] != "high" if k else e["confidence"] == "low":
+            aus.append(f"{t['id']} {t['form']} ({lid})")
+    return aus
 
 
 def neue_typen(baeume, typen, unsicher):
@@ -122,7 +141,12 @@ def main():
     typen, summe = lade_typen(), collections.Counter()
     baeume = {lem.BUECHER[b]: ba.lies(lem.tei(lem.BUECHER[b])) for b in (lem.BUECHER if a.buch == "alle" else [a.buch])}
     if a.neue_typen:
-        z, hoechste = neue_typen(baeume.values(), typen, lade_unsichere())
+        unsicher = lade_unsichere()
+        fehlt = [x for sigle, baum in baeume.items() for x in fehlende_unsichere(sigle, baum, typen, unsicher)]
+        if fehlt:
+            raise lem.HarterFehler(f"{len(fehlt)} Woerter mit unsicherem Lemma fehlen in den Pruefpaketen und haben noch "
+                                   f"keinen Typ, nichts geschrieben (Abhilfe: cor/README.md, Phase 1): {', '.join(fehlt)}")
+        z, hoechste = neue_typen(baeume.values(), typen, unsicher)
         print(f"neue Typen {z['neu']} ab type_{hoechste + 1} fuer {z['neu Belege']} Woerter; ohne Typ bleiben unsicher "
               f"{z['unsicher']} Paare/{z['unsicher Belege']} Woerter, Wortteil {z['Wortteil']} Paare/{z['Wortteil Belege']} Woerter")
     for sigle, baum in baeume.items():
