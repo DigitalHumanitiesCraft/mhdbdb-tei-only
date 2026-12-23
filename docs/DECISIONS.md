@@ -783,7 +783,7 @@ Two concrete cases forced the decision on 2026-04-15:
 
 The policy is codified in `CLAUDE.md` under "Hard Constraints":
 
-> **Daten vor Schema**: Bei Konflikten zwischen Bestandsdaten (Korpus, Authority-Files) und dem Schema immer zuerst die Daten migrieren, nicht das Schema aufweichen. Eine Schema-Lockerung ist nur zulässig, wenn die Daten-Migration unverhältnismäßig teuer oder semantisch gefährlich wäre – und dann explizit als `GAP`-Kommentar im Schema dokumentiert (siehe die `GAP`-Kommentare in `schema/mhdbdb.rnc`).
+> **Data before schema**: when existing data (corpus, authority files) conflicts with the schema, migrate the data first, do not loosen the schema. Loosening is admissible only where the data migration would be disproportionately expensive or semantically dangerous, and then it is documented explicitly as a `GAP` comment in the schema (see the `GAP` comments in `schema/mhdbdb.rnc`).
 
 ### Implementation (2026-04-15)
 
