@@ -64,26 +64,25 @@ The MHDBDB project follows a **client-only architecture** with no backend server
 ### Search Flow
 
 **SearchEngine** (`assets/js/search/search-engine.js`)
-1. User enters search term
+1. User enters search term. A lemma number (`4086`, `lemma_4086`) is taken as that id and skips steps 2 and 3 (#467, CONTRACTS §C.1.2)
 2. Normalize MHG characters (â→a, ô→o, ü→ue)
-3. Resolve the term to lemma ids in three stages: exact match, variants dictionary (e.g., "brot" → lemma_879), prefix fallback; `resolveLemmaIds`, algorithm in [CONTRACTS §C](CONTRACTS.md#c-3-stage-lemma-resolution-algorithm)
+3. Resolve the term to lemma ids in three stages: exact match, variants dictionary (e.g., "brott" → lemma_879), prefix fallback; `resolveLemmaIds`, algorithm in [CONTRACTS §C](CONTRACTS.md#c-3-stage-lemma-resolution-algorithm)
 4. Filter corpus by selected texts
 5. Search for lemma in filtered texts
-6. **Multi-lemma deduplication:** When search resolves to multiple lemmata, aggregate results by textId
-7. Return results with positions and all matched lemmaIds
+6. Return one result per lemma and text, with positions
+7. `handleSearch()` in `app.js` aggregates these results by textId (summed match counts, all lemmaIds)
 
 The KWIC lines (±10 words) are not part of the SearchEngine: `assets/js/search/kwic-service.js` (`extractKwicHits`, #129) reads them on demand from the TEI when a result row is expanded, called from app.js; the playground imports the same module.
 
 **Multi-Lemma Deduplication:**
 - Problem: Variant resolution may map one term to multiple lemmata (e.g., "hab" → `lemma_2598`, `lemma_2593` and `lemma_2688`, CONTRACTS §C)
-- Solution: Use Map keyed by textId to deduplicate results
+- Solution: `handleSearch()` in `app.js` uses a Map keyed by textId
 - Result: Each text appears once with aggregated match counts and all lemmaIds for multi-lemma highlighting
 - Benefits: Cleaner UI, accurate counts, transparent disambiguation with lemma badges
 
 **Key features:**
 - Variant resolution (stage 2) via flat dictionary lookup (O(1)); stage 3 only runs when stages 1 and 2 find nothing
 - Text filtering respects user selection
-- Deduplication by textId for multi-lemma results
 
 ### Text Selection Interface
 
