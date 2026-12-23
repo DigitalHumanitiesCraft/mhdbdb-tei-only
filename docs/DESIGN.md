@@ -310,7 +310,7 @@ Do not hash-route: `korpus.html` is a separate site. Plain anchor tags with `tar
 
 ### Multi-Lemma as a documented outlier
 
-`playground/js/ui/tei/multi-lemma-search.js` uses a **modal instead of an in-place form** (`#multiLemmaModal`), because its four inputs (lemma list, mode, distance, corpus-selection checkbox) would not fit in the sidebar. This is the only permitted deviation: a new module with 1-3 inputs belongs on the in-place form path. Modals only for genuinely large input surfaces.
+`playground/js/ui/tei/multi-lemma-search.js` uses a **modal instead of an in-place form** (`#multiLemmaModal`), because its input surface (a lemma list with chips, three search modes with descriptions, a distance) would not fit in the sidebar. This is the only permitted deviation: a new module with one to three simple fields belongs on the in-place form path. Modals only for genuinely large input surfaces.
 
 ### Performance map against O(N) lookups (text-comparison lesson)
 
