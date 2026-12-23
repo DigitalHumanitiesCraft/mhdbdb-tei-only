@@ -18,7 +18,8 @@ Vorbild sind scripts/ingest/bre/10 bis 13; Normalisierung, Lexikon und TSV-Helfe
                Belegen -> <SIGLE>.lemma-ohne.tsv (je Form, Ausnahmen je xml_id). assign setzt sie
   apply        Entscheidungen als @lemmaRef ins TEI und in die Pending-TSV, Korrekturen gehen vor
   pruefpaket   was ein Mensch ansehen soll -> <SIGLE>.lemma-pruefpaket.tsv: entschiedene Woerter ohne
-               Lemma, jede Entscheidung mit low und jede Korrektur unter high, mit leerer Spalte antwort
+               Lemma, jede Entscheidung mit low und jede Korrektur unter high, mit leerer Spalte antwort.
+               Warnt, wenn eine unsichere Entscheidung aus lemma-ohne.tsv darin fehlt
   quellabgleich  Lemmata gegen die Auszeichnung von Zutat, Geraet und Speise (Q-ID) in
                <SIGLE>.annotationen.tsv halten, gibt nur aus. Ein Hinweis, kein Goldstandard
   messen       nur M11: gegen die Lemmata von GSP, derselben Handschrift nach der Ausgabe Hajek. Nur vor der
@@ -578,11 +579,16 @@ def pruefpaket(buch, sigle, a):
     korr, nachtrag = korrekturen(sigle, lexikon), korrekturen(sigle, lexikon, "ohne")
     pending = {p["xml_id"]: p for p in ba.lies_tsv(tsv(sigle, "pending"), PENDING)}
     lex, gruppen = nachschlagewerk(AUSSCHLUSS.get(buch, ()), ZUSATZ.get(buch, ()))[0], collections.defaultdict(list)
+    uebergangen = []
     for t in ba.tokens(ba.lies(tei(sigle))):
         n, p = ba.norm(t["form"]), pending.get(t["id"])
         eindeutig, kand = kandidat(t["form"], lex)
         e = (korr.get(t["id"]) or korr.get(n)) if kand or not eindeutig else None
-        ne = (nachtrag.get(t["id"]) or nachtrag.get(n)) if not kand and not eindeutig else None
+        ne = nachtrag.get(t["id"]) or nachtrag.get(n)
+        if ne and (kand or eindeutig):
+            if kand and not e and (not ne["resolved"] or ne["confidence"] == "low"):
+                uebergangen.append(f"{t['id']} {t['form']}")
+            ne = None
         if e:
             lid, conf, begr, zeigen = e["resolved"], e["confidence"], e["begruendung"], e["confidence"] != "high"
         elif ne:
@@ -605,6 +611,9 @@ def pruefpaket(buch, sigle, a):
     ohne = [ts for k, ts in gruppen.items() if not k[0]]
     print(f"{sigle}: Pruefpaket mit {len(gruppen)} Zeilen, {sum(map(len, gruppen.values()))} Woerter, davon ohne "
           f"Lemma {len(ohne)} Zeilen, {sum(map(len, ohne))} Woerter")
+    if uebergangen:
+        print(f"  WARNUNG: {len(uebergangen)} Woerter mit unsicherer Entscheidung in lemma-ohne.tsv fehlen im Pruefpaket, "
+              f"weil variants.xml (noch) ein Lemma zur Form nennt: {', '.join(uebergangen)}")
 
 
 def quellabgleich(buch, sigle, a):
