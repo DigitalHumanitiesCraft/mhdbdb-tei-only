@@ -707,10 +707,7 @@ expanded, the 615 categories occupy 1,167 tree positions.
 
 ### Validation
 
-Build scripts perform integrity checks:
-- Unique IDs across all entities
-- No empty required fields
-- Normalized text matches expected format
+The index builds abort on specific inconsistencies (an unresolvable `@resp`, a `<form>` without a valid `@n`, a missing or outdated input index). `build-api.py` checks the id pattern, the case-insensitive uniqueness of the ids within each collection, and the required summary keys. `validate-indices.py` checks the structure of the finished indexes.
 
 ### Maintenance
 
