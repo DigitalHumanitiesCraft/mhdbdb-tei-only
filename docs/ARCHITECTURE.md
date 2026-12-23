@@ -357,9 +357,10 @@ Three URL formats accepted (parsed in order, first match wins):
 4. renderLemma()             → title, POS, etymology, senses
 5. renderVariants()          → invert variants map to find all forms → this lemma
 6. renderCompounds()         → find lemmata whose etymology references this lemma
-7. loadCorpusIndex()         → non-blocking (page renders without it)
-8. renderOccurrences()       → texts containing this lemma, sorted by frequency
-9. renderExternalLinks()     → static links + async Wörterbuchnetz API
+7. renderSimilarLemmata()    → similar lemmata, from the authority index
+8. loadCorpusIndex()         → awaited; if it fails, the page still renders, without occurrences
+9. renderOccurrences()       → texts containing this lemma, sorted by frequency
+10. renderExternalLinks()    → static links + async Wörterbuchnetz API
 ```
 
 ### Data Rendering Pipeline
@@ -385,8 +386,8 @@ resolveConceptLabels(conceptIds):
 
 ### Integration with Main Site
 
-- **Occurrence links** → `../korpus.html?textId={id}&lemmaIds={numericId}` (opens reading view with highlighting)
-- **Corpus search link** → `../korpus.html?search={lemma.lemma}` (triggers main site search)
+- **Occurrence links** → `../korpus.html?textId={id}&lemmaIds=lemma_{numericId}` (opens reading view with highlighting)
+- **Corpus search link** → `../korpus.html?search={lemma.lemma}` (triggers main site search; the lemma id instead when the form is purely numeric, #467)
 - **Shared dependencies**: CorpusLoader, Pako, Dexie.js, shared.css, tailwind-output.css (all via `../assets/`)
 
 ### Wörterbuch Entry Page (#117)
