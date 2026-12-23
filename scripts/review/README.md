@@ -11,6 +11,7 @@ Angelegt am 21.09.2026 für #443 (das Format) und #359 (die erste Anwendung).
 | Datei | Rolle |
 |---|---|
 | `review_page.py` | **Das Format aus #443.** Nimmt eine Fallliste entgegen und gibt eine fertige HTML-Seite zurück. Kennt keinen Vorgang und keine Daten |
+| `build-443-muster.py` | #443: die Musterseite `examples/review-pages/443-muster.html` aus drei erledigten Fällen von #359, zum Ausprobieren und als Gegenstand von `review-443-muster.spec.js`. **Nach jeder Änderung an `review_page.py` neu erzeugen**; `--pruefen` meldet eine Abweichung |
 | `collect-359-evidence.py` | Holt die Belegstellen für #359 aus den 667 TEI-Dateien |
 | `build-359-page.py` | Setzt Belege und Bewertungen zur Seite für #359 zusammen |
 | `find-370-nachtrag.py` | #370 Punkt 2: die WZB-Paare ohne `@corresp`, die seit der Arbeitsliste vom 31.08. dazugekommen sind |
@@ -161,6 +162,23 @@ das Format an jede Karte, unabhängig von den Optionen.
   werden dabei auf beiden Seiten die **bearbeiteten** Fälle: der Export
   schreibt jeden Fall der Seite, auch den unberührten, und eine Meldung, die
   immer dieselbe Zahl nennt, ist keine.
+
+Seit Fassung 1.1.0 (23.12.2026), aus KZWs Wünschen vom 23.09. und den Rückläufen:
+
+- **Dunkel ist voreingestellt**, mit Umschalter. Gedruckt wird hell.
+- **Ein kurzer, leiser Ton**, wenn ein Fall fertig wird, mit Knopf zum
+  Abschalten. Er kommt nicht beim Umentscheiden, Zurücksetzen oder Import.
+- **Eine Eingabe ohne Bearbeitungsstand fällt auf.** In #390 waren Wortform und
+  Kommentar eingetragen, der Bestätigungsklick fehlte. Die Karte sagt es, der
+  Export fragt nach und trägt je Fall `eingabeOhneStand`.
+- **Der Export fragt nach, wenn der Name fehlt** (#364: 7 von 66 Entscheidungen
+  kamen ohne Namen). Beide Rückfragen lassen sich übergehen.
+- **Der Bericht enthält die Daten des JSON-Exports** und lässt sich wie dieser
+  einlesen. In #390 kam nur der Bericht zurück.
+
+**Schon erzeugte Seiten tragen die Fassung, mit der sie gebaut wurden.** Sie
+sind nicht neu gebaut: Auf einigen liegt eine offene Frage, und ein Neubau
+würde auch ihren Datenstand ändern.
 
 ## Was beim Bauen zu beachten ist
 
