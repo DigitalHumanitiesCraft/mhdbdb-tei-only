@@ -163,11 +163,11 @@ das Format an jede Karte, unabhängig von den Optionen.
   schreibt jeden Fall der Seite, auch den unberührten, und eine Meldung, die
   immer dieselbe Zahl nennt, ist keine.
 
-Seit Fassung 1.1.0 (23.12.2026), aus KZWs Wünschen vom 23.09. und den Rückläufen:
+Seit Fassung 1.1.0 (23.12.2026):
 
-- **Dunkel ist voreingestellt**, mit Umschalter. Gedruckt wird hell.
-- **Ein kurzer, leiser Ton**, wenn ein Fall fertig wird, mit Knopf zum
-  Abschalten. Er kommt nicht beim Umentscheiden, Zurücksetzen oder Import.
+- **Dunkel ist voreingestellt** (KZW, 23.09.), mit Umschalter. Gedruckt wird hell.
+- **Ein kurzer, leiser Ton** (KZW, 23.09.), wenn ein Fall fertig wird, mit
+  Knopf zum Abschalten. Er kommt nicht beim Umentscheiden, Zurücksetzen oder Import.
 - **Eine Eingabe ohne Bearbeitungsstand fällt auf.** In #390 waren Wortform und
   Kommentar eingetragen, der Bestätigungsklick fehlte. Die Karte sagt es, der
   Export fragt nach und trägt je Fall `eingabeOhneStand`.
@@ -181,8 +181,7 @@ Seit Fassung 1.1.0 (23.12.2026), aus KZWs Wünschen vom 23.09. und den Rückläu
 **Schon erzeugte Seiten tragen die Fassung, mit der sie gebaut wurden.** Sie
 sind nicht neu gebaut: Auf einigen liegt eine offene Frage, und ein Neubau
 würde auch ihren Datenstand ändern. Wer eine davon neu baut, trägt in ihrer
-Spec vor dem Export einen Namen ein (`review-370.spec.js` und
-`review-560-wortreste.spec.js` tun das im ersten Test nicht).
+Spec vor jedem Export einen Namen ein, sonst wartet der Test auf die Rückfrage.
 
 ## Was beim Bauen zu beachten ist
 
