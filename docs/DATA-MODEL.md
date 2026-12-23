@@ -291,7 +291,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
   },
 
   variantCandidates: {               // v1.9.18: only forms with more than one candidate
-    "hab": ["lemma_2598", "lemma_2593"]   // ranked: corpus tokens of THIS form under the lemma
+    "hab": ["lemma_2598", "lemma_2593", "lemma_2688"]   // ranked: corpus tokens of THIS form under the lemma
   },
 
   maps: {

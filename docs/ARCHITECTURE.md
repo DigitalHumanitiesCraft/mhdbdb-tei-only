@@ -75,7 +75,7 @@ The MHDBDB project follows a **client-only architecture** with no backend server
 The KWIC lines (±10 words) are not part of the SearchEngine: `assets/js/search/kwic-service.js` (`extractKwicHits`, #129) reads them on demand from the TEI when a result row is expanded, called from app.js; the playground imports the same module.
 
 **Multi-Lemma Deduplication:**
-- Problem: Variant resolution may map one term to multiple lemmata (e.g., "hab" → `lemma_2598` and `lemma_2593`, CONTRACTS §C)
+- Problem: Variant resolution may map one term to multiple lemmata (e.g., "hab" → `lemma_2598`, `lemma_2593` and `lemma_2688`, CONTRACTS §C)
 - Solution: Use Map keyed by textId to deduplicate results
 - Result: Each text appears once with aggregated match counts and all lemmaIds for multi-lemma highlighting
 - Benefits: Cleaner UI, accurate counts, transparent disambiguation with lemma badges
