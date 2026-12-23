@@ -283,15 +283,24 @@ def scan_file(fp):
 
 
 def iter_scans(files, auth_ids, jobs):
-    """scan_file je Datei IN DATEIREIHENFOLGE (executor.map, chunksize=1 wegen
-    der Groessenstreuung bis 66 MB, wie in build-corpus-index.py)."""
+    """scan_file je Datei IN DATEIREIHENFOLGE. Gestartet wird mit der groessten:
+    nach Namen kaemen OVG (66 MB), PL1 und PL2 so spaet dran, dass am Ende ein
+    Worker allein laeuft (22.12.2026, acht Worker: Scan 14 s gegen 10,5 s)."""
     if jobs <= 1:
         _scan_init(auth_ids)
         yield from map(scan_file, files)
         return
     with concurrent.futures.ProcessPoolExecutor(
             max_workers=jobs, initializer=_scan_init, initargs=(auth_ids,)) as pool:
-        yield from pool.map(scan_file, files, chunksize=1)
+        laeufe = {f: pool.submit(scan_file, f)
+                  for f in sorted(files, key=lambda f: f.stat().st_size, reverse=True)}
+        try:
+            for f in files:
+                yield laeufe.pop(f).result()
+        except BaseException:
+            # sonst wartet das Verlassen des Pools auf alle uebrigen Dateien
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
 
 
 def main():
