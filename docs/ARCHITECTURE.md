@@ -427,7 +427,6 @@ Corpus and authority data were never stored here. The playground reads them thro
 **Performance:**
 - First load: ~3-5 seconds (download + decompress + parse)
 - Subsequent loads: ~100-200 ms (IndexedDB read)
-- Cache hit rate: ~95%
 
 ## Static JSON API (`api/`)
 
