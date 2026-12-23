@@ -957,7 +957,7 @@ Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG valid
 | `<hi>` directly in block context without a wrapper | DAL, DBK, DBS, DKA, DKF, DKI, DKM, DKR | 8 |
 | `<div>` in a position tei_all does not expect | DES2, DJEM, LVS, PUL, RDS, RDV, RVB | 7 |
 | `<w>` directly in block context without a wrapper | DDE, KAA, PKP, PUC | 4 |
-| `<w>` directly in `<lg>`, between two `<l>` (3 places, no GAP comment) | FDS | 1 |
+| `<w>` directly in `<lg>`, after its last `<l>` (3 places, 18 words, no GAP comment) | FDS | 1 |
 | `<p>` in an unexpected position | LZT | 1 |
 | `<head>` after `<l>` in the same `<div>` (15 places, no GAP comment) | TKR | 1 |
 | empty `<listPerson/>` in the header (no GAP comment) | VOR | 1 |

@@ -110,7 +110,7 @@ KNOWN_TEI_ALL_BASELINE = frozenset({
     'DDE.tei.xml', 'KAA.tei.xml', 'PKP.tei.xml', 'PUC.tei.xml',
     # <p> an unerwarteter Position
     'LZT.tei.xml',
-    # <w> direkt in <lg> zwischen zwei <l>
+    # <w> direkt in <lg>, nach dem letzten <l>
     'FDS.tei.xml',
     # <head> nach <l> im selben <div>
     'TKR.tei.xml',
