@@ -329,7 +329,7 @@ Completeness against `testing/tests/` is gated by `scripts/audit/check-doc-inven
 
 ### Python tests
 
-Some ingest, sync and audit scripts carry their own tests next to the code (`scripts/**/test_*.py`). Each runs directly with `python <file>`. No workflow and no `npm` command calls them, so run them after changing the script beside them. `scripts/ingest/bre/test_bre.py` also needs the local wiki cache (`temp/bre-wiki/`, written by `00-fetch-wiki.py`) and aborts without it.
+Some ingest, sync and audit scripts carry their own tests next to the code (`scripts/**/test_*.py`). Each runs directly with `python <file>`, except `scripts/ingest/pos-disambig/test_27_k1_k3_golden.py`, which needs `python -m pytest <file>` (called directly it exits 0 without running a test). No workflow and no `npm` command calls them, so run them after changing the script beside them. `scripts/ingest/bre/test_bre.py` also needs the local wiki cache (`temp/bre-wiki/`, written by `00-fetch-wiki.py`) and aborts without it.
 
 ### Review pages: generators and tests
 
