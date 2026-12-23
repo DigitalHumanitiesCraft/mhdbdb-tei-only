@@ -129,6 +129,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 22 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 46 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 315 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 30 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
@@ -5551,7 +5552,7 @@
           <w xml:id="TRO_703_2" lemmaRef="lexicon.xml#lemma_6186" pos="VRB" corresp="variants.xml#type_21822">trenken</w>
           <w xml:id="TRO_703_3">in</w>
           <w xml:id="TRO_703_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="TRO_703_5" lemmaRef="lexicon.xml#lemma_7334" pos="NOM" corresp="variants.xml#type_26410">wage</w>
+          <w xml:id="TRO_703_5" lemmaRef="lexicon.xml#lemma_7326" pos="NOM" corresp="variants.xml#type_80535">wage</w>
           <pc xml:id="TRO_703_6" join="left">,</pc>
         </l>
         <l n="704">
@@ -29859,7 +29860,7 @@
           <w xml:id="TRO_3829_1">was</w>
           <w xml:id="TRO_3829_2" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="TRO_3829_3" lemmaRef="lexicon.xml#lemma_5476" pos="NOM ADJ" ana="lexicon.xml#lemma_5476_sense_8537" corresp="variants.xml#type_19134">silber</w>
-          <w xml:id="TRO_3829_4" lemmaRef="lexicon.xml#lemma_1216" pos="NUM" ana="lexicon.xml#lemma_1216_sense_1915" corresp="variants.xml#type_3852">drîn</w>
+          <w xml:id="TRO_3829_4" lemmaRef="lexicon.xml#lemma_1082" pos="ADV" ana="lexicon.xml#lemma_1082_sense_1725" corresp="variants.xml#type_375609">drîn</w>
           <w xml:id="TRO_3829_5" lemmaRef="lexicon.xml#lemma_5525" pos="VRB" corresp="variants.xml#type_19329">geslagen</w>
           <pc xml:id="TRO_3829_6" join="left">.</pc>
         </l>
@@ -39919,7 +39920,7 @@
           <w xml:id="TRO_5116_0">ob</w>
           <w xml:id="TRO_5116_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="TRO_5116_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="TRO_5116_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273621">wâren</w>
+          <w xml:id="TRO_5116_3" lemmaRef="lexicon.xml#lemma_7338" pos="ADJ" corresp="variants.xml#type_287014">wâren</w>
           <w xml:id="TRO_5116_4">maere</w>
         </l>
         <l n="5117">
@@ -41155,7 +41156,7 @@
         </l>
         <l n="5265">
           <w xml:id="TRO_5265_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="TRO_5265_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273621">wâren</w>
+          <w xml:id="TRO_5265_1" lemmaRef="lexicon.xml#lemma_7338" pos="ADJ" corresp="variants.xml#type_287014">wâren</w>
           <w xml:id="TRO_5265_2">schulde</w>
           <w xml:id="TRO_5265_3">seite</w>
           <pc xml:id="TRO_5265_4" join="left">.</pc>
@@ -45399,7 +45400,7 @@
           <w xml:id="TRO_5801_1" lemmaRef="lexicon.xml#lemma_26635" pos="NAM" ana="lexicon.xml#lemma_26635_sense_42422" corresp="variants.xml#type_128936">prôtheô</w>
           <pc xml:id="TRO_5801_2" join="left">,</pc>
           <w xml:id="TRO_5801_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="TRO_5801_4" lemmaRef="lexicon.xml#lemma_7545" pos="VRB" ana="lexicon.xml#lemma_7545_sense_12323" corresp="variants.xml#type_27338">wîssagen</w>
+          <w xml:id="TRO_5801_4" lemmaRef="lexicon.xml#lemma_7544" pos="NOM" ana="lexicon.xml#lemma_7544_sense_12321" corresp="variants.xml#type_375522">wîssagen</w>
           <pc xml:id="TRO_5801_5" join="left">,</pc>
         </l>
         <l n="5802">
@@ -89214,7 +89215,7 @@
         <l n="11371">
           <w xml:id="TRO_11371_0" lemmaRef="lexicon.xml#lemma_5231" pos="VRB" corresp="variants.xml#type_87680">geschicken</w>
           <w xml:id="TRO_11371_1" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_404">alters</w>
-          <w xml:id="TRO_11371_2" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4320">eine</w>
+          <w xml:id="TRO_11371_2" lemmaRef="lexicon.xml#lemma_119" pos="ADV" ana="lexicon.xml#lemma_119_sense_153" corresp="variants.xml#type_80160">eine</w>
           <pc xml:id="TRO_11371_3" join="left">,</pc>
         </l>
         <l n="11372">
@@ -98390,7 +98391,7 @@
           <w xml:id="TRO_12554_0" lemmaRef="lexicon.xml#lemma_54811" pos="VRB" ana="lexicon.xml#lemma_54811_sense_89245" corresp="variants.xml#type_300920">zernât</w>
           <w xml:id="TRO_12554_1">in</w>
           <w xml:id="TRO_12554_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
-          <w xml:id="TRO_12554_3" lemmaRef="lexicon.xml#lemma_1402" pos="VRB" corresp="variants.xml#type_4580">enden</w>
+          <w xml:id="TRO_12554_3" lemmaRef="lexicon.xml#lemma_1396" pos="NOM" corresp="variants.xml#type_81541">enden</w>
         </l>
         <l n="12555">
           <w xml:id="TRO_12555_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
@@ -104495,7 +104496,7 @@
           <w xml:id="TRO_13341_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="TRO_13341_1" lemmaRef="lexicon.xml#lemma_7643" pos="PRO" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27647">wir</w>
           <w xml:id="TRO_13341_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="TRO_13341_3" lemmaRef="lexicon.xml#lemma_4221" pos="VRB" ana="lexicon.xml#lemma_4221_sense_6606" corresp="variants.xml#type_14651">mûren</w>
+          <w xml:id="TRO_13341_3" lemmaRef="lexicon.xml#lemma_4220" pos="NOM" ana="lexicon.xml#lemma_4220_sense_6605" corresp="variants.xml#type_375516">mûren</w>
           <w xml:id="TRO_13341_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRO_13341_5" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
           <w xml:id="TRO_13341_6">graben</w>
@@ -105783,7 +105784,7 @@
         </l>
         <l n="13504">
           <w xml:id="TRO_13504_0" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="TRO_13504_1" lemmaRef="lexicon.xml#lemma_4290" pos="VRB" corresp="variants.xml#type_14935">nâht</w>
+          <w xml:id="TRO_13504_1" lemmaRef="lexicon.xml#lemma_4303" pos="NOM" ana="lexicon.xml#lemma_4303_sense_6730" corresp="variants.xml#type_375608">nâht</w>
           <w xml:id="TRO_13504_2" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>
           <w xml:id="TRO_13504_3" lemmaRef="lexicon.xml#lemma_868" pos="VRB" corresp="variants.xml#type_2722">brâhten</w>
           <w xml:id="TRO_13504_4">si</w>
@@ -123799,7 +123800,7 @@
         </l>
         <l n="15818">
           <w xml:id="TRO_15818_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-          <w xml:id="TRO_15818_1" lemmaRef="lexicon.xml#lemma_3655" pos="NOM" ana="lexicon.xml#lemma_3655_sense_5768" corresp="variants.xml#type_12674">lêre</w>
+          <w xml:id="TRO_15818_1" lemmaRef="lexicon.xml#lemma_3656" pos="VRB" ana="lexicon.xml#lemma_3656_sense_5771" corresp="variants.xml#type_375509">lêre</w>
           <w xml:id="TRO_15818_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
           <w xml:id="TRO_15818_3">sîn</w>
           <w xml:id="TRO_15818_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -125284,7 +125285,7 @@
           <w xml:id="TRO_16009_1" lemmaRef="lexicon.xml#lemma_7338" pos="ADJ" ana="lexicon.xml#lemma_7338_sense_11895" corresp="variants.xml#type_287014">wâren</w>
           <w xml:id="TRO_16009_2" lemmaRef="lexicon.xml#lemma_5864" pos="ADJ" ana="lexicon.xml#lemma_5864_sense_9283" corresp="variants.xml#type_20677">süezen</w>
           <w xml:id="TRO_16009_3" lemmaRef="lexicon.xml#lemma_4130" pos="NOM" ana="lexicon.xml#lemma_4130_sense_6485" corresp="variants.xml#type_14385">minne</w>
-          <w xml:id="TRO_16009_4" lemmaRef="lexicon.xml#lemma_7652" pos="NOM" ana="lexicon.xml#lemma_7652_sense_12550" corresp="variants.xml#type_27710">wirt</w>
+          <w xml:id="TRO_16009_4" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_27059">wirt</w>
           <pc xml:id="TRO_16009_5" join="left">,</pc>
         </l>
         <l n="16010">
@@ -140445,7 +140446,7 @@
           <w xml:id="TRO_17983_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="TRO_17983_1" lemmaRef="lexicon.xml#lemma_20139" pos="NAM" ana="lexicon.xml#lemma_20139_sense_33577" corresp="variants.xml#type_145884">prîande</w>
           <w xml:id="TRO_17983_2" lemmaRef="lexicon.xml#lemma_13" pos="ADV NEG" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_40">ân</w>
-          <w xml:id="TRO_17983_3" lemmaRef="lexicon.xml#lemma_6472" pos="PRP VRB" corresp="variants.xml#type_22842">underbint</w>
+          <w xml:id="TRO_17983_3" lemmaRef="lexicon.xml#lemma_17038" pos="NOM" corresp="variants.xml#type_73520">underbint</w>
           <pc xml:id="TRO_17983_4" join="left">.</pc>
         </l>
         <l n="17984">
@@ -158499,7 +158500,7 @@
           <w xml:id="TRO_20288_4" lemmaRef="lexicon.xml#lemma_2348" pos="VRB" corresp="variants.xml#type_7930">gewan</w>
         </l>
         <l n="20289">
-          <w xml:id="TRO_20289_0" lemmaRef="lexicon.xml#lemma_1281" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_1281_sense_2010" corresp="variants.xml#type_4140">êr</w>
+          <w xml:id="TRO_20289_0" lemmaRef="lexicon.xml#lemma_1282" pos="NOM" ana="lexicon.xml#lemma_1282_sense_2011" corresp="variants.xml#type_367719">êr</w>
           <w xml:id="TRO_20289_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22826">unde</w>
           <w xml:id="TRO_20289_2" lemmaRef="lexicon.xml#lemma_3738" pos="NOM" ana="lexicon.xml#lemma_3738_sense_5924" corresp="variants.xml#type_13015">lîp</w>
           <pc xml:id="TRO_20289_3" join="left">,</pc>
@@ -203356,7 +203357,7 @@
           <w xml:id="TRO_26073_2" lemmaRef="lexicon.xml#lemma_3301" pos="NOM" ana="lexicon.xml#lemma_3301_sense_5182" corresp="variants.xml#type_11266">kielen</w>
           <w xml:id="TRO_26073_3" lemmaRef="lexicon.xml#lemma_29" pos="ADV PRP" ana="lexicon.xml#lemma_29_sense_39" corresp="variants.xml#type_86">ab</w>
           <w xml:id="TRO_26073_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="TRO_26073_5" lemmaRef="lexicon.xml#lemma_51748" pos="NOM" ana="lexicon.xml#lemma_51748_sense_84203" corresp="variants.xml#type_288271">wal</w>
+          <w xml:id="TRO_26073_5" lemmaRef="lexicon.xml#lemma_51750" pos="NOM" corresp="variants.xml#type_288273">wal</w>
           <pc xml:id="TRO_26073_6" join="left">.</pc>
         </l>
         <l n="26074">
@@ -231918,7 +231919,7 @@
           <w xml:id="TRO_29790_7">las</w>
         </l>
         <l n="29791">
-          <w xml:id="TRO_29791_0" lemmaRef="lexicon.xml#lemma_1281" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_1281_sense_2010" corresp="variants.xml#type_4140">êr</w>
+          <w xml:id="TRO_29791_0" lemmaRef="lexicon.xml#lemma_1282" pos="NOM" ana="lexicon.xml#lemma_1282_sense_2011" corresp="variants.xml#type_367719">êr</w>
           <pc xml:id="TRO_29791_1" join="left">,</pc>
           <w xml:id="TRO_29791_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22826">unde</w>
           <w xml:id="TRO_29791_3" lemmaRef="lexicon.xml#lemma_3972" pos="NOM" corresp="variants.xml#type_13882">manheit</w>
@@ -245264,7 +245265,7 @@
           <w xml:id="TRO_31552_1" lemmaRef="lexicon.xml#lemma_2348" pos="VRB" ana="lexicon.xml#lemma_2348_sense_3773" corresp="variants.xml#type_7930">gewan</w>
           <w xml:id="TRO_31552_2" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>
           <w xml:id="TRO_31552_3" lemmaRef="lexicon.xml#lemma_7546" pos="ADJ" ana="lexicon.xml#lemma_7546_sense_12325" corresp="variants.xml#type_27343">wîten</w>
-          <w xml:id="TRO_31552_4" lemmaRef="lexicon.xml#lemma_5030" pos="NOM" ana="lexicon.xml#lemma_5030_sense_7812" corresp="variants.xml#type_368999">rûm</w>
+          <w xml:id="TRO_31552_4" lemmaRef="lexicon.xml#lemma_4991" pos="NOM" ana="lexicon.xml#lemma_4991_sense_7757" corresp="variants.xml#type_17246">rûm</w>
           <pc xml:id="TRO_31552_5" join="left">,</pc>
         </l>
         <l n="31553">
@@ -252483,7 +252484,7 @@
         <l n="32492">
           <w xml:id="TRO_32492_0" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="TRO_32492_1" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_1339">beider</w>
-          <w xml:id="TRO_32492_2" lemmaRef="lexicon.xml#lemma_5434" pos="ADV PRP CNJ" ana="lexicon.xml#lemma_5434_sense_8481" corresp="variants.xml#type_18992">sît</w>
+          <w xml:id="TRO_32492_2" lemmaRef="lexicon.xml#lemma_5435" pos="NOM" corresp="variants.xml#type_375519">sît</w>
           <w xml:id="TRO_32492_3" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
           <w xml:id="TRO_32492_4" lemmaRef="lexicon.xml#lemma_2866" pos="ADJ ADV GRA" corresp="variants.xml#type_9667">hôher</w>
           <w xml:id="TRO_32492_5" lemmaRef="lexicon.xml#lemma_3437" pos="NOM" corresp="variants.xml#type_11850">craft</w>
@@ -313437,7 +313438,7 @@
           <w xml:id="TRO_40412_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="TRO_40412_1" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11688">kam</w>
           <w xml:id="TRO_40412_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="TRO_40412_3" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="TRO_40412_3" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="TRO_40412_4" lemmaRef="lexicon.xml#lemma_3437" pos="NOM" corresp="variants.xml#type_11854">kraft</w>
         </l>
         <l n="40413">
@@ -334727,7 +334728,7 @@
           <w xml:id="TRO_43151_0">in</w>
           <w xml:id="TRO_43151_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="TRO_43151_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="TRO_43151_3" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ ADV" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26539">werlichen</w>
+          <w xml:id="TRO_43151_3" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375450">werlichen</w>
           <w xml:id="TRO_43151_4" lemmaRef="lexicon.xml#lemma_5505" pos="NOM" corresp="variants.xml#type_19219">siten</w>
         </l>
         <l n="43152">
@@ -337123,7 +337124,7 @@
         <l n="43470">
           <w xml:id="TRO_43470_0" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11703">komen</w>
           <w xml:id="TRO_43470_1" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="TRO_43470_2" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="TRO_43470_2" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="TRO_43470_3">schar</w>
         </l>
         <l n="43471">
@@ -348815,7 +348816,7 @@
           <w xml:id="TRO_44959_0" lemmaRef="lexicon.xml#lemma_7050" pos="ADJ ADV" ana="lexicon.xml#lemma_7050_sense_11431" corresp="variants.xml#type_24929">vîentlich</w>
           <w xml:id="TRO_44959_1" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="TRO_44959_2" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_1339">beider</w>
-          <w xml:id="TRO_44959_3" lemmaRef="lexicon.xml#lemma_5434" pos="ADV PRP CNJ" ana="lexicon.xml#lemma_5434_sense_8481" corresp="variants.xml#type_18992">sît</w>
+          <w xml:id="TRO_44959_3" lemmaRef="lexicon.xml#lemma_5435" pos="NOM" corresp="variants.xml#type_375519">sît</w>
         </l>
         <l n="44960">
           <w xml:id="TRO_44960_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -349749,7 +349750,7 @@
           <w xml:id="TRO_45080_2">schaden</w>
           <w xml:id="TRO_45080_3" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="TRO_45080_4" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_1339">beider</w>
-          <w xml:id="TRO_45080_5" lemmaRef="lexicon.xml#lemma_5434" pos="ADV PRP CNJ" ana="lexicon.xml#lemma_5434_sense_8481" corresp="variants.xml#type_18992">sît</w>
+          <w xml:id="TRO_45080_5" lemmaRef="lexicon.xml#lemma_5435" pos="NOM" corresp="variants.xml#type_375519">sît</w>
         </l>
         <l n="45081">
           <w xml:id="TRO_45081_0" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>

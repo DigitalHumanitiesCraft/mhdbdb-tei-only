@@ -153,6 +153,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-06" who="#editor">#387 (fro): 1 homographie-ambige Tokens der Form fro kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu vrouwe NOM (lemma_7260) bzw. vrô ADJ/ADV (lemma_7250); LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/387-fro/).</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (631 von 821 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Noch nicht disambiguiert.&#34;</change>
@@ -972,7 +973,7 @@
       </l>
       <l n="93">
         <w xml:id="DNB_84100930_0">do</w>
-        <w xml:id="DNB_84100930_1" lemmaRef="lexicon.xml#lemma_7918" pos="NOM" corresp="variants.xml#type_28781">zuht</w>
+        <w xml:id="DNB_84100930_1" lemmaRef="lexicon.xml#lemma_7908" pos="VRB" corresp="variants.xml#type_288015">zuht</w>
         <w xml:id="DNB_84100930_2">er</w>
         <w xml:id="DNB_84100930_3">wider</w>
         <w xml:id="DNB_84100930_4" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_22478">uf</w>

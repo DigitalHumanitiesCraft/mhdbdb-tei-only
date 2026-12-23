@@ -140,6 +140,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (657 von 657 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Noch nicht disambiguiert.&#34;</change>
     </revisionDesc>
@@ -432,7 +433,7 @@
       </l>
       <l n="32">
         <w xml:id="DUS_120100320_0" lemmaRef="lexicon.xml#lemma_5917" pos="ADV" ana="lexicon.xml#lemma_5917_sense_9370" corresp="variants.xml#type_20858">sus</w>
-        <w xml:id="DUS_120100320_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_283975">wart</w>
+        <w xml:id="DUS_120100320_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_49215">wart</w>
         <w xml:id="DUS_120100320_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
         <w xml:id="DUS_120100320_3" lemmaRef="lexicon.xml#lemma_1288" pos="ADJ ADV NUM" ana="lexicon.xml#lemma_1288_sense_16179" corresp="variants.xml#type_4191">erst</w>
         <w xml:id="DUS_120100320_4" lemmaRef="lexicon.xml#lemma_7051" pos="NOM" ana="lexicon.xml#lemma_7051_sense_11432" corresp="variants.xml#type_24937">vientschaft</w>

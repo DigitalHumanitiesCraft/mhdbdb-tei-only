@@ -129,6 +129,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 10 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
@@ -21826,7 +21827,7 @@
         </l>
         <l n="2736">
           <w xml:id="KAR_2736_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-          <w xml:id="KAR_2736_1" lemmaRef="lexicon.xml#lemma_2089" pos="NOM ADJ ADV" corresp="variants.xml#type_7067">gemache</w>
+          <w xml:id="KAR_2736_1" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_80978">gemache</w>
           <w xml:id="KAR_2736_2" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3956">dich</w>
           <w xml:id="KAR_2736_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="KAR_2736_4" lemmaRef="lexicon.xml#lemma_152" pos="ADV" ana="lexicon.xml#lemma_152_sense_187" corresp="variants.xml#type_377">alse</w>
@@ -27352,7 +27353,7 @@
         </l>
         <l n="3429">
           <w xml:id="KAR_3429_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-          <w xml:id="KAR_3429_1" lemmaRef="lexicon.xml#lemma_2089" pos="NOM ADJ ADV" corresp="variants.xml#type_7067">gemache</w>
+          <w xml:id="KAR_3429_1" lemmaRef="lexicon.xml#lemma_3917" pos="VRB" corresp="variants.xml#type_80978">gemache</w>
           <w xml:id="KAR_3429_2" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
           <w xml:id="KAR_3429_3" lemmaRef="lexicon.xml#lemma_5607" pos="ADJ" ana="lexicon.xml#lemma_5607_sense_8770" corresp="variants.xml#type_19634">solhe</w>
           <w xml:id="KAR_3429_4" lemmaRef="lexicon.xml#lemma_2792" pos="NOM" ana="lexicon.xml#lemma_2792_sense_4503" corresp="variants.xml#type_9439">hervart</w>
@@ -30407,7 +30408,7 @@
         <l n="3814">
           <w xml:id="KAR_3814_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="KAR_3814_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="KAR_3814_2" lemmaRef="lexicon.xml#lemma_5434" pos="ADV PRP CNJ" ana="lexicon.xml#lemma_5434_sense_8481" corresp="variants.xml#type_18992">sît</w>
+          <w xml:id="KAR_3814_2" lemmaRef="lexicon.xml#lemma_5432" pos="VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_375501">sît</w>
           <w xml:id="KAR_3814_3">ir</w>
           <w xml:id="KAR_3814_4" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="KAR_3814_5" lemmaRef="lexicon.xml#lemma_655" pos="VRB" corresp="variants.xml#type_1977">bewart</w>
@@ -82128,7 +82129,7 @@
           <w xml:id="KAR_10257_1" lemmaRef="lexicon.xml#lemma_3274" pos="NOM" corresp="variants.xml#type_11192">keiser</w>
           <w xml:id="KAR_10257_2" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>
           <w xml:id="KAR_10257_3" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="KAR_10257_4" lemmaRef="lexicon.xml#lemma_4347" pos="ADJ" ana="lexicon.xml#lemma_4347_sense_6797" corresp="variants.xml#type_15169">nîde</w>
+          <w xml:id="KAR_10257_4" lemmaRef="lexicon.xml#lemma_4350" pos="NOM" corresp="variants.xml#type_375511">nîde</w>
         </l>
         <l n="10258">
           <w xml:id="KAR_10258_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>

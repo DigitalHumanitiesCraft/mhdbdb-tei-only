@@ -135,6 +135,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2026-12-17" who="#editor">#139: 28 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
@@ -1894,7 +1895,7 @@
           <w xml:id="MBS5_2181412040_2" lemmaRef="lexicon.xml#lemma_7428" pos="ADJ ADV" corresp="variants.xml#type_44425">wenig</w>
           <w xml:id="MBS5_2181412040_3" lemmaRef="lexicon.xml#lemma_9808" pos="NOM" ana="lexicon.xml#lemma_9808_sense_15809" corresp="variants.xml#type_131038">smalcz</w>
           <w xml:id="MBS5_2181412040_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
-          <w xml:id="MBS5_2181412040_5" lemmaRef="lexicon.xml#lemma_7279" pos="ADJ" corresp="variants.xml#type_77125">ful</w>
+          <w xml:id="MBS5_2181412040_5" lemmaRef="lexicon.xml#lemma_7284" pos="VRB" corresp="variants.xml#type_367860">ful</w>
           <w xml:id="MBS5_2181412040_6" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
           <w xml:id="MBS5_2181412040_7">wider</w>
           <w xml:id="MBS5_2181412040_8">in</w>

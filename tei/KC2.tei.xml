@@ -127,6 +127,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 2 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (1465 von 1926 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Lemmatisiert, noch nicht disambiguiert.&#34;</change>
@@ -1236,7 +1237,7 @@
         </l>
         <l n="141">
           <w xml:id="KC2_141_0">si</w>
-          <w xml:id="KC2_141_1" lemmaRef="lexicon.xml#lemma_1256" pos="VRB" ana="lexicon.xml#lemma_1256_sense_1975" corresp="variants.xml#type_4012">bedûhte</w>
+          <w xml:id="KC2_141_1" lemmaRef="lexicon.xml#lemma_437" pos="VRB" ana="lexicon.xml#lemma_437_sense_597" corresp="variants.xml#type_375558">bedûhte</w>
           <w xml:id="KC2_141_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="KC2_141_3" lemmaRef="lexicon.xml#lemma_3507" pos="NOM" ana="lexicon.xml#lemma_3507_sense_5555" corresp="variants.xml#type_12142">künc</w>
           <w xml:id="KC2_141_4" lemmaRef="lexicon.xml#lemma_2115" pos="ADJ ADV" corresp="variants.xml#type_102873">genæme</w>

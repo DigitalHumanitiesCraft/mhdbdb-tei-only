@@ -132,6 +132,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 10 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
     </revisionDesc>
   </teiHeader>
@@ -848,7 +849,7 @@
         </l>
         <l n="92">
           <w xml:id="HK_92_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="HK_92_1" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_92_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_92_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="HK_92_3" lemmaRef="lexicon.xml#lemma_6256" pos="NOM" ana="lexicon.xml#lemma_6256_sense_9869" corresp="variants.xml#type_22134">truhsaeze</w>
           <w xml:id="HK_92_4" lemmaRef="lexicon.xml#lemma_5525" pos="NOM VRB" ana="lexicon.xml#lemma_5525_sense_14948" corresp="variants.xml#type_19341">slahen</w>
@@ -1259,7 +1260,7 @@
         <l n="146">
           <w xml:id="HK_146_0" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="HK_146_1" lemmaRef="lexicon.xml#lemma_5525" pos="VRB" ana="lexicon.xml#lemma_5525_sense_14950" corresp="variants.xml#type_19354">sluog</w>
-          <w xml:id="HK_146_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_146_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_146_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="HK_146_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
           <w xml:id="HK_146_5" lemmaRef="lexicon.xml#lemma_5197" pos="NOM" ana="lexicon.xml#lemma_5197_sense_8089" corresp="variants.xml#type_18072">scheitel</w>
@@ -1598,7 +1599,7 @@
         <l n="187">
           <w xml:id="HK_187_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22826">unde</w>
           <w xml:id="HK_187_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-          <w xml:id="HK_187_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_187_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_187_3" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="HK_187_4" lemmaRef="lexicon.xml#lemma_1288" pos="ADJ NUM" ana="lexicon.xml#lemma_1288_sense_2017" corresp="variants.xml#type_4190">êrste</w>
           <w xml:id="HK_187_5" lemmaRef="lexicon.xml#lemma_1645" pos="VRB" ana="lexicon.xml#lemma_1645_sense_2567" corresp="variants.xml#type_5586">ersach</w>
@@ -1609,7 +1610,7 @@
           <w xml:id="HK_188_1" lemmaRef="lexicon.xml#lemma_7897" pos="NOM" ana="lexicon.xml#lemma_7897_sense_12952" corresp="variants.xml#type_28660">zorne</w>
           <w xml:id="HK_188_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="HK_188_3" lemmaRef="lexicon.xml#lemma_7557" pos="ADV PRP" ana="lexicon.xml#lemma_7557_sense_12344" corresp="variants.xml#type_27392">wider</w>
-          <w xml:id="HK_188_4" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_188_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_188_5" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3739">dô</w>
           <w xml:id="HK_188_6" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
           <pc xml:id="HK_188_7" join="left">:</pc>
@@ -2816,7 +2817,7 @@
         <l n="341">
           <w xml:id="HK_341_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="HK_341_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-          <w xml:id="HK_341_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_341_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_341_3" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" ana="lexicon.xml#lemma_3567_sense_5651" corresp="variants.xml#type_12446">lieze</w>
           <w xml:id="HK_341_4" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2056">bî</w>
           <w xml:id="HK_341_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -3317,7 +3318,7 @@
           <w xml:id="HK_404_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="HK_404_3" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2056">bî</w>
           <w xml:id="HK_404_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="HK_404_5" lemmaRef="lexicon.xml#lemma_7530" pos="ADV" ana="lexicon.xml#lemma_7530_sense_12294" corresp="variants.xml#type_27250">wîlen</w>
+          <w xml:id="HK_404_5" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_375471">wîlen</w>
         </l>
         <l n="405">
           <w xml:id="HK_405_0" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
@@ -4329,7 +4330,7 @@
         <l n="527">
           <w xml:id="HK_527_0" lemmaRef="lexicon.xml#lemma_7387" pos="CNJ" ana="lexicon.xml#lemma_7387_sense_12001" corresp="variants.xml#type_33220">wand</w>
           <w xml:id="HK_527_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-          <w xml:id="HK_527_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_527_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_527_3" lemmaRef="lexicon.xml#lemma_1258" pos="PRP" ana="lexicon.xml#lemma_1258_sense_1977" corresp="variants.xml#type_4044">durch</w>
           <w xml:id="HK_527_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="HK_527_5" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_402">alten</w>
@@ -4786,7 +4787,7 @@
           <w xml:id="HK_584_2" lemmaRef="lexicon.xml#lemma_953" pos="NOM" ana="lexicon.xml#lemma_953_sense_1583" corresp="variants.xml#type_3012">burgaeren</w>
           <w xml:id="HK_584_3" lemmaRef="lexicon.xml#lemma_3837" pos="VRB" ana="lexicon.xml#lemma_3837_sense_6063" corresp="variants.xml#type_13413">lôste</w>
           <w xml:id="HK_584_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-          <w xml:id="HK_584_5" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_584_5" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
         </l>
         <l n="585">
           <w xml:id="HK_585_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -5558,7 +5559,7 @@
         </l>
         <l n="681">
           <w xml:id="HK_681_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="HK_681_1" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_681_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_681_2" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HK_681_3" lemmaRef="lexicon.xml#lemma_2886" pos="NOM" ana="lexicon.xml#lemma_2886_sense_4632" corresp="variants.xml#type_9857">hove</w>
           <w xml:id="HK_681_4" lemmaRef="lexicon.xml#lemma_868" pos="VRB" ana="lexicon.xml#lemma_868_sense_1423" corresp="variants.xml#type_2737">bringen</w>
@@ -5975,7 +5976,7 @@
           <w xml:id="HK_730_3" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_22474">ûf</w>
           <w xml:id="HK_730_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="HK_730_5" lemmaRef="lexicon.xml#lemma_3860" pos="VRB" ana="lexicon.xml#lemma_3860_sense_6096" corresp="variants.xml#type_13482">lief</w>
-          <w xml:id="HK_730_6" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4833" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="HK_730_6" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5008">in</w>
           <w xml:id="HK_730_7" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
         </l>
         <l n="731">

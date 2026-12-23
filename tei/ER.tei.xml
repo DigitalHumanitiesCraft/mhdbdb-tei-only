@@ -178,6 +178,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben,
         Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND-
@@ -51929,7 +51930,7 @@
         </l>
         <l n="6677">
           <w xml:id="ER_667700_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="ER_667700_1" lemmaRef="lexicon.xml#lemma_7327" pos="NOM" ana="lexicon.xml#lemma_7327_sense_11878" corresp="variants.xml#type_26347">wâfen</w>
+          <w xml:id="ER_667700_1" lemmaRef="lexicon.xml#lemma_9253" pos="INJ" ana="lexicon.xml#lemma_9253_sense_14500" corresp="variants.xml#type_31374">wâfen</w>
           <w xml:id="ER_667700_2" lemmaRef="lexicon.xml#lemma_6359" pos="PRP" ana="lexicon.xml#lemma_6359_sense_10020" corresp="variants.xml#type_22554">über</w>
           <w xml:id="ER_667700_3">si</w>
           <w xml:id="ER_667700_4" lemmaRef="lexicon.xml#lemma_5028" pos="VRB" ana="lexicon.xml#lemma_5028_sense_7810" corresp="variants.xml#type_17396">riefe</w>
@@ -60287,7 +60288,7 @@
           <w xml:id="ER_779600_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="ER_779600_3" lemmaRef="lexicon.xml#lemma_7638" pos="NOM" corresp="variants.xml#type_27623">wint</w>
           <w xml:id="ER_779600_4" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
-          <w xml:id="ER_779600_5" lemmaRef="lexicon.xml#lemma_7716" pos="VRB" ana="lexicon.xml#lemma_7716_sense_12640" corresp="variants.xml#type_27951">wunsche</w>
+          <w xml:id="ER_779600_5" lemmaRef="lexicon.xml#lemma_7728" pos="NOM" corresp="variants.xml#type_80741">wunsche</w>
           <w xml:id="ER_779600_6" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8723">hât</w>
         </l>
         <l n="7797">
@@ -66195,7 +66196,7 @@
         </l>
         <l n="8562">
           <w xml:id="ER_856200_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>
-          <w xml:id="ER_856200_1" lemmaRef="lexicon.xml#lemma_7644" pos="NOM" ana="lexicon.xml#lemma_7644_sense_12531" corresp="variants.xml#type_27658">wirde</w>
+          <w xml:id="ER_856200_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_290291">wirde</w>
           <w xml:id="ER_856200_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="ER_856200_3" lemmaRef="lexicon.xml#lemma_1282" pos="NOM" ana="lexicon.xml#lemma_1282_sense_2011" corresp="variants.xml#type_4147">êren</w>
           <w xml:id="ER_856200_4" lemmaRef="lexicon.xml#lemma_4872" pos="NOM ADJ ADV" corresp="variants.xml#type_16749">rîche</w>
@@ -71707,7 +71708,7 @@
         <l n="9273">
           <pc xml:id="ER_927300_0" join="right">&lt;</pc>
           <w xml:id="ER_927300_1" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15442">nû</w>
-          <w xml:id="ER_927300_2" lemmaRef="lexicon.xml#lemma_7644" pos="NOM" ana="lexicon.xml#lemma_7644_sense_12531" corresp="variants.xml#type_27658">wirde</w>
+          <w xml:id="ER_927300_2" lemmaRef="lexicon.xml#lemma_7489" pos="VEX" corresp="variants.xml#type_290291">wirde</w>
           <w xml:id="ER_927300_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="ER_927300_4" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="ER_927300_5">gerochen</w>

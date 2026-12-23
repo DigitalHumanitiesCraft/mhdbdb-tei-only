@@ -17,7 +17,7 @@ Counterpart to `docs/TEI-MODEL.md` (corpus files).
 | File | Content | Entries | Size (2026-11-30, `ls -l`, decimal units) |
 |-------|--------|-----------|---------|
 | `lexicon.xml` | Lemmata with senses, POS, etymology | 43,713 lemmata | 34 MB |
-| `variants.xml` | Orthographic variants per lemma | 42,461 variant entries, 259,520 forms | 18 MB |
+| `variants.xml` | Orthographic variants per lemma | 42,461 variant entries, 259,635 forms | 18 MB |
 | `persons.xml` | Authors/persons with authority data | 211 | 57 KB |
 | `works.xml` | Works with bibliography and genre | 609 | 1.2 MB |
 | `contributors.xml` | MHDBDB contributors (founders, coordination, editors) | 53 persons + 2 orgs | 10 KB |
@@ -44,7 +44,7 @@ Important for day-to-day operation (see [INDEX.md → Current Phase](INDEX.md#cu
 | File | Origin (one-off, 2025-07-22) | Current maintenance | Drift risk |
 |-------|-----------|-----------|--------------|
 | `variants.xml` | corpus-extracted (`initial-data-wrangling`) | **corpus-derived**, regenerable via `scripts/sync/extract-variants.py` (#44/#115) | high: every new or changed form has to be carried over. Regeneration is lossless and automatable |
-| `lexicon.xml` | RDF→CSV snapshot (`lists/lexicon.csv`) → `tei-transformation.py::create_lexicon_tei` | **repo = master AND corpus index** (the corpus leads, lexicon follows) | medium: lemma/sense IDs created by ingest need a repo-internal backfill (category A stubbed 2026-07-02; the remaining 396 refs / 109 IDs are curatorial, #115). No Salzburg re-export possible (the CSV was itself only a snapshot) |
+| `lexicon.xml` | RDF→CSV snapshot (`lists/lexicon.csv`) → `tei-transformation.py::create_lexicon_tei` | **repo = master AND corpus index** (the corpus leads, lexicon follows) | medium: lemma/sense IDs created by ingest need a repo-internal backfill (category A stubbed 2026-07-02; the remaining 395 refs / 108 IDs are curatorial, #115). No Salzburg re-export possible (the CSV was itself only a snapshot) |
 | `persons.xml` | RDF→CSV→TEI snapshot | maintained by hand in-repo, **no re-export** | low (0 unresolved) |
 | `works.xml` | RDF snapshot + Zotero enrichment | `enhance_works_with_zotero.py` + manual, in-repo | low (0 unresolved) |
 | `concepts.xml` | RDF→CSV→TEI snapshot (concept system) | maintained by hand in-repo, **no re-export** | low (0 unresolved) |
@@ -52,7 +52,7 @@ Important for day-to-day operation (see [INDEX.md → Current Phase](INDEX.md#cu
 | `names.xml` | RDF→CSV→TEI snapshot | maintained by hand in-repo, decoupled from the corpus | low (0 corpus coupling) |
 | `contributors.xml` | born-digital (2026-04) | **maintained by hand** (no generator) | none |
 
-**Overall pattern:** all files are RDF-derived migration snapshots (2025-07-22), maintained **in-repo** since the migration: there is no external master left and no re-export source. Only `variants.xml` is corpus-derived and regenerable. `lexicon.xml` is repo master AND index of the corpus annotation: if a corpus `<w>` carries a `@lemmaRef`/`@ana` that is missing from lexicon.xml, the corpus leads and lexicon.xml has to be brought in line (see [CONTRACTS.md → Authority Source Rules](CONTRACTS.md#f-authority-source-rules)). New **sense meanings** are curatorial (the team assigns the concept), not automatically reconstructible from the corpus. `lexicon.xml` and `variants.xml` were stale until 2026-05; `variants.xml` has been regenerated (most recently 2026-12-23 with #139, 259,520 forms), `lexicon.xml` still has 396 ingest-caused dangling refs after the category A stub backfill (2026-07-02) (109 IDs, curatorial remainder B/C open, #115; cause in §6.1). The `_archived` generators write pre-#32 attributes (`@wordRef`/`@meaningRef`) on the corpus side and must never be run against the current corpus unchecked.
+**Overall pattern:** all files are RDF-derived migration snapshots (2025-07-22), maintained **in-repo** since the migration: there is no external master left and no re-export source. Only `variants.xml` is corpus-derived and regenerable. `lexicon.xml` is repo master AND index of the corpus annotation: if a corpus `<w>` carries a `@lemmaRef`/`@ana` that is missing from lexicon.xml, the corpus leads and lexicon.xml has to be brought in line (see [CONTRACTS.md → Authority Source Rules](CONTRACTS.md#f-authority-source-rules)). New **sense meanings** are curatorial (the team assigns the concept), not automatically reconstructible from the corpus. `lexicon.xml` and `variants.xml` were stale until 2026-05; `variants.xml` has been regenerated (most recently 2026-12-23 with #824, 259,635 forms), `lexicon.xml` still has 395 ingest-caused dangling refs after the category A stub backfill (2026-07-02) (108 IDs, curatorial remainder B/C open, #115; cause in §6.1). The `_archived` generators write pre-#32 attributes (`@wordRef`/`@meaningRef`) on the corpus side and must never be run against the current corpus unchecked.
 
 ---
 
@@ -581,7 +581,7 @@ Active ingest began after the #32 migration. The Wenzelsbibel pipeline (WZB, 202
 - **Phase 3** (sense resolution) mostly picked existing senses (<78000); the missing sense IDs ≥78000 are largely structural artefacts of the lemma creation, not new meanings.
 - **Emergency repair** (commits `8caa09627`/`649c0fe55`, 2026-05): the 4 senseless lemmata each got a `<sense>` by hand; `scripts/audit/check-lexicon-senses.py` was written as regression protection.
 
-**Lesson** (→ [ADR-015](DECISIONS.md#adr-015-authority-source-model-the-corpus-leads-ingest-needs-a-backward-sync), [CONTRACTS.md → F.3](CONTRACTS.md#f3-ingest-requires-backward-sync)): a forward-only ingest pipeline without a `*-backfill-lexicon.py` inevitably produces dangling refs. Result: 977 unresolved refs (349 IDs); the automatable lemma stubs (category A) were closed on 2026-07-02 via `scripts/sync/backfill-lexicon.py`, the curatorial remainder (396 refs / 109 IDs) is open. Detector: `scripts/audit/check-authority-cross-refs.py --check` (CI gate in `data-integrity.yml`).
+**Lesson** (→ [ADR-015](DECISIONS.md#adr-015-authority-source-model-the-corpus-leads-ingest-needs-a-backward-sync), [CONTRACTS.md → F.3](CONTRACTS.md#f3-ingest-requires-backward-sync)): a forward-only ingest pipeline without a `*-backfill-lexicon.py` inevitably produces dangling refs. Result: 977 unresolved refs (349 IDs); the automatable lemma stubs (category A) were closed on 2026-07-02 via `scripts/sync/backfill-lexicon.py`, the curatorial remainder (395 refs / 108 IDs) is open. Detector: `scripts/audit/check-authority-cross-refs.py --check` (CI gate in `data-integrity.yml`).
 
 ---
 

@@ -135,6 +135,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (13244 von 18021 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Teilweise lemmatisiert, nicht disambiguiert.&#34;</change>
       <change when="2026-11-27" who="#editor">#461 gebeine: 1 Token (lebender menschlicher Körper) von lemma_1958_sense_3004 auf lemma_1958_sense_49690 umgehängt.</change>
@@ -4117,7 +4118,7 @@
         </l>
         <l n="436">
           <w xml:id="RSP_436_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="RSP_436_1" lemmaRef="lexicon.xml#lemma_7500" pos="ADJ" corresp="variants.xml#type_44268">werdin</w>
+          <w xml:id="RSP_436_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_256929">werdin</w>
           <w xml:id="RSP_436_2">si</w>
           <w xml:id="RSP_436_3" lemmaRef="lexicon.xml#lemma_1308" pos="ADJ" ana="lexicon.xml#lemma_1308_sense_2042" corresp="variants.xml#type_122753">edil</w>
           <w xml:id="RSP_436_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
