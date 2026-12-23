@@ -39,7 +39,7 @@ mhdbdb-tei-only/
 │   │   ├── woerterbuch.js # A–Z lemma register (woerterbuch.html, #117)
 │   │   ├── publikationen-filter.js # Year and team filter of hilfe-publikationen.html (#417)
 │   │   ├── search/        # Search engine
-│   │   ├── rendering/     # TEI text reader, text renderer
+│   │   ├── rendering/     # TEI text reader
 │   │   ├── storage/       # TEI cache manager
 │   │   └── lib/           # Shared modules for main site, playground and lemma pages (each one documented in lib/README.md)
 │   └── images/            # Static images
