@@ -1055,9 +1055,9 @@ When new texts are ingested, the following defaults hold for editor attribution 
 **Always the same (in every new file):**
 
 1. **Authority block** in `<publicationStmt>/<authority>`: three entries in this order (coordinator first, then the founders chronologically):
-   - `<persName role="coordinator" ref="contributors.xml#contrib_003">Katharina Zeppezauer-Wachauer</persName>`
-   - `<persName role="founder" ref="contributors.xml#contrib_001">Klaus M. Schmidt</persName>`
-   - `<persName role="founder" ref="contributors.xml#contrib_002">Horst Pütz</persName>`
+   - `<persName role="coordinator" ref="contributors.xml#contrib_003"><forename>Katharina</forename><surname>Zeppezauer-Wachauer</surname></persName>`
+   - `<persName role="founder" ref="contributors.xml#contrib_001"><forename>Klaus M.</forename><surname>Schmidt</surname></persName>`
+   - `<persName role="founder" ref="contributors.xml#contrib_002"><forename>Horst</forename><surname>Pütz</surname></persName>`
 2. **Collective team attribution** in `<titleStmt>/<respStmt>`:
    - `<orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>`
 
