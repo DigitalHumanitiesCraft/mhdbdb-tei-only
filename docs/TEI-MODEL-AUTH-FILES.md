@@ -264,9 +264,9 @@ TEI Ch. 13 (Names, Dates, People, Places).
 </body>
 ```
 
-**Target changes against the current state:**
+**Changes made in the migration of 2026-04-10:**
 
-| Current | Target | Reason |
+| Before | Now | Reason |
 |-----|------|-------------|
 | `<listBibl><bibl corresp="works.xml#..."/>` | removed | redundant: works.xml carries `<author ref="persons.xml#...">`. The build script derives it. |
 | 4x `person_UUID` | `person_N` | consistency with the remaining 206 entries |
@@ -308,9 +308,9 @@ TEI Ch. 3 (Core Tags for Headers / Bibliography).
 </body>
 ```
 
-**Target changes against the current state:**
+**Changes made in the migration of 2026-04-10:**
 
-| Current | Target | Reason |
+| Before | Now | Reason |
 |-----|------|-------------|
 | `<biblStruct>` directly inside `<bibl>` | `<biblStruct>` inside `<relatedItem>` | TEI: biblStruct not allowed as a child of bibl |
 | `<ref target="genres.xml#...">label</ref>` | `<ptr target="genres.xml#..."/>` | the label is denormalized; the genre name belongs in genres.xml |
@@ -319,9 +319,9 @@ TEI Ch. 3 (Core Tags for Headers / Bibliography).
 | genre parent refs `<ref type="parent">` | removed | the hierarchy belongs in genres.xml, not in works.xml |
 | `<monogr>`: editor before idno | idno before editor | TEI content model |
 
-**Genre references, current vs. target:**
+**Genre references, before and after:**
 
-Current (denormalized, 4 elements per genre):
+Before (denormalized, 4 elements per genre):
 ```xml
 <ref target="genres.xml#genre_2c9f837c" xml:lang="de" n="prefLabel">Kleindidaxe</ref>
 <ref target="genres.xml#genre_2c9f837c" xml:lang="en" n="prefLabel">Didactic Short Poetry</ref>
@@ -329,7 +329,7 @@ Current (denormalized, 4 elements per genre):
 <ref target="genres.xml#genre_d75ff6ba" xml:lang="en" type="parent" n="prefLabel">Didactic Poetry</ref>
 ```
 
-Target (normalized, 1 element):
+Now (normalized, 1 element):
 ```xml
 <ptr target="genres.xml#genre_2c9f837c"/>
 ```
