@@ -717,6 +717,7 @@ Advantage: consistent, centrally managed rendition definitions instead of free-t
 ```xml
 <pb n="{page number}"/>
 <pb type="folio" n="{folio}"/>
+<pb type="edition" n="{page number}"/>
 ```
 
 ### 6.4 Editorial supplements
@@ -745,7 +746,7 @@ Marks a **metrical** caesura inside a line of verse (`<l>`). Measured on 2026-09
 <l n="32"><gap reason="lost"/></l>
 ```
 
-Marks text the edition could not supply. Measured on 2026-10-06: 1,943 occurrences in 114 files, all with `reason="lost"` (1,094 from the first pass, 846 from the second, 3 by hand).
+Marks text the edition could not supply. Measured on 2026-10-06: 1,943 occurrences in 114 files, all with `reason="lost"` (1,094 from the first pass, 846 from the second, 3 by hand). Since #147 there is one more, with `reason="illegible"` (`BRE_MGQ2370`).
 
 **These used to be encoded as punctuation plus caesura** and were migrated in #252:
 
