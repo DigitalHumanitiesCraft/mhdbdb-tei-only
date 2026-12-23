@@ -315,7 +315,7 @@ def pruefe_alles(a, pfad, schemata):
             print(f"     {m}")
 
     # Auffaelligkeiten der Quelle: nichts geaendert, nur gemeldet (README.md daneben)
-    for was, muster in (("= im Wort in der Zeile", "="), ("[…] im Wort", re.escape("[…]")),
+    for was, muster in (("= im Wort", "="), ("[…] im Wort", re.escape("[…]")),
                         ("Zeichen fuer Mass oder Muenze, + eingeschlossen", "[\u20b0\u2114+]")):
         treffer = [f"{i} {t}" for i, t in w_text.items() if re.search(muster, t)]
         print(f"info {was}: {len(treffer)}: " + ", ".join(treffer))

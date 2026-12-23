@@ -53,6 +53,7 @@ Woher die Differenz von 13 Stellen `[?]` kommt, ist offen. Vielleicht zählt die
 | `<pb n>` | `<pb n>`, mitten im Wort als Kind von `<w>` |
 | `pb/@facs` | `ingest/mek/seiten.tsv`, das Schema kennt an `<pb>` kein `@facs` |
 | `=` am Zeilenende mit `<lb break="no"/>` | das Wort bleibt ganz, `<lb break="no"/>` steht dahinter. Trennstelle und Trennzeichen stehen in `ingest/mek/umbrueche.tsv` |
+| `hiefft= [?]` am Zeilenende in 143, ohne `break="no"` | bleibt getrennt: `hiefft=` und `en`. Die einzige solche Stelle, sie steht als Ausnahme im Konverter, jede weitere bricht ab |
 | `=` in der Zeile, `+`, `₰`, `℔` | bleiben als Zeichen in `<w>` stehen |
 
 `xml:id` der Wörter: `MEK_{Eintrag}_{lfd. Nr.}`, also `MEK_009_3`. Die Nummer zählt `<w>` und `<pc>` gemeinsam.
@@ -84,7 +85,7 @@ Der Entwurf legt sich an diesen Stellen vorläufig fest. Entschieden ist davon n
 
 Der Konverter ändert daran nichts. `02-pruefen.py` gibt die ersten drei Gruppen mit ihren `xml:id` aus.
 
-- 4 Wörter mit `=` in der Zeile: `zŭ=machen` (105), `hiefft=` (143), `Reu=pontica` (163), `vor=bintung` (164). Vermutlich stand dort in der Handschrift ein Zeilenende.
+- 4 Wörter mit `=`: `zŭ=machen` (105), `Reu=pontica` (163) und `vor=bintung` (164) mitten in der Zeile, vermutlich fehlt dort ein Zeilenumbruch. `hiefft=` (143) am Zeilenende, dort fehlt `break="no"`, gemeint ist vermutlich `hiefften`.
 - 11 Wörter mit `[…]`: 134, 137, dreimal 139, 153, zweimal 162, 163, 166, 170.
 - 12 Zeichen für Maß oder Münze: `₰` und `℔` neunmal, `+` dreimal.
 - Bl. 59r fehlt in der Folge von 2r bis 59v. Ob die Seite leer ist, sagt die Quelle nicht.

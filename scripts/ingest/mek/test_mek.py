@@ -111,6 +111,14 @@ def test_trennung_ueber_kuerzung_und_blatt():
     assert seiten == [("55r", "m4128-001", "MEK_001_1", 5, "u")], seiten
 
 
+def test_trennung_ohne_break_nur_in_143():
+    text = "hiefft= [?]\n<lb/>en"
+    s, umbrueche, _ = lauf(text, rid="m4128-143")
+    assert f'>hiefft=</w>{UNSICHER}<lb/><w' in s and umbrueche == [], s
+    assert "ohne break='no'" in fehler(text, rid="m4128-142")
+    assert "ohne break='no'" in fehler("Zim= [?]\n<lb/>met", rid="m4128-143")
+
+
 def test_zwischenueberschrift():
     s, _, _ = lauf('Vor <pb n="54v" facs="u"/><lb/>## Zeichenn ob\n<lb/>Nim')
     assert ('</p><div type="section"><head><pb n="54v"/><lb/><w xml:id="MEK_001_2">Zeichenn</w>'
@@ -154,6 +162,7 @@ def test_harte_fehler():
     assert "[?] steht nicht" in fehler("Man[?]")
     assert "ohne = davor" in fehler('Zim<lb break="no"/>met')
     assert "aber <lb> ohne break='no'" in fehler("Zim=<lb/>met")
+    assert "aber <lb> ohne break='no'" in fehler("Zim= [?]\n<lb/>met")
     assert "Leerraum nach getrenntem" in fehler('Zim=<lb break="no"/> met')
     assert "Trennung am Ende" in fehler('Zim=<lb break="no"/>')
     assert "nicht am Zeilenanfang" in fehler("Man ## Titel")

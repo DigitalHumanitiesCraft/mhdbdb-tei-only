@@ -76,6 +76,10 @@ NACHTRAG_ART = {
     "unklar": {134, 136},
 }
 
+# Ein = am Zeilenende verlangt <lb break="no"/>. An dieser einen Stelle fehlt es in der Quelle
+# ("hiefft= [?]" / "en"). Sie bleibt, wie sie dasteht: zwei Woerter, = im ersten (README.md).
+TRENNUNG_OHNE_BREAK = {"m4128-143": "hiefft= [?]"}
+
 PUNKT = ".,|"
 # Zeichen, die in einem <w> vorkommen duerfen (Bestand der Quelle).
 WORTZEICHEN = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
@@ -168,7 +172,8 @@ def lies_original(div, wo):
                 o.text = o.text[:-len(zeichen)]
                 o.trennungen.append((len(o.text), zeichen))
                 getrennt = True
-            elif not nein and (getrennt or o.text.rstrip().endswith("=")):
+            elif not nein and (getrennt or re.search(r"=( \[\?\])?$", o.text.rstrip())) and not (
+                    wo in TRENNUNG_OHNE_BREAK and o.text.rstrip().endswith(TRENNUNG_OHNE_BREAK[wo])):
                 raise HarterFehler(f"{wo}: = am Zeilenende, aber <{name}> ohne break='no'")
             o.marken.append((len(o.text), name, nein, e.get("n"), e.get("facs")))
         elif name == "del":
@@ -558,7 +563,7 @@ HEADER = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
         <p xml:lang="de">Lokale Dateireferenzen (z.B. persons.xml#person_anonym, lexicon.xml#lemma_879) verweisen auf kontrollierte Vokabulare im authority-files Verzeichnis dieses Repositorys.</p>
         <normalization>
           <p xml:lang="de">Zeichen wie in der Transkription des Bearbeiters: u/v, i/j, ÿ, Groß- und Kleinschreibung und Interpunktion wie geschrieben, langes s als s. Das Zeichen ŭ ist kein Umlaut, sondern u mit dem Bogen, der u von n unterscheidet. Bei Hand A steht es einheitlich, auch bei den wenigen u ohne Bogen, in den Nachträgen dort, wo ein Bogen zu sehen ist. ö und ä stehen für ein eigenes Umlautzeichen.</p>
-          <p xml:lang="de">expan: vom Bearbeiter aufgelöste Kürzung (in der Quelle runde Klammern). add mit place="above": Nachtrag über der Zeile. hi mit rend="line-through": Streichung in der Handschrift. note mit type="transcription" und dem Text „Lesung unsicher“: Der Bearbeiter hat das unmittelbar vorangehende Wort oder Zeichen mit [?] als unsicher gelesen markiert. Die Zeichenfolge […] im Wort: unlesbare oder im Bund verlorene Stelle. gap: unlesbare Streichung. Das Trennzeichen = am Zeilenende steht nicht im Wort, sondern in ingest/mek/umbrueche.tsv.</p>
+          <p xml:lang="de">expan: vom Bearbeiter aufgelöste Kürzung (in der Quelle runde Klammern). add mit place="above": Nachtrag über der Zeile. hi mit rend="line-through": Streichung in der Handschrift. note mit type="transcription" und dem Text „Lesung unsicher“: Der Bearbeiter hat das unmittelbar vorangehende Wort oder Zeichen mit [?] als unsicher gelesen markiert. Die Zeichenfolge […] im Wort: unlesbare oder im Bund verlorene Stelle. gap: unlesbare Streichung. Das Trennzeichen = am Zeilenende steht nicht im Wort, sondern in ingest/mek/umbrueche.tsv. Eine Ausnahme ist hiefft= in Eintrag 143: Dort fehlt der Quelle die Auszeichnung der Trennung, das Wort ist deshalb nicht mit der nächsten Zeile verbunden.</p>
           <p xml:lang="de">Zählung: div/@n ist die Zählung des Bearbeiters, 1 bis 132 Hauptkochbuch, 133 bis 171 Nachträge. Der senkrechte Strich steht wie in der Quelle, wohl für Spalten oder Klammern der Handschrift.</p>
         </normalization>
       </editorialDecl>
