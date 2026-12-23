@@ -49,6 +49,7 @@ scripts/
 │   ├── glossar-554/             # WordPress-Export des Glossars Kochbuchforschung: bereinigen, nachmessen, Lemmata zuordnen (#554)
 │   ├── horses/                  # Arthurische Pferde (Borek), horses-index bauen (#193)
 │   ├── legacy-sources/          # Linecode-Quellen ins Repo spiegeln (#248)
+│   ├── mek/                     # Meißnisches Küchenbuch, Cgm 4128 (1571): Stage 0 aus dem TEI von fyndling, Entwurf (#803)
 │   ├── naming/                  # Figurenbezeichnungen, naming-index bauen (#59)
 │   ├── no-print-267/            # Marker excerpt-only auf no-print umstellen, Lizenzsatz korrigieren (#267)
 │   ├── onama/                   # ONAMA-Anker-Abgleich und Datenpaket für den Narrativ-Explorer (#609)
