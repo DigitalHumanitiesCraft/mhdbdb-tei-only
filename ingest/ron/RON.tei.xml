@@ -80,7 +80,7 @@
                 <ref target="https://github.com/neongrau/fyndling-tei/blob/27a5b137e3c66fbf792c341fca1d27275df6aaf8/tei/books/rontzier.xml"/>
                 <note type="provenance">Repository neongrau/fyndling-tei, Commit 27a5b137e3c66fbf792c341fca1d27275df6aaf8, Datei tei/books/rontzier.xml, sha256 28a68047e91309debfad02365c0bef12c1674833cbceabca9c7f2af106cce369. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/ron/01-convert-fyndling-to-mhdbdb.py, 2026-12-23).</note>
                 <note type="transcription">Texterkennung mit Kraken, Gegenlesung mit der Texterkennung der Österreichischen Nationalbibliothek, danach laut Bearbeiter alle 2.636 Rezepte am Seitenbild geprüft (Oktober bis Dezember 2026).</note>
-                <note type="fidelity">Mechanische Konversion ohne Eingriff in Zeichen und Wortgrenzen. Übernommen ist nur die Transkription, nicht der moderne Titel, die Übersetzung, die Zutatenliste und die Anmerkungen der Quelle. Trennstellen im Wort stehen in ingest/ron/umbrueche.tsv, Verweise auf Seitenbilder in ingest/ron/seiten.tsv. Die gedruckten Abschnittsüberschriften und Rezeptnummern fehlen in der Quelle, Titelblatt, Vorrede, Register und Kolophon liegen getrennt in sources/rontzier/.</note>
+                <note type="fidelity">Mechanische Konversion ohne Eingriff in Zeichen und Wortgrenzen. Übernommen ist nur die Transkription, nicht der moderne Titel, die Übersetzung, die Zutatenliste und die Anmerkungen der Quelle. Trennstellen im Wort stehen in ingest/ron/umbrueche.tsv, Verweise auf Seitenbilder in ingest/ron/seiten.tsv. In der Quelle fehlen die gedruckten Abschnittsüberschriften, die Rezeptnummern und ein Teil der gedruckten Vorbemerkungen zu Rezeptgruppen (scripts/ingest/ron/README.md, offene Frage 1). Titelblatt, Vorrede, Register und Kolophon liegen getrennt in sources/rontzier/.</note>
               </bibl>
             </listBibl>
           </additional>
@@ -95,7 +95,7 @@
       <editorialDecl>
         <p xml:lang="de">Lokale Dateireferenzen (z.B. persons.xml#person_anonym, lexicon.xml#lemma_879) verweisen auf kontrollierte Vokabulare im authority-files Verzeichnis dieses Repositorys.</p>
         <normalization>
-          <p xml:lang="de">Zeichen wie im Druck: langes s, überschriebene Buchstaben, u/v, i/j sowie Groß- und Kleinschreibung sind beibehalten, Abkürzungen und Nasalstriche nicht aufgelöst. Die Virgel ist beibehalten, der Leerraum um sie nicht diplomatisch erfasst. Zierinitialen stehen als gewöhnliche Buchstaben. Kolumnentitel, Kustoden, Bogensignaturen, Seitenzahlen und die gedruckten Rezeptnummern hat der Bearbeiter nicht in den Text aufgenommen.</p>
+          <p xml:lang="de">Zeichen wie in der Transkription des Bearbeiters: langes s, überschriebene Buchstaben, u/v, i/j sowie Groß- und Kleinschreibung sind beibehalten, Abkürzungen und Nasalstriche nicht aufgelöst. Die Virgel ist beibehalten, der Leerraum um sie nicht diplomatisch erfasst. Zierinitialen stehen als gewöhnliche Buchstaben. Kolumnentitel, Kustoden, Bogensignaturen, Seitenzahlen und die gedruckten Rezeptnummern hat der Bearbeiter nach eigener Angabe nicht in den Text aufgenommen.</p>
           <p xml:lang="de">Zählung: div/@n ist die Position des Rezepts im gedruckten Gesamtregister nach der Zählung des Bearbeiters (1 bis 2678). 49 Nummern sind unbelegt, sieben Rezepte tragen eine Unternummer mit a.</p>
         </normalization>
       </editorialDecl>

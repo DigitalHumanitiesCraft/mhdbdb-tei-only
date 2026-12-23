@@ -23,6 +23,7 @@ N = {"t": "http://www.tei-c.org/ns/1.0"}
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 SHA256 = "28a68047e91309debfad02365c0bef12c1674833cbceabca9c7f2af106cce369"
 PUNKT = "/.,:()"
+SIGLE = "RON"  # wie in 01-convert-fyndling-to-mhdbdb.py
 
 # Angaben der Lieferung (#730, 07.12.2026)
 SOLL = {"Rezepte": 2636, "unbelegte Nummern in 1 bis 2678": 49, "Unternummern": 7,
@@ -95,6 +96,24 @@ def strom_ausgabe(p, stellen, facs):
     return out
 
 
+def seitenlage(a_div, a_ids):
+    """Aus der Ausgabe: je <pb> (Seite, Rezept, Token, Zeichen vor dem Wechsel im Token)."""
+    lage = []
+    for d, rid in zip(a_div, a_ids):
+        wartend = []
+        for e in d.find("t:p", N):
+            if name(e) == "pb":
+                wartend.append(e.get("n"))
+            elif name(e) in ("w", "pc"):
+                lage += [(s, rid, e.get(XML_ID), "0") for s in wartend]
+                wartend, davor = [], len(e.text or "")
+                for k in e:
+                    lage.append((k.get("n"), rid, e.get(XML_ID), str(davor)))
+                    davor += len(k.tail or "")
+        lage += [(s, rid, None, None) for s in wartend]
+    return lage
+
+
 def gleich(a, b):
     """Umbruch-Tupel vergleichen; ein <pb> zwischen Woertern traegt in der Ausgabe kein break."""
     if isinstance(a, str) or isinstance(b, str):
@@ -120,7 +139,7 @@ def main():
     ap.add_argument("--quelle", type=Path, default=REPO / "temp" / "ron" / "rontzier.xml")
     ap.add_argument("--ausgabe-dir", type=Path, default=REPO / "ingest" / "ron")
     a = ap.parse_args()
-    pfad = a.ausgabe_dir / "RON.tei.xml"
+    pfad = a.ausgabe_dir / f"{SIGLE}.tei.xml"
     with concurrent.futures.ProcessPoolExecutor(max_workers=2) as pool:
         schemata = {s: pool.submit(validiere, pfad, s) for s in ("mhdbdb.rng", "tei_all.rng")}
         return pruefe_alles(a, pfad, schemata)
@@ -169,9 +188,12 @@ def pruefe_alles(a, pfad, schemata):
     pruefe("seiten.tsv: Zeilen", len(t_seiten), SOLL["Seitenumbrueche"])
     pruefe("seiten.tsv: Seiten ohne Bildverweis", [z["seite"] for z in t_seiten if not z["facs"]],
            ["531", "532", "535", "536"])
-    alle_ids = set(ids)
-    pruefe("seiten.tsv: Tokens, die es in der Ausgabe nicht gibt",
-           sum(z["token"] not in alle_ids for z in t_seiten), 0)
+    soll_seiten = seitenlage(a_div, a_ids)
+    pruefe(f"seiten.tsv: Seiten, deren Rezept, Token oder Stelle nicht zum <pb> passt ({len(soll_seiten)} <pb>)",
+           [i[0] for i, s in zip(((z["seite"], z["rezept"], z["token"], z["stelle"]) for z in t_seiten),
+                                 soll_seiten) if i != s][:5], [])
+    pruefe("<pc>, deren join nicht zum Zeichen passt",
+           sum(e.get("join") != ("right" if e.text == "(" else "left") for e in aus.iter("{%s}pc" % N["t"])), 0)
 
     # Zeichenrundlauf samt Umbruechen, Rezept fuer Rezept
     stellen = {}
@@ -206,9 +228,11 @@ def pruefe_alles(a, pfad, schemata):
     # Auffaelligkeiten der Quelle: nichts geaendert, nur gemeldet (README.md daneben)
     verklebt = [(i, t) for i, t in w_text.items() if re.search(r"[a-z\u00df\u017f\u0364][A-Z]", t)]
     getrennt = [(z["wort"], f"{z['vor']}|{z['nach']}") for z in t_umbruch if z["nach"][0] in "\u0364\u0366\u0303"]
+    modern = [(i, t) for i, t in w_text.items() if re.search("[\u00f6\u00fc]", t)]
     sonder = [(i, t) for i, t in w_text.items() if re.search("['\u2e17]", t)]
     for was, liste in (("Grossbuchstabe im Wort, vermutlich fehlendes Leerzeichen", verklebt),
                        ("Umbruch zwischen Buchstabe und ueberschriebenem Zeichen", getrennt),
+                       ("modernes oe oder ue statt des ueberschriebenen e", modern),
                        ("Apostroph oder Doppelstrich im Wort", sonder)):
         print(f"info {was}: {len(liste)}: " + ", ".join(f"{i} {t}" for i, t in liste))
     print(f"info {len(w_text)} <w>, {n_tokens - len(w_text)} <pc>, davon Virgeln: "

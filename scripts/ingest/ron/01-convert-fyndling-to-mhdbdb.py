@@ -13,8 +13,9 @@ Mechanisch, ohne Eingriff in Zeichen oder Wortgrenzen:
   <lb> = <lb>; ein <lb break="no"> mitten im Wort steht hinter dem Wort, weil das Schema
   <lb> in <w> nicht erlaubt. Die Trennstelle steht in ingest/ron/umbrueche.tsv, der
   Bildverweis pb/@facs (im Schema kein Platz) in ingest/ron/seiten.tsv.
-Ein unbekanntes Element, Attribut, Zeichen oder eine unbekannte Verschachtelung ist ein
-harter Fehler. Ob nichts verloren ging, prueft 02-pruefen.py unabhaengig von diesem Skript.
+Ein unbekanntes Element oder Attribut in <text> ist ein harter Fehler, auch in den Teilen,
+die wegbleiben, ebenso ein unbekanntes Zeichen in der Transkription. Den <teiHeader> der
+Quelle liest das Skript nicht. Ob nichts verloren ging, prueft 02-pruefen.py unabhaengig von diesem Skript.
 
 Aufruf:
   python -P -E scripts/ingest/ron/01-convert-fyndling-to-mhdbdb.py --laden
@@ -36,7 +37,8 @@ XML_ID = f"{{{XML_NS}}}id"
 REPO = Path(__file__).resolve().parents[3]
 SCHEMA_RNG = REPO / "schema" / "mhdbdb.rng"
 
-# Vorschlag, noch nicht entschieden (scripts/ingest/ron/README.md, offene Fragen). Nur hier aendern.
+# Vorschlag, noch nicht entschieden (scripts/ingest/ron/README.md, offene Fragen). Wer sie aendert, aendert
+# auch 02-pruefen.py und test_ron.py und erzeugt ingest/ron/ neu.
 SIGLE = "RON"
 
 COMMIT = "27a5b137e3c66fbf792c341fca1d27275df6aaf8"
@@ -47,6 +49,17 @@ QUELLE_VORGABE = REPO / "temp" / "ron" / "rontzier.xml"  # temp/ ist gitignorier
 
 # Kinder und Attribute von div[@type='recipe']; alles andere bricht ab.
 RECIPE_KINDER = {"head", "div"}
+ORIGINAL_SPRACHEN = {"de-x-fnhd", "und"}  # "und" nur an ron-0627 und ron-0628
+# Teile, die wegbleiben: {Element: Attribute} aller Nachfahren. So faellt bei einem neuen Stand
+# der Quelle nichts still weg, was dort neu dazugekommen ist.
+WEGGELASSEN = {
+    "head": {},
+    "translation": {"p": set()},
+    "ingredients": {"list": {"type"}, "item": set(),
+                    "ingredient": {"cert", "commodity", "en", "orig", "source"}},
+    "back": {"div": {"type"}, "note": {"cert", "n", "resp", "subtype", "target", "type"},
+             "list": {"type"}, "item": set(), "ptr": {"target", "type"}},
+}
 DIV_ATTRS = {
     "original": {"type", "xml:id", "xml:lang", "corresp"},
     "translation": {"type", "xml:id", "xml:lang", "corresp"},
@@ -92,6 +105,14 @@ def nur_leerraum(s, wo):
         raise HarterFehler(f"{wo}: Text an unerwarteter Stelle: {s.strip()[:40]!r}")
 
 
+def pruefe_weggelassenes(el, teil, wo):
+    for e in el.iterdescendants():
+        name = lokal(e)
+        if name not in WEGGELASSEN[teil]:
+            raise HarterFehler(f"{wo}: unbekanntes Element <{name}> in {teil}")
+        pruefe_attribute(e, WEGGELASSEN[teil][name], f"{wo}, {teil}")
+
+
 # ------------------------------------------------------------------ Quelle lesen
 
 
@@ -125,10 +146,21 @@ def lies_original(div, wo):
 
 def lies_rezepte(wurzel):
     """-> Liste (n, Quell-ID, Text, Marken) in Quellfolge."""
-    body = wurzel.find(f"{q('text')}/{q('body')}")
-    if body is None:
-        raise HarterFehler("kein <body>")
-    nur_leerraum(body.text, "body")
+    if [lokal(k) for k in wurzel] != ["teiHeader", "text"]:
+        raise HarterFehler(f"Kinder von <TEI>: {[lokal(k) for k in wurzel]}, erwartet teiHeader, text")
+    text = wurzel[1]
+    if [lokal(k) for k in text] not in (["body"], ["body", "back"]):
+        raise HarterFehler(f"Kinder von <text>: {[lokal(k) for k in text]}, erwartet body, back")
+    for el in (wurzel, text, *text):
+        pruefe_attribute(el, set(), lokal(el))
+        nur_leerraum(el.text, lokal(el))
+        for kind in el:
+            nur_leerraum(kind.tail, lokal(el))
+    body = text[0]
+    for back in text[1:]:
+        if [k.get("type") for k in back] != ["annotations"]:
+            raise HarterFehler(f"Kinder von <back>: {[k.get('type') for k in back]}, erwartet annotations")
+        pruefe_weggelassenes(back, "back", "back")
     rezepte, gesehen = [], set()
     for div in body:
         if lokal(div) != "div" or div.get("type") != "recipe":
@@ -142,8 +174,7 @@ def lies_rezepte(wurzel):
             raise HarterFehler(f"doppelte Rezept-ID {quell_id}")
         gesehen.add(quell_id)
         nur_leerraum(div.text, quell_id)
-        nur_leerraum(div.tail, quell_id)
-        originale = []
+        koepfe, originale = 0, []
         for kind in div:
             name = lokal(kind)
             if name not in RECIPE_KINDER:
@@ -151,13 +182,21 @@ def lies_rezepte(wurzel):
             nur_leerraum(kind.tail, quell_id)
             if name == "head":
                 pruefe_attribute(kind, set(), quell_id)
+                pruefe_weggelassenes(kind, "head", quell_id)
+                koepfe += 1
                 continue
             typ = kind.get("type")
             if typ not in DIV_ATTRS:
                 raise HarterFehler(f"{quell_id}: unbekannter Typ <div type={typ!r}>")
             pruefe_attribute(kind, DIV_ATTRS[typ], quell_id)
             if typ == "original":
+                if kind.get(f"{{{XML_NS}}}lang") not in ORIGINAL_SPRACHEN:
+                    raise HarterFehler(f"{quell_id}: Transkription mit unbekanntem oder ohne xml:lang")
                 originale.append(kind)
+            else:
+                pruefe_weggelassenes(kind, typ, quell_id)
+        if koepfe != 1:
+            raise HarterFehler(f"{quell_id}: {koepfe} <head> statt 1 (dem modernen Titel)")
         if len(originale) != 1:
             raise HarterFehler(f"{quell_id}: {len(originale)} <div type='original'> statt 1")
         rezepte.append((f"{int(m[1])}{m[2]}", quell_id, *lies_original(originale[0], quell_id)))
@@ -330,7 +369,7 @@ HEADER = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
                 <ref target="https://github.com/neongrau/fyndling-tei/blob/{commit}/{pfad}"/>
                 <note type="provenance">Repository neongrau/fyndling-tei, Commit {commit}, Datei {pfad}, sha256 {sha}. Konvertiert in das MHDBDB-Schema durch automatische Transformation (scripts/ingest/ron/01-convert-fyndling-to-mhdbdb.py, {datum}).</note>
                 <note type="transcription">Texterkennung mit Kraken, Gegenlesung mit der Texterkennung der Österreichischen Nationalbibliothek, danach laut Bearbeiter alle 2.636 Rezepte am Seitenbild geprüft (Oktober bis Dezember 2026).</note>
-                <note type="fidelity">Mechanische Konversion ohne Eingriff in Zeichen und Wortgrenzen. Übernommen ist nur die Transkription, nicht der moderne Titel, die Übersetzung, die Zutatenliste und die Anmerkungen der Quelle. Trennstellen im Wort stehen in ingest/ron/umbrueche.tsv, Verweise auf Seitenbilder in ingest/ron/seiten.tsv. Die gedruckten Abschnittsüberschriften und Rezeptnummern fehlen in der Quelle, Titelblatt, Vorrede, Register und Kolophon liegen getrennt in sources/rontzier/.</note>
+                <note type="fidelity">Mechanische Konversion ohne Eingriff in Zeichen und Wortgrenzen. Übernommen ist nur die Transkription, nicht der moderne Titel, die Übersetzung, die Zutatenliste und die Anmerkungen der Quelle. Trennstellen im Wort stehen in ingest/ron/umbrueche.tsv, Verweise auf Seitenbilder in ingest/ron/seiten.tsv. In der Quelle fehlen die gedruckten Abschnittsüberschriften, die Rezeptnummern und ein Teil der gedruckten Vorbemerkungen zu Rezeptgruppen (scripts/ingest/ron/README.md, offene Frage 1). Titelblatt, Vorrede, Register und Kolophon liegen getrennt in sources/rontzier/.</note>
               </bibl>
             </listBibl>
           </additional>
@@ -345,7 +384,7 @@ HEADER = """<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
       <editorialDecl>
         <p xml:lang="de">Lokale Dateireferenzen (z.B. persons.xml#person_anonym, lexicon.xml#lemma_879) verweisen auf kontrollierte Vokabulare im authority-files Verzeichnis dieses Repositorys.</p>
         <normalization>
-          <p xml:lang="de">Zeichen wie im Druck: langes s, überschriebene Buchstaben, u/v, i/j sowie Groß- und Kleinschreibung sind beibehalten, Abkürzungen und Nasalstriche nicht aufgelöst. Die Virgel ist beibehalten, der Leerraum um sie nicht diplomatisch erfasst. Zierinitialen stehen als gewöhnliche Buchstaben. Kolumnentitel, Kustoden, Bogensignaturen, Seitenzahlen und die gedruckten Rezeptnummern hat der Bearbeiter nicht in den Text aufgenommen.</p>
+          <p xml:lang="de">Zeichen wie in der Transkription des Bearbeiters: langes s, überschriebene Buchstaben, u/v, i/j sowie Groß- und Kleinschreibung sind beibehalten, Abkürzungen und Nasalstriche nicht aufgelöst. Die Virgel ist beibehalten, der Leerraum um sie nicht diplomatisch erfasst. Zierinitialen stehen als gewöhnliche Buchstaben. Kolumnentitel, Kustoden, Bogensignaturen, Seitenzahlen und die gedruckten Rezeptnummern hat der Bearbeiter nach eigener Angabe nicht in den Text aufgenommen.</p>
           <p xml:lang="de">Zählung: div/@n ist die Position des Rezepts im gedruckten Gesamtregister nach der Zählung des Bearbeiters (1 bis 2678). 49 Nummern sind unbelegt, sieben Rezepte tragen eine Unternummer mit a.</p>
         </normalization>
       </editorialDecl>

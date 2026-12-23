@@ -19,10 +19,14 @@ ZUGABEN = ('<div type="translation" xml:lang="de"><p>Nicht uebernehmen</p></div>
            '<div type="ingredients"><list><item><ingredient>Kapaun</ingredient></item></list></div>')
 
 
-def quelle(inhalt, rid="ron-0001", extra=ZUGABEN):
+BACK = '<back><div type="annotations"><note target="#x">Anmerkung</note></div></back>'
+
+
+def quelle(inhalt, rid="ron-0001", extra=ZUGABEN, head="<head>Moderner Titel</head>", front="", back=BACK,
+           text_attr="", neben="", lang='xml:lang="de-x-fnhd"'):
     return etree.fromstring(
-        f'<TEI {NS}><text><body><div type="recipe" xml:id="{rid}"><head>Moderner Titel</head>'
-        f'<div type="original" xml:id="{rid}-orig"><p>{inhalt}</p></div>{extra}</div></body></text></TEI>')
+        f'<TEI {NS}><teiHeader/>{neben}<text{text_attr}>{front}<body><div type="recipe" xml:id="{rid}">{head}'
+        f'<div type="original" xml:id="{rid}-orig" {lang}><p>{inhalt}</p></div>{extra}</div></body>{back}</text></TEI>')
 
 
 def lauf(inhalt, **kw):
@@ -99,9 +103,25 @@ def test_harte_fehler():
     assert "unerwarteter Stelle" in fehler("Man", extra="loser Text")
 
 
+def test_nichts_faellt_still_weg():
+    """Neues neben der Transkription bricht ab, auch in Teilen, die wegbleiben."""
+    assert "Kinder von <TEI>" in fehler("Man", neben="<standOff/>")
+    assert "Kinder von <text>" in fehler("Man", front="<front><p>Vorrede</p></front>")
+    assert "Kinder von <back>" in fehler("Man", back='<back><div type="colophon"><p>x</p></div></back>')
+    assert "<p> in back" in fehler("Man", back='<back><div type="annotations"><p>x</p></div></back>')
+    assert "unbekanntes Attribut 'n'" in fehler("Man", text_attr=' n="1"')
+    assert "2 <head> statt 1" in fehler("Man", head="<head>Titel</head><head>Von Ochſenzungen</head>")
+    assert "0 <head> statt 1" in fehler("Man", head="")
+    assert "<hi> in head" in fehler("Man", head="<head><hi>Titel</hi></head>")
+    assert "<foo> in translation" in fehler("Man", extra='<div type="translation"><foo/></div>')
+    assert "unbekanntes Attribut 'bar'" in fehler("Man", extra='<div type="translation"><p bar="1"/></div>')
+    assert "xml:lang" in fehler("Man", lang='xml:lang="la"')
+    lauf("Man", lang='xml:lang="und"', back="")
+
+
 def fehler_ohne_original():
     q = quelle("Man")
-    rezept = q[0][0][0]
+    rezept = q[1][0][0]
     rezept.remove(rezept[1])
     try:
         conv.lies_rezepte(q)
