@@ -14,6 +14,11 @@ metadata:
 - Gleicher-Hash-Falle: die Lemmaliste eines Begriffs (`showLemmasWithConcept`) rendert nur unter `#concepts` und `#names`. Der Begriffshilfe-Download (`build-begriffshilfe.py`, byte-gleich gegatet) beschreibt das Suchfeld des Begriffe-Explorers: den Satz gegen das Verhalten halten.
 - Dokumentsuche: Karte `.result-summary-dokument`, Fundstellen lazy über `dokument-belege.js`, Links mit `position=<§B-Position>`, der Reader zählt in `processWord` gleich.
 
+**Hilfetext über die Suche prüfen (#579)**
+- Ohne Browser nachfahrbar: in Node `window = globalThis`, `playground = { authorityManager, teiManager, corpusData }` mit `includedTexts` aller Texte setzen, dann `TEIExplorer.resolveLemmaIds` und `searchMultipleLemmasUsingIndex` rufen. Die Module laden ohne DOM, wenn `document.querySelector`/`getElementById` null liefern.
+- Typische falsche Allaussagen: „in Prosa findet der Vers-Modus nichts" (WZB ist Prosa mit `<l>` und liefert Treffer), „listet alle Lemmata" (Explorer schneidet alphabetisch bei `maxResults: 50`), „Schreibform genügt" (`matches[0]`, Gegenbeispiel `las` -> lâzen), „Versangabe ablesen" (Leseansicht zeigt nur die erste und jede fünfte Nummer), Zählung nur in PZ/WH abschnittsweise.
+- Neue Tailwind-Klassen im HTML gegen `assets/css/tailwind-output.css` greppen: committetes Build-Artefakt, in CI nicht gegatet.
+
 **Ergebniskarten (`setupSummaryExpansion`, ui-helpers.js)**
 - Der Listener hängt an der ganzen `<article>`, umgeklappt wird nur bei Klick in `.summary-header, .summary-expand-hint`. Padding ist tote Zone, obwohl `cursor: pointer` und Hover-Lift an der ganzen Karte hängen. Spec-Klick `x: 10` liegt im Padding.
 - Zeiger- und „nur"-Aussagen am gerenderten Zustand messen (`setContent` plus echtes `style.css`).
