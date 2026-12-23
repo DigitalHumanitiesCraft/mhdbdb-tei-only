@@ -123,8 +123,8 @@ Gate 3 verlangt höchstens 5 %. Beide Durchgänge liegen bei 0 %.
 
 **Ob der Prüfer ein Mensch oder ein Modell war, ist nicht mehr feststellbar** (chsteiner,
 23.12.2026). Gate 3 verlangt die Prüfung durch einen Menschen. Dass diese Bedingung erfüllt
-war, lässt sich deshalb nicht belegen. Auch die Übereinstimmung steht nur in diesem Log:
-Die Antworten des Prüfers sind nicht abgelegt, die Spalten `pruefung` und `anmerkung` der
+war, lässt sich deshalb nicht belegen. Auch die Übereinstimmung lässt sich nicht
+nachprüfen: Die Antworten des Prüfers sind nicht abgelegt, die Spalten `pruefung` und `anmerkung` der
 beiden Stichprobendateien sind leer.
 
 **Die Zählvorschrift der schweren Stichprobe, und ein Fehler darin.** „Schwer" heißt: das
