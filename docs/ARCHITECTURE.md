@@ -58,39 +58,38 @@ The MHDBDB project follows a **client-only architecture** with no backend server
 5. Create shared `TEICacheManager` (TEI DOM cache, IndexedDB)
 6. Create `TEITextReader(corpus, authority, cache)`
 7. Populate text list checkboxes from corpus index
-8. Check URL parameters (`?textId=...&lemmaIds=...&position=...`)
+8. Check URL parameters (`search`, `textId`, `lemmaIds`, `position`, `verse`, `verseId`)
 9. If no URL params, show empty state (no auto-load): a placeholder prompting the user to enter a word/lemma or click a text (`showEmptyState()` in app.js)
 
 ### Search Flow
 
 **SearchEngine** (`assets/js/search/search-engine.js`)
-1. User enters search term
+1. User enters search term. A lemma number (`4086`, `lemma_4086`) is taken as that id and skips steps 2 and 3 (#467, CONTRACTS §C.1.2)
 2. Normalize MHG characters (â→a, ô→o, ü→ue)
-3. Resolve the term to lemma ids in three stages: exact match, variants dictionary (e.g., "brot" → lemma_879), prefix fallback; `resolveLemmaIds`, algorithm in [CONTRACTS §C](CONTRACTS.md#c-3-stage-lemma-resolution-algorithm)
+3. Resolve the term to lemma ids in three stages: exact match, variants dictionary (e.g., "brott" → lemma_879), prefix fallback; `resolveLemmaIds`, algorithm in [CONTRACTS §C](CONTRACTS.md#c-3-stage-lemma-resolution-algorithm)
 4. Filter corpus by selected texts
 5. Search for lemma in filtered texts
-6. **Multi-lemma deduplication:** When search resolves to multiple lemmata, aggregate results by textId
-7. Return results with positions and all matched lemmaIds
+6. Return one result per lemma and text, with positions
+7. `handleSearch()` in `app.js` aggregates these results by textId (summed match counts, all lemmaIds)
 
 The KWIC lines (±10 words) are not part of the SearchEngine: `assets/js/search/kwic-service.js` (`extractKwicHits`, #129) reads them on demand from the TEI when a result row is expanded, called from app.js; the playground imports the same module.
 
 **Multi-Lemma Deduplication:**
-- Problem: Variant resolution may map one term to multiple lemmata (e.g., "hab" → `lemma_2598` and `lemma_2593`, CONTRACTS §C)
-- Solution: Use Map keyed by textId to deduplicate results
+- Problem: Variant resolution may map one term to multiple lemmata (e.g., "hab" → `lemma_2598`, `lemma_2593` and `lemma_2688`, CONTRACTS §C)
+- Solution: `handleSearch()` in `app.js` uses a Map keyed by textId
 - Result: Each text appears once with aggregated match counts and all lemmaIds for multi-lemma highlighting
 - Benefits: Cleaner UI, accurate counts, transparent disambiguation with lemma badges
 
 **Key features:**
 - Variant resolution (stage 2) via flat dictionary lookup (O(1)); stage 3 only runs when stages 1 and 2 find nothing
 - Text filtering respects user selection
-- Deduplication by textId for multi-lemma results
 
 ### Text Selection Interface
 
 Allows users to include/exclude specific texts from search:
 - Checkboxes for each text (all selected by default)
 - Live filtering by title, sigle, or author
-- Bulk actions (Alle/Keine)
+- Bulk actions (Alle, Keine, and Nur diese for the filtered list)
 - Selected state stored in Set for fast membership checks
 
 ### Reading View
@@ -100,6 +99,7 @@ Allows users to include/exclude specific texts from search:
 - Full-text display with multi-lemma highlighting
 - Rich metadata panel (work/author info, Wikidata images)
 - Context navigation (prev/next occurrence)
+- Replaced texts (#139): a sigle missing from `texts` is looked up in the corpus index's `replacedTexts`, and the reader shows a banner linking `replacedBy`
 - URL parameter support (`?textId=ABG&lemmaIds=879,7532&position=310`)
 - Verse jump (#655): the field "Zu Vers" in the reading header, built per text by `setupVerseJump()` / `resetVerseJump()` on top of `lib/verse-jump.js` (`buildVerseJumpIndex`, `parseVerseInput`); it counts on the rendered text whether a verse number alone is unique or needs the number of its section, and offers no field when neither is
 - `closeReadingView()` (#434): resets the reader and discards a load still in flight (the load generation `_loadSeq` is bumped, so a late `await` renders nothing); `app.js` calls it from its `popstate` handler
@@ -124,7 +124,7 @@ The reading view converts TEI XML elements to HTML. Source: `extractAndFormatBod
 |------------|-----------|-------------|---------------|
 | `<head>` | | `<h3>` | `.section-head` |
 | `<p>`, `<ab>` | | `<p>` | – |
-| `<div>` | `@type`, `@n` | Always wraps children in `<div class="tei-div tei-div-{type}" data-type data-n>`. Prepended header is `<h3 class="section-head">{label} {n}</h3>` for `@type="chapter"` (rendered like `<head>`, #101) but `<div class="tei-div-header tei-div-{type}">{label} {n}</div>` for all other types | `.tei-div`, `.tei-div-{type}`, `.tei-div-header`, `.section-head` (label map: song→Lied, chapter→Kapitel, recipe→Rezept, number→Nr., section→Abschnitt, colophon→Kolophon, parallel→Parallelüberlieferung) |
+| `<div>` | `@type`, `@n` | Always wraps children in `<div class="tei-div tei-div-{type}" data-type data-n>`. Prepended header is `<h3 class="section-head">{label} {n}</h3>` for `@type="chapter"` without a `<head>` of its own (rendered like `<head>`, #101), otherwise `<div class="tei-div-header tei-div-{type}">{label} {n}</div>`, with the extra class `tei-div-header-above-head` when the div has its own `<head>` (#250) | `.tei-div`, `.tei-div-{type}`, `.tei-div-header`, `.section-head` (label map: song→Lied, chapter→Kapitel, or Strophe with `subtype="dreissiger"` (#358), recipe→Rezept, number→Nr., section→Abschnitt, colophon→Kolophon, parallel→Parallelüberlieferung) |
 | `<lg>` | `@n` | `<div data-n>` with `<span>Strophe {n}</span>` prefix | `.verse-group`, `.stanza-label` |
 | `<l>` | `@n` | `<span data-n>` | `.verse-line` |
 | `<lb>` | `@n` | numeric `@n`: `<br>` followed by `<span>{n}</span>`; non-numeric `@n` (e.g. `h_1` heading lines): `<br>` + empty anchor span (deep-link target only, no visible number – #158) | `.line-break`, `.lb-number`, `.lb-anchor` |
@@ -358,9 +358,10 @@ Three URL formats accepted (parsed in order, first match wins):
 4. renderLemma()             → title, POS, etymology, senses
 5. renderVariants()          → invert variants map to find all forms → this lemma
 6. renderCompounds()         → find lemmata whose etymology references this lemma
-7. loadCorpusIndex()         → non-blocking (page renders without it)
-8. renderOccurrences()       → texts containing this lemma, sorted by frequency
-9. renderExternalLinks()     → static links + async Wörterbuchnetz API
+7. renderSimilarLemmata()    → similar lemmata, from the authority index
+8. loadCorpusIndex()         → awaited; if it fails, the page still renders, without occurrences
+9. renderOccurrences()       → texts containing this lemma, sorted by frequency
+10. renderExternalLinks()    → static links + async Wörterbuchnetz API
 ```
 
 ### Data Rendering Pipeline
@@ -386,8 +387,8 @@ resolveConceptLabels(conceptIds):
 
 ### Integration with Main Site
 
-- **Occurrence links** → `../korpus.html?textId={id}&lemmaIds={numericId}` (opens reading view with highlighting)
-- **Corpus search link** → `../korpus.html?search={lemma.lemma}` (triggers main site search)
+- **Occurrence links** → `../korpus.html?textId={id}&lemmaIds=lemma_{numericId}` (opens reading view with highlighting)
+- **Corpus search link** → `../korpus.html?search={lemma.lemma}` (triggers main site search; the lemma id instead when the form is purely numeric, #467)
 - **Shared dependencies**: CorpusLoader, Pako, Dexie.js, shared.css, tailwind-output.css (all via `../assets/`)
 
 ### Wörterbuch Entry Page (#117)
@@ -426,7 +427,6 @@ Corpus and authority data were never stored here. The playground reads them thro
 **Performance:**
 - First load: ~3-5 seconds (download + decompress + parse)
 - Subsequent loads: ~100-200 ms (IndexedDB read)
-- Cache hit rate: ~95%
 
 ## Static JSON API (`api/`)
 
@@ -450,7 +450,7 @@ Corpus and authority data were never stored here. The playground reads them thro
 
 ## Help subpages built from frozen states (`hilfe-publikationen.html`, `hilfe-demnaechst.html`)
 
-**Generators:** `scripts/build-publikationen.py` (#417, two collections of the public Zotero group 5043625) and `scripts/build-demnaechst.py` (#537, the open `ingest` issues plus the hand-kept `data/demnaechst-zeitplan.json`). Each writes a frozen state under `data/` and builds the page region from that state only, never live (the one further input of `build-publikationen.py` is `authority-files/contributors.xml`, which assigns entries to team members for the page filter); the monthly workflow `monthly-pages.yml` refreshes the states and opens a PR when they change. An outage of Zotero or GitHub leaves the old state in place. `--offline` rebuilds from the file, `--check` compares page and file and runs in `no-cdn-check.yml`. Same pattern as the text-series bibliography below.
+**Generators:** `scripts/build-publikationen.py` (#417, two collections of the public Zotero group 5043625) and `scripts/build-demnaechst.py` (#537, the open `ingest` issues plus the hand-kept `data/demnaechst-zeitplan.json`). Each writes a frozen state under `data/` and builds the page region from that state only, never live (the one further input of `build-publikationen.py` is `authority-files/contributors.xml`, which assigns entries to team members for the page filter; the filter itself is `assets/js/publikationen-filter.js`); the monthly workflow `monthly-pages.yml` refreshes the states and opens a PR when they change. An outage of Zotero or GitHub leaves the old state in place. `--offline` rebuilds from the file, `--check` compares page and file and runs in `no-cdn-check.yml`. Same pattern as the text-series bibliography below. `projekte.html` has no generator: its cards are written by hand, with their own stylesheet `assets/css/projekte.css`.
 
 ## Textreihentypologie subsite (`textreihen/`)
 

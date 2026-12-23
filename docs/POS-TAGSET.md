@@ -167,14 +167,14 @@ Why that order: K1 to K3 are context-free and shrink the problem space measurabl
 - **No 20th tag PART** (KZW's decision of 2026-07-08, #27): particles of particle verbs are marked by convention as ADV plus `@ana`. A technical constraint before implementing this: `@ana` is already taken as a sense reference (`lexicon.xml#lemma_{N}_sense_{M}`, see DATA-MODEL.md → Phase 3: sense resolution), so the POS marking needs a value schema of its own that can be told apart from it (to be fixed before the first K4 batch, in the same way as the `@comp`/`@needsSplit` caveat in 6.4).
 - **Double tagging is admissible for contractions** (KZW's decision of 2026-07-08, #27): genuine MHG contraction words, two lemmata drawn together into one token for economy of speech (*wiltu* = wilt + du), keep two tags (§2). What is expressly NOT meant are ordinary compounds (*hûsmûs* is simply NOM). This confirms the §2 exception as policy.
 
-- **No quota for undifferentiated CNJ** (KZW's decision of 2026-07-10, #27): „undifferentiated CNJ" means tokens that still carry the unspecific `CNJ` after the K5 campaign instead of `CCNJ`/`SCNJ`, the cases where the context does not decide whether they coordinate or subordinate. They stay `CNJ`, with no threshold; the proposal of ≤ 10 % is off the table. The next pass over the CNJ tokens is set for December 2026, which is why #27 is parked as `auto:frozen` until then.
+- **No quota for undifferentiated CNJ** (KZW's decision of 2026-07-10, #27): „undifferentiated CNJ" means tokens that still carry the unspecific `CNJ` after the K5 campaign instead of `CCNJ`/`SCNJ`, the cases where the context does not decide whether they coordinate or subordinate. They stay `CNJ`, with no threshold; the proposal of ≤ 10 % is off the table. The next pass over the CNJ tokens was set for December 2026; the measurement for it was put to KZW in #27 on 2026-12-12 and awaits her answer.
 - **Modal verb contractions stay `VEM PRO`** (KZW's decision of 2026-07-10, #27): *wiltu* is tagged as in §2, not generically `VRB PRO`.
 
 **Still open (P-OFFEN, does NOT block the class as a whole):** the complete list of admissible fusion pairs beyond the modal verb case.
 
 ### 6.6 Expressly NOT part of this policy
 
-No pilot run, no corpus change, no token campaign within #27 (scope decision by chsteiner on 2026-07-03). This policy is the template from which future campaign issues (one per class) are set up. #18 (a PoS filter for the multi-lemma search, frozen with #27) depends on K1 to K3.
+No pilot run, no corpus change, no token campaign within #27 (scope decision by chsteiner on 2026-07-03). This policy is the template from which future campaign issues (one per class) are set up. #18 (a PoS filter for the multi-lemma search, waiting with #27) depends on K1 to K3.
 
 ## 7. `@pos` inside a multi-word lemma unit
 

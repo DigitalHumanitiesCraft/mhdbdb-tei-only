@@ -111,7 +111,7 @@ Notes: IDs are numeric (`person_N`) except `person_anonym`. GND and Wikidata are
     <ptr target="genres.xml#genre_{hash}"/>*  <!-- genre label resolved from genres.xml -->
     <author ref="persons.xml#person_{id}">{name}</author>
     <relatedItem>
-      <biblStruct type="{journalArticle|bookSection|book}" xml:id="{sigle}_{sigle}"
+      <biblStruct type="{journalArticle|bookSection|book|web|document}" xml:id="{sigle}_{sigle}"
                   corresp="{zotero-url}" key="{sigle}">*
         <analytic>?                           <!-- present for articles/chapters -->
           <title level="a">{article title}</title>
@@ -131,12 +131,7 @@ Notes: IDs are numeric (`person_N`) except `person_anonym`. GND and Wikidata are
         <series>?<title level="s">{series title}</title></series>
       </biblStruct>
     </relatedItem>
-    <bibl type="digitalIntermediary" corresp="{url}">?  <!-- provenance (Issue #36-40) -->
-      <title>{provider name}</title>
-      <respStmt><name>{person}</name><resp>{role}</resp></respStmt>
-      <ref target="{source url}"/>
-      <note type="provenance">{description}</note>
-    </bibl>
+    <!-- digital intermediaries stand in the corpus headers, not here (ADR-012) -->
   </bibl>+
 </listBibl></body></text></TEI>
 ```
@@ -227,7 +222,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
     ],
     gnd: "work GND",              // Added v1.1.0
     wikidata: "work Wikidata",    // Added v1.1.0
-    genres: ["genre_123"],
+    genres: [{id: "genre_123", text: "Mystik"}],   // text = German label from genres.xml
     biblStructs: [{key, corresp, textContent}],
     handschriftencensus: "12345",
     normalized: "..."
@@ -296,7 +291,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
   },
 
   variantCandidates: {               // v1.9.18: only forms with more than one candidate
-    "hab": ["lemma_2598", "lemma_2593"]   // ranked: corpus tokens of THIS form under the lemma
+    "hab": ["lemma_2598", "lemma_2593", "lemma_2688"]   // ranked: corpus tokens of THIS form under the lemma
   },
 
   maps: {
@@ -363,7 +358,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
 - `words[i]` = lemma ID at position `i` (sequential, 0-indexed)
 - Only words with `@lemmaRef` are indexed
 - `lemmata` is the per-text reverse index (lemma → positions), enables O(1) lookup of "where does lemma X appear in text Y"
-- `replacedTexts` (since 4.5.0, #139) lists the texts of `corpus_files.ERSETZT`: the same metadata as in `texts` without words and lemmata, plus `replacedBy`. Only the reading view reads it, so that an old link still opens the text, with a banner pointing to the successor. `build-api.py` writes one `texts/{id}.json` for each, outside `texts/index.json`
+- `replacedTexts` (since 4.5.0, #139) lists the texts of `corpus_files.ERSETZT`: the same metadata as in `texts` without words and lemmata, plus `replacedBy`. On the site only the reading view reads it, so that an old link still opens the text, with a banner pointing to the successor. `build-api.py` writes one `texts/{id}.json` for each, outside `texts/index.json`
 - `lemmaIndex` is the global reverse index (lemma → list of text sigles), enables fast "which texts contain lemma X" queries
 - `lineStarts[]` / `lineEnds[]` (since 4.1.0): per text, the word indices of the `<l>` boundaries. Same length as the number of `<l>` carrying at least one indexed word. Empty arrays for prose texts without `<l>` (67/667 ≈ 10 % of the corpus, as of 2026-07-31; it was 64 until #143 turned three texts into prose). Enables „lemma at verse start / verse end" lookups in O(L) instead of O(W).
   **How the verse count is measured (as of 2026-08-02):** 1,356,748 boundaries across 600 texts, counted as the sum of the `lineStarts` lengths in the built index. The corpus itself carries 1,358,973 `<l>`; the difference is verses without a single lemmatized word, which produce no boundary. Both numbers are right, they measure different things.
@@ -662,7 +657,7 @@ Stage 2 is also asked when no stage-1 hit has a corpus attestation (#463, CONTRA
 
 ### Cross-Reference Integrity
 
-The index builds do not check cross-references; two audits do:
+The authority build aborts on some unresolved references inside the authority files, for example when the `@resp` of a curated statement does not resolve in `contributors.xml`. The systematic check is done by two audits:
 - **Corpus to authority files** (`@lemmaRef`, `@ana`, `@corresp`, `@ref`, `@target` in `tei/`): `scripts/audit/check-authority-cross-refs.py --check`, a step of `data-integrity.yml`. Every reference into variants, persons, works, concepts, genres and names has to resolve; dangling references into `lexicon.xml` pass only within the committed baseline `scripts/audit/lexicon-baseline.json` (#152 ratchet; the remainder is the open gap of #44/#115, see "Open gap" below).
 - **Authority file to authority file** (every `@ref`, `@target`, `@corresp` and `@resp` between them): `scripts/audit/audit-authority-files.py`, run by hand, not in CI.
 
@@ -712,10 +707,7 @@ expanded, the 615 categories occupy 1,167 tree positions.
 
 ### Validation
 
-Build scripts perform integrity checks:
-- Unique IDs across all entities
-- No empty required fields
-- Normalized text matches expected format
+The index builds abort on specific inconsistencies (an unresolvable `@resp`, a `<form>` without a valid `@n`, a missing or outdated input index). `build-api.py` checks the id pattern, the case-insensitive uniqueness of the ids within each collection, and the required summary keys. `validate-indices.py` checks the structure of the finished indexes.
 
 ### Maintenance
 
@@ -828,7 +820,7 @@ To be settled per source in advance (example answers for ARI in `scripts/ingest/
 | Roman numerals in the text flow | keep the `<w>`, `lemma_13826` (DIG) |
 | Roman numerals as margin counting (stanza, chapter, verse numbers) | strip the annotation, remove the token; the counting belongs in `lg/@n` or the `@n` of the element concerned. Recognizable from the xml:id block: in the legacy Linecode the margin numeral sits in a subunit of its own (`SIG_30040_9` is the verse, `SIG_30041_0` the numeral), while a word of the text always sits in the block of its verse. `@pos="DIG"` is useless as a criterion: in HUG 108 of the 814 margin numerals carried no annotation at all (#138) |
 | Foreign-language insertions (Latin, Old Czech …) | keep the `<w>`; assign an existing lemma or create a new language-specific one (e.g. `lemma_78628` for Old Czech glosses) |
-| `<div>` hygiene | every `<div>` with an `@type` from the schema enum (`book`, `chapter`, `paratext`, `prologus`, `section`, …) |
+| `<div>` hygiene | every `<div>` with an `@type` from the schema enum (`chapter`, `section`, `number`, `song`, `parallel`, `colophon`, `recipe`, plus the arithmetic types) |
 
 ### Phase 1: lemmatization
 
@@ -945,7 +937,7 @@ The two checklists below describe the **maximum case**. Not every change needs e
 | One of the other indexed `authority-files/` (not `works.xml`, `lexicon.xml`, `concepts.xml`) | the authority checklist except steps 1 and 5 | about 17 s |
 | `authority-files/works.xml` | the authority checklist in full except step 5 (`build-begriffshilfe.py` does not read `works.xml`) | about 17 s plus the Zotero run |
 
-The version bump (corpus checklist step 3, authority checklist step 2) is dropped for every index the row does not rebuild, and for the authority index in the `@pos`, `@corresp` and `contributors.xml` rows when its rebuild shows no diff. Otherwise, as soon as an index is rebuilt, it is mandatory, because the browser invalidates its 30-day cache through the version number alone (#94). Since #154 `scripts/audit/check-index-version-bump.py` catches the forgotten bump: it compares the decompressed index content against the diff base and runs in `data-integrity.yml` deliberately **before** the rebuild step. Two gaps remain: without a determinable diff base (`workflow_dispatch`, a force push) the workflow skips the gate with a `notice`, and it does not cover the version statements in the documentation (TEI-MODEL.md §11, INDEX.md).
+The version bump (corpus checklist step 3, authority checklist step 2) is dropped for every index the row does not rebuild, and for the authority index in the `@pos`, `@corresp` and `contributors.xml` rows when its rebuild shows no diff. Otherwise, as soon as an index is rebuilt, it is mandatory, because the browser invalidates its 30-day cache through the version number alone (#94). Since #154 `scripts/audit/check-index-version-bump.py` catches the forgotten bump: it compares the decompressed index content against the diff base and runs in `data-integrity.yml` deliberately **before** the rebuild step. One gap remains: without a determinable diff base (`workflow_dispatch`, a force push) the workflow skips the gate with a `notice`. The version statements in TEI-MODEL.md §11 and INDEX.md are covered by `check-index-versions.py`.
 
 The converse also holds: do not set a bump without a change of content. It forces every returning person to reload the index although nothing changed, and no CI notices.
 

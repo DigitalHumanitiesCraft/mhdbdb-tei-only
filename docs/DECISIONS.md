@@ -783,7 +783,7 @@ Two concrete cases forced the decision on 2026-04-15:
 
 The policy is codified in `CLAUDE.md` under "Hard Constraints":
 
-> **Daten vor Schema**: Bei Konflikten zwischen Bestandsdaten (Korpus, Authority-Files) und dem Schema immer zuerst die Daten migrieren, nicht das Schema aufweichen. Eine Schema-Lockerung ist nur zulässig, wenn die Daten-Migration unverhältnismäßig teuer oder semantisch gefährlich wäre – und dann explizit als `GAP`-Kommentar im Schema dokumentiert (siehe die `GAP`-Kommentare in `schema/mhdbdb.rnc`).
+> **Data before schema**: when existing data (corpus, authority files) conflicts with the schema, migrate the data first, do not loosen the schema. Loosening is admissible only where the data migration would be disproportionately expensive or semantically dangerous, and then it is documented explicitly as a `GAP` comment in the schema (see the `GAP` comments in `schema/mhdbdb.rnc`).
 
 ### Implementation (2026-04-15)
 
@@ -1138,7 +1138,7 @@ The authority index stays at seven content-bearing files. Curated prose is displ
 - **The 25-lemma threshold is a stop sign, not a target.** It is set low on purpose. Anyone who curates the 26th lemma without having settled the display question has taken the decision by omission.
 - **API consumers are unaffected.** No field is removed or changed. `*Resp` keeps carrying `contributors.xml#contrib_N` verbatim, and resolving it keeps needing the XML file. Both options 1 and 2 would be purely additive later.
 - **The audit gap stays open too.** That a `contrib_N` exists at all is checked only by `scripts/audit/audit-authority-files.py`, which does not run in CI, so a well-formed but unbacked ID validates green (TEI-MODEL-AUTH-FILES §3.1). At n=1 that is tolerable. It becomes a real gap at the same moment the trigger fires, and belongs to the same work package.
-- **The counting rule for the trigger:** entries in `lexicon.xml` carrying at least one `@resp` on `<etym type="borrowing">/<note>`, `<def>` or `<note type="comment">`. Measured on the built authority index as the number of lemma records with a non-empty `origin.resp`, `senses[].definitionResp` or `senses[].commentResp`. Today that is 1.
+- **The counting rule for the trigger:** entries in `lexicon.xml` carrying at least one `@resp` on `<etym type="borrowing">/<note>`, `<def>` or `<note type="comment">`. Measured on the built authority index as the number of lemma records with a non-empty `origin.resp`, `senses[].definitionResp` or `senses[].commentResp`. On 2026-08-07 that was 1; on 2026-12-23 it is 135, after the glossary of #554. The display question had been settled by the revisions below before the threshold was passed.
 
 ### Revision 2026-09-23: the comment names its author
 
@@ -1214,7 +1214,7 @@ A second measured redundancy is worth recording for whoever implements a split: 
 
 ### Consequences
 
-- **`maps` is the one free win, and it is in the other index.** It is 14.5 percent of the authority download and is read by exactly one file, `playground/js/playground-main.js` `loadAuthorityIndex()`, feeding two drill-downs. `korpus.html`, `woerterbuch.html` and every lemma page fetch and parse 2.5 MB of raw data they never touch. This needs no ADR and no splitting scheme, and it is not done here because it is a frontend change with its own tests, not a measurement.
+- **`maps` is the one free win, and it is in the other index.** It is 14.5 percent of the authority download and is read by exactly one file, `playground/js/playground-main.js` `loadAuthorityIndex()`, feeding two drill-downs. `korpus.html`, `woerterbuch.html` and every lemma page fetch and parse 2.5 MB of raw data they never touch. This needs no ADR and no splitting scheme, and it is not done here because it is a frontend change with its own tests, not a measurement. (As of 2026-08-08. Since #433, 2026-09-23, `assets/js/app.js` also reads `maps.genreToWorks` for the genre filter, so `maps` can no longer simply be dropped for the main site.)
 - **Utilisation is the number to watch, not headroom in MB.** The authority index has less absolute room to its threshold (4.7 MB) than the corpus index (7.8 MB), yet it sits at 41 percent against 84. The gate sorts and reports by utilisation for that reason.
 - **The next trigger is a feature, not a date.** #27 (per-word POS) is estimated at 3 to 5 MB gz and #109 (NER) at 5 to 10. POS stays inside the budget even at the top of its range (47.2 MB); NER breaches it alone at the top of its range (52.2 MB); together they breach it in **every** combination, including both estimates at their lower bound: 3 plus 5 is 8 MB against 7.83 MB of headroom. The gate will say so on the first index build that carries them.
 - **A split would blind this gate.** It measures per file against a per-file threshold, so after a split every part would sit below its threshold while the total load was unchanged. Whoever implements a split converts the gate to summing over the parts in the same work package. This is the one hard dependency the gate has on this ADR.

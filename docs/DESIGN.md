@@ -9,8 +9,8 @@ Visual and interaction patterns for the MHDBDB TEI Repository. Complements [ARCH
 | Token | Hex | Usage |
 |-------|-----|-------|
 | `brand-50` | `#f1f5fd` | Hero gradient, welcome-state backgrounds |
-| `brand-100` | `#e2ebfa` | Badge backgrounds, PoS badge bg, result hover border |
-| `brand-200` | `#c0d3f4` | Focus rings, input hover border |
+| `brand-100` | `#e2ebfa` | Badge backgrounds, PoS badge bg, hover background of the dictionary letters |
+| `brand-200` | `#c0d3f4` | Focus rings, playground result hover border |
 | `brand-500` | `#3b75d8` | Primary accent (`--accent-primary`), spinner, progress bar |
 | `brand-600` | `#265cc4` | Primary buttons, links, nav logo text |
 | `brand-700` | `#1f4aa2` | Hover state on brand-600 elements |
@@ -53,9 +53,9 @@ These colors are used by the reading view for multi-lemma highlighting:
 
 **Also defined in:**
 - `playground/css/style.css` – `.multi-lemma-{lemmaId}` classes, hardcoded per lemma ID (879=red, 7532=green, 1816=blue, 26713=pink, 712=orange) plus a `[class*="multi-lemma-"]` purple fallback. Measured 2026-09-02: 6 such selectors, and this is the only file that carries them
-- `ui-helpers.js` `LEMMA_COLORS` – playground proximity search
+- `ui-helpers.js` `LEMMA_COLORS`: playground proximity search and the attestation lists of the document search (`dokument-belege.js`); six slots (orange added), and green, yellow and purple differ slightly from the table above
 
-**Note:** The CSS `.multi-lemma-*` classes are lemma-ID-keyed (not index-keyed like the JS `colors[idx % 5]` palette) and are applied to playground proximity result cards. The reading view does not use them – it applies the JS inline styles from `tei-text-reader.js`.
+**Note:** The CSS `.multi-lemma-*` classes are lemma-ID-keyed, and no code emits them any more: the playground result cards use inline styles from `LEMMA_COLORS`, the reading view inline styles from `tei-text-reader.js`.
 
 This document listed the same block as duplicated into `korpus.css` until 2026-09-02. It is not: `6a9849314` (2026-07-13) removed it from there and left a comment in its place saying so, and a count against `korpus.css` returns 0. The reading view had never used those classes, which is what the note above already said.
 
@@ -133,10 +133,10 @@ All icons inherit color via `currentColor`.
 
 | Type | Pattern |
 |------|---------|
-| Primary | `btn-primary`: `px-5 py-3 text-sm font-semibold rounded-lg bg-accent-primary text-white` + hover translateY(-1px) |
+| Primary | `btn-primary`: `px-5 py-3 text-sm font-semibold bg-accent-primary text-white`, `border-radius: var(--radius-lg)` (1rem) + hover translateY(-1px) |
 | Secondary | `btn-secondary`: same shape, `bg-secondary text-primary border-primary` |
 | Small action | `rounded-lg bg-brand-600 px-3 py-1 text-xs font-semibold text-white hover:bg-brand-700` |
-| Icon-only | `icon-btn`: `p-1 px-2 rounded-sm bg-secondary border-primary min-w-[2rem]` |
+| Icon-only | `icon-btn`: `p-1 px-2 bg-secondary border-primary min-w-[2rem]`, `border-radius: var(--radius-sm)` (0.5rem) |
 | Text-only | `text-xs font-medium text-brand-600 hover:text-brand-700 transition` |
 | Floating (reading view) | `.back-to-top` in `korpus.css`: round 2.75rem button, `position: fixed; right: var(--space-8); bottom: 5.5rem`, white on `#334155`, same shadow as `.reading-nav`. `z-index: 21` deliberately sits one step above the highlight navigation (`z-20`) so the two do not overlap while highlighting is active. Visible only once a text is loaded and the panel header has scrolled out of the viewport (#138) |
 
@@ -310,11 +310,11 @@ Do not hash-route: `korpus.html` is a separate site. Plain anchor tags with `tar
 
 ### Multi-Lemma as a documented outlier
 
-`playground/js/ui/tei/multi-lemma-search.js` uses a **modal instead of an in-place form** (`#multiLemmaModal`), because its four inputs (lemma list, mode, distance, corpus-selection checkbox) would not fit in the sidebar. This is the only permitted deviation: a new module with 1-3 inputs belongs on the in-place form path. Modals only for genuinely large input surfaces.
+`playground/js/ui/tei/multi-lemma-search.js` uses a **modal instead of an in-place form** (`#multiLemmaModal`), because its input surface (a lemma list with chips, three search modes with descriptions, a distance) would not fit in the sidebar. This is the only permitted deviation: a new module with one to three simple fields belongs on the in-place form path. Modals only for genuinely large input surfaces.
 
 ### Performance map against O(N) lookups (text-comparison lesson)
 
-`AuthorityFilesManager.findLemmaById()` is an `Array.find()` over 43,713 lexicon entries (`authorityData.lemmata` from the authority index), so O(N) per call. As long as a module needs the lookup only dozens of times (concept-distribution, lemma-distribution: 30-50 hits for the top-N display) that does not matter. As soon as an `enrichment` iterates over *thousands* of lemmata, the iterations multiply:
+Until #564 (2026-10-10) `AuthorityFilesManager.findLemmaById()` was an `Array.find()` over the whole lexicon, so O(N) per call. Since then it reads from `getLemmaTables()`, lookup maps built once per loaded lemma array, and is O(1). The lesson stays valid for every other linear scan: a few dozen calls do not matter, an `enrichment` over *thousands* of lemmata multiplies them. The measurement below predates #564:
 
 ```
 text-comparison PZ vs JT, „Beide": 3,058 lookups × 43,754 ≈ 134 million iterations ≈ 5962ms
@@ -337,7 +337,7 @@ ensureLemmaMap() {
 // In enrich: const lemma = this._lemmaMap.get(lemmaId);
 ```
 
-Rule of thumb: if a lookup runs in the inner loop over `>500 items`, build a local map. Do NOT modify `AuthorityFilesManager` itself: it still has older consumers whose behavior under an API change is unclear.
+Rule of thumb: if a linear scan would run in an inner loop over `>500 items`, build a map first. For lemma ids use `findLemmaById()`; the local `ensureLemmaMap()` that some modules still carry dates from before #564.
 
 ### Abort token against race conditions (cooccurrence-ranking lesson)
 
@@ -409,7 +409,7 @@ DEFAULT_STATE = {
 
 updateAutocomplete(query) {
   // Concept-Module: resolveQuery liefert candidates (substring+startsWith-scoring im Modul).
-  // Lemma-Module: authorityManager.getLemmaAutocompleteMatches() — prefix-search auf
+  // Lemma-Module: authorityManager.getLemmaAutocompleteMatches(): Treffer am Anfang und im Inneren von
   // l.normalized (mhd-norm „ere" → matcht „êre") + length-Sort, weil resolveQuery
   // bei exact-match Stage-1-early-returnt und nur 1 Treffer liefert.
   this.state.autocompleteItems = this.authorityManager.getLemmaAutocompleteMatches(query, 8);
@@ -433,7 +433,7 @@ dd.addEventListener('mousedown', (e) => {
 input.addEventListener('blur', () => setTimeout(() => this.closeAutocomplete(), 150));
 ```
 
-ARIA: `role="combobox" + aria-controls + aria-expanded` on the input, `role="listbox"` on the dropdown, `role="option" + aria-selected` on the buttons. Scroll the active item into view on arrow navigation (`activeEl.scrollIntoView({block: 'nearest'})`). Reuse `resolveQuery()` as the suggestion source: no second resolver path.
+ARIA: `role="combobox" + aria-controls + aria-expanded` on the input, `role="listbox"` on the dropdown, `role="option" + aria-selected` on the buttons. Scroll the active item into view on arrow navigation (`activeEl.scrollIntoView({block: 'nearest'})`). Suggestion source: concept modules reuse `resolveQuery()`, lemma modules use `authorityManager.getLemmaAutocompleteMatches()` (see the comment in the block above). Do not add a third path.
 
 The pattern is implemented in `concept-distribution.js` (#113, the original), `lemma-distribution.js`, `verse-position-search.js`, `cooccurrence-ranking.js` (all three ported on 2026-05-16) and, since #106, `rhyme-dictionary.js`. If further modules gain a lemma or concept input: copy it and adjust the ids (`xxQuery`/`xxAutocomplete`/`data-xx-ac-idx`).
 
@@ -498,7 +498,7 @@ Institutional logos row + divider + copyright/clear-data row. `bg-slate-100 py-8
 |------|----|---------|
 | Playground result | Korpus reading view | `window.open('../korpus.html?textId=…&lemmaIds=…')` |
 | Lemma occurrence | Korpus reading view | `<a href="../korpus.html?textId=…&lemmaIds=…">` |
-| Lemma etymology | Other lemma page | `<a href="{numericId}" class="etymology-link">` |
+| Lemma etymology | Other lemma page | `<a href="?id={numericId}" class="etymology-link">` |
 | Wörterbuch entry | Lemma page | `<a href="lemma/?id={numericId}">` |
 
 ### Hit navigation (reading view)
@@ -513,7 +513,7 @@ Three-layer stack (load order):
 |-------|------|----------|
 | 1 | `tailwind-output.css` | Utility classes (layout, typography, color, spacing, responsive) |
 | 2 | `assets/css/shared.css` | Design tokens (CSS vars), spinner, buttons, loading screen, animations |
-| 3 | Page-specific CSS | `korpus.css`, `assets/css/hilfe.css` (the help pages), `playground/css/style.css` plus `playground/css/onama.css` (ONAMA explorer, `on-` prefix), `textreihen/textreihen.css` (`tr-` prefix), or inline `<style>` (lemma) |
+| 3 | Page-specific CSS | `korpus.css`, `assets/css/hilfe.css` (the help pages), `assets/css/projekte.css` (`projekte.html`), `playground/css/style.css` plus `playground/css/onama.css` (ONAMA explorer, `on-` prefix), `textreihen/textreihen.css` (`tr-` prefix), or inline `<style>` (`lemma/index.html`, `woerterbuch.html`, `api/index.html`) |
 
 **Rule**: Semantic tokens in CSS vars. Layout and one-off styling in Tailwind utilities. Page-specific components in dedicated CSS. JS-generated HTML uses Tailwind classes in template literals.
 
@@ -541,7 +541,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.tei-div`, `.tei-div-{type}` | `margin: space-4 0`; the renderer emits `.tei-div-{type}` for every type, but `korpus.css` has rules only for `section` and `colophon`; `.tei-div-header-above-head` puts the synthetic label above an own `<head>` (#250) | `<div>` |
 | `.tei-div-header`, `.tei-div-header.tei-div-{type}` | German label + counter (e.g. „Lied 3", „Kapitel 12", „Strophe 58" for `subtype="dreissiger"`) | first child of `<div>`, below a book heading that opens the same `<div>` |
 | `.verse-group` | `margin: space-4 0` | `<lg>` |
-| `.stanza-label` | inline „Strophe N" prefix | first child of `<lg>` |
+| `.stanza-label` | block label „Strophe N" on its own line above the stanza | first child of `<lg>` |
 | `.verse-line` | `display: block; margin-left: space-4; line-height: 1.6`; verse number in margin via `data-n` (1, 5, 10, …) | `<l>` |
 | `.line-break` | `display: inline` | `<lb>` |
 | `.lb-number` | small superscript-style line counter for prose (numeric `@n` only) | follows `<lb>` |
@@ -557,6 +557,8 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.hi-italic` | `font-style: italic` | `<hi rend="… italic …">` |
 | `.punctuation` | `font-weight: normal` | `<pc>` |
 | `.caesura` | `color: muted; font-weight: 300; margin: 0 space-1` | `<caesura>` |
+| `.gap` | „[…]" with reason and extent in the `title` | `<gap>` (#252) |
+| `.verse-marker` | verse number | `<milestone unit="verse">` |
 | `.supplied` | `color: #6b7280; italic; border-bottom: 1px dotted` | `<supplied>` |
 | `.number` | `font-variant-numeric: oldstyle-nums` | `<num>` |
 | `mark.highlight` | `bg: #fbbf24; color: #78350f; font-weight: 600; scroll-margin-top: 120px` | `<w>` match (single) |
@@ -566,6 +568,6 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 
 ## Known Inconsistencies
 
-- Multi-lemma highlight colors live in two places: the `.multi-lemma-*` CSS in `playground/css/style.css` and the JS array `LEMMA_COLORS` in `ui-helpers.js`. (The third copy, in `korpus.css`, is gone since `6a9849314`.)
-- Lemma page uses inline `<style>` instead of a dedicated CSS file
+- Multi-lemma highlight colors live in three places that do not fully agree: `this.lemmaColors` in `tei-text-reader.js` (authoritative), the JS array `LEMMA_COLORS` in `ui-helpers.js`, and the unused `.multi-lemma-*` CSS in `playground/css/style.css`. (A further copy, in `korpus.css`, is gone since `6a9849314`.)
+- The lemma page, `woerterbuch.html` and `api/index.html` use inline `<style>` instead of a dedicated CSS file
 - `#3b75d8` hardcoded in some places instead of using `--accent-primary` or `brand-500`

@@ -95,8 +95,8 @@ Important for day-to-day operation (see [INDEX.md → Current Phase](INDEX.md#cu
 | lexicon.xml | `lemma` | numeric | `lemma_879` |
 | lexicon.xml | `lemma_N_sense` | numeric | `lemma_879_sense_1449` |
 | variants.xml | `type` | numeric | `type_2783` |
-| persons.xml | `person` | numeric | `person_1` |
-| works.xml | `work` | numeric | `work_89` |
+| persons.xml | `person` | numeric (one exception: `person_anonym`) | `person_1` |
+| works.xml | `work` | numeric in the migrated stock, except three that kept a UUID; works added since carry the sigle | `work_89`, `work_WZB` |
 | contributors.xml | `contrib` | 3 digits, zero-padded | `contrib_001` |
 | concepts.xml | `concept` | 8 digits, hierarchical | `concept_11200000` |
 | genres.xml | `genre` | UUID hash | `genre_2c9f837c` |
@@ -208,7 +208,7 @@ The RDF migration brought classification only (POS, concept pointers, compound c
 | `<def>` inside `<sense>` | the meaning stated in prose | the concept system classifies, it does not formulate. Dictionary content, not argument. |
 | `<note type="comment">` inside `<sense>` | philological comment (attestation context, related passages) | deliberately separate from `<def>`: the reasoning goes here, the meaning there. |
 
-**`@resp`** points at `contributors.xml#contrib_N` and is required on both `<note>` types: a comment without an author is not citable. On `<def>` it is optional (a meaning statement can be editorial consensus). The value is typed as a pattern (`contrib_` plus three digits), so that a typo in the form already shows up in stage-2 validation. That the ID also **exists** is checked only by `scripts/audit/audit-authority-files.py`, and that does not run in CI: a well-formed but unbacked `contrib_N` validates green. So run the audit by hand after every round of curation. For comments the attribution is visible: since authority index 1.9.10 (#270) the build resolves the `@resp` of `<note type="comment">` through `contributors.xml`, and the lemma page and the playground label the comment „Kommentar von <name>" (KZW, 2026-09-23). Since authority index 1.9.15 the same holds for `<def>` and for the attribution note in `<etym type="borrowing">`: „Definition von <name>" and „Herkunftserklärung von <name>" (KZW, 2026-09-25), and without a stored `@resp` no name is shown. An id the build cannot resolve stops it, so for all three the existence check no longer depends on the manual audit. For origins #28 layer B still asks a second question that `@resp` does not answer (which source vouches for the origin). See [DECISIONS.md ADR-018](DECISIONS.md#adr-018-attribution-of-curated-lemma-statements-stops-at-the-data-layer-for-now) and its two revisions.
+**`@resp`** points at `contributors.xml#contrib_N` and is required on both `<note>` types: a comment without an author is not citable. On `<def>` it is optional (a meaning statement can be editorial consensus). The value is typed as a pattern (`contrib_` plus three digits), so that a typo in the form already shows up in stage-2 validation. That the ID also **exists** is checked by the authority build, which stops on an id that `contributors.xml` does not define. For comments the attribution is visible: since authority index 1.9.10 (#270) the build resolves the `@resp` of `<note type="comment">` through `contributors.xml`, and the lemma page and the playground label the comment „Kommentar von <name>" (KZW, 2026-09-23). Since authority index 1.9.15 the same holds for `<def>` and for the attribution note in `<etym type="borrowing">`: „Definition von <name>" and „Herkunftserklärung von <name>" (KZW, 2026-09-25), and without a stored `@resp` no name is shown. For origins #28 layer B still asks a second question that `@resp` does not answer (which source vouches for the origin). See [DECISIONS.md ADR-018](DECISIONS.md#adr-018-attribution-of-curated-lemma-statements-stops-at-the-data-layer-for-now) and its two revisions.
 
 **Language concepts vs. `<etym type="borrowing">`:** the concept subtree `concept_23123000` (individual languages) is already used as an origin marker in the existing data (`mirre` carries Arabic, Hebrew, Aramaic; `Golgota` and `Barjona` Aramaic). Both stay side by side: the concept pointers make the origin searchable and analysable inside the concept system, `<etym type="borrowing">` makes it explicit together with its source.
 
@@ -218,7 +218,7 @@ The RDF migration brought classification only (POS, concept pointers, compound c
 
 **Index mapping:** `lemma.origin = {languages[{name, code}], attribution?, resp?, respName?}` plus `sense.definition` / `sense.comment` (and `definitionResp` / `commentResp`, plus the names resolved from contributors.xml: `commentRespName` from v1.9.10 on, `definitionRespName` and `origin.respName` from v1.9.15 on), each only where present in the lexicon: empty fields on every lemma would inflate index and API for no gain. Authority index from v1.7.0 on.
 
-**Current state (2026-10-20):** an origin on 1 lemma (`lemma_37818` Abba), a definition on 2 senses, a comment on 138 senses of 134 lemmata; all comments but Abba's came from the cookbook glossary (#554).
+**Current state (2026-12-23):** an origin on 1 lemma (`lemma_37818` Abba), a definition on 2 senses, a comment on 139 senses of 134 lemmata; all comments but those of Abba and *naschen* (#602) came from the cookbook glossary (#554).
 
 ### 3.2 variants.xml: orthographic variants
 
@@ -264,9 +264,9 @@ TEI Ch. 13 (Names, Dates, People, Places).
 </body>
 ```
 
-**Target changes against the current state:**
+**Changes made in the migration of 2026-04-10:**
 
-| Current | Target | Reason |
+| Before | Now | Reason |
 |-----|------|-------------|
 | `<listBibl><bibl corresp="works.xml#..."/>` | removed | redundant: works.xml carries `<author ref="persons.xml#...">`. The build script derives it. |
 | 4x `person_UUID` | `person_N` | consistency with the remaining 206 entries |
@@ -308,9 +308,9 @@ TEI Ch. 3 (Core Tags for Headers / Bibliography).
 </body>
 ```
 
-**Target changes against the current state:**
+**Changes made in the migration of 2026-04-10:**
 
-| Current | Target | Reason |
+| Before | Now | Reason |
 |-----|------|-------------|
 | `<biblStruct>` directly inside `<bibl>` | `<biblStruct>` inside `<relatedItem>` | TEI: biblStruct not allowed as a child of bibl |
 | `<ref target="genres.xml#...">label</ref>` | `<ptr target="genres.xml#..."/>` | the label is denormalized; the genre name belongs in genres.xml |
@@ -319,9 +319,9 @@ TEI Ch. 3 (Core Tags for Headers / Bibliography).
 | genre parent refs `<ref type="parent">` | removed | the hierarchy belongs in genres.xml, not in works.xml |
 | `<monogr>`: editor before idno | idno before editor | TEI content model |
 
-**Genre references, current vs. target:**
+**Genre references, before and after:**
 
-Current (denormalized, 4 elements per genre):
+Before (denormalized, 4 elements per genre):
 ```xml
 <ref target="genres.xml#genre_2c9f837c" xml:lang="de" n="prefLabel">Kleindidaxe</ref>
 <ref target="genres.xml#genre_2c9f837c" xml:lang="en" n="prefLabel">Didactic Short Poetry</ref>
@@ -329,7 +329,7 @@ Current (denormalized, 4 elements per genre):
 <ref target="genres.xml#genre_d75ff6ba" xml:lang="en" type="parent" n="prefLabel">Didactic Poetry</ref>
 ```
 
-Target (normalized, 1 element):
+Now (normalized, 1 element):
 ```xml
 <ptr target="genres.xml#genre_2c9f837c"/>
 ```
@@ -494,7 +494,7 @@ In the corpus headers, by contrast, the same three fixed-slot persons (Schmidt, 
 </persName>
 ```
 
-This is deliberate: `contributors.xml` is the canonical semantic source (with `@xml:id` as identity), the header entry is a serialized rendering that the `scripts/_archived/migrate-header-credits.py` migration produced on 2026-04-15 from a hardcoded `CANONICAL_AUTHORITY` constant. The constant sits in the script file and was the simplest means of expression, because the split "forename | surname" was known and stable for three persons. The remaining editors have no header entry, only the collective `mhdbdb-team` reference.
+This is deliberate: `contributors.xml` is the canonical semantic source (with `@xml:id` as identity), the header entry is a serialized rendering that the `scripts/_archived/migrate-header-credits.py` migration produced on 2026-04-15 from a hardcoded `CANONICAL_AUTHORITY` constant. The constant sits in the script file and was the simplest means of expression, because the split "forename | surname" was known and stable for three persons. Apart from the lead editors named in their texts (Brom, Woesner) and Julia Hintersteiner in WZB, the remaining editors have no header entry, only the collective `mhdbdb-team` reference.
 
 **For future tools** that read contributors.xml and need structured names (for example a reader-view integration showing lead editors): the plain-text form has to be split on whitespace (last token = surname), with special handling for prefixes such as "van", "von" and so on. The fixed-slot entries in the script constant are not a reliable source for non-fixed contrib_NNN IDs.
 
@@ -515,6 +515,8 @@ variants.xml        names.xml
 works.xml ──author @ref──> persons.xml
      │
      └──ptr──> genres.xml
+
+lexicon.xml, works.xml ──@resp──> contributors.xml
 ```
 
 **No back references:** persons.xml does NOT point at works.xml. The build script derives the reverse direction.
@@ -529,7 +531,8 @@ works.xml ──author @ref──> persons.xml
 | lexicon → lexicon | `<seg corresp="lexicon.xml#...">` | etymology components |
 | variants → lexicon | `@corresp="lexicon.xml#..."` | 0..1 entries per lemma (only lemmata with corpus forms) |
 | works → persons | `<author ref="persons.xml#...">` | 1:N, with attribution status and role on the relation itself (see "Attribution status" in §3.4); 9 works carry two `<author>` elements (2026-11-30, `listBibl/bibl` with more than one `author` in `works.xml`): the four of #452 (`work_5`, `work_325`, `work_408`, `work_462`) and, since #147, five Weingrüße witnesses (`work_BRE_D3`, `work_BRE_D5`, `work_BRE_D6`, `work_BRE_MERKEL966`, `work_BRE_OCT145`) |
-| works → genres | `<ptr target="genres.xml#..."/>` | 1:N (one work, several genres) |
+| works → genres | `<ptr target="genres.xml#..."/>` | 0-N (one work, several genres; two works carry none, 2026-12-23) |
+| lexicon, works → contributors | `@resp="contributors.xml#contrib_N"` on `<def>` and `<note>` | 0-1 per statement |
 | names → concepts | `<ptr type="exactMatch\|closeMatch" target="concepts.xml#..."/>` | 0-N |
 | taxonomy-internal | `<ptr type="broader" target="#..."/>` | 0-N (polyhierarchy) |
 

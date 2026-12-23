@@ -368,7 +368,7 @@ Decided by chsteiner on 2026-10-10: **if stage 1 yields no attested hit, stage 2
 | Stage | Input Type | Return | Performance | Example |
 |-------|-----------|--------|-------------|---------|
 | 1 | Canonical or normalized form | 0..N lemma IDs (homographs) | O(n) scan | `brot` → `[lemma_879]` |
-| 2 | Attested orthographic variant | 1..N lemma IDs: exactly one unless the form is ambiguous, then all candidates ranked by Vorschrift B; with unattested stage-1 hits, those follow the candidates | O(1) lookup | `brott` → variants[`brott`] → `lemma_879`; `hab` → variantCandidates[`hab`] → `lemma_2598`, `lemma_2593` |
+| 2 | Attested orthographic variant | 1..N lemma IDs: exactly one unless the form is ambiguous, then all candidates ranked by Vorschrift B; with unattested stage-1 hits, those follow the candidates | O(1) lookup | `brott` → variants[`brott`] → `lemma_879`; `hab` → variantCandidates[`hab`] → `lemma_2598`, `lemma_2593`, `lemma_2688` |
 | 3 | Prefix match, both directions | 0..N lemma IDs, closest first | O(n) scan + sort | `minnecl` → `minnec`, `minne`, `minneclîch`, …; `schwertkampf` → none; `heldentum` → none (#259) |
 
 ### Stage 3: why prefix and not substring (#224)
@@ -1024,6 +1024,7 @@ This does not touch F.4: identifiers (`handschriftencensus`, `GND`, `wikidata`) 
 - **Every emitted file** carries `"license": "CC BY-NC-SA 4.0"`. Collection indexes are `{"license", "items"}`.
 - **Root manifest** (`api/index.json`): `project`, `license`, `contact`, `documentation`, `sources` (the two index versions – provenance for every consumer), `collections` (`href` + `count` each).
 - **Summary list schemas** (`items[]` per collection): persons `{id, preferredName}`; works `{id, title, sigle}`; concepts/genres/names `{id, termDE, termEN}`; texts `{id, title, author, wordCount}`.
+- **Replaced texts (#139):** a text replaced by a better witness keeps its `api/texts/{id}.json`, which carries `replacedBy` (the successor's sigle). It is absent from `texts/index.json` and from the count in the root manifest.
 - **Full records** are the index records verbatim, plus `license`, with two transformations: `persons.works` (and, where present, `formerWorks` and `adaptedWorks`, F.6) is normalized from comma-string to a JSON array; texts are stripped of the heavy `words`/`lemmata`/`lineStarts`/`lineEnds` arrays (full token data stays in `data/corpus-index.json.gz` and `tei/`). Verbatim means additive index fields flow into the API automatically – e.g. lemma records carry `posAll[]` (every `<pos>` value of `lexicon.xml`) since Authority Index v1.6.0 (#161). Since v1.9.24 (#462) `posAll` is ordered by corpus frequency (the number of tokens carrying the part of speech, compound tags split into their parts; ties and lemmata without corpus tokens keep lexicon order) and `pos` is its first element, so `pos` is the most frequent corpus part of speech among the lexicon values instead of the first one in the lexicon; a lemma with a single lexicon part of speech is unchanged, and the set of values in `posAll` never changes. The frequencies come from `data/lemma-pos.json.gz` (`scripts/build-lemma-pos.py`), not from the authority files. The curated fields `origin` (source languages + attribution) plus `senses[].definition` / `senses[].comment` since v1.7.0. The curated fields are **present only where curated** – consumers must treat them as optional, never as a schema promise per record. `origin.languages[]` is an **unordered set of origin layers**, source and transmission language alike; which is which is stated in the German prose of `origin.attribution`, not machine-readable. It is kept congruent with the language concepts in the `concept_23123000` subtree by curation rule (TEI-MODEL-AUTH-FILES §3.1), not by the build. The `*Resp` fields carry `contributors.xml#contrib_N` verbatim per §G.3's ref convention. Since Authority Index v1.9.10 (#270) each `senses[].commentResp` is accompanied by `senses[].commentRespName`, the display name resolved at build time from `contributors.xml`; it is present exactly where `commentResp` is. Since v1.9.15 the same holds for `senses[].definitionRespName` next to `definitionResp` and `origin.respName` next to `origin.resp`. `contributors.xml` is still not a collection of the index: the API carries the names of the people these fields point at, not the register itself. Settled by [ADR-018](DECISIONS.md#adr-018-attribution-of-curated-lemma-statements-stops-at-the-data-layer-for-now) and its revisions of 2026-09-23 and 2026-09-25; both changes were additive, no field was removed or renamed. Since v1.8.0 (#307) person records carry the same kind of optional pair: `altNames[]` (alternative name forms from `persons.xml`, present for 81 of 211 persons) and `altNormalized[]`. The two are **index-parallel by contract** – `altNormalized[i]` is `normalizeMHG(altNames[i])` – because the person explorer matches on the normalized entry and displays the readable one at the same position. A consumer that filters or reorders one list must do the same to the other. `@xml:lang` from the source is deliberately not carried: for a person both language forms name the same individual, so an alternative is a search key, not a display label (unlike concepts, where `termDE`/`termEN` are distinct labels and both get shown). One consequence to know before anyone asks for the language back: the dedup collapses the 34 cases where the German and English form are the same string, so a later parallel `altLangs[]` would have to carry a list per entry, not a single value.
 - **Ref convention:** cross-references stay raw as in the source XML/indexes (`persons.xml#person_786`, `lexicon.xml#lemma_879_sense_1449`). Consumers parse the ID as the substring **after `#`**; the part before `#` names the source authority file, not an API path.
 
@@ -1039,7 +1040,7 @@ Same committed index state → byte-identical `api/` output (no timestamps, no r
 
 **Why this section exists:** §A to §C cover the search chain, which is where wrong behavior is *visible*. Analysis output is different: a keyness value computed against the wrong reference corpus looks exactly like one computed against the right one. The rebuild test ("could I delete every `.js`/`.py` and reconstruct it from the docs?") failed for these four, while it passed for search, build pipeline and reader.
 
-**Scope note, the single most misreadable property of the whole section:** the main-site checkbox selection filters *search results* and nothing here. Keyness (H.1) always counts against every text in the corpus index, the hapax list (H.2) is corpus-wide by definition, and the rhyme dictionary (H.3) is corpus-wide with a text filter of its own. Since #204 (2026-09-15) the verse-ending profile (H.4) and the tools of H.5 work on the **playground's** text selection instead (`selectedTextsThunk` in `playground/js/playground-main.js`, as against `corpusTextsThunk` for text comparison, hapax and rhyme).
+**Scope note, the single most misreadable property of the whole section:** the main-site checkbox selection filters *search results* and nothing here. Keyness (H.1) always counts against every text in the corpus index, the hapax list (H.2) is corpus-wide by definition, and the rhyme dictionary (H.3) is corpus-wide with a text filter of its own. Since #204 (2026-09-15) the verse-ending profile (H.4) and the tools of H.5, except the naming share, work on the **playground's** text selection instead (`selectedTextsThunk` in `playground/js/playground-main.js`, as against `corpusTextsThunk` for text comparison, hapax and rhyme).
 
 ### H.1 Keyness (signed log-likelihood, #114)
 
@@ -1078,7 +1079,7 @@ Four properties that are decisions, not implementation details:
 
 1. **The reference corpus is always every text in the corpus index, independent of the text selection.** Deselecting texts changes which rows appear, never the value in a row. The code comment records this as the same reference used in Beutel-Thurow's naming-analysis; that comparability is asserted there, not verified against her data here.
 2. **`c` and `d` are total token counts, not non-hit counts.** This is the Rayson/Garside form of the statistic (two-term sum over observed vs. expected), not a full four-cell table. Both are current practice; mixing them up changes every value.
-3. **`lemmaIds` is the resolution of the search term, not the set of lemmata that actually produced hits.** Taken from `resolveLemmaIds(normalized(term))`, i.e. the same three-stage resolution the search itself used (§C). Using the hit set instead would make the reference frequency depend on the selection through the back door.
+3. **`lemmaIds` is the resolution of the search term, not the set of lemmata that actually produced hits.** Taken from `SearchEngine.resolveSearchTerm(term)`, i.e. the same resolution the search itself used: a typed lemma number is taken as given (§C.1.2), everything else goes through the three stages (§C). Using the hit set instead would make the reference frequency depend on the selection through the back door.
 4. **Signing:** relative frequency in the text ≥ relative frequency overall → positive (overrepresented), else negative. Equality counts as overrepresented.
 
 **Thresholds** (df = 1): 3.84 → p < 0.05, 10.83 → p < 0.001. Only 10.83 is used in the UI, as bold + brand color. `keyness` is `undefined` when no results or no index exist, and renders as `–`; sorting maps that to `-Infinity`.
@@ -1157,7 +1158,7 @@ rhymePressure = endCounts[l] / (totalCounts[l] or endCounts[l]) * 100
 
 ### H.5 Normalized figures in the remaining tools
 
-Five tools outside H.1 to H.4 produce derived figures. Each is simple enough that a formula suffices, but the **base of each ratio** is not obvious from the UI label, and most of them do not divide like over like.
+Six tools outside H.1 to H.4 produce derived figures. Each is simple enough that a formula suffices, but the **base of each ratio** is not obvious from the UI label, and most of them do not divide like over like.
 
 ```
 # Word frequency, "relative Frequenz" mode      (word-frequency.js)
@@ -1176,7 +1177,12 @@ ratio = positionsAtBoundary / len(text.lemmata[id]) * 100
 diversity    = uniqueLemmata / wordCount                 # type-token ratio
 hapaxRate    = hapaxInText / uniqueLemmata
 avgLemmaFreq = sum(len(text.lemmata[id])) / uniqueLemmata
+
+# Character naming, "Anteil", lemma perspective (naming-explorer.js, #420)
+share = round(mentions of the figure / all mentions currently displayed for the term * 100)
 ```
+
+The naming share reads the curated `data/naming-index.json.gz`, not the corpus index, so neither the playground's text selection nor the properties below apply to it. Its base changes with the filters of its own view.
 
 Four properties that decide whether a comparison across texts is valid:
 
@@ -1208,11 +1214,11 @@ Four properties that decide whether a comparison across texts is valid:
 
 ### H.6 Deliberately not here
 
-The remaining tools carry no derived figure. Checked, not assumed: percentages that only size a progress bar do not count as output.
+The remaining tools carry no derived figure beyond the naming share of H.5. Checked, not assumed: percentages that only size a progress bar do not count as output.
 
 - **Plain counts over `text.lemmata`:** text comparison and co-occurrence ranking. They stay documented in prose in `docs/FEATURES.md`.
 - **Already under contract elsewhere:** multi-lemma search (document, proximity and same-verse) is §C.2. Its data path over `lineStarts[]`/`lineEnds[]`, like that of the verse-position search, follows the definition in H.2a.
-- **Curated external dataset, trivial counting rule:** the extended character-naming explorer (#59) reads its own prebuilt `data/naming-index.json.gz` and reports attestation counts verbatim from it. What needs documenting there is provenance, not arithmetic, and that sits with the attribution in the view itself.
+- **Curated external dataset, trivial counting rule:** the extended character-naming explorer (#59) reads its own prebuilt `data/naming-index.json.gz` and reports attestation counts from it. Its one derived figure, the share in the lemma perspective, is in H.5. What needs documenting beyond that is provenance, and that sits with the attribution in the view itself.
 
 If any of them grows a normalized, weighted or otherwise derived figure, it belongs in H.5.
 

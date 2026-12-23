@@ -49,10 +49,8 @@ The header is already largely standardized across the corpus. This section docum
     <title xml:lang="de">{work title}</title>
     <author ref="#person_{id}">{author name}</author>
     <respStmt>
-      <resp>digitale Zusammenfuehrung, Annotation und semantische Klassifikation</resp>
-      <name ref="https://mhdbdb.plus.ac.at" xml:lang="de">
-        Mittelhochdeutsche Begriffsdatenbank (MHDBDB)
-      </name>
+      <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
+      <orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>
     </respStmt>
   </titleStmt>
 
@@ -100,7 +98,7 @@ The header is already largely standardized across the corpus. This section docum
 - the primary edition is a `<biblStruct>` with a Zotero `corresp`; the exceptions are the 21 Weingrüße witnesses (`BRE_*`, #147), transcriptions from the Brevitas wiki, and the four CoReMA books (`COR_*`, #139), transcriptions from the CoReMA edition in GAMS, whose headers carry only the `<bibl type="digitalIntermediary">` (667 of 692 headers with a `<biblStruct>` on 2026-12-17). Since that `bibl` has no edition to point at, it carries no `@corresp` (decided 2026-12-01 in #147). The wiki page it cites is its own `<ref>`
 - digital intermediaries as `<bibl type="digitalIntermediary">` (ADR-012)
 
-**Excerpt texts (#134):** if the corpus text is a defined excerpt from a larger work (for example AK = "Buch von Akkon" inside the Steirische Reimchronik), the primary edition additionally carries `<biblScope unit="verse">{from}–{to}</biblScope>` in the `<imprint>` plus, optionally, `<note type="context">{contextual relation}</note>` on the `<biblStruct>`. The `unit="verse"` is the machine-readable excerpt signal: the reader then shows a banner plus "Ausschnitt" metadata (excerpt title from `<analytic>/<title>`). An `<analytic>` title alone marks NO excerpt: 534 headers carry one for ordinary edition data.
+**Excerpt texts (#134):** if the corpus text is a defined excerpt from a larger work (for example AK = "Buch von Akkon" inside the Steirische Reimchronik), the primary edition additionally carries `<biblScope unit="verse">{from}–{to}</biblScope>` in the `<imprint>` plus, optionally, `<note type="context">{contextual relation}</note>` on the `<biblStruct>`. The `unit="verse"` is the machine-readable excerpt signal: the reader then shows a banner plus "Ausschnitt" metadata (excerpt title from `<analytic>/<title>`). An `<analytic>` title alone marks NO excerpt: most headers carry one for ordinary edition data.
 
 **Replaced texts (#139):** a text that a better witness replaces stays in `tei/` but no longer counts as corpus. Its header carries `<ref type="replacedBy" target="{SIGLE}.tei.xml">` at the end of `<publicationStmt>`, with a sentence saying why. The same pair stands in `ERSETZT` in `scripts/corpus_files.py`, which every build reads; `build-corpus-index.py` aborts when the two differ. The text then appears in no search, count, variant list or API index. `validate-corpus.py`, the cross-reference audit and the header synchronisation still cover it. The reading view opens it from an old link and shows a banner with a link to the successor. The only case is `GSP`, replaced by `COR_M11`, the CoReMA transcription of the same manuscript (chsteiner, 2026-12-21). To add one: header, `ERSETZT`, then the corpus checklist in [DATA-MODEL.md → Data-Change-Lifecycle](DATA-MODEL.md#data-change-lifecycle); types that only this text attested leave `variants.xml`, so their `@corresp` in the replaced file has to go as well.
 
@@ -119,7 +117,7 @@ Attribution of the people who worked on the MHDBDB runs centrally through `autho
 | prominent lead editor (only for JT/PUC/TKA/TKR/VTC) | second `<titleStmt>/<respStmt>` | `<name role="lead-editor" ref="contributors.xml#contrib_00X">` |
 | a named contribution that is *not* a lead editorship (only WZB) | second `<titleStmt>/<respStmt>` | `<name ref="contributors.xml#contrib_00X">`, no `@role` |
 
-The last row is corpus-wide unique and deliberate, not an omission (#315): WZB names Julia Hintersteiner for lemmatisation, POS annotation and sense disambiguation. Her entry in `contributors.xml` keeps `role="lead-editor"`, because that describes her role in the editorial process; the header does not repeat it, because `@role` there would state the status of the *text*. She decided this herself as the WZB editor on 2026-08-26.
+Among contributors registered in `contributors.xml` the last row is unique and deliberate, not an omission (#315): WZB names Julia Hintersteiner for lemmatisation, POS annotation and sense disambiguation. Her entry in `contributors.xml` keeps `role="lead-editor"`, because that describes her role in the editorial process; the header does not repeat it, because `@role` there would state the status of the *text*. She decided this herself as the WZB editor on 2026-08-26. The four CoReMA headers (`COR_*`, #139) name the external source team (Astrid Böhm, Helmut W. Klug) in further `<respStmt>` with a plain `<name>` without `@ref`, because external providers are not recorded in `contributors.xml` (§12).
 
 **Example (ABG after the 2026-04-14 migration):**
 
@@ -128,7 +126,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
   <title xml:lang="de">Von abgescheidenheit (Traktat)</title>
   <author ref="#person_445">Meister Eckhart</author>
   <respStmt>
-    <resp>digitale Zusammenfuehrung, Annotation und semantische Klassifikation</resp>
+    <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
     <orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>
   </respStmt>
 </titleStmt>
@@ -156,7 +154,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
   <title>...</title>
   <author>...</author>
   <respStmt>
-    <resp>digitale Zusammenfuehrung, Annotation und semantische Klassifikation</resp>
+    <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
     <orgName ref="contributors.xml#mhdbdb-team">...</orgName>
   </respStmt>
   <respStmt>
@@ -167,11 +165,11 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
 ```
 
 **Rules:**
-- `<orgName>`/`<persName>`/`<name>` ALWAYS carry the attribution information through `@ref`, never through inline text alone. The visible text is frozen, the canonical source is `contributors.xml`.
+- `<orgName>`/`<persName>`/`<name>` ALWAYS carry the attribution information through `@ref`, never through inline text alone, for everyone recorded in `contributors.xml`. The visible text is frozen, the canonical source is `contributors.xml`.
 - `@ref` on `<orgName>` is meant for organization records in `contributors.xml` (MHDBDB team, Digital Humanities Craft). For the homepage of an organization, `contributors.xml` uses the TEI-P5-idiomatic pattern `<org><idno type="URL">https://...</idno></org>` instead of `@ref`.
 - The `<resp>` of the lead-editor `<respStmt>` reads `Hauptbearbeitung` in all five headers that carry one (JT, PUC, TKA, TKR, VTC). It means the preparation of the digital text, whether it was made from a manuscript, a facsimile or a printed edition. It says nothing about who edited the source: that is the `<editor>` in the edition record of the `sourceDesc`. Where the text rests on someone else's printed edition, a different name stands there (Nyholm in JT, Jireček and Emler in VTC). In PUC, TKA and TKR the edition record names Vlastimil Brom as well, because he transcribed PUC from the manuscript facsimile and edited the printed source of TKA and TKR himself (#237).
 - `<persName role>` inside the `<authority>` block may only carry the fixed roles from the authority schema: `"founder" | "coordinator" | "lead-editor" | "editor"`.
-- 50+ further editors who worked on the existing texts are listed only in `contributors.xml`, NOT inline in the respective corpus header, to keep the header lean.
+- The further editors who worked on the existing texts are listed only in `contributors.xml`, NOT inline in the respective corpus header, to keep the header lean.
 
 ### 2.1a `<monogr>` element order
 
@@ -194,7 +192,7 @@ The content model of `<monogr>` in tei_all places the title in two ways (a third
   </editorialDecl>
   <classDecl>
     <taxonomy xml:id="genres">
-      <bibl>Genreklassifikation gemaess der Textreihentypologie
+      <bibl>Genreklassifikation gemäß der Textreihentypologie
         <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/>
       </bibl>
       <category xml:id="genre_{hash}" ana="parent" corresp="genres.xml#genre_{hash}">
@@ -429,7 +427,7 @@ Parzival (PZ) and Willehalm (WH) are cut into sections of thirty lines (Dreißig
 - **`<milestone unit="book" n="I"/>` … `XVI`**, PZ only, 16 elements. Each is a **direct child of the chapter `div`**, immediately before the `<l>` that opens the book, never inside an `<lg>` and never inside a line (the schema allows `milestone` only as a child of `div`, deliberately not in `inline.model`). Books II, III and IV begin inside a Dreißiger (58,27, 116,5, 179,13), the other thirteen at the start of one. The boundary positions are the 16 rows of `ingest/parzival-buecher/grenzen.csv` (word id of the first word, source: Bartsch and Martin), the elements were inserted by `scripts/ingest/parzival-358/pz-wh-struktur.py`.
 - `@unit` is a closed list with the single value `book`; a second unit is a schema change.
 
-No effect on the indexes: the corpus index reads `<w>` and `<l>` in document order, so `data/corpus-index.json.gz` stays byte-identical (measured by rebuilding on a clean tree). The reading view ignores `milestone` with any `@unit` other than `verse`, so until it shows the book boundary the new elements render nothing.
+No effect on the indexes: the corpus index reads `<w>` and `<l>` in document order, so `data/corpus-index.json.gz` stays byte-identical (measured by rebuilding on a clean tree). The reading view renders each `<milestone unit="book">` as a heading „Buch N" (`bookHeadingHtml()` in `tei-text-reader.js`), placed before the label of the `<div>` when the book begins at its start.
 
 ### 3.5b Sections that lived only in the word ids: WRB, MR1, MR2, NAR, SUB (#358)
 
@@ -719,6 +717,7 @@ Advantage: consistent, centrally managed rendition definitions instead of free-t
 ```xml
 <pb n="{page number}"/>
 <pb type="folio" n="{folio}"/>
+<pb type="edition" n="{page number}"/>
 ```
 
 ### 6.4 Editorial supplements
@@ -747,7 +746,7 @@ Marks a **metrical** caesura inside a line of verse (`<l>`). Measured on 2026-09
 <l n="32"><gap reason="lost"/></l>
 ```
 
-Marks text the edition could not supply. Measured on 2026-10-06: 1,943 occurrences in 114 files, all with `reason="lost"` (1,094 from the first pass, 846 from the second, 3 by hand).
+Marks text the edition could not supply. Measured on 2026-10-06: 1,943 occurrences in 114 files, all with `reason="lost"` (1,094 from the first pass, 846 from the second, 3 by hand). Since #147 there is one more, with `reason="illegible"` (`BRE_MGQ2370`).
 
 **These used to be encoded as punctuation plus caesura** and were migrated in #252:
 
@@ -760,7 +759,7 @@ Marks text the edition could not supply. Measured on 2026-10-06: 1,943 occurrenc
 </l>
 ```
 
-Two reasons for the change. `<caesura/>` denotes a metrical incision, not a missing passage, so the old encoding said the wrong thing; and a gap was only findable as a three-part serialization pattern, which made any analysis of transmission density impractical. The decision is KZW's, 2026-07-29, generalized to the whole set on 2026-09-10; the evidence is 290 of 324 cases resolving against a Linecode source carrying an omission marker, without a single counter-example.
+Two reasons for the change. `<caesura/>` denotes a metrical incision, not a missing passage, so the old encoding said the wrong thing; and a gap was only findable as a three-part serialization pattern, which made any analysis of transmission density impractical. The decision is KZW's, 2026-07-29, generalized to the whole set on 2026-09-10; the evidence is 290 of 324 cases resolving against a Linecode source carrying an omission marker, without a single counter-example. That evidence shows an omission marker in the source, not a gap in the manuscript: for none of the 104 gaps in `GWTK` does the apparatus of the edition (Koppitz 1926) attest one (99 times it says the manuscript has no gap there, the other five were posited by the editor; #252, 2026-10-06). Whether they keep `reason="lost"` is open with KZW.
 
 **A second pass followed inside lines.** On 2026-09-22 KZW released the same pattern where it stands between words: 846 cases in 20 files, counted by the rule stated in the #252 thread on 2026-09-14 (a `<caesura/>` whose immediate element siblings are a `<pc>` with `(` on the left and a `<pc>` with `)` on the right, inside a block element that holds at least one `<w>` at any depth). 841 of them sit in `<l>`, 5 in `<p>` prose. Only the three elements of the pattern were replaced; the words, punctuation and speech marks around them stayed as they were. Script: `scripts/ingest/gap-252/migrate-inline-gap.py`, 2026-09-23.
 
@@ -772,7 +771,7 @@ Two reasons for the change. `<caesura/>` denotes a metrical incision, not a miss
 | `<l>` with visible characters that are not the marker | 35 | 22 lines with speech marks only (`<` and `>`, which in `GWTK` and `BRF` are quotation marks, one of them with a full stop), 5 with a lone comma or colon, and 8 with a single bracket |
 | `<l><hi><caesura/></hi></l>`, the caesura not a direct child | 2 in `MUG` | the migration looks at direct children only and does not see these. Whether the `<hi>` should go with them is a decision, not a script bug |
 
-The `MUG` row is probably the same phenomenon as the migrated set, but saying so is a philological claim, not a mechanical one. **Open in #252**, as are the five lines with a lone comma or colon from the second row: they carry no bracket at all, KZW did not release them on 2026-09-22, and they were put to KZW with their context on 2026-09-23.
+The `MUG` row is probably the same phenomenon as the migrated set, but saying so is a philological claim, not a mechanical one. **Open in #252**, as are the five lines with a lone comma or colon from the second row: they carry no bracket at all, KZW did not release them on 2026-09-22 and asked on 2026-10-02 for the editions to be checked first. The result of 2026-10-06: RVBR line 17224 is an empty space in the manuscript, the four in `GWTK` are not gaps of the manuscript. The encoding, and the edition pages for `MUG` (MF 1977, pp. 150 to 165), are with KZW.
 
 The 8 single brackets form four pairs spanning several omitted verses (`SJH` lg179 n=6/7, `SUS` lg61 n=6/10, `SUS` lg127 n=7/8, `SVW` lg6 n=6/7); in `SUS` lg61 three now-migrated lines sit between them, so that omission is half encoded as gaps and half as a bracket. Three further lines carried the complete marker plus one extra character (`NEIC` lg3 n=14 `< ( )`, `NEIR` lg5 n=6 `( ) ,`, `SJH` lg168 n=13 `( ) !`); KZW released them on 2026-10-02, and they were migrated by hand on 2026-10-06 with the extra character kept.
 
@@ -821,7 +820,7 @@ All references to controlled vocabularies use relative paths:
 | `@corresp` (msIdentifier) | standard | works.xml | `works.xml#work_89` |
 | `@corresp` (genre) | standard | genres.xml | `genres.xml#genre_0480b285` |
 
-**Integrity constraint:** all referenced IDs have to exist in the authority files. Validated at build time.
+**Integrity constraint:** all referenced IDs have to exist in the authority files. Checked by `scripts/audit/check-authority-cross-refs.py --check` (CI: `data-integrity.yml`); the known dangling IDs in `lexicon.xml` are a tolerated baseline (#115).
 
 ---
 
@@ -950,7 +949,7 @@ Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG valid
 
 **mhdbdb.rnc:** 692/692 valid against the project-specific schema (`schema/mhdbdb.rnc`).
 
-**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files carry deliberately documented deviations that our custom schema covers explicitly through GAP comments (GAPs 1 to 9 and 11, as in stage 2 below). Categories:
+**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files carry deliberately documented deviations that our custom schema covers explicitly, all but two of the categories through GAP comments (GAPs 1 to 9 and 11, as in stage 2 below). Categories:
 
 | Category | Files | Count |
 |-----------|---------|-------:|
@@ -962,7 +961,7 @@ Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG valid
 | `<head>` missing or unexpected | TKR, VOR | 2 |
 | `<p>`, `<ab>` or `<head>` after a nested `<div>` (#139): the parent recipe goes on after the sub-recipe, and the segmentation of the source is kept (chsteiner, 2026-12-16) | COR_BS1, COR_GR1, COR_M11, COR_W1 | 4 |
 
-These 39 files are **not bugs** but documented deviations in the existing data. The MHDBDB model is deliberately more permissive than strict tei_all on these points: the GAP comments in the schema justify every deviation. (The former feature doc `032-schema-followup.md` was deleted when the issue closed; details in the git history.)
+These 39 files are **not bugs** but documented deviations in the existing data. The MHDBDB model is deliberately more permissive than strict tei_all on these points: the GAP comments in the schema justify the deviations, except for two that the schema allows without such a comment: `@reason` on `<w>` and content after a nested `<div>` (#139). Their reasons stand in the table above. (The former feature doc `032-schema-followup.md` was deleted when the issue closed; details in the git history.)
 
 **Note on WZB (ingested 2026-05-08):** the 667th file, added with the Wenzelsbibel, conforms to both stage 1 (tei_all) and stage 2 (mhdbdb) and therefore does not fall under the baseline. WZB uses none of the GAP patterns from the table above.
 
@@ -1023,10 +1022,11 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 
 | Exception / gap | Affected | Reason | Status / tracking |
 |------------------|-----------|-------|-------------------|
-| schema GAPs 1 to 9 and 11 (`schema/mhdbdb.rnc`) | 39 corpus files (category table above) | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; every GAP is commented in the schema |
+| schema GAPs 1 to 9 and 11 (`schema/mhdbdb.rnc`) | 39 corpus files (category table above) | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; commented in the schema as GAP, except `@reason` on `<w>` and content after a nested `<div>` |
 | ARI/PD-001 domain elements | 6 ARITHMETIC manuscripts (not yet in the corpus) | 12 non-schema element classes + 24 `div/@type` + 7 `hi/@rend` values from Carina's arithmetic books; without PD-001 they would fail stage-2 validation | decided 2026-05-08: domain tags go into the schema (DECISIONS.md § PD-001); the schema extension is on `main` since `b59350bb5` and the six converted files lie in `ingest/ari/`; only the ingest is pending, waiting on Carina's metadata → #92 |
 | lexicon.xml backfill | remaining 395 dangling refs / 108 IDs (category B: sense curation, category C: typos/homographs) | the WZB forward ingest stamped lemma IDs into the corpus only; category A (125 entries) was stubbed on 2026-07-02 via `backfill-lexicon.py` | open → #115 (B/C curatorial, KZW/Julia) |
 | CoReMA annotation | COR_BS1, COR_GR1, COR_M11, COR_W1 | no `@pos`; `@ana` on 74,265 of 74,702 lemmatized words (2026-12-21): everywhere the lemma has exactly one sense, the others in context; without it 437 uncertain ones (129 in COR_BS1, 161 in COR_GR1, 58 in COR_M11, 89 in COR_W1); 912 lemmatized words without `@corresp` (2026-12-23) | open → #139 |
+| Weingrüße headers | 21 `BRE_*` texts | no `<biblStruct>` and no `<normalization>`: transcriptions from the Brevitas wiki, whose page the `<bibl type="digitalIntermediary">` cites; the bibliographic record stands in `works.xml` | the missing `<biblStruct>` decided 2026-12-01 (#147); for `<normalization>` there is no decision on record |
 | WVV stanza anchors | WVV, 23 stanzas | unusual Linecode template, anchors missing (#23 follow-up) | **solved** 2026-07-08 (#110): the 4 open places contained 11 header-separated verse blocks, each is now an `<lg type="stanza">` of its own; WVV has 489 stanzas, token stream byte-identical |
 | editorial `<div>` shell | HUG, KLA, PL1-PL3, MBS series | follow-up from the manual TEI review (#30) | **closed** 2026-11-13 (#138): VUS and RUR stay without a shell (KZW, 2026-11-11); the rest continues in #139 (MBS) and #470 (stanza numbers in the verse text) |
 | prose policy `<l>` vs. `<lb/>` | 3 texts (APO, HMT, HH) | phase C2 converted 18 texts, for the remaining candidates the policy was unclear | **solved** 2026-07-03 (#143): the 3 are converted, the other candidates are verified verse composition and keep `<l>` (§8.1) |
@@ -1056,15 +1056,15 @@ When new texts are ingested, the following defaults hold for editor attribution 
 **Always the same (in every new file):**
 
 1. **Authority block** in `<publicationStmt>/<authority>`: three entries in this order (coordinator first, then the founders chronologically):
-   - `<persName role="coordinator" ref="contributors.xml#contrib_003">Katharina Zeppezauer-Wachauer</persName>`
-   - `<persName role="founder" ref="contributors.xml#contrib_001">Klaus M. Schmidt</persName>`
-   - `<persName role="founder" ref="contributors.xml#contrib_002">Horst Pütz</persName>`
+   - `<persName role="coordinator" ref="contributors.xml#contrib_003"><forename>Katharina</forename><surname>Zeppezauer-Wachauer</surname></persName>`
+   - `<persName role="founder" ref="contributors.xml#contrib_001"><forename>Klaus M.</forename><surname>Schmidt</surname></persName>`
+   - `<persName role="founder" ref="contributors.xml#contrib_002"><forename>Horst</forename><surname>Pütz</surname></persName>`
 2. **Collective team attribution** in `<titleStmt>/<respStmt>`:
    - `<orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>`
 
 These building blocks were set by the migration script `scripts/_archived/migrate-header-credits.py` on 2026-04-15, in every corpus file of that day; WZB was not yet among them. It received only the team attribution at the branch merge on 2026-05-06 (`48204f386`) and got the authority block on 2026-10-05, copied unchanged from the other files. Since then both building blocks are identical in every file (692 on 2026-12-17, the 21 Weingrüße of #147 and the four CoReMA books of #139 included). For new ingests simply copy them from an existing file or from `schema/examples/corpus.example.tei.xml`.
 
-**Do not write the full contributor list into the header.** The 50+ editors who historically worked on the existing texts live in `contributors.xml` and are covered by the collective `mhdbdb-team` reference. The header stays lean.
+**Do not write the full contributor list into the header.** The editors who historically worked on the existing texts live in `contributors.xml` and are covered by the collective `mhdbdb-team` reference. The header stays lean.
 
 **Specific lead editors in a new ingest:** if a new text has one or more lead editors in today's sense (as Brom has for TKR/TKA/VTC/PUC or Woesner for JT), then:
 
@@ -1082,7 +1082,7 @@ These building blocks were set by the migration script `scripts/_archived/migrat
 
 **Non-lead editors (single contributions):** anyone who worked on a single text as an editor but should not be visible as lead editor (`<resp>Hauptbearbeitung</resp>`) is recorded only in `contributors.xml` as `<person role="editor">`, without needing a separate `<respStmt>` in the corpus header. Visibility through the collective `mhdbdb-team` reference is enough.
 
-**External providers of primary texts** (Harsch/Bibliotheca Augustana, Gloning/Kochbuchkorpus, Klug/Pflanzendissertation, or institutions such as Akademie Mainz / ETC Virginia / Kompetenzzentrum Trier / TITUS Frankfurt) are **not** recorded in `contributors.xml`: they are already documented in the `<sourceDesc>/<listBibl>/<bibl type="digitalIntermediary">/<respStmt>` of the respective corpus header (see ADR-012, issues #35-#40). `contributors.xml` is deliberately limited to MHDBDB-internal participation.
+**External providers of primary texts** (Harsch/Bibliotheca Augustana, Gloning/Kochbuchkorpus, Klug/Pflanzendissertation, or institutions such as Akademie Mainz / ETC Virginia / Kompetenzzentrum Trier / TITUS Frankfurt) are **not** recorded in `contributors.xml`: they are already documented in the `<sourceDesc>/<listBibl>/<bibl type="digitalIntermediary">/<respStmt>` of the respective corpus header (see ADR-012, issues #35-#40); the CoReMA books name them in the `titleStmt` as well. `contributors.xml` is deliberately limited to MHDBDB-internal participation.
 
 ---
 

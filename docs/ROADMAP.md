@@ -1,14 +1,14 @@
 # Roadmap
 
-Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05, latest partial update 2026-11-30 (doc check). Which line changed when is in `git log docs/ROADMAP.md`, not here: a list of partial updates in this header would be a chronicle like the "Recently Completed" table #316 removed.
+Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05, latest partial update 2026-12-23 (doc check). Which line changed when is in `git log docs/ROADMAP.md`, not here: a list of partial updates in this header would be a chronicle like the "Recently Completed" table #316 removed.
 
 See [Issue #44](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/44) for the full triage matrix with per-issue status.
 
 ## Now: decisions dominate
 
-**Measured 2026-11-30 over all open issues: 70 open, the evergreen #44 and 69
-others. Of those 69: 53 `auto:blocked`, 7 `auto:frozen`, 5 `auto:pair` and 4
-`auto:full`.** Sixty of the sixty-nine wait for a person or a date, so the
+**Measured 2026-12-23 over all open issues: 83 open, the evergreen #44 and 82
+others. Of those 82: 64 `auto:blocked`, 8 `auto:frozen`, 6 `auto:pair` and 4
+`auto:full`.** Seventy-two of the eighty-two wait for a person or a date, so the
 backlog is mainly a decision backlog. (On 2026-10-05 a session could move 24 of
 89, most of them `auto:checkin`, a label merged into `auto:pair` on 2026-11-04.)
 The numbers change with every ticket, so re-measure them (`gh issue list --state
@@ -84,15 +84,16 @@ carry a label:
   ParzivAI is the nearest answer and interesting for both sides. State of play in
   [RESEARCH.md → Downstream Reuse and Related Projects](RESEARCH.md#downstream-reuse-and-related-projects)
 
-## Frozen
+## Waiting for KZW: the POS workflow
 
-**#27** (POS workflow) and **#18** (multi-lemma plus PoS search) are
-`auto:frozen`. KZW set the next pass over the undifferentiated CNJ tokens for
-December 2026 (#27, 2026-07-10), and #18 depends on #27: measured on
+**#27** (POS workflow) and **#18** (multi-lemma plus PoS search) have been
+`auto:blocked` on KZW since December 2026. In #27 she has the measurement for the
+pass over the undifferentiated CNJ tokens (2026-12-12) and four questions of rule
+for the part-of-speech pass (2026-12-17). #18 depends on #27: measured on
 2026-08-10, 28.4 percent of the 7,532,982 position-counted tokens carried a
-compound tag. Nobody owes anything on either until
-then. Until 2026-10-05 #18 stood here as a decision cluster, which it has not
-been since its relabelling on 2026-09-23.
+compound tag.
+
+## Frozen
 
 **#63** (update of the concept system) is `auto:frozen` until 2027-05-01, the start of the character project whose work package 4 is the revision of the concept system (2026-10-10). The gaps from #498 and #423 stay noted in the issue.
 
@@ -101,7 +102,7 @@ been since its relabelling on 2026-09-23.
 | # | What | Key question |
 |---|------|-------------|
 | #92 | ARITHMETIC ingest: stage 0 is built and the six manuscripts are converted in `ingest/ari/`, the schema extension (PD-001) is on `main` | Carina's metadata per manuscript, open since 2026-05-16 |
-| #139 | ingest the CoReMA corpus: pilot of Bs1, GR1, M11 and W1 as proposed by Helmut Klug; H2 left the pilot on 2026-10-09 and nothing replaces it, the sigles stay `COR_*` (both chsteiner, 2026-11-05); stage 0 is built in `ingest/cor/` (#689, 2026-11-08), licence CC BY 4.0 (#695); all four books carry lemmata since 2026-12-16 and are in `tei/` since 2026-12-17 (GSP replaced by `COR_M11` and out of search and counts since 2026-12-21); new variant types since 2026-12-17 (#831), 912 words still without `@corresp` (2026-12-23); `@ana` since 2026-12-21 where the lemma has exactly one sense, and the others in context (74,265 of 74,702 words together, 437 uncertain ones left open; chsteiner, 2026-12-21), after which CoReMA counts as finished for the order of the next cookbooks (chsteiner, 2026-12-18), and separately `@pos` | KZW: the review packages with the undecided words |
+| #139 | ingest the CoReMA corpus: pilot of Bs1, GR1, M11 and W1 as proposed by Helmut Klug; H2 left the pilot on 2026-10-09 and nothing replaces it, the sigles stay `COR_*` (both chsteiner, 2026-11-05); stage 0 is built in `ingest/cor/` (#689, 2026-11-08), licence CC BY 4.0 (#695); all four books carry lemmata since 2026-12-16 and are in `tei/` since 2026-12-17 (GSP replaced by `COR_M11` and out of search and counts since 2026-12-21); new variant types since 2026-12-17 (#831), 912 words still without `@corresp` (2026-12-23); `@ana` since 2026-12-21 where the lemma has exactly one sense, and the others in context (74,265 of 74,702 words together, 437 uncertain ones left open; chsteiner, 2026-12-21), after which CoReMA counts as finished for the order of the next cookbooks (chsteiner, 2026-12-18), and separately `@pos` | Julia: the sample of 50 senses from M11 (asked 2026-12-22). KZW: the wording of the note on machine annotation, the open GSP forms, and the review packages with the undecided words |
 | #141 | Borte ingest: Alan's metadata arrived on 2026-11-11 and are complete against the required fields (2026-11-13) | whether the edition text (Ridder/Ziegeler 2020) may go in under CC BY 4.0 or stays `restricted` (asked 2026-11-17); KZW has handed that question and the ingest, as a teaching project, to Alan (2026-11-18) |
 | #118 | language stages in the TEI headers: the two first-ranked sources of the concept are empty (no header dating, only print years in `works.xml`), the virgule marks 16 texts as a calibration set | KZW's two remaining questions (2026-10-21): are the thresholds 1350/1450 tenable, and which source wins when Verfasserlexikon, edition and Handschriftencensus disagree; the format questions are decided. The dating is no mechanical procurement, because the headers carry Handschriftencensus work ids, not manuscript ids (correction of 2026-10-21) |
 | #109 | FWF single project (deep corpus analysis, NER pipeline, phonetic rhyme analysis, visualizations): proposal by KZW, small budget, max. 50 % external funds | whether the proposal has been submitted and still needs technical clarifications from us (asked 2026-10-09) |
@@ -141,10 +142,10 @@ journal-archive.md under 2026-07-08, 2026-07-09, 2026-07-29 and 2026-07-31.
 
 2. **TEI data quality** – the structural fixes of the first half of 2026 (#23, #26, #30, #85, #110) and the Wenzelsbibel ingest (#34) are closed. The active workstreams are the content-word homograph series (#216, and #371 after `stat` #369 was closed on 2026-10-10), corpus cleanup tickets such as #252, #390 and #470, and the ingests waiting in the table above (#92, #139, #141).
 
-3. **Playground TEI text analysis** – release 1 (#87 to #90) was closed on 2026-05-11, and the concept distribution of release 2 is live (`concept-distribution.js`, see FEATURES.md). Release 3 (POS shares) depends on #27 and is frozen with it.
+3. **Playground TEI text analysis** – release 1 (#87 to #90) was closed on 2026-05-11, and the concept distribution of release 2 is live (`concept-distribution.js`, see FEATURES.md). Release 3 (POS shares) depends on #27 and waits with it.
 
 4. **FAIR data and citability** – the static JSON API (#45) and the Zenodo concept DOI (#91) make MHDBDB data externally citable and programmatically accessible. Two versions are archived under it: v1.0.0 (2026-06-10) and v1.1.0 (2026-10-05). This enables external collaborations (MWB, Wörterbuchnetz, a ZfdG submission).
 
 5. **Frontend refinements** – reader (#17 ✅), UI polish (#20 ✅), the reading view render policy (#101 ✅ 2026-05-12, Julia) and lemma linking to MWB and Lexer (#73 ✅ 2026-05-12) are complete. The dead-code cleanup of the upload UI is done (#314, 2026-07-31): about 2,200 lines across 19 files, three of them entirely.
 
-6. **Advanced search** – PoS-based search (#18) is frozen with #27 until December 2026; foreign language search (#28) is in its data phase, see „Now".
+6. **Advanced search** – PoS-based search (#18) waits with #27 for KZW; foreign language search (#28) is in its data phase, see „Now".
