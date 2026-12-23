@@ -38,7 +38,7 @@ metadata:
 - **Der Julia-Vorrang-Skip ist der einzige Pfad, der ein Issue unsichtbar macht**, kein Gate zählt, ob jedes wait:*-Issue landet. Bei Änderung an einem `continue` vor den Listen proben: offene KZW-Frage, `@wachauer Abnahme:`, dritte Person (`wait != 'wait:julia'` trifft Linda), zwei Abnahme-Zeilen in einem Kommentar.
 - Label-Vokabular lebt auch im Handteil des #44-Body, in `gh label list` und im Auto-Memory `project_label_schema.md`, im Repo nur in `AUTO_STUFEN` und CLAUDE.md (andere Treffer sind datiert).
 - `issue-matrix.yml` triggert nur auf schedule/workflow_dispatch, `ci-lokal.py` (nur pull_request/push) fährt es nie (#736).
-- Vergleich gegen `.github/issue-labels.json`: `schema_abweichungen` meldet Zusatzschlüssel, `name` fehlt/doppelt, `version: true` (Entscheidung 25.11.2026: nur diese fünf). Stand 25.11.2026 grün trotz Hook-ungültig: `version: 1.0`, doppelter JSON-Schlüssel, `name: ""`, Zeichensatz. Probe: Hook per importlib, Skript per `git show <rev>:` + `exec`, `schema_lesen(roh)` neben `schema_abweichungen(roh)`. Doppelte Schlüssel nur als Rohtext, `json.dumps` erzeugt sie nicht.
+- Vergleich gegen `.github/issue-labels.json`: `schema_abweichungen` meldet nur Zusatzschlüssel, `name` fehlt/doppelt und `version: true` (Entscheidung 25.11.2026), nicht `version: 1.0`, doppelte JSON-Schlüssel, `name: ""` oder den Zeichensatz. Doppelte Schlüssel nur als Rohtext proben, `json.dumps` erzeugt sie nicht.
 - Rot heißt nicht „Ball liegt": `gh run view <id> --log-failed | grep "##\[error\]"`. Die Startzeit weicht stundenweit vom Cron ab: über `createdAt` messen.
 
 **Review-Bot**
@@ -67,7 +67,7 @@ metadata:
 
 **Playwright in der CI:** nur `nightly-tests.yml` fährt `npm test` (Gegenprobe `rg -l "playwright|npm test|run-tests" .github/workflows`), Trigger `schedule` und `workflow_dispatch`. Ein PR-Push prüft keinen Spec, ein CI-only-Fehler ist vor dem Merge nur per Dispatch auf dem Branch belegbar.
 
-**Runner-Image:** `ubuntu-latest` wechselte zwischen dem 15. und 16.11.2026 von 24.04 auf 26.04 (`gh run view <id> --log | grep "Image: "`). Ein „seit" aus dem ersten Lauf mit neuem Image, nicht dem ersten roten. `scripts/audit/search-budget.json` ist auf 24.04 gemessen, `search-benchmark.yml` läuft auf `ubuntu-latest`.
+**Runner-Image:** `ubuntu-latest` wechselte Mitte November 2026 von 24.04 auf 26.04 (`gh run view <id> --log | grep "Image: "`), `scripts/audit/search-budget.json` ist auf 24.04 gemessen. Ein „seit“ aus dem ersten Lauf mit neuem Image nehmen, nicht dem ersten roten.
 
 **Link-Check-Allowlist (#653):** „URL-Eintrag geht vor" heißt nur Vorrang bei passendem Status, ein anderer Status fällt auf den Domain-Eintrag durch. Proben mit `allowlist_treffer(url, s, lade_allowlist_datei())` je Status, nach einem Fix die Formel über die ganze Allowlist greppen, auch im `_comment`. Laufbelege: `gh run view <id> --log-failed | grep -E "TOT |von [0-9]+ tot|ohne Treffer"` („ohne Treffer" = geheilte Einträge, ein grüner Lauf meldet sie nicht). Ein grüner PR-Lauf ist ohne Netz.
 
@@ -81,7 +81,7 @@ metadata:
 
 **naming-index-update.yml (#59):** nur schedule/dispatch, `ci-lokal.py` sieht es nicht. Der Build ruft ohne `--ref`, `source.ref` ist in jedem committeten Index `master` (Freshness-Step baut mit `--ref <Pin>` und normalisiert ref weg). Gelesen werden nur `CITATION.cff`, `data/instance_types.json`, `data/lemma_normalization.json`, `data/<Buch>/categorization_<Buch>.json` (`grep -n "fetch(" 01-fetch-and-build-index.py`). Eine Bedingung, die den PR-Schritt auslässt, auch auf einen offenen PR von `chore/naming-index-update` prüfen.
 
-**Datengetriebene Specs verlieren ihren Fall still:** `hilfe-unterseiten.spec.js` (Reihenfolge im selben Quartal, #537) unterscheidet nur, solange zwei freigegebene Einträge ein Quartal teilen. Seit 07.12.2026 hat jedes Quartal einen Eintrag, die Regel prüft nur noch `build-demnaechst.py --selftest`, das in `no-cdn-check.yml` läuft. Bei jeder Änderung an `demnaechst-zeitplan.json` die Gruppengrößen je Quartal zählen.
+**Datengetriebene Specs verlieren ihren Fall still:** `hilfe-unterseiten.spec.js` (Reihenfolge im selben Quartal, #537) unterscheidet nur, solange zwei freigegebene Einträge ein Quartal teilen, sonst prüft die Regel nur `build-demnaechst.py --selftest` (in `no-cdn-check.yml`). Bei jeder Änderung an `demnaechst-zeitplan.json` die Gruppengrößen je Quartal zählen.
 
 **Ein Skript, das neu in einen Workflow kommt, auf `^::` im Output prüfen:** GitHub liest `::warning::`/`::error::` aus jedem stdout als Annotation, auch aus Fixture-Daten eines `--selftest` (`build-demnaechst.py` ruft den Selbsttest deshalb mit `melden=False`).
 

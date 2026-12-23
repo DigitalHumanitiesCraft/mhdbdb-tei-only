@@ -20,7 +20,6 @@ metadata:
 - `role=button` auf `.summary-header` macht den ganzen Kopfinhalt zum Namen, ein Link darin ist verschachtelt interaktiv: per `ariaSnapshot()` messen, `getByRole('link')` bleibt grün.
 - **Spezifität gegen die Touch-Ausnahme:** `@media (pointer: coarse)` nimmt Hover mit `.result-summary:hover` (0,2,0) zurück. Hover-Regeln mit `:not(.x)` oder `:has(...)` haben (0,3,0) und schlagen sie (`:where()` senkt). `box-shadow:none` im Hover löscht auch das `shadow-sm` der Ruhe.
 - Der Hinweistext ist über `aria-labelledby` Teil des Knopfnamens: jeden Pfad prüfen, der ihn zurücksetzt. Der Guard `!fileResults[0].text` ist bei Nähe- und Vers-Ergebnissen immer wahr (`tei-manager.js` legt nie `text` an).
--
 
 **Scrollen (#554):** Lemmaseite und Playground haben den sticky `<header>` aus `_nav.html`. Der Lemma-Explorer scrollt das Fenster, `#resultsContainer` bleibt bei `scrollTop` 0. Ausfallprobe: `Element.prototype.scrollIntoView` per `page.evaluate` stummschalten.
 
@@ -34,4 +33,4 @@ metadata:
 
 **Singular/Plural-Fundlisten (#643):** eine Suche nach `${n} Belege` verpasst ein Adjektiv dazwischen (horses-explorer `Die ${n} angezeigten Belege`, im Tooltip) und den Dativ (`${a} von ${b} Belegen`, rhyme-dictionary bei `minCount` 1). Andere Nomen derselben Ansicht (`Lemmata`, `Reimpartner`) mitprüfen. Erreichbarkeit von n=1 am Index zählen (`data/naming-index.json.gz`, `data/horses-index.json.gz`), nicht behaupten. Neuer Faltungs-Aufruf auf MHD-Text: CONTRACTS.md §Fold nennt die Ausnahmen einzeln.
 
-**Footer, Logos, SEO:** Footer-Quelle `includes/_footer.html`. `build-pages.py --check` zählt alle Seiten mit Chrome-Region und meldet SEO-Seiten getrennt (`SEO_PAGES` = `PAGES`; `api/index.html` steht seit Branch `claude/nacharbeit-2`, 30.11.2026, in `PAGES` mit Chrome, `MATOMO_PAGES` nur noch `404.html`; nach Merge nachmessen). Wer eine Seite zwischen den Listen verschiebt: `docs/DECISIONS.md` ADR-004 (Clear-Cache-Satz) und `docs/ARCHITECTURE.md` API-Abschnitt nennen die Seitenmengen mit. og:description wird aus `name="description"` kopiert: eine ungegatete Zahl dort steht doppelt.
+**Footer, Logos, SEO:** Footer-Quelle `includes/_footer.html`. Alle Seiten in `PAGES` von `build-pages.py` tragen Chrome und SEO, `404.html` nur Matomo. Wer eine Seite zwischen den Listen verschiebt: `docs/DECISIONS.md` ADR-004 (Clear-Cache-Satz) und `docs/ARCHITECTURE.md` API-Abschnitt nennen die Seitenmengen mit. og:description wird aus `name="description"` kopiert: eine ungegatete Zahl dort steht doppelt.
