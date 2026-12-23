@@ -369,7 +369,7 @@ def main(argv=None) -> int:
 
     if new_reason_count > 0:
         print(
-            "  HINWEIS: Neue @reason-Attribute auf <w> liegen ausserhalb von tei_all.rng (GAP 1). "
+            "  HINWEIS: Neue @reason-Attribute auf <w> liegen ausserhalb von tei_all.rng (GAP 13). "
             "Pruefe validate-corpus.py --corpus-only und ggf. KNOWN_TEI_ALL_BASELINE / docs/TEI-MODEL.md §10."
         )
 

@@ -330,6 +330,12 @@ div.type.arithmetic =
 body.content = mixed { (tei.div | p | lg | l | head | ab | figure | inline.model)* }
 
 # GAP 1: div/@type is optional (154 files, 2179 elements without @type)
+#
+# GAP 14 (#139, decided by chsteiner 2026-12-16): <p>, <ab> or <head> may
+# follow a nested <div> (the four COR_* files, 16 elements, 2026-12-23). The
+# parent recipe goes on after the sub-recipe; the segmentation of the source
+# is kept.
+#
 # 'tei.div' not 'div' — 'div' is a reserved keyword in RELAX NG Compact
 tei.div = element div {
     attribute type { div.type.standard | div.type.arithmetic }?,
@@ -401,6 +407,11 @@ ab = element ab {
 # Seit 2026-11-11 zusaetzlich <expan>, <supplied>, <add>, <pb> im Wort
 # (BRE/Weingruesse, #147, Schema-Weg 1 von KZW freigegeben): Abkuerzungs-
 # aufloesung, editorische Ergaenzung, Nachtrag und Seitenwechsel mitten im Wort.
+#
+# GAP 13 (#32): @reason on <w>, which tei_all does not allow there. It says
+# why a token has a compound @pos: the parts of a fused form ("wilt+du"), in
+# 2 of 1,125 tokens a reading that stays undecided (12 files, 2026-12-23).
+# Removing it would lose that note.
 w = element w {
     attribute xml:id { xsd:NCName },
     attribute lemmaRef { text }?,

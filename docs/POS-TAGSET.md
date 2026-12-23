@@ -53,7 +53,7 @@ In the older stock many `<w>` elements (about 28 % of the `@pos` values, 2,140,1
 
 **Substantivized adjectives (KZW's decisions of 2026-09-17 and 2026-10-12, #387).** A token used unambiguously as a noun is tagged `NOM` under the existing adjective lemma. Only where the adjectival and the nominal reading genuinely stay undecidable does it keep both as the double tag `ADJ NOM`, in that order, plus a `@reason` stating in words that the reading is undecidable. An article plus an attribute is an indication of nominal use, not an automatic substitute for reading the context. The `ADJ NOM` case is not a fusion: the token is one word with two possible word classes, and the `@reason` records an open question rather than two components, so it is prose and not the `a+b` notation of the table above. On 2026-09-17 KZW had stated the double tag plus comment as the convention for substantivized adjectives in general; the decision of 2026-10-12 narrows it to the undecidable cases. Her individual decisions stand as the examples: `FR2_419020_7` (*ein swinendez fro*) and `FR1_13058020_4` (*daz lustlich fro*) are plain `NOM`, `FR1_5092110_2` and its parallel `FR3_105218020300_2` (*gein trurec fro*) are `ADJ NOM` with a `@reason`.
 
-`@reason` on `<w>` is outside strict TEI (it is GAP category one in [TEI-MODEL.md §10](TEI-MODEL.md#10-validation-baseline)), so every file that receives its first one joins the tei_all baseline.
+`@reason` on `<w>` is outside strict TEI (GAP 13 in `schema/mhdbdb.rnc`, files in [TEI-MODEL.md §10](TEI-MODEL.md#10-validation-baseline)), so every file that receives its first one joins the tei_all baseline.
 
 ## 3. Legacy tags (older stock)
 

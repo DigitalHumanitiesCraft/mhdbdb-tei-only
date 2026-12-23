@@ -58,7 +58,7 @@ Exit code: 1 on any Stage-2 failure, and on a full run also on a
 Stage-1 failure of a file outside the known #30-baseline
 (docs/TEI-MODEL.md §10); 2 if the schemas do not load or there is
 nothing to validate; 0 otherwise. Baseline files do not fail the
-run: they carry deliberate GAP patterns the custom schema accepts. A
+run: they carry patterns the custom schema accepts. A
 file that newly fails tei_all (NEW) is red since 2026-11-03 (chsteiner;
 until then only a printed hint): fix the data, or add the file to
 KNOWN_TEI_ALL_BASELINE and TEI-MODEL.md §10 with its GAP category.
@@ -91,10 +91,9 @@ SCHEMA_TEI_ALL = str(REPO / 'schema' / 'tei_all.rng')
 SCHEMA_MHDBDB = str(REPO / 'schema' / 'mhdbdb.rng')
 SCHEMA_MHDBDB_AUTH = str(REPO / 'schema' / 'mhdbdb-authority.rng')
 
-# Known baseline (#30, since #139 with the four COR_* files): 39 corpus files that are intentionally not
-# strict-tei_all-valid because they contain patterns documented as
-# GAPs in mhdbdb.rnc. They are listed in TEI-MODEL.md §10 with the
-# GAP-Kategorie they fall under. Keep this set in sync with that doc.
+# Known baseline (#30, since #139 with the four COR_* files): 39 corpus files that
+# are not strict-tei_all-valid. TEI-MODEL.md §10 lists them by category
+# and says which deviations have no GAP comment in mhdbdb.rnc. Keep this set in sync with that doc.
 KNOWN_TEI_ALL_BASELINE = frozenset({
     # @reason auf <w> (Compound-POS-Split wie wiltu = wilt + du)
     'ABS.tei.xml', 'AC1.tei.xml', 'AC2.tei.xml', 'AC3.tei.xml',
@@ -107,11 +106,15 @@ KNOWN_TEI_ALL_BASELINE = frozenset({
     'DES2.tei.xml', 'DJEM.tei.xml', 'LVS.tei.xml', 'PUL.tei.xml',
     'RDS.tei.xml', 'RDV.tei.xml', 'RVB.tei.xml',
     # <w> direkt in Block-Kontext ohne Wrapper
-    'DDE.tei.xml', 'FDS.tei.xml', 'KAA.tei.xml', 'PKP.tei.xml', 'PUC.tei.xml',
+    'DDE.tei.xml', 'KAA.tei.xml', 'PKP.tei.xml', 'PUC.tei.xml',
     # <p> an unerwarteter Position
     'LZT.tei.xml',
-    # <head> fehlend/unerwartet
-    'TKR.tei.xml', 'VOR.tei.xml',
+    # <w> direkt in <lg>, nach dem letzten <l>
+    'FDS.tei.xml',
+    # <head> nach <l> im selben <div>
+    'TKR.tei.xml',
+    # leeres <listPerson/> im Header
+    'VOR.tei.xml',
     # <p>, <ab> oder <head> nach einem verschachtelten <div> (#139): das Elternrezept
     # laeuft nach dem Unterrezept weiter; die Segmentierung bleibt wie in der Quelle
     'COR_BS1.tei.xml', 'COR_GR1.tei.xml', 'COR_M11.tei.xml', 'COR_W1.tei.xml',
