@@ -820,7 +820,7 @@ All references to controlled vocabularies use relative paths:
 | `@corresp` (msIdentifier) | standard | works.xml | `works.xml#work_89` |
 | `@corresp` (genre) | standard | genres.xml | `genres.xml#genre_0480b285` |
 
-**Integrity constraint:** all referenced IDs have to exist in the authority files. Validated at build time.
+**Integrity constraint:** all referenced IDs have to exist in the authority files. Checked by `scripts/audit/check-authority-cross-refs.py --check` (CI: `data-integrity.yml`); the known dangling IDs in `lexicon.xml` are a tolerated baseline (#115).
 
 ---
 
