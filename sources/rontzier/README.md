@@ -88,6 +88,7 @@ Blat 281 kept as number range for two recipes, as the transcriber states).
 
 ## Where the recipe text is
 
-Not in this repository. The TEI of the whole book is public in `neongrau/fyndling-tei`,
+The converted draft (stage 0, no corpus text) is in [`ingest/ron/`](../../ingest/ron/README.md).
+The source itself is not in this repository. The TEI of the whole book is public in `neongrau/fyndling-tei`,
 pinned for #730 at commit `27a5b137e3c66fbf792c341fca1d27275df6aaf8`, file
 `tei/books/rontzier.xml`. What was measured on it is recorded in the thread of #730.

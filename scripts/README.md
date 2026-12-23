@@ -54,6 +54,7 @@ scripts/
 │   ├── onama/                   # ONAMA-Anker-Abgleich und Datenpaket für den Narrativ-Explorer (#609)
 │   ├── parzival-358/            # Dreißiger-subtype und Buchgrenzen-milestone in PZ und WH (#358)
 │   ├── pos-disambig/            # PoS-/Lemma-Disambiguierung in Batches (#189/#198)
+│   ├── ron/                     # Rontzier, Kunstbuch von mancherley Essen (1598): Stage 0 aus dem TEI von fyndling, Entwurf (#730)
 │   ├── wut/                     # Abschnittsnummern als lg/@n in WUT (#358)
 │   └── wzb/                     # Wenzelsbibel (#224 und Vorläufer)
 │
