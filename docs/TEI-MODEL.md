@@ -117,7 +117,7 @@ Attribution of the people who worked on the MHDBDB runs centrally through `autho
 | prominent lead editor (only for JT/PUC/TKA/TKR/VTC) | second `<titleStmt>/<respStmt>` | `<name role="lead-editor" ref="contributors.xml#contrib_00X">` |
 | a named contribution that is *not* a lead editorship (only WZB) | second `<titleStmt>/<respStmt>` | `<name ref="contributors.xml#contrib_00X">`, no `@role` |
 
-The last row is corpus-wide unique and deliberate, not an omission (#315): WZB names Julia Hintersteiner for lemmatisation, POS annotation and sense disambiguation. Her entry in `contributors.xml` keeps `role="lead-editor"`, because that describes her role in the editorial process; the header does not repeat it, because `@role` there would state the status of the *text*. She decided this herself as the WZB editor on 2026-08-26.
+Among contributors registered in `contributors.xml` the last row is unique and deliberate, not an omission (#315): WZB names Julia Hintersteiner for lemmatisation, POS annotation and sense disambiguation. Her entry in `contributors.xml` keeps `role="lead-editor"`, because that describes her role in the editorial process; the header does not repeat it, because `@role` there would state the status of the *text*. She decided this herself as the WZB editor on 2026-08-26. The four CoReMA headers (`COR_*`, #139) name the external source team (Astrid Böhm, Helmut W. Klug) in further `<respStmt>` with a plain `<name>` without `@ref`, because external providers are not recorded in `contributors.xml` (§12).
 
 **Example (ABG after the 2026-04-14 migration):**
 
@@ -165,7 +165,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
 ```
 
 **Rules:**
-- `<orgName>`/`<persName>`/`<name>` ALWAYS carry the attribution information through `@ref`, never through inline text alone. The visible text is frozen, the canonical source is `contributors.xml`.
+- `<orgName>`/`<persName>`/`<name>` ALWAYS carry the attribution information through `@ref`, never through inline text alone, for everyone recorded in `contributors.xml`. The visible text is frozen, the canonical source is `contributors.xml`.
 - `@ref` on `<orgName>` is meant for organization records in `contributors.xml` (MHDBDB team, Digital Humanities Craft). For the homepage of an organization, `contributors.xml` uses the TEI-P5-idiomatic pattern `<org><idno type="URL">https://...</idno></org>` instead of `@ref`.
 - The `<resp>` of the lead-editor `<respStmt>` reads `Hauptbearbeitung` in all five headers that carry one (JT, PUC, TKA, TKR, VTC). It means the preparation of the digital text, whether it was made from a manuscript, a facsimile or a printed edition. It says nothing about who edited the source: that is the `<editor>` in the edition record of the `sourceDesc`. Where the text rests on someone else's printed edition, a different name stands there (Nyholm in JT, Jireček and Emler in VTC). In PUC, TKA and TKR the edition record names Vlastimil Brom as well, because he transcribed PUC from the manuscript facsimile and edited the printed source of TKA and TKR himself (#237).
 - `<persName role>` inside the `<authority>` block may only carry the fixed roles from the authority schema: `"founder" | "coordinator" | "lead-editor" | "editor"`.
@@ -1080,7 +1080,7 @@ These building blocks were set by the migration script `scripts/_archived/migrat
 
 **Non-lead editors (single contributions):** anyone who worked on a single text as an editor but should not be visible as lead editor (`<resp>Hauptbearbeitung</resp>`) is recorded only in `contributors.xml` as `<person role="editor">`, without needing a separate `<respStmt>` in the corpus header. Visibility through the collective `mhdbdb-team` reference is enough.
 
-**External providers of primary texts** (Harsch/Bibliotheca Augustana, Gloning/Kochbuchkorpus, Klug/Pflanzendissertation, or institutions such as Akademie Mainz / ETC Virginia / Kompetenzzentrum Trier / TITUS Frankfurt) are **not** recorded in `contributors.xml`: they are already documented in the `<sourceDesc>/<listBibl>/<bibl type="digitalIntermediary">/<respStmt>` of the respective corpus header (see ADR-012, issues #35-#40). `contributors.xml` is deliberately limited to MHDBDB-internal participation.
+**External providers of primary texts** (Harsch/Bibliotheca Augustana, Gloning/Kochbuchkorpus, Klug/Pflanzendissertation, or institutions such as Akademie Mainz / ETC Virginia / Kompetenzzentrum Trier / TITUS Frankfurt) are **not** recorded in `contributors.xml`: they are already documented in the `<sourceDesc>/<listBibl>/<bibl type="digitalIntermediary">/<respStmt>` of the respective corpus header (see ADR-012, issues #35-#40); the CoReMA books name them in the `titleStmt` as well. `contributors.xml` is deliberately limited to MHDBDB-internal participation.
 
 ---
 
