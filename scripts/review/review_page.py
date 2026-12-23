@@ -530,7 +530,7 @@ JS = r"""
       + esc(new Date().toLocaleString("de-AT")) + ".</p>"
       + "<p>" + n.entschieden + " entschieden, " + n.offen + " geprüft und offen, "
       + n.unbearbeitet + " unbearbeitet, von " + DATEN.faelle.length + ".</p>"
-      + "<p>Datenstand: " + esc(DATEN.datenstand.map(function (p) { return p[0] + ": " + p[1]; }).join(" &middot; ")) + "</p>"
+      + "<p>Datenstand: " + esc(DATEN.datenstand.map(function (p) { return p[0] + ": " + p[1]; }).join(", ")) + "</p>"
       + zeilen + "</body></html>";
   }
 
