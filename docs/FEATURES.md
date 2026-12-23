@@ -22,7 +22,7 @@ Search for Middle High German words across the corpus with automatic normalizati
 
 **Visual design:**
 - Blue info box showing all matched lemmata as badges
-- White result cards showing title, sigle, author, genre
+- White result cards showing title, sigle, author
 - Match count with lemma indicator (e.g., "2399 Treffer (2 Lemmata)")
 - Auto-scroll to results with offset for sticky header
 
@@ -59,10 +59,11 @@ A switchable result presentation, list against table, for the question „how do
 Include/exclude specific texts from search corpus.
 
 **How it works:**
-- Click button to open selection panel
+- The selection list stands in the search column and is always visible
 - See all texts with checkboxes (all checked by default)
 - Filter by title, sigle, or author
-- Bulk actions: „Alle auswählen" / „Keine auswählen" / „Nur diese" (the filtered ones only)
+- **Genre suggestions (#433):** typing a genre name into the filter field offers matching genres; a click selects exactly the texts of that genre, subgenres included. Unlike the filter text itself, this changes the selection
+- Bulk actions: „Alle" / „Keine" / „Nur diese" (the filtered ones only, shown while a filter is active)
 - Search respects selected texts
 - **Filter is not selection, and that is now guarded (#204):** the filter only hides rows, it does not change the selection. If a wider selection was searched while a filter was active, a note appears above the results with a one-click correction („Nur die M gefilterten Texte durchsuchen"); the zero-hit box names both term and search space („0 Treffer für ‚X' in N ausgewählten Texten")
 
