@@ -228,7 +228,7 @@ The 25-year figure is the operative one for day-to-day decisions:
 
 > Für die MHDBDB bedeutet dies nun nach meinem Verständnis: Editionen, deren Erstveröffentlichung mehr als 25 Jahre zurückliegt, sind gänzlich unproblematisch.
 
-The source-citation condition is met and visibly met: every text names its source in the `sourceDesc`: the edition as a full bibliographic entry (with ISBN where there is one) or, for the Weingrüße and the CoReMA books, the digital transcription it was taken from. The metadata panel of the reader links the bibliographic record.
+The source-citation condition is met: every text names its source in the `sourceDesc`: the edition as a full bibliographic entry (with ISBN where there is one) or, for the Weingrüße and the CoReMA books, the digital transcription it was taken from. The metadata panel of the reader links the bibliographic record where the work has one with a Zotero link (666 of 691 texts on 2026-12-23; the 21 Weingrüße, `COR_BS1`, `COR_GR1`, `COR_W1` and `WZB` have none).
 
 The underlying assumption about the `editio princeps` rests on: Melichar, Ferdinand: Copyright für Texte und Abbildungen: Rechtsfragen im Umfeld von (mediävistischen) Editionen. In: Wege zum Text: Überlegungen zur Verfügbarkeit mediävistischer Editionen im 21. Jahrhundert. Grazer Kolloquium 17.–19. September 2008. Hrsg. von Wernfried Hofmeister und Andrea Hofmeister-Winter. Tübingen: Niemeyer 2009, S. 133–138.
 
