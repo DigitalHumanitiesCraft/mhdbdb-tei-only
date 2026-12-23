@@ -169,7 +169,7 @@ Among contributors registered in `contributors.xml` the last row is unique and d
 - `@ref` on `<orgName>` is meant for organization records in `contributors.xml` (MHDBDB team, Digital Humanities Craft). For the homepage of an organization, `contributors.xml` uses the TEI-P5-idiomatic pattern `<org><idno type="URL">https://...</idno></org>` instead of `@ref`.
 - The `<resp>` of the lead-editor `<respStmt>` reads `Hauptbearbeitung` in all five headers that carry one (JT, PUC, TKA, TKR, VTC). It means the preparation of the digital text, whether it was made from a manuscript, a facsimile or a printed edition. It says nothing about who edited the source: that is the `<editor>` in the edition record of the `sourceDesc`. Where the text rests on someone else's printed edition, a different name stands there (Nyholm in JT, Jireček and Emler in VTC). In PUC, TKA and TKR the edition record names Vlastimil Brom as well, because he transcribed PUC from the manuscript facsimile and edited the printed source of TKA and TKR himself (#237).
 - `<persName role>` inside the `<authority>` block may only carry the fixed roles from the authority schema: `"founder" | "coordinator" | "lead-editor" | "editor"`.
-- 50+ further editors who worked on the existing texts are listed only in `contributors.xml`, NOT inline in the respective corpus header, to keep the header lean.
+- The further editors who worked on the existing texts are listed only in `contributors.xml`, NOT inline in the respective corpus header, to keep the header lean.
 
 ### 2.1a `<monogr>` element order
 
@@ -1062,7 +1062,7 @@ When new texts are ingested, the following defaults hold for editor attribution 
 
 These building blocks were set by the migration script `scripts/_archived/migrate-header-credits.py` on 2026-04-15, in every corpus file of that day; WZB was not yet among them. It received only the team attribution at the branch merge on 2026-05-06 (`48204f386`) and got the authority block on 2026-10-05, copied unchanged from the other files. Since then both building blocks are identical in every file (692 on 2026-12-17, the 21 Weingrüße of #147 and the four CoReMA books of #139 included). For new ingests simply copy them from an existing file or from `schema/examples/corpus.example.tei.xml`.
 
-**Do not write the full contributor list into the header.** The 50+ editors who historically worked on the existing texts live in `contributors.xml` and are covered by the collective `mhdbdb-team` reference. The header stays lean.
+**Do not write the full contributor list into the header.** The editors who historically worked on the existing texts live in `contributors.xml` and are covered by the collective `mhdbdb-team` reference. The header stays lean.
 
 **Specific lead editors in a new ingest:** if a new text has one or more lead editors in today's sense (as Brom has for TKR/TKA/VTC/PUC or Woesner for JT), then:
 
