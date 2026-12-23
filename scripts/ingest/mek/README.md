@@ -41,7 +41,7 @@ Woher die Differenz von 13 Stellen `[?]` kommt, ist offen. Vielleicht zählt die
 | `<div type="recipe" xml:id="m4128-009">` | `<div type="recipe" n="9">`, Text in einem `<p>` |
 | `<div type="appendix">` um die Nachträge | `<div type="section">` um die 39 Einträge. Der Vorspann darin ist Text von fyndling und bleibt weg |
 | Leerraum | trennt `<w>` |
-| `. , \|` | `<pc>` |
+| `. , \|` | `<pc join="left">`, vor dem Wort `join="right"` (`.2.`). Steht auf beiden Seiten Leerraum, geht er verloren: Das Schema kennt nur `left` und `right`. Betroffen sind 22 Zeichen, alle 14 `\|` und 8 Punkte |
 | `1/2` | ein `<w>` |
 | `od(er)` | `<w>od<expan>er</expan></w>`, wie BRE (#147) |
 | `\nach/` | `<w><add place="above">nach</add></w>`, wie BRE |

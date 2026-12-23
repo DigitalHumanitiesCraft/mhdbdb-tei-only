@@ -435,7 +435,9 @@ def baue_eintrag(eltern, nummer, o, umbrueche, seiten):
         el = E(ziel, "pc" if art == "pc" else "w")
         el.set(XML_ID, xid)
         if art == "pc":
-            el.set("join", "left")
+            # ".2.": der erste Punkt gehoert zum Wort danach. Mehr als left und right kennt das Schema nicht
+            frei_davor = o.text[:start][-1:].isspace()
+            el.set("join", "right" if frei_davor and o.text[ende:ende + 1].strip() else "left")
             el.text = zeichen
             continue
         im_wort = []

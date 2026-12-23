@@ -75,6 +75,13 @@ def test_satzzeichen_und_brueche():
                       ("pc", "|"), ("w", "etc"), ("pc", ".")], tokens
 
 
+def test_join():
+    s, _, _ = lauf("Nim .2. | etc. , ab.,")
+    pcs = [(p.text, p.get("join")) for p in etree.fromstring(s).iter("pc")]
+    assert pcs == [(".", "right"), (".", "left"), ("|", "left"), (".", "left"), (",", "left"),
+                   (".", "left"), (",", "left")], pcs
+
+
 def test_kuerzung():
     s, _, _ = lauf("od(er) d(a)z")
     assert '>od<expan>er</expan></w>' in s and '>d<expan>a</expan>z</w>' in s, s

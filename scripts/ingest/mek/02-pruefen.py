@@ -154,7 +154,11 @@ def tokens_quelle(p):
         s += e.tail or ""
     s = s.replace("[?]", " ").replace("##", " ").replace("\\", " ").replace("(", "").replace(")", "")
     s = re.sub(r"(?<!\d)/", " ", s)
-    return re.sub(r"([.,|])", r" \1 ", s).split()
+    # Ein Satzzeichen mit Leerraum nur davor gehoert zum Wort danach: \1 merkt es als join="right"
+    s = re.sub(r"(^|\s)([.,|])(?=\S)", "\\1\x01\\2 ", s)
+    s = re.sub(r"(?<!\x01)([.,|])", r" \1 ", s)
+    return [(t.strip("\x01"), ("right" if "\x01" in t else "left") if t.strip("\x01") in ".,|" else None)
+            for t in s.split()]
 
 
 def validiere(pfad, schema):
@@ -242,7 +246,6 @@ def pruefe_alles(a, pfad, schemata):
     soll_ids = [f"{SIGLE}_{int(d.get('n')):03d}_{i}" for d in a_div
                 for i, _ in enumerate(d.iter(T + "w", T + "pc"), 1)]
     pruefe(f"xml:id lueckenlos je Eintrag gezaehlt ({len(ids)} Tokens)", ids == soll_ids, True)
-    pruefe("<pc>, deren join nicht left ist", sum(e.get("join") != "left" for e in a_text.iter(T + "pc")), 0)
     pruefe("Woerter mit Leerraum oder ohne Text", sum(not t or bool(re.search(r"\s", t)) for t in w_text.values()), 0)
     t_umbruch = lies_tsv(a.ausgabe_dir / "umbrueche.tsv")
     t_seiten = lies_tsv(a.ausgabe_dir / "seiten.tsv")
@@ -296,12 +299,12 @@ def pruefe_alles(a, pfad, schemata):
         if soll != ist:
             i = next((i for i, (x, y) in enumerate(zip(soll, ist)) if x != y), min(len(soll), len(ist)))
             ab_strom.append((n, soll[i:i + 3], ist[i:i + 3]))
-        toks = ["".join(e.itertext()) for e in d.iter(T + "w", T + "pc")]
+        toks = [("".join(e.itertext()), e.get("join")) for e in d.iter(T + "w", T + "pc")]
         n_tokens += len(toks)
         if toks != tokens_quelle(p):
             ab_wort.append(n)
     pruefe(f"Eintraege mit abweichenden Zeichen oder Umbruechen ({n_zeichen} Zeichen ohne Leerraum)", ab_strom[:3], [])
-    pruefe(f"Eintraege mit abweichenden Wortgrenzen ({n_tokens} Tokens)", ab_wort[:5], [])
+    pruefe(f"Eintraege mit abweichenden Wortgrenzen oder join ({n_tokens} Tokens)", ab_wort[:5], [])
     pruefe("Trennstellen ohne Wort in der Ausgabe", len(stellen), 0)
     pruefe("Text ausserhalb von w, pc und note", sum(
         bool((e.tail or "").strip()) for e in a_text.iter() if not any(name(x) == "w" for x in e.iterancestors()))
@@ -328,6 +331,8 @@ def pruefe_alles(a, pfad, schemata):
     offen = {z["n"] for z in t_eintrag if z["einzeln_geprueft"] == "nein"}
     print(f"info davon in den {len(offen)} nicht einzeln geprueften Nachtraegen: "
           f"{sum(1 for d in a_div if d.get('n') in offen for _ in d.iter(T + 'note'))} [?]")
+    frei = [m for p in q_p for m in re.findall(r"(?<=\s)[.,|](?=\s|$)", "".join(p.itertext()))]
+    print(f"info Satzzeichen mit Leerraum auf beiden Seiten: {len(frei)} ({frei.count('|')} |, {frei.count('.')} .); join=right: {a_zahl('pc', join='right')}")
     print(f"info [?] in der ganzen Quelldatei samt Anmerkungen: {a.quelle.read_text(encoding='utf-8').count('[?]')}")
     print(f"info {sum(chr(0x16d) in t for t in w_text.values())} von {len(w_text)} <w> enthalten \u016d, "
           f"{sum(chr(0xff) in t for t in w_text.values())} enthalten \u00ff")
