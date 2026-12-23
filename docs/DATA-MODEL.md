@@ -111,7 +111,7 @@ Notes: IDs are numeric (`person_N`) except `person_anonym`. GND and Wikidata are
     <ptr target="genres.xml#genre_{hash}"/>*  <!-- genre label resolved from genres.xml -->
     <author ref="persons.xml#person_{id}">{name}</author>
     <relatedItem>
-      <biblStruct type="{journalArticle|bookSection|book}" xml:id="{sigle}_{sigle}"
+      <biblStruct type="{journalArticle|bookSection|book|web|document}" xml:id="{sigle}_{sigle}"
                   corresp="{zotero-url}" key="{sigle}">*
         <analytic>?                           <!-- present for articles/chapters -->
           <title level="a">{article title}</title>
@@ -131,12 +131,7 @@ Notes: IDs are numeric (`person_N`) except `person_anonym`. GND and Wikidata are
         <series>?<title level="s">{series title}</title></series>
       </biblStruct>
     </relatedItem>
-    <bibl type="digitalIntermediary" corresp="{url}">?  <!-- provenance (Issue #36-40) -->
-      <title>{provider name}</title>
-      <respStmt><name>{person}</name><resp>{role}</resp></respStmt>
-      <ref target="{source url}"/>
-      <note type="provenance">{description}</note>
-    </bibl>
+    <!-- digital intermediaries stand in the corpus headers, not here (ADR-012) -->
   </bibl>+
 </listBibl></body></text></TEI>
 ```
@@ -227,7 +222,7 @@ The project uses pre-built JSON indexes to avoid runtime XML parsing.
     ],
     gnd: "work GND",              // Added v1.1.0
     wikidata: "work Wikidata",    // Added v1.1.0
-    genres: ["genre_123"],
+    genres: [{id: "genre_123", text: "Mystik"}],   // text = German label from genres.xml
     biblStructs: [{key, corresp, textContent}],
     handschriftencensus: "12345",
     normalized: "..."
