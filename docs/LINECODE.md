@@ -124,7 +124,7 @@ Every annotated token carries:
 ```
 
 - `SIG` – text sigle (`ALL`, `NIB`, `PZ`, …)
-- `<digits>` – numeric portion of the Linecode, leading zeros stripped. Width varies per text; for ALL it is always 8 digits. Julia's ANN/AT regex patterns imply 5 non-zero digits for ANN and 3 for AT, so the observed range is at least 3–8 digits, with no verified upper bound.
+- `<digits>` – numeric portion of the Linecode, leading zeros stripped. Width varies per text; for ALL it is always 8 digits, and the longest stem of a text has between 2 and 14 digits (2026-12-23).
 - `<tok>` – token index within the current structural position, 0-based. It resets whenever `<digits>` changes from one token to the next.
 
 A change in `<digits>` signals **some** structural boundary – which one depends on the text's Linecode layout (new line for a verse text, new paragraph or `<lb/>` for a prose text, new recipe for a recipe text, and so on). Without the per-text layout, you cannot tell *which* level changed, but you can still tell *that* a boundary occurred – that alone is often enough for diagnostics.
