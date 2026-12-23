@@ -314,7 +314,7 @@ Do not hash-route: `korpus.html` is a separate site. Plain anchor tags with `tar
 
 ### Performance map against O(N) lookups (text-comparison lesson)
 
-`AuthorityFilesManager.findLemmaById()` is an `Array.find()` over 43,713 lexicon entries (`authorityData.lemmata` from the authority index), so O(N) per call. As long as a module needs the lookup only dozens of times (concept-distribution, lemma-distribution: 30-50 hits for the top-N display) that does not matter. As soon as an `enrichment` iterates over *thousands* of lemmata, the iterations multiply:
+Until #564 (2026-10-10) `AuthorityFilesManager.findLemmaById()` was an `Array.find()` over the whole lexicon, so O(N) per call. Since then it reads from `getLemmaTables()`, lookup maps built once per loaded lemma array, and is O(1). The lesson stays valid for every other linear scan: a few dozen calls do not matter, an `enrichment` over *thousands* of lemmata multiplies them. The measurement below predates #564:
 
 ```
 text-comparison PZ vs JT, „Beide": 3,058 lookups × 43,754 ≈ 134 million iterations ≈ 5962ms
@@ -337,7 +337,7 @@ ensureLemmaMap() {
 // In enrich: const lemma = this._lemmaMap.get(lemmaId);
 ```
 
-Rule of thumb: if a lookup runs in the inner loop over `>500 items`, build a local map. Do NOT modify `AuthorityFilesManager` itself: it still has older consumers whose behavior under an API change is unclear.
+Rule of thumb: if a linear scan would run in an inner loop over `>500 items`, build a map first. For lemma ids use `findLemmaById()`; the local `ensureLemmaMap()` that some modules still carry dates from before #564.
 
 ### Abort token against race conditions (cooccurrence-ranking lesson)
 
