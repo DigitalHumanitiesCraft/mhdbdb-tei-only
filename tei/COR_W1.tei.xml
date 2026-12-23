@@ -121,6 +121,7 @@
       <change when="2026-12-21" who="#mhdbdb-team">Bedeutungen (ana) mechanisch gesetzt, wo das Lemma in lexicon.xml genau eine Bedeutung führt. Lemmata mit mehreren Bedeutungen sind noch offen (#139, scripts/ingest/cor/12-sense.py).</change>
       <change when="2026-12-21" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (13110 von 18606 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: ""</change>
       <change when="2026-12-21" who="#mhdbdb-team">Bedeutungen (ana) am Kontext bestimmt, wo das Lemma in lexicon.xml mehrere hat, mit Sprachmodellen (Claude Sonnet 5.5, Claude Opus 5.5), noch nicht von Menschen geprüft. Unsichere Wörter sind offen: ingest/cor/phase3/ (#139, scripts/ingest/cor/13-sense-kontext.py).</change>
+      <change when="2026-12-23" who="#mhdbdb-team">Drei Bedeutungen (ana) am Kontext berichtigt, mit Claude Opus 5.6, noch nicht von Menschen geprüft: COR_W1_025v_128, COR_W1_003r_178, COR_W1_007r_163 (#139, ingest/cor/phase3/COR_W1.sense-korrektur.tsv).</change>
     </revisionDesc>
   </teiHeader>
   <text>
