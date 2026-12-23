@@ -260,7 +260,7 @@ Weil das Nachschlagewerk das Korpus liest, sind dadurch in den vier Büchern wei
 
 ### Nach den Korrekturen aus #824 (23.12.2026)
 
-1 849 Wörter anderer Texte haben ein anderes Lemma bekommen. An den vier Büchern ändert das kein Lemma, aber die Tabellen: *weiss*, *tail* und *sew* sind neu mehrdeutig, weil je ein Beleg außerhalb für *wîse*, *teilen* und *sieden* steht. Alle 149 Stellen sind gelesen (Claude Opus 5.6) und in den Korrekturdateien als *wîʒ*, *teil* und *sie* bestätigt, zwei in W1 mit dem Vermerk „unsicher“. Neun überholte Urteile in `lemma-auto.tsv` (BS1 3, GR1 6) sind entfernt, die Formen waren in der Korrekturdatei schon entschieden. *herren* ist jetzt eindeutig, deshalb entfallen vier Zeilen in `lemma-patch.tsv` (GR1 und M11 je 2) mit demselben Lemma.
+1 832 Wörter anderer Texte haben ein anderes Lemma bekommen. An den vier Büchern ändert das kein Lemma, aber die Tabellen: *weiss*, *tail* und *sew* sind neu mehrdeutig, weil je ein Beleg außerhalb für *wîse*, *teilen* und *sieden* steht. Alle 149 Stellen sind gelesen (Claude Opus 5.6) und in den Korrekturdateien als *wîʒ*, *teil* und *sie* bestätigt, zwei unsichere in W1 stehen einzeln mit `medium` und damit im Prüfpaket. Neun überholte Urteile in `lemma-auto.tsv` (BS1 3, GR1 6) sind entfernt, die Formen waren in der Korrekturdatei schon entschieden. *herren* ist jetzt eindeutig, deshalb entfallen vier Zeilen in `lemma-patch.tsv` (GR1 und M11 je 2) mit demselben Lemma.
 
 ## Umzug nach `tei/` (17.12.2026)
 

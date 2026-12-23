@@ -9,10 +9,10 @@ Auftrag aus [#824](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/iss
 | `lemma-korrekturen-2026-12-18.tsv` | 2.533 korrigierte Wörter in 152 Texten, 250 verschiedene Paare aus altem und neuem Lemma. Spalten: `xml_id`, Form, altes und neues Lemma, Wortart, Kontext, Grund |
 | `lemma-offen-2026-12-18.tsv` | 208 Wörter, bei denen die Korrektur nicht eindeutig ist. Am Korpus unverändert, mit einer Frage je Zeile. Die Spalte `antwort` ist leer und für KZW |
 | `lemma-andere-issues-2026-12-18.tsv` | 64 Wörter, die beim Lesen auffielen, aber zu einem eigenen Issue gehören: GSP (#139) 35, *minne* (#216) 14, *stat* (#371) 6, Weingrüße (#788) 9. Am Korpus unverändert |
-| `lemma-korrekturen-2026-12-23.tsv` | zweite Lesung, engeres Fenster: 1.849 korrigierte Wörter in 251 Texten, 449 verschiedene Paare aus altem und neuem Lemma. Spalten wie oben |
-| `lemma-offen-2026-12-23.tsv` | zweite Lesung: 143 Wörter mit einer Frage je Zeile, am Korpus unverändert. 41 davon sind *in* unter der Präposition `lemma_3028`, meist in *dar in* |
+| `lemma-korrekturen-2026-12-23.tsv` | zweite Lesung, engeres Fenster: 1.832 korrigierte Wörter in 249 Texten, 442 verschiedene Paare aus altem und neuem Lemma. Spalten wie oben |
+| `lemma-offen-2026-12-23.tsv` | zweite Lesung: 143 Wörter mit einer Frage je Zeile, am Korpus unverändert. 41 davon sind *in* unter der Präposition `lemma_3028`, meist in *dar in*. Was schon in `lemma-offen-2026-12-18.tsv` steht, ist hier nicht wiederholt |
 | `lemma-andere-issues-2026-12-23.tsv` | zweite Lesung: 4 Wörter aus den CoReMA-Büchern (#139), am Korpus unverändert |
-| `lemma-rest-2026-12-23.tsv` | was die zweite Lesung nicht gelesen hat: 237 Gruppen aus Text, Form und altem Lemma, in denen mindestens zwei Wörter korrigiert sind und weitere ungelesen unter demselben alten Lemma stehen (Spalte `ungelesen`, zusammen 37.661). Eine Leseliste, keine Fehlerzahl: Die meisten dieser Wörter können richtig sein |
+| `lemma-rest-2026-12-23.tsv` | was nach der zweiten Lesung übrig ist: 236 Gruppen aus Text, Form und altem Lemma, in denen mindestens zwei Wörter korrigiert sind und weitere unter demselben alten Lemma stehen (Spalte `uebrig`, zusammen 37.658, bis auf wenige ungelesen). Eine Leseliste, keine Fehlerzahl: Die meisten dieser Wörter können richtig sein |
 
 ## Verfahren der ersten Lesung (18.12.2026)
 
@@ -27,8 +27,8 @@ Kein Mensch hat die Korrekturen geprüft.
 ## Verfahren der zweiten Lesung (23.12.2026)
 
 1. Dieselbe Suche mit einem Wort davor und danach (`--fenster 1`) gab am Korpus nach der ersten Lesung 3.257 Wortfolgen.
-2. Vor dem Lesen abgezogen sind Wörter, die schon in den Listen vom 18.12. stehen, GSP und die Weingrüße, *sine* unter `lemma_8699`, *stat* (#371) und die Lemmata aus #216, #460, #461 und #560. Es blieben 3.558 Stellen, jede mit einer Vergleichsstelle.
-3. Alle 3.558 sind am Kontext gelesen (Claude Opus 5.6, Vorschläge aus Subagenten, jede Korrektur von der Session gegengelesen). Meist sind beide Seiten richtig, weil derselbe Wortlaut Verschiedenes heißt.
+2. Vor dem Lesen abgezogen sind Wörter, die schon in den Listen vom 18.12. stehen, GSP und die Weingrüße, *sine* unter `lemma_8699`, *stat* (#371) und die Lemmata aus #216, #460, #461 und #560. Es blieben 3.558 Stellen, jede mit einer Vergleichsstelle aus einem anderen Text. Für die Vergleichsstellen galt der Abzug nicht: 19 von ihnen lagen schon in der offenen Liste vom 18.12. Sie bleiben dort und sind weder korrigiert noch neu gefragt.
+3. Alle 3.558 sind am Kontext gelesen (Claude Opus 5.6, Vorschläge aus Subagenten, jede Korrektur von der Session gegengelesen). Falsch waren 1.140 der 3.558 Stellen (32 %) und 692 weitere Vergleichsstellen. In 2.117 der 3.558 Paare ist mindestens eine Seite korrigiert, in den übrigen heißt derselbe Wortlaut Verschiedenes oder die Stelle ist offen.
 4. Korrigiert ist nur, was am Satz eindeutig ist, und nur das gelesene Wort selbst. Anders als bei der ersten Lesung sind die übrigen Stellen derselben Form im selben Text nicht nachgelesen. Sie stehen gezählt in `lemma-rest-2026-12-23.tsv`.
 5. Eingetragen mit demselben Skript, `--verfahren "Vergleich gleicher Wortfolgen"`.
 

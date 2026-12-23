@@ -139,7 +139,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-12-23" who="#editor">#824: 84 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
+      <change when="2026-12-23" who="#editor">#824: 80 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-21" who="#editor">#838: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen: mer (mêr, nicht mêren).</change>
       <change when="2026-12-18" who="#editor">#824: 228 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
@@ -4148,7 +4148,7 @@
               <w xml:id="NEI_701130_3" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_70945">hendel</w>
               <w xml:id="NEI_701130_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_256">al</w>
               <w xml:id="NEI_701130_5" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_31260">zu</w>
-              <w xml:id="NEI_701130_6" lemmaRef="lexicon.xml#lemma_2535" pos="VRB" corresp="variants.xml#type_117361">grossen</w>
+              <w xml:id="NEI_701130_6" lemmaRef="lexicon.xml#lemma_2534" pos="ADJ" ana="lexicon.xml#lemma_2534_sense_4056" corresp="variants.xml#type_59047">grossen</w>
             </l>
             <l n="14">
               <w xml:id="NEI_701140_0" lemmaRef="lexicon.xml#lemma_5366" pos="VRB" ana="lexicon.xml#lemma_5366_sense_8382" corresp="variants.xml#type_18716">seht</w>
@@ -11836,7 +11836,7 @@
               <w xml:id="NEI_1602060_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
               <w xml:id="NEI_1602060_1" lemmaRef="lexicon.xml#lemma_7385" pos="ADV CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26646">wenn</w>
               <w xml:id="NEI_1602060_2">sie</w>
-              <w xml:id="NEI_1602060_3" lemmaRef="lexicon.xml#lemma_7473" pos="VEM" corresp="variants.xml#type_375576">woel</w>
+              <w xml:id="NEI_1602060_3" lemmaRef="lexicon.xml#lemma_7473" pos="VEM" corresp="variants.xml#type_375575">woel</w>
               <w xml:id="NEI_1602060_4" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_126077">meins</w>
               <w xml:id="NEI_1602060_5" lemmaRef="lexicon.xml#lemma_6761" pos="VRB" ana="lexicon.xml#lemma_6761_sense_10743" corresp="variants.xml#type_64090">faren</w>
             </l>
@@ -17884,7 +17884,7 @@
               <w xml:id="NEI_2602010_5" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
               <w xml:id="NEI_2602010_6" lemmaRef="lexicon.xml#lemma_4390" pos="ADJ" ana="lexicon.xml#lemma_4390_sense_6851" corresp="variants.xml#type_147140">newem</w>
               <w xml:id="NEI_2602010_7" lemmaRef="lexicon.xml#lemma_3863" pos="NOM" ana="lexicon.xml#lemma_3863_sense_6101" corresp="variants.xml#type_109204">laub</w>
-              <w xml:id="NEI_2602010_8" lemmaRef="lexicon.xml#lemma_4875" pos="VRB" ana="lexicon.xml#lemma_4875_sense_7561" corresp="variants.xml#type_290281">reichen</w>
+              <w xml:id="NEI_2602010_8" lemmaRef="lexicon.xml#lemma_4842" pos="VRB" ana="lexicon.xml#lemma_4842_sense_7500" corresp="variants.xml#type_16650">reichen</w>
             </l>
             <l n="2">
               <w xml:id="NEI_2602020_0" lemmaRef="lexicon.xml#lemma_1093" pos="ADV" ana="lexicon.xml#lemma_1093_sense_1737" corresp="variants.xml#type_102199">darunter</w>
@@ -37329,7 +37329,7 @@
               <w xml:id="NEI_6001040_2" lemmaRef="lexicon.xml#lemma_3347" pos="NOM" ana="lexicon.xml#lemma_3347_sense_5255" corresp="variants.xml#type_68080">klee</w>
             </l>
             <l n="5">
-              <w xml:id="NEI_6001050_0" lemmaRef="lexicon.xml#lemma_4992" pos="VRB" ana="lexicon.xml#lemma_4992_sense_7758" corresp="variants.xml#type_296237">ram</w>
+              <w xml:id="NEI_6001050_0" lemmaRef="lexicon.xml#lemma_4799" pos="NOM" ana="lexicon.xml#lemma_4799_sense_7422" corresp="variants.xml#type_16497">ram</w>
               <w xml:id="NEI_6001050_1" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6020">es</w>
               <w xml:id="NEI_6001050_2" lemmaRef="lexicon.xml#lemma_7640" pos="NOM" ana="lexicon.xml#lemma_7640_sense_12527" corresp="variants.xml#type_85574">wintter</w>
               <w xml:id="NEI_6001050_3" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3966">du</w>
@@ -44758,7 +44758,7 @@
               <w xml:id="NEI_7613120_2" lemmaRef="lexicon.xml#lemma_2628" pos="NOM" ana="lexicon.xml#lemma_2628_sense_4222" corresp="variants.xml#type_8849">halt</w>
               <w xml:id="NEI_7613120_3" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_45636">nymer</w>
               <w xml:id="NEI_7613120_4" lemmaRef="lexicon.xml#lemma_4034" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_4034_sense_6338" corresp="variants.xml#type_14082">mer</w>
-              <w xml:id="NEI_7613120_5" lemmaRef="lexicon.xml#lemma_2324" pos="VRB" corresp="variants.xml#type_375577">gewaehen</w>
+              <w xml:id="NEI_7613120_5" lemmaRef="lexicon.xml#lemma_2324" pos="VRB" corresp="variants.xml#type_375576">gewaehen</w>
             </l>
             <l n="13">
               <w xml:id="NEI_7613130_0" lemmaRef="lexicon.xml#lemma_9329" pos="CNJ" ana="lexicon.xml#lemma_9329_sense_15279" corresp="variants.xml#type_32007">ob</w>
@@ -46919,7 +46919,7 @@
             </l>
             <l n="10">
               <w xml:id="NEI_7815100_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-              <w xml:id="NEI_7815100_1" lemmaRef="lexicon.xml#lemma_5974" pos="VRB" ana="lexicon.xml#lemma_5974_sense_9465" corresp="variants.xml#type_283790">sweigen</w>
+              <w xml:id="NEI_7815100_1" lemmaRef="lexicon.xml#lemma_5947" pos="VRB" ana="lexicon.xml#lemma_5947_sense_9423" corresp="variants.xml#type_20968">sweigen</w>
             </l>
             <l n="11">
               <w xml:id="NEI_7815110_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
@@ -83312,7 +83312,7 @@
               <w xml:id="NEI_12308110_1" lemmaRef="lexicon.xml#lemma_5608" pos="VRB VEM" ana="lexicon.xml#lemma_5608_sense_8771" corresp="variants.xml#type_19685">sult</w>
               <w xml:id="NEI_12308110_2" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" ana="lexicon.xml#lemma_7672_sense_12578" corresp="variants.xml#type_59078">wissen</w>
               <w xml:id="NEI_12308110_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
-              <w xml:id="NEI_12308110_4" lemmaRef="lexicon.xml#lemma_17321" pos="NAM" ana="lexicon.xml#lemma_17321_sense_29651" corresp="variants.xml#type_375575">kriegen</w>
+              <w xml:id="NEI_12308110_4" lemmaRef="lexicon.xml#lemma_17321" pos="NAM" ana="lexicon.xml#lemma_17321_sense_29651" corresp="variants.xml#type_375574">kriegen</w>
               <w xml:id="NEI_12308110_5" lemmaRef="lexicon.xml#lemma_2453" pos="NOM" ana="lexicon.xml#lemma_2453_sense_3939" corresp="variants.xml#type_8221">gold</w>
             </l>
             <l n="12">

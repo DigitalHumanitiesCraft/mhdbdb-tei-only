@@ -133,7 +133,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-12-23" who="#editor">#824: 94 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
+      <change when="2026-12-23" who="#editor">#824: 93 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2026-02-02" who="#llm_transformer">Initiale Transformation aus WB-DEA Edition (Phase 1, ohne POS)</change>
       <change when="2026-04-17" who="#llm_transformer">Phase 2: Lemmatisierung (@lemmaRef) und POS-Annotierung (@pos) abgeschlossen; Zäsurmarker als &lt;pc join="right"&gt; kodiert; Header auf MHDBDB-Schema konformiert</change>
@@ -74014,7 +74014,7 @@
               <w xml:id="WZB_71ra_12_5" lemmaRef="lexicon.xml#lemma_30703" pos="ADV" ana="lexicon.xml#lemma_30703_sense_48076" corresp="variants.xml#type_157732">Dorumb</w>
               <lb n="13"/>
               <w xml:id="WZB_71ra_13_0" lemmaRef="lexicon.xml#lemma_7489" pos="VEX" ana="lexicon.xml#lemma_7489_sense_12208" corresp="variants.xml#type_27059">wirt</w>
-              <w xml:id="WZB_71ra_13_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_33550">sein</w>
+              <w xml:id="WZB_71ra_13_1" lemmaRef="lexicon.xml#lemma_5432" pos="VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_84193">sein</w>
               <w xml:id="WZB_71ra_13_2" lemmaRef="lexicon.xml#lemma_4377" pos="NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15283">nicht</w>
               <w xml:id="WZB_71ra_13_3" lemmaRef="lexicon.xml#lemma_7081" pos="VRB" ana="lexicon.xml#lemma_7081_sense_11468" corresp="variants.xml#type_25031">funden</w>
               <pc xml:id="WZB_71ra_13_4" join="left">.</pc>

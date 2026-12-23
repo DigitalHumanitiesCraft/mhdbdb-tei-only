@@ -148,7 +148,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-12-23" who="#editor">#824: 19 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
+      <change when="2026-12-23" who="#editor">#824: 17 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 34 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 6 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 1 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
@@ -17576,7 +17576,7 @@
           <lg type="stanza" n="4">
             <l n="1">
               <hi rend="initial upper_case_first_letter">
-                  <w xml:id="NEIC_2004010_0" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
+                  <w xml:id="NEIC_2004010_0" lemmaRef="lexicon.xml#lemma_3957" pos="NOM" ana="lexicon.xml#lemma_3957_sense_6236" corresp="variants.xml#type_13798">man</w>
                 </hi>
               <w xml:id="NEIC_2004010_1" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6020">es</w>
               <w xml:id="NEIC_2004010_2" lemmaRef="lexicon.xml#lemma_6282" pos="ADJ ADV" ana="lexicon.xml#lemma_6282_sense_9903" corresp="variants.xml#type_22219">tugentlichen</w>
@@ -29243,7 +29243,7 @@
               <w xml:id="NEIC_3805080_1" lemmaRef="lexicon.xml#lemma_2885" pos="VRB" ana="lexicon.xml#lemma_2885_sense_4628" corresp="variants.xml#type_9828">gehort</w>
               <w xml:id="NEIC_3805080_2" lemmaRef="lexicon.xml#lemma_16190" pos="PRP CNJ" ana="lexicon.xml#lemma_16190_sense_27866" corresp="variants.xml#type_140003">newr</w>
               <w xml:id="NEIC_3805080_3" lemmaRef="lexicon.xml#lemma_1987" pos="NOM" ana="lexicon.xml#lemma_1987_sense_3054" corresp="variants.xml#type_146752">pawrn</w>
-              <w xml:id="NEIC_3805080_4" lemmaRef="lexicon.xml#lemma_199" pos="PRP" corresp="variants.xml#type_522">an</w>
+              <w xml:id="NEIC_3805080_4" lemmaRef="lexicon.xml#lemma_13" pos="ADV NEG" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
               <w xml:id="NEIC_3805080_5" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
               <w xml:id="NEIC_3805080_6" lemmaRef="lexicon.xml#lemma_26851" pos="NOM" ana="lexicon.xml#lemma_26851_sense_42743" corresp="variants.xml#type_292912">zigen</w>
               <w xml:id="NEIC_3805080_7" lemmaRef="lexicon.xml#lemma_3806" pos="NOM" ana="lexicon.xml#lemma_3806_sense_6010" corresp="variants.xml#type_93565">lúten</w>
@@ -55291,7 +55291,7 @@
               <w xml:id="NEIC_7907030_3" lemmaRef="lexicon.xml#lemma_4059" pos="NOM" ana="lexicon.xml#lemma_4059_sense_6373" corresp="variants.xml#type_147821">maisters</w>
               <w xml:id="NEIC_7907030_4" lemmaRef="lexicon.xml#lemma_51" pos="NOM" ana="lexicon.xml#lemma_51_sense_65" corresp="variants.xml#type_132">acker</w>
               <w xml:id="NEIC_7907030_5" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
-              <w xml:id="NEIC_7907030_6" lemmaRef="lexicon.xml#lemma_1623" pos="VRB" corresp="variants.xml#type_375578">garn</w>
+              <w xml:id="NEIC_7907030_6" lemmaRef="lexicon.xml#lemma_1623" pos="VRB" corresp="variants.xml#type_375577">garn</w>
               <pc xml:id="NEIC_7907030_7" join="left">.</pc>
             </l>
             <l n="4">
@@ -96113,7 +96113,7 @@
               <pc xml:id="NEIC_12308110_3" join="left">,</pc>
               <w xml:id="NEIC_12308110_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
               <hi rend="upper_case_first_letter">
-                <w xml:id="NEIC_12308110_5" lemmaRef="lexicon.xml#lemma_17321" pos="NAM" ana="lexicon.xml#lemma_17321_sense_29651" corresp="variants.xml#type_375575">kriegen</w>
+                <w xml:id="NEIC_12308110_5" lemmaRef="lexicon.xml#lemma_17321" pos="NAM" ana="lexicon.xml#lemma_17321_sense_29651" corresp="variants.xml#type_375574">kriegen</w>
               </hi>
               <w xml:id="NEIC_12308110_6" lemmaRef="lexicon.xml#lemma_2453" pos="NOM" ana="lexicon.xml#lemma_2453_sense_3939" corresp="variants.xml#type_8221">gold</w>
             </l>

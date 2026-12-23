@@ -134,7 +134,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-12-23" who="#editor">#824: 56 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
+      <change when="2026-12-23" who="#editor">#824: 55 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 19 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-11" who="#editor">#198 Schritt 2: Token JT_6192000_1 (habe) verbal gelesen, @pos NOM VRB VEX zu VRB VEX; @lemmaRef und @ana unveraendert. Grundlage: Konjunktiv mit Akkusativobjekt (diu werch).</change>
@@ -137869,7 +137869,7 @@
             <w xml:id="JT_22614000_8" lemmaRef="lexicon.xml#lemma_1155" pos="NOM" ana="lexicon.xml#lemma_1155_sense_1824" corresp="variants.xml#type_3644">diet</w>
             <pc xml:id="JT_22614000_9" join="left">.</pc>
             <w xml:id="JT_22614000_10" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
-            <w xml:id="JT_22614000_11" lemmaRef="lexicon.xml#lemma_6250" pos="VRB" corresp="variants.xml#type_375557">truwe</w>
+            <w xml:id="JT_22614000_11" lemmaRef="lexicon.xml#lemma_6250" pos="VRB" corresp="variants.xml#type_375556">truwe</w>
             <w xml:id="JT_22614000_12" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="JT_22614000_13" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5022">sinem</w>
             <w xml:id="JT_22614000_14" lemmaRef="lexicon.xml#lemma_4840" pos="NOM ADJ" ana="lexicon.xml#lemma_4840_sense_7495" corresp="variants.xml#type_16636">rechte</w>
@@ -244874,7 +244874,7 @@
           <l n="2">
             <w xml:id="JT_40542000_0" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3322">dann</w>
             <w xml:id="JT_40542000_1" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="JT_40542000_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_67997">sin</w>
+            <w xml:id="JT_40542000_2" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_76844">sin</w>
             <w xml:id="JT_40542000_3" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18948">bin</w>
             <w xml:id="JT_40542000_4" lemmaRef="lexicon.xml#lemma_6869" pos="VRB" ana="lexicon.xml#lemma_6869_sense_22057" corresp="variants.xml#type_24146">verjehende</w>
             <pc xml:id="JT_40542000_5" join="left">,</pc>
