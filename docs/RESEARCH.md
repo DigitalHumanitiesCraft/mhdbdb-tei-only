@@ -244,7 +244,7 @@ Our data are **CC BY-NC-SA 4.0** (`LICENSE-DATA`). That is a narrower license th
 
 > The Adapter's License You apply must be a Creative Commons license with the same License Elements, this version or later, or a BY-SA Compatible License.
 
-The License Elements of BY-SA are BY and SA; BY-NC-SA has BY, NC and SA, so they are not the same. **Material under CC BY-SA cannot simply be redistributed under our license**, and the compatible-licenses list the legal code points to currently returns 404. Where an otherwise welcome corpus is BY-SA (the case in #421), the way forward is an additional license from the rights holders, a dual license in the repository, or linking instead of integrating. That is a decision for the project lead, not a technical question.
+The License Elements of BY-SA are BY and SA; BY-NC-SA has BY, NC and SA, so they are not the same. **Material under CC BY-SA cannot simply be redistributed under our license**, and the [compatible-licenses list](https://creativecommons.org/compatible-licenses/) the legal code points to does not name BY-NC-SA among the licenses for adaptations of BY-SA 4.0 material (read 2026-12-23). Where an otherwise welcome corpus is BY-SA (the case in #421), the way forward is an additional license from the rights holders, a dual license in the repository, or linking instead of integrating. That is a decision for the project lead, not a technical question.
 
 ## Limitations & Future Directions
 
