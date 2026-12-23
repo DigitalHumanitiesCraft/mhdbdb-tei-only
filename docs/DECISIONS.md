@@ -1138,7 +1138,7 @@ The authority index stays at seven content-bearing files. Curated prose is displ
 - **The 25-lemma threshold is a stop sign, not a target.** It is set low on purpose. Anyone who curates the 26th lemma without having settled the display question has taken the decision by omission.
 - **API consumers are unaffected.** No field is removed or changed. `*Resp` keeps carrying `contributors.xml#contrib_N` verbatim, and resolving it keeps needing the XML file. Both options 1 and 2 would be purely additive later.
 - **The audit gap stays open too.** That a `contrib_N` exists at all is checked only by `scripts/audit/audit-authority-files.py`, which does not run in CI, so a well-formed but unbacked ID validates green (TEI-MODEL-AUTH-FILES §3.1). At n=1 that is tolerable. It becomes a real gap at the same moment the trigger fires, and belongs to the same work package.
-- **The counting rule for the trigger:** entries in `lexicon.xml` carrying at least one `@resp` on `<etym type="borrowing">/<note>`, `<def>` or `<note type="comment">`. Measured on the built authority index as the number of lemma records with a non-empty `origin.resp`, `senses[].definitionResp` or `senses[].commentResp`. Today that is 1.
+- **The counting rule for the trigger:** entries in `lexicon.xml` carrying at least one `@resp` on `<etym type="borrowing">/<note>`, `<def>` or `<note type="comment">`. Measured on the built authority index as the number of lemma records with a non-empty `origin.resp`, `senses[].definitionResp` or `senses[].commentResp`. On 2026-08-07 that was 1; on 2026-12-23 it is 135, after the glossary of #554. The display question had been settled by the revisions below before the threshold was passed.
 
 ### Revision 2026-09-23: the comment names its author
 
