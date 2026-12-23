@@ -84,15 +84,16 @@ carry a label:
   ParzivAI is the nearest answer and interesting for both sides. State of play in
   [RESEARCH.md → Downstream Reuse and Related Projects](RESEARCH.md#downstream-reuse-and-related-projects)
 
-## Frozen
+## Waiting for KZW: the POS workflow
 
-**#27** (POS workflow) and **#18** (multi-lemma plus PoS search) are
-`auto:frozen`. KZW set the next pass over the undifferentiated CNJ tokens for
-December 2026 (#27, 2026-07-10), and #18 depends on #27: measured on
+**#27** (POS workflow) and **#18** (multi-lemma plus PoS search) have been
+`auto:blocked` on KZW since December 2026. In #27 she has the measurement for the
+pass over the undifferentiated CNJ tokens (2026-12-12) and four questions of rule
+for the part-of-speech pass (2026-12-17). #18 depends on #27: measured on
 2026-08-10, 28.4 percent of the 7,532,982 position-counted tokens carried a
-compound tag. Nobody owes anything on either until
-then. Until 2026-10-05 #18 stood here as a decision cluster, which it has not
-been since its relabelling on 2026-09-23.
+compound tag.
+
+## Frozen
 
 **#63** (update of the concept system) is `auto:frozen` until 2027-05-01, the start of the character project whose work package 4 is the revision of the concept system (2026-10-10). The gaps from #498 and #423 stay noted in the issue.
 
@@ -141,10 +142,10 @@ journal-archive.md under 2026-07-08, 2026-07-09, 2026-07-29 and 2026-07-31.
 
 2. **TEI data quality** – the structural fixes of the first half of 2026 (#23, #26, #30, #85, #110) and the Wenzelsbibel ingest (#34) are closed. The active workstreams are the content-word homograph series (#216, and #371 after `stat` #369 was closed on 2026-10-10), corpus cleanup tickets such as #252, #390 and #470, and the ingests waiting in the table above (#92, #139, #141).
 
-3. **Playground TEI text analysis** – release 1 (#87 to #90) was closed on 2026-05-11, and the concept distribution of release 2 is live (`concept-distribution.js`, see FEATURES.md). Release 3 (POS shares) depends on #27 and is frozen with it.
+3. **Playground TEI text analysis** – release 1 (#87 to #90) was closed on 2026-05-11, and the concept distribution of release 2 is live (`concept-distribution.js`, see FEATURES.md). Release 3 (POS shares) depends on #27 and waits with it.
 
 4. **FAIR data and citability** – the static JSON API (#45) and the Zenodo concept DOI (#91) make MHDBDB data externally citable and programmatically accessible. Two versions are archived under it: v1.0.0 (2026-06-10) and v1.1.0 (2026-10-05). This enables external collaborations (MWB, Wörterbuchnetz, a ZfdG submission).
 
 5. **Frontend refinements** – reader (#17 ✅), UI polish (#20 ✅), the reading view render policy (#101 ✅ 2026-05-12, Julia) and lemma linking to MWB and Lexer (#73 ✅ 2026-05-12) are complete. The dead-code cleanup of the upload UI is done (#314, 2026-07-31): about 2,200 lines across 19 files, three of them entirely.
 
-6. **Advanced search** – PoS-based search (#18) is frozen with #27 until December 2026; foreign language search (#28) is in its data phase, see „Now".
+6. **Advanced search** – PoS-based search (#18) waits with #27 for KZW; foreign language search (#28) is in its data phase, see „Now".
