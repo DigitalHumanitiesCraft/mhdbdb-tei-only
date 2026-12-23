@@ -45,11 +45,11 @@ Der Leerraum um eine Virgel geht nicht in die Ausgabe ein. Er ist nach Angabe de
 
 Der Entwurf legt sich an diesen Stellen vorläufig fest. Entschieden ist davon nichts.
 
-1. **In der Quelle fehlt gedruckter Text.** Die Konversion verliert nichts, aber der Transkription selbst fehlen zwei Dinge. Die Lieferung nennt als weggelassen Rezeptnummern, Kolumnentitel und Kustoden, diese beiden nicht:
-   - **Überschriften der Abschnitte.** Das Register führt 462 Abschnitte. „Blamminſy Gemuͤß“ und „Von Mandelkeſen“ aus `ron_heading_fixes.tsv` kommen in der Transkription nicht vor. Mindestens eine Überschrift trägt Angaben zum Rezept („… in einem vorzienten Keſſel / mit zimlichem waſſer abzukochen …“, Anmerkung zu ron-0469).
+1. **In der Quelle fehlt gedruckter Text.** Die Konversion verliert nichts, aber der Transkription selbst fehlt zweierlei. Die Mail des Bearbeiters vom 07.12.2026 nennt als weggelassen unter anderem Rezeptnummern, Kolumnentitel und Kustoden, diese beiden nicht:
+   - **Überschriften der Abschnitte.** Das Register führt 462 Abschnitte. „Blamminſy Gemuͤß“ und „Von Mandelkeſen“ aus `ron_heading_fixes.tsv` kommen in der Transkription nicht vor. Wie viele fehlen, ist nicht gemessen: Zwei Überschriften stehen als Rezepttext in der Quelle, `ron-2411` („Schmaltz oder Milchfladen.“) und `ron-1321` („Von Hirſch/ Rehe/ Schweinen vnd Haſen Wildbrat Paſteten/“). Mindestens eine Überschrift trägt Angaben zum Rezept („… in einem vorzienten Keſſel / mit zimlichem waſſer abzukochen …“, Anmerkung zu ron-0469).
    - **Vorbemerkungen zu Rezeptgruppen**, also Anweisungen, die für alle folgenden Rezepte gelten: „Man ſol ſie allezeit / ehe ſie gebraten werden / mit einem Meſſerruͤcken ſchlagen“ vor den Karbanarten (ron-0587, Lesefehler der Texterkennung berichtigt), „Alle nachfolgende Fiſche kan man in Baumöl … backen“ (Scan 464). Der Bearbeiter kennt sie, 184 seiner Anmerkungen enthalten das Wort „Vorbemerkung“. In `sources/rontzier/protokoll/ron_start_fixes.tsv` stehen 49 gestrichene Zeilenblöcke ab 40 Buchstaben, von 35 davon findet sich weniger als die Hälfte in der Transkription (Vergleich über Folgen von neun Buchstaben, 23.12.2026). Eine genaue Zahl der fehlenden Vorbemerkungen ist das nicht: Der Text im Protokoll ist rohe Texterkennung, und einzelne Vorbemerkungen gehen über zwei Seiten.
 
-   **Empfehlung:** Ralf vor der Lemmatisierung um beides bitten. Überschriften kommen dann als `<head>`, Vorbemerkungen als eigener Absatz vor das erste Rezept der Gruppe. Der Konverter bricht bei einem solchen Stand ab, bis das eingebaut ist.
+   **Empfehlung:** Ralf vor der Lemmatisierung um beides bitten. Überschriften kommen dann als `<head>`, Vorbemerkungen als eigener Absatz vor das erste Rezept der Gruppe. In diesen beiden Formen bricht der Konverter ab, bis das eingebaut ist. Steht der Nachtrag dagegen im selben `<p>` wie das Rezept, wird er zu Rezepttext, und als `<note>` im `<back>` fällt er weg. Vor dem Neupinnen ist deshalb der Diff der Quelle zu lesen.
 2. **Sigle.** `RON` ist frei und entspricht dem Kürzel des Bearbeiters. **Empfehlung:** `RON`, ohne `COR_`, denn das Buch gehört nicht zu CoReMA. Bei einer anderen Sigle sind `SIGLE` in `01` und in `02` sowie die Fixtures in `test_ron.py` zu ändern und `ingest/ron/` neu zu erzeugen.
 3. **Lizenz.** Der Header trägt CC BY 4.0. **Empfehlung:** so lassen. Es ist die Lizenz, die der Bearbeiter zuletzt genannt hat, und bei CoReMA wurde ebenso entschieden (chsteiner, 09.11.2026). CC BY-NC-SA 4.0 wäre nach der Mail vom 23.11. ebenfalls erlaubt.
 4. **Segmentierung.** `div/@n` übernimmt die Zählung des Bearbeiters: Position im gedruckten Gesamtregister, 49 Nummern unbelegt, sieben Unternummern mit `a`. **Empfehlung:** übernehmen und nicht neu durchzählen, sonst passt keine Nummer mehr zu fyndling und zum Protokoll in `sources/rontzier/protokoll/`.
@@ -60,10 +60,11 @@ Der Entwurf legt sich an diesen Stellen vorläufig fest. Entschieden ist davon n
 
 ## Auffällige Stellen der Quelle
 
-Der Konverter ändert daran nichts. `02-pruefen.py` gibt die ersten vier Gruppen mit ihren `xml:id` aus. **Empfehlung:** Ralf die Liste schicken und einen korrigierten Stand neu pinnen.
+Der Konverter ändert daran nichts. `02-pruefen.py` gibt die Großbuchstaben, die Umbrüche, die Umlaute und die Einzelfälle mit ihren `xml:id` aus. **Empfehlung:** Ralf die Liste schicken und einen korrigierten Stand neu pinnen.
 
 - 18 Wörter mit Großbuchstaben im Inneren, vermutlich fehlt ein Leerzeichen (`mitZucker`, `inWaſſer`).
 - 5 Umbrüche zwischen einem Buchstaben und seinem überschriebenen e (`lo|ͤſet`, `Hu|ͤner`).
 - 8 Wörter mit modernem `ö` oder `ü`, wo der Druck sonst ein überschriebenes e hat (3.015 Wörter): `darüber` (ron-0035), `Bütter` (ron-0106), `löſet` und `böge` (ron-0449), `Brüh` (ron-0801), `hölet` (ron-1198), `Böge` (ron-1357), `Stöhr` (ron-1797).
+- 2 Überschriften im Rezepttext: `ron-2411` und `ron-1321` (offene Frage 1).
 - 3 Einzelfälle: `be⸗ſprengt` (ron-0136) und `Rinder⸗` (ron-1577) mit stehengebliebenem Trennstrich, `Kalkuniſch'` (ron-0531).
 - 6 Zeilenwechsel, an denen vielleicht eine Worttrennung nicht markiert ist, weil die zusammengesetzte Form anderswo mindestens zweimal steht und ein Teil allein höchstens einmal: `Weitzen mehl` (ron-0425), `braun butter` (ron-0428), `Peterſilgen wurtzeln` (ron-0674), `zu ſamen` (ron-0697), `Haar tuch` (ron-0740), `wein eſsig` (ron-1287). Einmal gemessen am 23.12.2026, nicht Teil des Prüfskripts.
