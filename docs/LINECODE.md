@@ -41,13 +41,13 @@ Mirrors [`docs/data/linecode-mapping.csv`](data/linecode-mapping.csv) with post-
 
 | Code | Legacy name | Post-#32 TEI target | Notes |
 |------|-------------|---------------------|-------|
-| `-`  | LINE | `<l n>` (verse) or `<lb n/>` (prose) | Linecode does not distinguish verse from prose. The original converter emitted `<l>` everywhere; 18 prose texts were migrated to `<lb/>` during #32 (see TEI-MODEL.md §8.1; migration complete, no surviving `<l>` in prose). |
+| `-`  | LINE | `<l n>` (verse) or `<lb n/>` (prose) | Linecode does not distinguish verse from prose. The original converter emitted `<l>` everywhere; 18 prose texts were migrated to `<lb/>` during #32 (see TEI-MODEL.md §8.1; the one prose text with `<l>` today is WZB, where it marks a sentence, TEI-MODEL.md §3.2). |
 | `a`  | PARAGRAPH | `<p>` | |
 | `b`  | BAND | – | Originally `<div type="volume">`. Removed corpus-wide during #32 as an outdated technical structure (volume was a DB-era artifact, not a semantic structural level). Book-level counters preserved as `<div type="section">` where applicable – see TEI-MODEL.md §3.5. |
 | `c`  | CHAPTER | `<div type="chapter" n>` | |
 | `d`  | LIED | `<div type="song" n>` | |
 | `f`  | NONGRADED | – | Originally `<div type="nongraded">`. Not in the post-#32 `<div>/@type` enum. Julia marked these as "unecht eingestuft". No occurrences remain in `tei/` as of 2026-04-15. |
-| `h`  | HEADLINE | `<hi rend="head">` (usually) or `<head>` (rare) | **Value `0` → ignore (no element).** Non-zero values usually mean "should be printed bold" in the original source, so the default TEI target is `<hi rend="head">`. Only when the position is clearly a structural heading (between stanzas, at the top of a `<div>`) should `<head>` be emitted. The original converter frequently emitted `<head>` for every non-zero `h` value, producing stray `<head>` elements that are really bold markers – see the "Diagnosing `<head>` vs `<hi rend="head">`" recipe below. |
+| `h`  | HEADLINE | `<hi rend="head">` (usually) or `<head>` (rare) | **Value `0` → ignore (no element).** Non-zero values usually mean "should be printed bold" in the original source, so the default TEI target is `<hi rend="head">`. Only when the position is clearly a structural heading (between stanzas, at the top of a `<div>`) should `<head>` be emitted. The original converter frequently emitted `<head>` for every non-zero `h` value, producing stray `<head>` elements that are really bold markers – see the "Diagnosing `<head>` vs `<hi rend="head">`" recipe below. No `<hi rend="head">` occurs in `tei/` (2026-12-23). |
 | `i`  | INSERTION | `<supplied>` | Editorial additions. |
 | `k`  | COMMENT | `<note>` | |
 | `l`  | HANDWRITINGSHEETCOLUMN | `<cb type="manuscript" n/>` | Value `1` = A (left column), `2` = B (right column). |
@@ -56,10 +56,10 @@ Mirrors [`docs/data/linecode-mapping.csv`](data/linecode-mapping.csv) with post-
 | `s`  | STANZA | `<lg type="stanza" n>` | Legacy converter often emitted `<div type="stanza">` (per Julia's note referencing Alan). Migrated to `<lg type="stanza">` during #32. Zero `<div type="stanza">` remain in `tei/` as of 2026-04-15. |
 | `t`  | TEIL | – | Originally `<div type="part">`. Migrated to `<div type="section">` during #32 (per TEI-MODEL.md §3.5). |
 | `u`  | PARALLELUEBERLIEFERUNG | `<div type="parallel" n>` | Counter = number of parallel transmissions for the passage. |
-| `v`  | HANDWRITINGSHEETPAGE | `<pb type="manuscript" n/>` | Value `1` = recto, `2` = verso. Julia marked this as a verification point – worth double-checking wherever recto/verso matters downstream. |
+| `v`  | HANDWRITINGSHEETPAGE | `<pb type="folio" n/>` (the mapping CSV says `type="manuscript"`) | Value `1` = recto, `2` = verso. Julia marked this as a verification point – worth double-checking wherever recto/verso matters downstream. |
 | `x`  | DATE | `<note type="date">` | Julia marked the mapping as uncertain. In HZU/HZU2 the `@n` attribute previously carried an encoded MMTT format; migrated to Klartext (e.g. „24. Februar") on 2026-04-15, see closed Issue #84 / TEI-MODEL.md §3.5. |
 | `y`  | YEAR | `<note type="year">` | Julia marked the mapping as uncertain. |
-| `z`  | NUMBER | `<note type="number">` | Julia marked the mapping as uncertain. |
+| `z`  | NUMBER | `<note type="number">` | Julia marked the mapping as uncertain. No occurrences in `tei/` (2026-12-23). |
 | `0`  | NULL | (skip) | Padding zero at this position; or "this position is not used by this line". |
 
 **Post-#32 note.** `schema/mhdbdb.rnc` allows seven *standard* `<div>/@type` values (`chapter, section, number, song, parallel, colophon, recipe`) plus ~24 optional arithmetic-domain values (`div.type.arithmetic`, added 2026-05-08 with the ARITHMETIC ingest, see DECISIONS.md PD-001); `@type` itself is optional (GAP 1). The corpus currently uses only the seven standard types (no ARI files ingested yet). Linecode letters `b` (BAND), `f` (NONGRADED), `n` (TONVARIATION), and `t` (TEIL) produced div-types outside this *standard* set and were either migrated (t → section) or removed (b, f, n) during the #32 migration. Letter `s` (STANZA) moved from `<div>` to `<lg>`. Any remaining occurrences of the old types in `tei/*.tei.xml` are bugs.
