@@ -125,6 +125,7 @@
       <change when="2026-12-21" who="#mhdbdb-team">Bedeutungen (ana) mechanisch gesetzt, wo das Lemma in lexicon.xml genau eine Bedeutung führt. Lemmata mit mehreren Bedeutungen sind noch offen (#139, scripts/ingest/cor/12-sense.py).</change>
       <change when="2026-12-21" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization ergänzt (5663 von 8038 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: ""</change>
       <change when="2026-12-21" who="#mhdbdb-team">Bedeutungen (ana) am Kontext bestimmt, wo das Lemma in lexicon.xml mehrere hat, mit Sprachmodellen (Claude Sonnet 5.5, Claude Opus 5.5), noch nicht von Menschen geprüft. Unsichere Wörter sind offen: ingest/cor/phase3/ (#139, scripts/ingest/cor/13-sense-kontext.py).</change>
+      <change when="2026-12-23" who="#mhdbdb-team">COR_M11_157v_295 am Kontext berichtigt, mit Claude Opus 5.6, noch nicht von Menschen geprüft: Lemma vaʒʒen statt vaʒ, dazu Bedeutung und Variantentyp (#139, ingest/cor/phase1/COR_M11.lemma-korrektur.tsv).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -1867,7 +1868,7 @@
             <w xml:id="COR_M11_157v_292" lemmaRef="lexicon.xml#lemma_26889" corresp="variants.xml#type_130248" ana="lexicon.xml#lemma_26889_sense_42787">harsip</w>
             <pc xml:id="COR_M11_157v_293" join="left">.</pc>
             <w xml:id="COR_M11_157v_294" lemmaRef="lexicon.xml#lemma_6467" corresp="variants.xml#type_38749" ana="lexicon.xml#lemma_6467_sense_10233">vnd</w>
-            <w xml:id="COR_M11_157v_295" lemmaRef="lexicon.xml#lemma_6774" corresp="variants.xml#type_33316" ana="lexicon.xml#lemma_6774_sense_10781">vazze</w>
+            <w xml:id="COR_M11_157v_295" lemmaRef="lexicon.xml#lemma_6775" corresp="variants.xml#type_375499" ana="lexicon.xml#lemma_6775_sense_10783">vazze</w>
             <w xml:id="COR_M11_157v_296" lemmaRef="lexicon.xml#lemma_1517" corresp="variants.xml#type_5008" ana="lexicon.xml#lemma_1517_sense_2355">in</w>
             <pc xml:id="COR_M11_157v_297" join="left">.</pc>
             <w xml:id="COR_M11_157v_298" lemmaRef="lexicon.xml#lemma_3028" corresp="variants.xml#type_10369" ana="lexicon.xml#lemma_3028_sense_4834">in</w>
