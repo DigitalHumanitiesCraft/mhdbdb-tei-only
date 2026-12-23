@@ -91,9 +91,9 @@ SCHEMA_TEI_ALL = str(REPO / 'schema' / 'tei_all.rng')
 SCHEMA_MHDBDB = str(REPO / 'schema' / 'mhdbdb.rng')
 SCHEMA_MHDBDB_AUTH = str(REPO / 'schema' / 'mhdbdb-authority.rng')
 
-# Known baseline (#30, since #139 with the four COR_* files): 39 corpus files that are intentionally not
+# Known baseline (#30, since #139 with the four COR_* files): 39 corpus files that are not
 # strict-tei_all-valid because they contain patterns documented as
-# GAPs in mhdbdb.rnc. They are listed in TEI-MODEL.md §10 with the
+# GAPs in mhdbdb.rnc (TKR, VOR and FDS: no GAP comment). They are listed in TEI-MODEL.md §10 with the
 # GAP-Kategorie they fall under. Keep this set in sync with that doc.
 KNOWN_TEI_ALL_BASELINE = frozenset({
     # @reason auf <w> (Compound-POS-Split wie wiltu = wilt + du)
@@ -107,11 +107,15 @@ KNOWN_TEI_ALL_BASELINE = frozenset({
     'DES2.tei.xml', 'DJEM.tei.xml', 'LVS.tei.xml', 'PUL.tei.xml',
     'RDS.tei.xml', 'RDV.tei.xml', 'RVB.tei.xml',
     # <w> direkt in Block-Kontext ohne Wrapper
-    'DDE.tei.xml', 'FDS.tei.xml', 'KAA.tei.xml', 'PKP.tei.xml', 'PUC.tei.xml',
+    'DDE.tei.xml', 'KAA.tei.xml', 'PKP.tei.xml', 'PUC.tei.xml',
     # <p> an unerwarteter Position
     'LZT.tei.xml',
-    # <head> fehlend/unerwartet
-    'TKR.tei.xml', 'VOR.tei.xml',
+    # <w> direkt in <lg> zwischen zwei <l>
+    'FDS.tei.xml',
+    # <head> nach <l> im selben <div>
+    'TKR.tei.xml',
+    # leeres <listPerson/> im Header
+    'VOR.tei.xml',
     # <p>, <ab> oder <head> nach einem verschachtelten <div> (#139): das Elternrezept
     # laeuft nach dem Unterrezept weiter; die Segmentierung bleibt wie in der Quelle
     'COR_BS1.tei.xml', 'COR_GR1.tei.xml', 'COR_M11.tei.xml', 'COR_W1.tei.xml',
