@@ -270,6 +270,52 @@ def test_neue_typen():
     assert cor.neue_typen([baum], typen, {("da", "lemma_8")})[0]["neu"] == 0, "zweiter Lauf legt nichts an"
 
 
+def test_neue_typen_bricht_ab():
+    """Ein unsicheres Lemma ohne Zeile im Pruefpaket gilt neue_typen() als sicher: Abbruch, bevor etwas geschrieben
+    ist. foo low und qux medium aus einer Korrektur sind Faelle, bar (medium), nim (hat einen Typ), eck (high
+    korrigiert) und baz (steht im Paket) nicht."""
+    refs_ = {1: "lemma_1", 2: "lemma_2", 3: "lemma_3", 4: "lemma_4", 5: "lemma_5", 6: "lemma_6"}
+    with umgebung("nim") as d:
+        ba.lade_varianten = lambda: ({}, {"nim": [("type_7", "lemma_3", "nim")]})
+        pfad = d / "tei" / "COR_W1.tei.xml"
+        kopf = "<teiHeader><revisionDesc>\n  <change>a</change>\n</revisionDesc></teiHeader>"
+        for sigle in lem.BUECHER.values():
+            t = text("foo bar nim baz qux eck", refs_, typ=False) if sigle == "COR_W1" else text("nim")
+            (d / "tei" / f"{sigle}.tei.xml").write_text(t.replace("<text>", kopf + "<text>"), encoding="utf-8")
+            ba.schreibe_tsv(lem.tsv(sigle, "pruefpaket"), lem.PAKET, [])
+
+        def zeile(n, lid, conf):
+            return {**dict.fromkeys(lem.BULK, "1"), "schluessel": n, "resolved": lid, "decision_type": "bulk-llm",
+                    "confidence": conf, "reviewer": "llm:test"}
+
+        def paket(*paare):
+            ba.schreibe_tsv(lem.tsv("COR_W1", "pruefpaket"), lem.PAKET, [
+                {**dict.fromkeys(lem.PAKET, ""), "form": n, "lemma": f"{lid} x"} for n, lid in paare])
+
+        def lauf():
+            argv, sys.argv = sys.argv, ["x", "--buch", "alle", "--neue-typen"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()) as aus:
+                    cor.main()
+                return aus.getvalue()
+            except lem.HarterFehler as e:
+                return str(e)
+            finally:
+                sys.argv = argv
+        ba.schreibe_tsv(lem.tsv("COR_W1", "ohne"), lem.BULK, [
+            zeile("foo", "lemma_1", "low"), zeile("bar", "lemma_2", "medium"), zeile("nim", "lemma_3", "low"),
+            zeile("baz", "lemma_4", "low"), zeile("eck", "lemma_6", "low")])
+        ba.schreibe_tsv(lem.tsv("COR_W1", "korrektur"), lem.KORREKTUR, [
+            {k: z[k] for k in lem.KORREKTUR} for z in (zeile("qux", "lemma_5", "medium"), zeile("eck", "lemma_6", "high"))])
+        paket(("baz", "lemma_4"))
+        vorher, aus = pfad.read_bytes(), lauf()
+        assert aus.startswith("2 Woerter mit unsicherem Lemma") and aus.endswith(": x_1 foo (lemma_1), x_5 qux (lemma_5)"), aus
+        assert pfad.read_bytes() == vorher, "Abbruch nach dem Schreiben"
+        paket(("baz", "lemma_4"), ("foo", "lemma_1"), ("qux", "lemma_5"))
+        aus = lauf()
+        assert "neue Typen 2 ab type_8" in aus and pfad.read_bytes() != vorher, aus
+
+
 def test_assign_teilt_ein():
     with umgebung("nim muos hecht IX in in in snit snit lauch") as d:
         schritt("assign")
