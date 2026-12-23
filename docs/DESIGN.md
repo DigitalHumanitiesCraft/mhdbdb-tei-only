@@ -541,7 +541,7 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.tei-div`, `.tei-div-{type}` | `margin: space-4 0`; the renderer emits `.tei-div-{type}` for every type, but `korpus.css` has rules only for `section` and `colophon`; `.tei-div-header-above-head` puts the synthetic label above an own `<head>` (#250) | `<div>` |
 | `.tei-div-header`, `.tei-div-header.tei-div-{type}` | German label + counter (e.g. „Lied 3", „Kapitel 12", „Strophe 58" for `subtype="dreissiger"`) | first child of `<div>`, below a book heading that opens the same `<div>` |
 | `.verse-group` | `margin: space-4 0` | `<lg>` |
-| `.stanza-label` | inline „Strophe N" prefix | first child of `<lg>` |
+| `.stanza-label` | block label „Strophe N" on its own line above the stanza | first child of `<lg>` |
 | `.verse-line` | `display: block; margin-left: space-4; line-height: 1.6`; verse number in margin via `data-n` (1, 5, 10, …) | `<l>` |
 | `.line-break` | `display: inline` | `<lb>` |
 | `.lb-number` | small superscript-style line counter for prose (numeric `@n` only) | follows `<lb>` |
@@ -557,6 +557,8 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 | `.hi-italic` | `font-style: italic` | `<hi rend="… italic …">` |
 | `.punctuation` | `font-weight: normal` | `<pc>` |
 | `.caesura` | `color: muted; font-weight: 300; margin: 0 space-1` | `<caesura>` |
+| `.gap` | „[…]" with reason and extent in the `title` | `<gap>` (#252) |
+| `.verse-marker` | verse number | `<milestone unit="verse">` |
 | `.supplied` | `color: #6b7280; italic; border-bottom: 1px dotted` | `<supplied>` |
 | `.number` | `font-variant-numeric: oldstyle-nums` | `<num>` |
 | `mark.highlight` | `bg: #fbbf24; color: #78350f; font-weight: 600; scroll-margin-top: 120px` | `<w>` match (single) |
