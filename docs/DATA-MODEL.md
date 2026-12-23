@@ -823,7 +823,7 @@ To be settled per source in advance (example answers for ARI in `scripts/ingest/
 | Roman numerals in the text flow | keep the `<w>`, `lemma_13826` (DIG) |
 | Roman numerals as margin counting (stanza, chapter, verse numbers) | strip the annotation, remove the token; the counting belongs in `lg/@n` or the `@n` of the element concerned. Recognizable from the xml:id block: in the legacy Linecode the margin numeral sits in a subunit of its own (`SIG_30040_9` is the verse, `SIG_30041_0` the numeral), while a word of the text always sits in the block of its verse. `@pos="DIG"` is useless as a criterion: in HUG 108 of the 814 margin numerals carried no annotation at all (#138) |
 | Foreign-language insertions (Latin, Old Czech …) | keep the `<w>`; assign an existing lemma or create a new language-specific one (e.g. `lemma_78628` for Old Czech glosses) |
-| `<div>` hygiene | every `<div>` with an `@type` from the schema enum (`book`, `chapter`, `paratext`, `prologus`, `section`, …) |
+| `<div>` hygiene | every `<div>` with an `@type` from the schema enum (`chapter`, `section`, `number`, `song`, `parallel`, `colophon`, `recipe`, plus the arithmetic types) |
 
 ### Phase 1: lemmatization
 
