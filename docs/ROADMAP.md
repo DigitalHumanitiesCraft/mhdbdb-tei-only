@@ -1,14 +1,14 @@
 # Roadmap
 
-Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05, latest partial update 2026-11-30 (doc check). Which line changed when is in `git log docs/ROADMAP.md`, not here: a list of partial updates in this header would be a chronicle like the "Recently Completed" table #316 removed.
+Strategic priorities for the MHDBDB TEI Repository. Last full pass 2026-10-05, latest partial update 2026-12-23 (doc check). Which line changed when is in `git log docs/ROADMAP.md`, not here: a list of partial updates in this header would be a chronicle like the "Recently Completed" table #316 removed.
 
 See [Issue #44](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/44) for the full triage matrix with per-issue status.
 
 ## Now: decisions dominate
 
-**Measured 2026-11-30 over all open issues: 70 open, the evergreen #44 and 69
-others. Of those 69: 53 `auto:blocked`, 7 `auto:frozen`, 5 `auto:pair` and 4
-`auto:full`.** Sixty of the sixty-nine wait for a person or a date, so the
+**Measured 2026-12-23 over all open issues: 83 open, the evergreen #44 and 82
+others. Of those 82: 64 `auto:blocked`, 8 `auto:frozen`, 6 `auto:pair` and 4
+`auto:full`.** Seventy-two of the eighty-two wait for a person or a date, so the
 backlog is mainly a decision backlog. (On 2026-10-05 a session could move 24 of
 89, most of them `auto:checkin`, a label merged into `auto:pair` on 2026-11-04.)
 The numbers change with every ticket, so re-measure them (`gh issue list --state
