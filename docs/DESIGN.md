@@ -9,8 +9,8 @@ Visual and interaction patterns for the MHDBDB TEI Repository. Complements [ARCH
 | Token | Hex | Usage |
 |-------|-----|-------|
 | `brand-50` | `#f1f5fd` | Hero gradient, welcome-state backgrounds |
-| `brand-100` | `#e2ebfa` | Badge backgrounds, PoS badge bg, result hover border |
-| `brand-200` | `#c0d3f4` | Focus rings, input hover border |
+| `brand-100` | `#e2ebfa` | Badge backgrounds, PoS badge bg, hover background of the dictionary letters |
+| `brand-200` | `#c0d3f4` | Focus rings, playground result hover border |
 | `brand-500` | `#3b75d8` | Primary accent (`--accent-primary`), spinner, progress bar |
 | `brand-600` | `#265cc4` | Primary buttons, links, nav logo text |
 | `brand-700` | `#1f4aa2` | Hover state on brand-600 elements |
@@ -133,10 +133,10 @@ All icons inherit color via `currentColor`.
 
 | Type | Pattern |
 |------|---------|
-| Primary | `btn-primary`: `px-5 py-3 text-sm font-semibold rounded-lg bg-accent-primary text-white` + hover translateY(-1px) |
+| Primary | `btn-primary`: `px-5 py-3 text-sm font-semibold bg-accent-primary text-white`, `border-radius: var(--radius-lg)` (1rem) + hover translateY(-1px) |
 | Secondary | `btn-secondary`: same shape, `bg-secondary text-primary border-primary` |
 | Small action | `rounded-lg bg-brand-600 px-3 py-1 text-xs font-semibold text-white hover:bg-brand-700` |
-| Icon-only | `icon-btn`: `p-1 px-2 rounded-sm bg-secondary border-primary min-w-[2rem]` |
+| Icon-only | `icon-btn`: `p-1 px-2 bg-secondary border-primary min-w-[2rem]`, `border-radius: var(--radius-sm)` (0.5rem) |
 | Text-only | `text-xs font-medium text-brand-600 hover:text-brand-700 transition` |
 | Floating (reading view) | `.back-to-top` in `korpus.css`: round 2.75rem button, `position: fixed; right: var(--space-8); bottom: 5.5rem`, white on `#334155`, same shadow as `.reading-nav`. `z-index: 21` deliberately sits one step above the highlight navigation (`z-20`) so the two do not overlap while highlighting is active. Visible only once a text is loaded and the panel header has scrolled out of the viewport (#138) |
 
