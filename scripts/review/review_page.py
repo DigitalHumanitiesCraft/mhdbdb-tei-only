@@ -635,7 +635,10 @@ JS = r"""
       Object.keys(zustand.faelle).forEach(function (k) {
         if (bearbeitet(zustand.faelle[k])) { vorher += 1; }
       });
-      zustand.faelle = neu;
+      /* In die vorhandenen Objekte schreiben, nicht die Sammlung ersetzen: an
+         ihnen haengen die Eingabefelder. Bis Fassung 1.0.0 ging nach einem
+         Import jede weitere Eingabe still verloren. */
+      DATEN.faelle.forEach(function (f) { Object.assign(fall(f.id), neu[f.id] || leer(f.id)); });
       zustand.name = d.bearbeiterin || zustand.name;
       document.getElementById("name").value = zustand.name;
       DATEN.faelle.forEach(function (f) {

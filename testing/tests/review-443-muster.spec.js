@@ -157,6 +157,31 @@ test('Bericht und JSON tragen dieselben Daten, und beide lassen sich einlesen', 
   }
 });
 
+test('Nach einem Import zählt, was danach eingetragen wird', async ({ page }) => {
+  await page.locator('#name').fill('Testperson');
+  await karte(page, 'jaget').locator('input[type=radio]').first().check();
+  await karte(page, 'jaget').locator('textarea.komm').fill('aus der Datei');
+  const export1 = await datei(page, '#export-json');
+  // Dieser Fall steht nur im Browser, nicht in der Datei: der Import ersetzt ihn
+  await karte(page, 'gebeine').locator('input[type=radio]').first().check();
+  expect(await einlesen(page, 'e.json', 'application/json', export1)).toContain('ersetzt');
+  await expect(karte(page, 'gebeine').locator('.statusmark')).toHaveText('unbearbeitet');
+
+  await karte(page, 'jaget').locator('textarea.komm').fill('danach geändert');
+  await karte(page, 'oren').locator('input[type=radio]').nth(1).check();
+  await expect(karte(page, 'oren').locator('.statusmark')).toHaveText('entschieden');
+  const pruefe = async () => {
+    const a = JSON.parse(await datei(page, '#export-json')).antworten;
+    expect(a.map(x => [x.id, x.stand, x.kommentar])).toEqual([
+      ['jaget', 'entschieden', 'danach geändert'], ['gebeine', 'unbearbeitet', ''], ['oren', 'entschieden', '']]);
+  };
+  await pruefe();
+  // Gespeichert wird verzögert: erst neu laden, wenn auch die letzte Antwort im Speicher steht
+  await expect.poll(() => page.evaluate(k => JSON.parse(localStorage.getItem(k)).faelle.oren.stand, KENNUNG)).toBe('entschieden');
+  await page.reload();
+  await pruefe();
+});
+
 test('Eine fremde Datei wird abgelehnt, die Eingaben bleiben', async ({ page }) => {
   await page.locator('#name').fill('Testperson');
   await karte(page, 'jaget').locator('input[type=radio]').first().check();
