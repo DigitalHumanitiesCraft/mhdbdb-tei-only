@@ -779,8 +779,8 @@ footer.page p { margin: 0 0 6px; }
   }
 
   /* Der Ton beim Abhaken: zwei leise Sinustoene, zusammen unter einer halben
-     Sekunde. Er kommt nur, wenn ein Fall fertig wird, nie beim Import oder
-     Zuruecksetzen. Ohne Web Audio bleibt die Seite still. */
+     Sekunde. Er kommt, wenn ein Fall fertig wird, und als Hoerprobe beim
+     Einschalten, nie beim Import oder Zuruecksetzen. Ohne Web Audio bleibt die Seite still. */
   var tonAn = true, audio = null;
   function klang() {
     if (!tonAn) { return; }

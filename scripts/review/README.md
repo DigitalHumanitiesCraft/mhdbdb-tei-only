@@ -171,14 +171,18 @@ Seit Fassung 1.1.0 (23.12.2026), aus KZWs Wünschen vom 23.09. und den Rückläu
 - **Eine Eingabe ohne Bearbeitungsstand fällt auf.** In #390 waren Wortform und
   Kommentar eingetragen, der Bestätigungsklick fehlte. Die Karte sagt es, der
   Export fragt nach und trägt je Fall `eingabeOhneStand`.
-- **Der Export fragt nach, wenn der Name fehlt** (#364: 7 von 66 Entscheidungen
-  kamen ohne Namen). Beide Rückfragen lassen sich übergehen.
+- **Der Export fragt nach, wenn der Name fehlt**, weil sich die Rückgabe sonst
+  niemandem zuordnen lässt. Beide Rückfragen lassen sich übergehen.
 - **Der Bericht enthält die Daten des JSON-Exports** und lässt sich wie dieser
   einlesen. In #390 kam nur der Bericht zurück.
+- **Nach einem Import lässt sich weiterarbeiten.** In Fassung 1.0.0 ging jede
+  Eingabe nach einem Import still verloren, bis die Seite neu geladen wurde.
 
 **Schon erzeugte Seiten tragen die Fassung, mit der sie gebaut wurden.** Sie
 sind nicht neu gebaut: Auf einigen liegt eine offene Frage, und ein Neubau
-würde auch ihren Datenstand ändern.
+würde auch ihren Datenstand ändern. Wer eine davon neu baut, trägt in ihrer
+Spec vor dem Export einen Namen ein (`review-370.spec.js` und
+`review-560-wortreste.spec.js` tun das im ersten Test nicht).
 
 ## Was beim Bauen zu beachten ist
 

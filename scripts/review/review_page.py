@@ -40,13 +40,13 @@ Und Alans drei Punkte aus demselben Body:
   3. Drei Bearbeitungsstaende: unbearbeitet, entschieden, geprueft und offen.
      Der dritte ist eine dokumentierte Rueckmeldung und bleibt im Export.
 
-Und drei Punkte aus dem, was zurueckkam:
+Und drei Punkte seit Fassung 1.1.0, zwei davon aus dem, was zurueckkam:
 
   1. Eine Eingabe ohne Bearbeitungsstand faellt auf (#390: Wortform und
      Kommentar waren eingetragen, der Bestaetigungsklick fehlte). Die Karte
      sagt es, und der Export fragt nach.
-  2. Der Export fragt nach, wenn der Name fehlt (#364: 7 von 66 Entscheidungen
-     kamen ohne Namen).
+  2. Der Export fragt nach, wenn der Name fehlt: ohne ihn laesst sich eine
+     Rueckgabe niemandem zuordnen.
   3. Der lesbare Bericht traegt die Daten des JSON-Exports und laesst sich wie
      dieser einlesen (#390: zurueck kam nur der Bericht).
 
@@ -676,8 +676,8 @@ JS = r"""
   }
 
   /* Der Ton beim Abhaken: zwei leise Sinustoene, zusammen unter einer halben
-     Sekunde. Er kommt nur, wenn ein Fall fertig wird, nie beim Import oder
-     Zuruecksetzen. Ohne Web Audio bleibt die Seite still. */
+     Sekunde. Er kommt, wenn ein Fall fertig wird, und als Hoerprobe beim
+     Einschalten, nie beim Import oder Zuruecksetzen. Ohne Web Audio bleibt die Seite still. */
   var tonAn = true, audio = null;
   function klang() {
     if (!tonAn) { return; }
