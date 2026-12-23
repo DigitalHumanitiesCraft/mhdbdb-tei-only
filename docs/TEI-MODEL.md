@@ -948,7 +948,7 @@ Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG valid
 
 **mhdbdb.rnc:** 692/692 valid against the project-specific schema (`schema/mhdbdb.rnc`).
 
-**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files carry deliberately documented deviations that our custom schema covers explicitly through GAP comments (GAPs 1 to 9 and 11, as in stage 2 below). Categories:
+**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files carry deliberately documented deviations that our custom schema covers explicitly, all but two of the categories through GAP comments (GAPs 1 to 9 and 11, as in stage 2 below). Categories:
 
 | Category | Files | Count |
 |-----------|---------|-------:|
@@ -960,7 +960,7 @@ Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG valid
 | `<head>` missing or unexpected | TKR, VOR | 2 |
 | `<p>`, `<ab>` or `<head>` after a nested `<div>` (#139): the parent recipe goes on after the sub-recipe, and the segmentation of the source is kept (chsteiner, 2026-12-16) | COR_BS1, COR_GR1, COR_M11, COR_W1 | 4 |
 
-These 39 files are **not bugs** but documented deviations in the existing data. The MHDBDB model is deliberately more permissive than strict tei_all on these points: the GAP comments in the schema justify every deviation. (The former feature doc `032-schema-followup.md` was deleted when the issue closed; details in the git history.)
+These 39 files are **not bugs** but documented deviations in the existing data. The MHDBDB model is deliberately more permissive than strict tei_all on these points: the GAP comments in the schema justify the deviations, except for two that the schema allows without such a comment: `@reason` on `<w>` and content after a nested `<div>` (#139). Their reasons stand in the table above. (The former feature doc `032-schema-followup.md` was deleted when the issue closed; details in the git history.)
 
 **Note on WZB (ingested 2026-05-08):** the 667th file, added with the Wenzelsbibel, conforms to both stage 1 (tei_all) and stage 2 (mhdbdb) and therefore does not fall under the baseline. WZB uses none of the GAP patterns from the table above.
 
@@ -1021,7 +1021,7 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 
 | Exception / gap | Affected | Reason | Status / tracking |
 |------------------|-----------|-------|-------------------|
-| schema GAPs 1 to 9 and 11 (`schema/mhdbdb.rnc`) | 39 corpus files (category table above) | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; every GAP is commented in the schema |
+| schema GAPs 1 to 9 and 11 (`schema/mhdbdb.rnc`) | 39 corpus files (category table above) | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; commented in the schema as GAP, except `@reason` on `<w>` and content after a nested `<div>` |
 | ARI/PD-001 domain elements | 6 ARITHMETIC manuscripts (not yet in the corpus) | 12 non-schema element classes + 24 `div/@type` + 7 `hi/@rend` values from Carina's arithmetic books; without PD-001 they would fail stage-2 validation | decided 2026-05-08: domain tags go into the schema (DECISIONS.md § PD-001); the schema extension is on `main` since `b59350bb5` and the six converted files lie in `ingest/ari/`; only the ingest is pending, waiting on Carina's metadata → #92 |
 | lexicon.xml backfill | remaining 396 dangling refs / 109 IDs (category B: sense curation, category C: typos/homographs) | the WZB forward ingest stamped lemma IDs into the corpus only; category A (125 entries) was stubbed on 2026-07-02 via `backfill-lexicon.py` | open → #115 (B/C curatorial, KZW/Julia) |
 | CoReMA annotation | COR_BS1, COR_GR1, COR_M11, COR_W1 | no `@pos`; `@ana` on 74,265 of 74,702 lemmatized words (2026-12-21): everywhere the lemma has exactly one sense, the others in context; without it 437 uncertain ones (129 in COR_BS1, 161 in COR_GR1, 58 in COR_M11, 89 in COR_W1); 992 lemmatized words without `@corresp` (2026-12-22) | open → #139 |
