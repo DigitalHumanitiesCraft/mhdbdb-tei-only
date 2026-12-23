@@ -565,10 +565,12 @@ def test_ohne_bis_ins_tei():
 
 
 def test_pruefpaket_meldet_uebergangene():
-    """Nennt variants.xml zu einer nachgetragenen Form ploetzlich ein Lemma, fehlt die Zeile im Paket: Warnung."""
-    with umgebung("foo foo bar baz qux") as d:
+    """Nennt variants.xml zu einer nachgetragenen Form ein Lemma, fehlt die Zeile im Paket: Warnung. Die roemische
+    Zahl C hat ihr Lemma nicht von dort und ist auch neben einem nachgetragenen c kein Fall."""
+    with umgebung("foo foo bar baz qux c C") as d:
         antwort(d, "COR_W1-ohne-01.tsv", K_BULK, ("foo", "lemma_1", "high", "x_2=abstain", "a"),
-                ("bar", "abstain", "", "", "b"), ("baz", "lemma_7", "low", "", "c"), ("qux", "abstain", "", "", "d"))
+                ("bar", "abstain", "", "", "b"), ("baz", "lemma_7", "low", "", "c"), ("qux", "abstain", "", "", "d"),
+                ("c", "abstain", "", "", "e"))
         schritt("uebernehmen", "w1", stufe="ohne")
         schritt("assign", "w1")
 
@@ -576,7 +578,7 @@ def test_pruefpaket_meldet_uebergangene():
             aus = schritt("pruefpaket", "w1")
             return aus, [r["form"] for r in ba.lies_tsv(lem.tsv("COR_W1", "pruefpaket"), lem.PAKET)]
         aus, formen = paket()
-        assert "WARNUNG" not in aus and formen == ["bar", "foo", "qux", "baz"], (aus, formen)
+        assert "WARNUNG" not in aus and formen == ["bar", "c", "foo", "qux", "baz"], (aus, formen)
         neu = {"foo": {"lemma_8": 1}, "bar": {"lemma_8": 1}, "baz": {"lemma_8": 1, "lemma_9": 1}, "qux": {"lemma_8": 1}}
         VARIANTEN.update(neu)
         try:
@@ -585,7 +587,7 @@ def test_pruefpaket_meldet_uebergangene():
         finally:
             for n in neu:
                 del VARIANTEN[n]
-        assert formen == ["qux"], formen
+        assert formen == ["c", "qux"], formen
         assert "WARNUNG: 3 Woerter" in aus and aus.rstrip().endswith(": x_2 foo, x_3 bar, x_4 baz"), aus
 
 

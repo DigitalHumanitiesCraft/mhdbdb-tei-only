@@ -586,7 +586,7 @@ def pruefpaket(buch, sigle, a):
         e = (korr.get(t["id"]) or korr.get(n)) if kand or not eindeutig else None
         ne = nachtrag.get(t["id"]) or nachtrag.get(n)
         if ne and (kand or eindeutig):
-            if not e and (not ne["resolved"] or ne["confidence"] == "low"):
+            if kand and not e and (not ne["resolved"] or ne["confidence"] == "low"):
                 uebergangen.append(f"{t['id']} {t['form']}")
             ne = None
         if e:
@@ -613,7 +613,7 @@ def pruefpaket(buch, sigle, a):
           f"Lemma {len(ohne)} Zeilen, {sum(map(len, ohne))} Woerter")
     if uebergangen:
         print(f"  WARNUNG: {len(uebergangen)} Woerter mit unsicherer Entscheidung in lemma-ohne.tsv fehlen im Pruefpaket, "
-              f"weil variants.xml inzwischen ein Lemma zur Form nennt: {', '.join(uebergangen)}")
+              f"weil variants.xml (noch) ein Lemma zur Form nennt: {', '.join(uebergangen)}")
 
 
 def quellabgleich(buch, sigle, a):
