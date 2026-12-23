@@ -49,10 +49,8 @@ The header is already largely standardized across the corpus. This section docum
     <title xml:lang="de">{work title}</title>
     <author ref="#person_{id}">{author name}</author>
     <respStmt>
-      <resp>digitale Zusammenfuehrung, Annotation und semantische Klassifikation</resp>
-      <name ref="https://mhdbdb.plus.ac.at" xml:lang="de">
-        Mittelhochdeutsche Begriffsdatenbank (MHDBDB)
-      </name>
+      <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
+      <orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>
     </respStmt>
   </titleStmt>
 
@@ -128,7 +126,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
   <title xml:lang="de">Von abgescheidenheit (Traktat)</title>
   <author ref="#person_445">Meister Eckhart</author>
   <respStmt>
-    <resp>digitale Zusammenfuehrung, Annotation und semantische Klassifikation</resp>
+    <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
     <orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>
   </respStmt>
 </titleStmt>
@@ -156,7 +154,7 @@ The last row is corpus-wide unique and deliberate, not an omission (#315): WZB n
   <title>...</title>
   <author>...</author>
   <respStmt>
-    <resp>digitale Zusammenfuehrung, Annotation und semantische Klassifikation</resp>
+    <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
     <orgName ref="contributors.xml#mhdbdb-team">...</orgName>
   </respStmt>
   <respStmt>
@@ -194,7 +192,7 @@ The content model of `<monogr>` in tei_all places the title in two ways (a third
   </editorialDecl>
   <classDecl>
     <taxonomy xml:id="genres">
-      <bibl>Genreklassifikation gemaess der Textreihentypologie
+      <bibl>Genreklassifikation gemäß der Textreihentypologie
         <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/>
       </bibl>
       <category xml:id="genre_{hash}" ana="parent" corresp="genres.xml#genre_{hash}">
