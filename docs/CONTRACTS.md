@@ -1158,7 +1158,7 @@ rhymePressure = endCounts[l] / (totalCounts[l] or endCounts[l]) * 100
 
 ### H.5 Normalized figures in the remaining tools
 
-Five tools outside H.1 to H.4 produce derived figures. Each is simple enough that a formula suffices, but the **base of each ratio** is not obvious from the UI label, and most of them do not divide like over like.
+Six tools outside H.1 to H.4 produce derived figures. Each is simple enough that a formula suffices, but the **base of each ratio** is not obvious from the UI label, and most of them do not divide like over like.
 
 ```
 # Word frequency, "relative Frequenz" mode      (word-frequency.js)
@@ -1177,7 +1177,12 @@ ratio = positionsAtBoundary / len(text.lemmata[id]) * 100
 diversity    = uniqueLemmata / wordCount                 # type-token ratio
 hapaxRate    = hapaxInText / uniqueLemmata
 avgLemmaFreq = sum(len(text.lemmata[id])) / uniqueLemmata
+
+# Character naming, "Anteil", lemma perspective (naming-explorer.js, #420)
+share = round(mentions of the figure / all mentions currently displayed for the term * 100)
 ```
+
+The naming share reads the curated `data/naming-index.json.gz`, not the corpus index, so the properties below do not apply to it. Its base changes with the filters.
 
 Four properties that decide whether a comparison across texts is valid:
 
@@ -1209,11 +1214,11 @@ Four properties that decide whether a comparison across texts is valid:
 
 ### H.6 Deliberately not here
 
-Apart from the one share named below, the remaining tools carry no derived figure. Checked, not assumed: percentages that only size a progress bar do not count as output.
+The remaining tools carry no derived figure. Checked, not assumed: percentages that only size a progress bar do not count as output.
 
 - **Plain counts over `text.lemmata`:** text comparison and co-occurrence ranking. They stay documented in prose in `docs/FEATURES.md`.
 - **Already under contract elsewhere:** multi-lemma search (document, proximity and same-verse) is §C.2. Its data path over `lineStarts[]`/`lineEnds[]`, like that of the verse-position search, follows the definition in H.2a.
-- **Curated external dataset, trivial counting rule:** the extended character-naming explorer (#59) reads its own prebuilt `data/naming-index.json.gz` and reports attestation counts from it. The only derived figure is the share in the lemma perspective (`row.share` in `naming-explorer.js`, #420): mentions of the figure / all mentions currently displayed for the term * 100, rounded to whole percent, so its base changes with the filters. What needs documenting there is provenance, not arithmetic, and that sits with the attribution in the view itself.
+- **Curated external dataset, trivial counting rule:** the extended character-naming explorer (#59) reads its own prebuilt `data/naming-index.json.gz` and reports attestation counts from it. Its one derived figure, the share in the lemma perspective, is in H.5. What needs documenting beyond that is provenance, and that sits with the attribution in the view itself.
 
 If any of them grows a normalized, weighted or otherwise derived figure, it belongs in H.5.
 
