@@ -28,6 +28,8 @@ Die Punkte aus dem Body von #443, jeder mit seiner Stelle im erzeugten HTML:
   Uebersicht  Fortschritt und Filter nach Bearbeitungsstand
   Speichern   automatisch im Browser, mit sichtbarer Anzeige
   Weitergeben JSON und ein menschenlesbarer HTML-Bericht, dazu Import
+  Dunkel      Voreinstellung, mit Umschalter (KZW, 23.09.2026)
+  Ton         kurz und leise beim Abhaken, abschaltbar (KZW, 23.09.2026)
 
 Und Alans drei Punkte aus demselben Body:
 
@@ -37,6 +39,16 @@ Und Alans drei Punkte aus demselben Body:
      keiner Antwortoption.
   3. Drei Bearbeitungsstaende: unbearbeitet, entschieden, geprueft und offen.
      Der dritte ist eine dokumentierte Rueckmeldung und bleibt im Export.
+
+Und drei Punkte seit Fassung 1.1.0, zwei davon aus dem, was zurueckkam:
+
+  1. Eine Eingabe ohne Bearbeitungsstand faellt auf (#390: Wortform und
+     Kommentar waren eingetragen, der Bestaetigungsklick fehlte). Die Karte
+     sagt es, und der Export fragt nach.
+  2. Der Export fragt nach, wenn der Name fehlt: ohne ihn laesst sich eine
+     Rueckgabe niemandem zuordnen.
+  3. Der lesbare Bericht traegt die Daten des JSON-Exports und laesst sich wie
+     dieser einlesen (#390: zurueck kam nur der Bericht).
 
 ## Was das Format NICHT tut
 
@@ -53,10 +65,11 @@ Heroicons als inline SVG, der einzige Icon-Stil des Projekts; keine Emoji.
 import html
 import json
 
-FORMAT_VERSION = '1.0.0'
+FORMAT_VERSION = '1.1.0'
 
 CSS = r"""
 :root {
+  color-scheme: light;
   --brand-50:  #f1f5fd;
   --brand-100: #e2ebfa;
   --brand-200: #c0d3f4;
@@ -78,6 +91,7 @@ CSS = r"""
   --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .08);
 }
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg-page:      #0f172a;
   --bg-primary:   #1e293b;
   --bg-secondary: #172033;
@@ -155,6 +169,16 @@ input[type="text"]:focus, textarea:focus, select:focus {
 .seg-open { background: #a855f7; }
 .progress-text { font-size: .76rem; color: var(--text-secondary); margin-top: 3px; }
 
+/* Rueckfrage vor dem Export, steht in der Kopfleiste */
+.rueckfrage {
+  width: calc(100% - 48px); max-width: 992px; margin: 0 auto 12px; padding: 12px 16px; font-size: .88rem;
+  max-height: 40vh; overflow: auto;
+  background: var(--warn-bg); color: var(--warn-tx); border: 1px solid var(--warn-br); border-radius: 12px;
+}
+.rueckfrage p { margin: 0 0 8px; }
+.rueckfrage a { color: inherit; font-weight: 600; margin-right: 10px; }
+.ton-an, .ton-aus { display: inline-flex; }
+
 /* Kopfbereich */
 header.page { padding: 34px 0 10px; }
 header.page h1 { font-size: 1.875rem; margin: 0 0 6px; line-height: 1.25; }
@@ -220,6 +244,7 @@ section.gruppe > .gruppe-text { color: var(--text-secondary); margin: 0 0 16px; 
 .st-neu  { background: var(--bg-secondary); border-color: var(--border-primary); color: var(--text-secondary); }
 .st-ent  { background: var(--ok-bg);   border-color: var(--ok-br);   color: var(--ok-tx); }
 .st-off  { background: var(--open-bg); border-color: var(--open-br); color: var(--open-tx); }
+.st-beg  { background: var(--warn-bg); border-color: var(--warn-br); color: var(--warn-tx); }
 
 .fall-koerper { padding: 18px 24px 22px; }
 .block { margin-bottom: 20px; }
@@ -294,6 +319,19 @@ footer.page p { margin: 0 0 6px; }
 
 @media print {
   .bar, .filters, .stand-wahl, .btn { display: none !important; }
+  /* Gedruckt wird hell, auch aus der dunklen Ansicht. */
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg-page: #ffffff; --bg-primary: #ffffff; --bg-secondary: #f8fafc;
+    --text-primary: #1f2937; --text-secondary: #64748b; --border-primary: #e2e8f0;
+    --brand-50: #f1f5fd; --brand-100: #e2ebfa; --brand-200: #c0d3f4;
+    --brand-600: #265cc4; --brand-700: #1f4aa2;
+    --info-bg: #eff6ff; --info-br: #bfdbfe; --info-tx: #1e40af;
+    --warn-bg: #fefce8; --warn-br: #fde68a; --warn-tx: #854d0e;
+    --ok-bg: #f0fdf4; --ok-br: #bbf7d0; --ok-tx: #15803d;
+    --open-bg: #fdf4ff; --open-br: #e9d5ff; --open-tx: #6b21a8;
+    --mark-bg: #fbbf24; --mark-tx: #78350f;
+  }
   .fall { break-inside: avoid; box-shadow: none; }
 }
 @media (max-width: 720px) {
@@ -374,6 +412,16 @@ JS = r"""
     return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
   }
 
+  /* Etwas eingetragen, aber kein Stand gesetzt. Das zaehlt weiter als
+     unbearbeitet, die Seite sagt es aber (#390). */
+  function begonnen(z) {
+    return !!z && z.stand === "unbearbeitet"
+      && !!(z.antwort || (z.frei || "").trim() || (z.kommentar || "").trim());
+  }
+  function begonnene() {
+    return DATEN.faelle.filter(function (f) { return begonnen(zustand.faelle[f.id]); });
+  }
+
   function zaehle() {
     var n = { unbearbeitet: 0, entschieden: 0, offen: 0 };
     DATEN.faelle.forEach(function (f) {
@@ -390,6 +438,8 @@ JS = r"""
     document.getElementById("seg-open").style.width = (100 * n.offen / g) + "%";
     t.textContent = n.entschieden + " entschieden, " + n.offen + " geprüft und offen, "
                   + n.unbearbeitet + " unbearbeitet, von " + g;
+    var b = begonnene().length;
+    if (b) { t.textContent += ". Eingabe ohne Stand: " + b; }
   }
 
   var filter = "alle";
@@ -416,9 +466,11 @@ JS = r"""
     if (!el) { return; }
     el.setAttribute("data-status", z.stand);
     var m = el.querySelector(".statusmark");
-    m.className = "statusmark " + (z.stand === "entschieden" ? "st-ent" : z.stand === "offen" ? "st-off" : "st-neu");
+    m.className = "statusmark " + (z.stand === "entschieden" ? "st-ent" : z.stand === "offen" ? "st-off"
+                  : begonnen(z) ? "st-beg" : "st-neu");
     m.textContent = z.stand === "entschieden" ? "entschieden"
-                  : z.stand === "offen" ? "geprüft, bleibt offen" : "unbearbeitet";
+                  : z.stand === "offen" ? "geprüft, bleibt offen"
+                  : begonnen(z) ? "Eingabe ohne Stand: bitte unten wählen" : "unbearbeitet";
     el.querySelectorAll(".stand-wahl button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-stand") === z.stand));
     });
@@ -441,7 +493,7 @@ JS = r"""
            unbearbeitet war. Einen bereits gesetzten Stand ueberschreibt sie
            nicht: wer "geprueft, bleibt offen" gewaehlt und dazu eine Tendenz
            angekreuzt hat, meint beides. */
-        if (z.stand === "unbearbeitet") { z.stand = "entschieden"; }
+        if (z.stand === "unbearbeitet") { z.stand = "entschieden"; klang(); }
         markiere(f.id); fortschritt(); anwenden(); speichernGleich();
       });
     });
@@ -449,16 +501,18 @@ JS = r"""
     var frei = el.querySelector(".freitext input");
     if (frei) {
       frei.value = z.frei || "";
-      frei.addEventListener("input", function () { z.frei = frei.value; speichernGleich(); });
+      frei.addEventListener("input", function () { z.frei = frei.value; markiere(f.id); fortschritt(); speichernGleich(); });
     }
 
     var komm = el.querySelector("textarea.komm");
     komm.value = z.kommentar || "";
-    komm.addEventListener("input", function () { z.kommentar = komm.value; speichernGleich(); });
+    komm.addEventListener("input", function () { z.kommentar = komm.value; markiere(f.id); fortschritt(); speichernGleich(); });
 
     el.querySelectorAll(".stand-wahl button").forEach(function (b) {
       b.addEventListener("click", function () {
+        var vorher = z.stand;
         z.stand = b.getAttribute("data-stand");
+        if (vorher === "unbearbeitet" && z.stand !== "unbearbeitet") { klang(); }
         markiere(f.id); fortschritt(); anwenden(); speichernGleich();
       });
     });
@@ -483,7 +537,8 @@ JS = r"""
         return {
           id: f.id, gruppe: f.gruppe, kopf: f.kopfText, frage: f.frage,
           vorschlag: f.vorschlagText || null,
-          stand: z.stand, antwort: z.antwort, freieAntwort: z.frei || "", kommentar: z.kommentar || ""
+          stand: z.stand, eingabeOhneStand: begonnen(z),
+          antwort: z.antwort, freieAntwort: z.frei || "", kommentar: z.kommentar || ""
         };
       })
     };
@@ -509,7 +564,7 @@ JS = r"""
     var d = exportDaten(), n = zaehle();
     var zeilen = d.antworten.map(function (a) {
       var f = DATEN.faelle.filter(function (x) { return x.id === a.id; })[0] || {};
-      return "<article><h3>" + esc(a.kopf) + " <em>" + esc(a.stand) + "</em></h3>"
+      return "<article><h3>" + esc(a.kopf) + " <em>" + esc(a.stand + (a.eingabeOhneStand ? ", Eingabe ohne Stand" : "")) + "</em></h3>"
         + "<p class='q'>" + esc(a.frage) + "</p>"
         + (f.belegHtml ? "<div class='b'>" + f.belegHtml + "</div>" : "")
         + "<p><b>Maschinenvorschlag:</b> " + esc(a.vorschlag || "keiner") + "</p>"
@@ -530,16 +585,23 @@ JS = r"""
       + esc(new Date().toLocaleString("de-AT")) + ".</p>"
       + "<p>" + n.entschieden + " entschieden, " + n.offen + " geprüft und offen, "
       + n.unbearbeitet + " unbearbeitet, von " + DATEN.faelle.length + ".</p>"
-      + "<p>Datenstand: " + esc(DATEN.datenstand.map(function (p) { return p[0] + ": " + p[1]; }).join(" &middot; ")) + "</p>"
-      + zeilen + "</body></html>";
+      + "<p>Datenstand: " + esc(DATEN.datenstand.map(function (p) { return p[0] + ": " + p[1]; }).join(", ")) + "</p>"
+      + zeilen
+      /* Dieselben Daten wie im JSON-Export, damit auch ein Bericht allein sich
+         auswerten und einlesen laesst (#390). Kein ausfuehrbares Skript; jedes
+         "<" ist maskiert, ein Kommentar kann das Element nicht schliessen. */
+      + "<script type=\"application/json\" id=\"pruefdaten\">"
+      + JSON.stringify(d).replace(/</g, "\\u003c") + "<\/script></body></html>";
   }
 
   function importieren(datei) {
     var leser = new FileReader();
     leser.onload = function () {
       var d;
-      try { d = JSON.parse(String(leser.result)); }
-      catch (e) { window.alert("Die Datei ist kein gültiges JSON."); return; }
+      var text = String(leser.result);
+      var imBericht = text.match(/<script type="application\/json" id="pruefdaten">([^<]*)<\/script>/);
+      try { d = JSON.parse(imBericht ? imBericht[1] : text); }
+      catch (e) { window.alert("Die Datei ist weder ein JSON-Export noch ein Bericht, der sich einlesen lässt."); return; }
       if (!d || d.format !== "mhdbdb-pruefseite") {
         window.alert("Das ist kein Export einer Prüfseite."); return;
       }
@@ -573,7 +635,10 @@ JS = r"""
       Object.keys(zustand.faelle).forEach(function (k) {
         if (bearbeitet(zustand.faelle[k])) { vorher += 1; }
       });
-      zustand.faelle = neu;
+      /* In die vorhandenen Objekte schreiben, nicht die Sammlung ersetzen: an
+         ihnen haengen die Eingabefelder. Bis Fassung 1.0.0 ging nach einem
+         Import jede weitere Eingabe still verloren. */
+      DATEN.faelle.forEach(function (f) { Object.assign(fall(f.id), neu[f.id] || leer(f.id)); });
       zustand.name = d.bearbeiterin || zustand.name;
       document.getElementById("name").value = zustand.name;
       DATEN.faelle.forEach(function (f) {
@@ -598,15 +663,91 @@ JS = r"""
 
   function thema(wert) {
     document.documentElement.setAttribute("data-theme", wert);
-    try { window.localStorage.setItem(SCHLUESSEL + ":thema", wert); } catch (e) { /* egal */ }
     document.getElementById("thema").setAttribute("aria-pressed", String(wert === "dark"));
+  }
+  /* Einstellungen der Ansicht. ":ansicht" und nicht das alte ":thema": die
+     Fassung 1.0.0 hat ":thema" bei jedem Oeffnen geschrieben, dort steht also
+     auch bei dem "light", der nie etwas gewaehlt hat. */
+  function lies(name) {
+    try { return window.localStorage.getItem(SCHLUESSEL + name); } catch (e) { return null; }
+  }
+  function merke(name, wert) {
+    try { window.localStorage.setItem(SCHLUESSEL + name, wert); } catch (e) { /* gilt bis zum Schliessen */ }
+  }
+
+  /* Der Ton beim Abhaken: zwei leise Sinustoene, zusammen unter einer halben
+     Sekunde. Er kommt, wenn ein Fall fertig wird, und als Hoerprobe beim
+     Einschalten, nie beim Import oder Zuruecksetzen. Ohne Web Audio bleibt die Seite still. */
+  var tonAn = true, audio = null;
+  function klang() {
+    if (!tonAn) { return; }
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") { audio.resume(); }
+      [[660, 0], [990, .09]].forEach(function (t) {
+        var o = audio.createOscillator(), g = audio.createGain(), ab = audio.currentTime + t[1];
+        o.type = "sine"; o.frequency.value = t[0];
+        g.gain.setValueAtTime(.0001, ab);
+        g.gain.exponentialRampToValueAtTime(.06, ab + .015);
+        g.gain.exponentialRampToValueAtTime(.0001, ab + .3);
+        o.connect(g); g.connect(audio.destination);
+        o.start(ab); o.stop(ab + .32);
+      });
+    } catch (e) { /* kein Ton */ }
+  }
+  function ton(an) {
+    tonAn = an;
+    var k = document.getElementById("ton");
+    k.setAttribute("aria-pressed", String(an));
+    k.title = an ? "Ton beim Abhaken ist an" : "Ton beim Abhaken ist aus";
+    k.querySelector(".ton-an").style.display = an ? "" : "none";
+    k.querySelector(".ton-aus").style.display = an ? "none" : "";
+  }
+
+  function setzeFilter(wert) {
+    filter = wert;
+    document.querySelectorAll(".chip[data-filter]").forEach(function (o) {
+      o.setAttribute("aria-pressed", String(o.getAttribute("data-filter") === wert));
+    });
+    anwenden();
+  }
+
+  /* Rueckfrage vor dem Export, kein Verbot: wer trotzdem exportiert, bekommt
+     die Datei. */
+  function exportieren(art) {
+    if (art === "json") {
+      hole(dateiname("json"), "application/json", JSON.stringify(exportDaten(), null, 2));
+    } else { hole(dateiname("bericht.html"), "text/html", bericht()); }
+  }
+  var wartend = null;
+  function vorExport(art) {
+    var kasten = document.getElementById("rueckfrage"), liste = document.getElementById("rueckfrage-faelle");
+    var ohneName = !zustand.name.trim(), b = begonnene();
+    kasten.hidden = !ohneName && !b.length;
+    if (kasten.hidden) { exportieren(art); return; }
+    wartend = art;
+    document.getElementById("rueckfrage-name").hidden = !ohneName;
+    document.getElementById("rueckfrage-stand").hidden = !b.length;
+    liste.textContent = "";
+    b.forEach(function (f) {
+      var a = document.createElement("a");
+      a.href = "#fall-" + f.id; a.textContent = f.kopfText;
+      a.addEventListener("click", function () {
+        setzeFilter("alle");
+        /* Die Leiste klebt oben und ist mit der Rueckfrage hoeher als sonst:
+           ohne diesen Abstand verdeckt sie die Karte, zu der der Link fuehrt. */
+        document.getElementById("fall-" + f.id).style.scrollMarginTop =
+          (document.querySelector(".bar").offsetHeight + 12) + "px";
+      });
+      liste.appendChild(a);
+    });
+    if (ohneName) { document.getElementById("name").focus(); }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     laden();
-    var t = "light";
-    try { t = window.localStorage.getItem(SCHLUESSEL + ":thema") || "light"; } catch (e) { /* egal */ }
-    thema(t === "dark" ? "dark" : "light");
+    thema(lies(":ansicht") === "light" ? "light" : "dark");
+    ton(lies(":ton") !== "aus");
 
     var nameFeld = document.getElementById("name");
     nameFeld.value = zustand.name;
@@ -618,27 +759,34 @@ JS = r"""
 
     document.querySelectorAll(".chip[data-filter]").forEach(function (c) {
       c.addEventListener("click", function () {
-        filter = c.getAttribute("data-filter");
-        document.querySelectorAll(".chip[data-filter]").forEach(function (o) {
-          o.setAttribute("aria-pressed", String(o === c));
-        });
-        anwenden();
+        setzeFilter(c.getAttribute("data-filter"));
       });
     });
     anwenden();
 
     document.getElementById("export-json").addEventListener("click", function () {
-      hole(dateiname("json"), "application/json", JSON.stringify(exportDaten(), null, 2));
+      vorExport("json");
     });
     document.getElementById("export-html").addEventListener("click", function () {
-      hole(dateiname("bericht.html"), "text/html", bericht());
+      vorExport("html");
+    });
+    document.getElementById("rueckfrage-weiter").addEventListener("click", function () {
+      document.getElementById("rueckfrage").hidden = true;
+      exportieren(wartend);
+    });
+    document.getElementById("rueckfrage-zurueck").addEventListener("click", function () {
+      document.getElementById("rueckfrage").hidden = true;
     });
     document.getElementById("import").addEventListener("change", function (e) {
       if (e.target.files && e.target.files[0]) { importieren(e.target.files[0]); }
       e.target.value = "";
     });
     document.getElementById("thema").addEventListener("click", function () {
-      thema(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      var neu = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      thema(neu); merke(":ansicht", neu);
+    });
+    document.getElementById("ton").addEventListener("click", function () {
+      ton(!tonAn); merke(":ton", tonAn ? "an" : "aus"); klang();
     });
   });
 })();
@@ -652,6 +800,12 @@ ICONS = {
     'sparkles': ('<path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 '
                  '003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>'),
     'moon': '<path d="M21.752 15.002A9.72 9.72 0 0118 15.75 9.75 9.75 0 018.25 6c0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>',
+    'speaker-wave': ('<path d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 '
+                     '011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 '
+                     '12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>'),
+    'speaker-x-mark': ('<path d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 '
+                       '011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 '
+                       '12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z"/>'),
 }
 
 
@@ -949,7 +1103,7 @@ def render(spec):
     _pruefe_textfelder(daten['faelle'])
 
     return """<!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
@@ -976,9 +1130,19 @@ def render(spec):
     <button type="button" class="btn" id="export-json">%(ic_dl)s JSON</button>
     <button type="button" class="btn" id="export-html">%(ic_dl)s Bericht</button>
     <label class="btn btn-plain" for="import">%(ic_up)s Import
-      <input type="file" id="import" accept="application/json,.json" hidden></label>
-    <button type="button" class="btn btn-plain" id="thema" aria-pressed="false" title="Dunkelmodus">%(ic_moon)s</button>
+      <input type="file" id="import" accept="application/json,.json,text/html,.html" hidden></label>
+    <button type="button" class="btn btn-plain" id="thema" aria-pressed="true" aria-label="Dunkelmodus" title="Dunkelmodus an oder aus">%(ic_moon)s</button>
+    <button type="button" class="btn btn-plain" id="ton" aria-pressed="true" aria-label="Ton beim Abhaken"><span class="ton-an">%(ic_ton)s</span><span class="ton-aus" style="display:none">%(ic_still)s</span></button>
     <span class="saveflag" id="saveflag">%(ic_check)s<span></span></span>
+  </div>
+  <div class="rueckfrage" id="rueckfrage" role="alert" hidden>
+    <p id="rueckfrage-name"><b>Der Name fehlt.</b> Ohne ihn lässt sich die Rückgabe niemandem zuordnen. Bitte oben eintragen.</p>
+    <div id="rueckfrage-stand">
+      <p><b>Diese Fälle haben eine Eingabe, aber keinen Bearbeitungsstand.</b> Sie gelten als unbearbeitet, bis Sie "entschieden" oder "geprüft, bleibt offen" wählen:</p>
+      <p id="rueckfrage-faelle"></p>
+    </div>
+    <button type="button" class="btn btn-plain" id="rueckfrage-zurueck">Zurück zur Seite</button>
+    <button type="button" class="btn btn-plain" id="rueckfrage-weiter">Trotzdem exportieren</button>
   </div>
 </div>
 
@@ -1028,4 +1192,5 @@ def render(spec):
         fuss=spec.get('fuss', ''), css=CSS, js=JS, daten=_json_inline(daten),
         fv=FORMAT_VERSION, ic_dl=icon('download'), ic_up=icon('upload'),
         ic_moon=icon('moon'), ic_check=icon('check'),
+        ic_ton=icon('speaker-wave'), ic_still=icon('speaker-x-mark'),
     )
