@@ -433,7 +433,7 @@ dd.addEventListener('mousedown', (e) => {
 input.addEventListener('blur', () => setTimeout(() => this.closeAutocomplete(), 150));
 ```
 
-ARIA: `role="combobox" + aria-controls + aria-expanded` on the input, `role="listbox"` on the dropdown, `role="option" + aria-selected` on the buttons. Scroll the active item into view on arrow navigation (`activeEl.scrollIntoView({block: 'nearest'})`). Reuse `resolveQuery()` as the suggestion source: no second resolver path.
+ARIA: `role="combobox" + aria-controls + aria-expanded` on the input, `role="listbox"` on the dropdown, `role="option" + aria-selected` on the buttons. Scroll the active item into view on arrow navigation (`activeEl.scrollIntoView({block: 'nearest'})`). Suggestion source: concept modules reuse `resolveQuery()`, lemma modules use `authorityManager.getLemmaAutocompleteMatches()` (see the comment in the block above). Do not add a third path.
 
 The pattern is implemented in `concept-distribution.js` (#113, the original), `lemma-distribution.js`, `verse-position-search.js`, `cooccurrence-ranking.js` (all three ported on 2026-05-16) and, since #106, `rhyme-dictionary.js`. If further modules gain a lemma or concept input: copy it and adjust the ids (`xxQuery`/`xxAutocomplete`/`data-xx-ac-idx`).
 
