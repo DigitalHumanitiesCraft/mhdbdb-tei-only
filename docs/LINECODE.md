@@ -13,7 +13,7 @@ Reference for the legacy MHDBDB Linecode system and its translation to TEI. Line
 
 **Live exports from MHDBDB-old (Katharina, 2026-05-11):** Beyond Julia's frozen handover, **Katharina can produce fresh Linecode-with-content exports per sigle on demand** from the legacy MHDBDB. First example: BDK.txt for #102 (1056 lines, 70 manuscript folio pages). Use cases:
 
-- Texts not in `OUTDATED-Texte-mit-Linecode/` (e.g. BDK, MSF) can be requested as `<SIG>.txt` exports.
+- Texts not in `OUTDATED-Texte-mit-Linecode/` can be requested as `<SIG>.txt` exports. Look into [`sources/linecode-export/`](../sources/linecode-export/README.md) first: since 2026-12-15 it holds a later database export with a Linecode per token for 664 texts.
 - Cross-checking discrepancies between Julia's handover state and current MHDBDB-old (e.g. DIS: 408 lines in handover vs. 406 in OD – 2 head lines added).
 - Resolving structural ambiguities surfaced by Julia's 5-column doc (`Abstellplatz/Dokumentation neues TEI vs alte DB 2.0.csv`) where the handover Linecode lacks a marker the DB tracked separately (e.g. DUB `parallel tradition`).
 
@@ -131,7 +131,7 @@ A change in `<digits>` signals **some** structural boundary – which one depend
 
 ## Practical Diagnosis Without Positional Decoding
 
-The recipes below avoid the decoding trap by working from the raw Linecoded plaintext side by side with the current TEI, rather than from the xml:ids alone. For 199 sigles that plaintext is now in the repo under [`sources/linecode/`](../sources/linecode/) (#248); look up the file for a sigle in [`sources/linecode-manifest.csv`](../sources/linecode-manifest.csv). Otherwise use Julia's `OUTDATED-Texte-mit-Linecode/<SIG>.txt` or request a fresh MHDBDB-old export.
+The recipes below avoid the decoding trap by working from the raw Linecoded plaintext side by side with the current TEI, rather than from the xml:ids alone. For 199 sigles that plaintext is now in the repo under [`sources/linecode/`](../sources/linecode/) (#248); look up the file for a sigle in [`sources/linecode-manifest.csv`](../sources/linecode-manifest.csv). For every other text except MAI and NEI and those ingested since the migration (WZB, `BRE_*`, `COR_*`), [`sources/linecode-export/`](../sources/linecode-export/README.md) holds a later database export with a Linecode per token (since 2026-12-15). It is not the ingest template: where a file exists in `sources/linecode/`, read that first.
 
 ### Diagnosing Missing Stanzas (Issue #23)
 
@@ -181,7 +181,7 @@ in-repo Linecode source**: the diagnosis recipes above no longer require a file 
 those 199 texts. Not normative, never indexed, never edited – see
 [`sources/README.md`](../sources/README.md).
 
-For the sigles it does not cover, the routes below still apply.
+For the sigles it does not cover, see [`sources/linecode-export/`](../sources/linecode-export/README.md) first; the routes below still apply beyond that.
 [`sources/INVENTAR-ARCHIV.md`](../sources/INVENTAR-ARCHIV.md) records what else the archive holds,
 names four sigles (`OVW`, `OSW`, `MSG`, `MSW`) whose coded source survives only as a Word file, and
 flags the `FnhdC/` folder as licence-blocked. The Word template that *produced* the Linecodes is
