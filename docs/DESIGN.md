@@ -53,9 +53,9 @@ These colors are used by the reading view for multi-lemma highlighting:
 
 **Also defined in:**
 - `playground/css/style.css` – `.multi-lemma-{lemmaId}` classes, hardcoded per lemma ID (879=red, 7532=green, 1816=blue, 26713=pink, 712=orange) plus a `[class*="multi-lemma-"]` purple fallback. Measured 2026-09-02: 6 such selectors, and this is the only file that carries them
-- `ui-helpers.js` `LEMMA_COLORS` – playground proximity search
+- `ui-helpers.js` `LEMMA_COLORS`: playground proximity search and the attestation lists of the document search (`dokument-belege.js`); six slots (orange added), and green, yellow and purple differ slightly from the table above
 
-**Note:** The CSS `.multi-lemma-*` classes are lemma-ID-keyed (not index-keyed like the JS `colors[idx % 5]` palette) and are applied to playground proximity result cards. The reading view does not use them – it applies the JS inline styles from `tei-text-reader.js`.
+**Note:** The CSS `.multi-lemma-*` classes are lemma-ID-keyed, and no code emits them any more: the playground result cards use inline styles from `LEMMA_COLORS`, the reading view inline styles from `tei-text-reader.js`.
 
 This document listed the same block as duplicated into `korpus.css` until 2026-09-02. It is not: `6a9849314` (2026-07-13) removed it from there and left a comment in its place saying so, and a count against `korpus.css` returns 0. The reading view had never used those classes, which is what the note above already said.
 
@@ -566,6 +566,6 @@ Source: `assets/css/korpus.css` (post-#17 reader-view styling). Element-to-class
 
 ## Known Inconsistencies
 
-- Multi-lemma highlight colors live in two places: the `.multi-lemma-*` CSS in `playground/css/style.css` and the JS array `LEMMA_COLORS` in `ui-helpers.js`. (The third copy, in `korpus.css`, is gone since `6a9849314`.)
+- Multi-lemma highlight colors live in three places that do not fully agree: `this.lemmaColors` in `tei-text-reader.js` (authoritative), the JS array `LEMMA_COLORS` in `ui-helpers.js`, and the unused `.multi-lemma-*` CSS in `playground/css/style.css`. (A further copy, in `korpus.css`, is gone since `6a9849314`.)
 - Lemma page uses inline `<style>` instead of a dedicated CSS file
 - `#3b75d8` hardcoded in some places instead of using `--accent-primary` or `brand-500`
