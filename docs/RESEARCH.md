@@ -34,14 +34,14 @@ TEI P5 provides the foundational markup structure for all texts and authority fi
 - `<teiHeader>` - Bibliographic metadata
 - `<text><body>` - Main content
 - `<w>` - Word tokens with `@lemmaRef`, `@ana`, and `@corresp` attributes
-- `<person>`, `<work>`, `<entry>` - Authority file entities
+- `<person>`, `<bibl>`, `<entry>`, `<category>` - Authority file entities
 - `<ptr type="broader">` - Semantic/hierarchical relationships (concept & genre hierarchy)
 
 **TEI namespace:** `http://www.tei-c.org/ns/1.0`
 
 **Project-specific extensions:**
 - Cross-references via `xml:id` and `@ref` attributes
-- Semantic annotations via `@ana` attributes linking to concepts
+- Semantic annotations via `@ana` attributes linking to a sense in `lexicon.xml`, which in turn points to its concepts
 - Custom authority file schemas for persons, works, lexicon, concepts, genres, names
 
 ### Middle High German (MHG)
@@ -116,8 +116,8 @@ The project uses concept-based semantic annotation:
 ```
 Word: "brott" (orthographic form)
   → Lemma: "brôt" (canonical form)
-  → Concept: "Nahrung" (Food)
-  → Broader concept: "Lebensnotwendigkeiten" (Necessities of life)
+  → Concept: "Lebensmittel" (Food products)
+  → Broader concept: "Ernährung von Menschen" (Human nutrition)
 ```
 
 This multi-level structure enables both specific and general queries.
