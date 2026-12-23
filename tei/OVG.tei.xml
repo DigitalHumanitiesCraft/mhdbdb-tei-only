@@ -145,6 +145,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 23 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 9 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben,
         Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND-
@@ -23434,7 +23435,7 @@
           <w xml:id="OVG_302300_1" lemmaRef="lexicon.xml#lemma_21241" pos="VRB" ana="lexicon.xml#lemma_21241_sense_34896" corresp="variants.xml#type_94554">enkegent</w>
           <w xml:id="OVG_302300_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
           <w xml:id="OVG_302300_3" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-          <w xml:id="OVG_302300_4" lemmaRef="lexicon.xml#lemma_1209" pos="NOM" ana="lexicon.xml#lemma_1209_sense_1903" corresp="variants.xml#type_3820">drât</w>
+          <w xml:id="OVG_302300_4" lemmaRef="lexicon.xml#lemma_1213" pos="ADV" ana="lexicon.xml#lemma_1213_sense_1910" corresp="variants.xml#type_375476">drât</w>
         </l>
         <l n="3024">
           <w xml:id="OVG_302400_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
@@ -34678,7 +34679,7 @@
         </l>
         <l n="4463">
           <w xml:id="OVG_446300_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="OVG_446300_1" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="OVG_446300_1" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="OVG_446300_2">maht</w>
         </l>
         <l n="4464">
@@ -94309,7 +94310,7 @@
         <l n="12134">
           <w xml:id="OVG_1213400_0">het</w>
           <w xml:id="OVG_1213400_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="OVG_1213400_2" lemmaRef="lexicon.xml#lemma_2500" pos="NOM" ana="lexicon.xml#lemma_2500_sense_4013" corresp="variants.xml#type_81893">graf</w>
+          <w xml:id="OVG_1213400_2" lemmaRef="lexicon.xml#lemma_2483" pos="NOM" ana="lexicon.xml#lemma_2483_sense_3983" corresp="variants.xml#type_375480">graf</w>
           <w xml:id="OVG_1213400_3" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="OVG_1213400_4" lemmaRef="lexicon.xml#lemma_27395" pos="NAM" ana="lexicon.xml#lemma_27395_sense_43439" corresp="variants.xml#type_174384">henneberge</w>
           <pc xml:id="OVG_1213400_5" join="left">,</pc>
@@ -140335,7 +140336,7 @@
           <w xml:id="OVG_1817900_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273619">wære</w>
         </l>
         <l n="18180">
-          <w xml:id="OVG_1818000_0" lemmaRef="lexicon.xml#lemma_22341" pos="VRB" ana="lexicon.xml#lemma_22341_sense_36378" corresp="variants.xml#type_176559">widerzæm</w>
+          <w xml:id="OVG_1818000_0" lemmaRef="lexicon.xml#lemma_7606" pos="ADJ" ana="lexicon.xml#lemma_7606_sense_12460" corresp="variants.xml#type_375587">widerzæm</w>
           <w xml:id="OVG_1818000_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="OVG_1818000_2" lemmaRef="lexicon.xml#lemma_6599" pos="NOM ADJ NEG" corresp="variants.xml#type_103404">unmære</w>
           <pc xml:id="OVG_1818000_3" join="left">.</pc>
@@ -157718,7 +157719,7 @@
           <w xml:id="OVG_2047400_2" lemmaRef="lexicon.xml#lemma_944" pos="NOM" ana="lexicon.xml#lemma_944_sense_1574" corresp="variants.xml#type_2988">burc</w>
           <w xml:id="OVG_2047400_3">reit</w>
           <w xml:id="OVG_2047400_4">er</w>
-          <w xml:id="OVG_2047400_5" lemmaRef="lexicon.xml#lemma_1209" pos="NOM" ana="lexicon.xml#lemma_1209_sense_1903" corresp="variants.xml#type_3820">drât</w>
+          <w xml:id="OVG_2047400_5" lemmaRef="lexicon.xml#lemma_1213" pos="ADV" ana="lexicon.xml#lemma_1213_sense_1910" corresp="variants.xml#type_375476">drât</w>
         </l>
         <l n="20475">
           <w xml:id="OVG_2047500_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
@@ -162469,7 +162470,7 @@
           <w xml:id="OVG_2110000_2" lemmaRef="lexicon.xml#lemma_7048" pos="NOM" ana="lexicon.xml#lemma_7048_sense_11428" corresp="variants.xml#type_24910">vînden</w>
           <w xml:id="OVG_2110000_3">er</w>
           <w xml:id="OVG_2110000_4">sich</w>
-          <w xml:id="OVG_2110000_5" lemmaRef="lexicon.xml#lemma_57802" pos="NOM" ana="lexicon.xml#lemma_57802_sense_92996" corresp="variants.xml#type_310283">râch</w>
+          <w xml:id="OVG_2110000_5" lemmaRef="lexicon.xml#lemma_4823" pos="VRB" corresp="variants.xml#type_375588">râch</w>
           <pc xml:id="OVG_2110000_6" join="left">,</pc>
         </l>
         <l n="21101">
@@ -213666,7 +213667,7 @@
           <w xml:id="OVG_2784800_0">unde</w>
           <w xml:id="OVG_2784800_1" lemmaRef="lexicon.xml#lemma_3690" pos="VRB" ana="lexicon.xml#lemma_3690_sense_5846" corresp="variants.xml#type_12832">leiste</w>
           <w xml:id="OVG_2784800_2">sîn</w>
-          <w xml:id="OVG_2784800_3" lemmaRef="lexicon.xml#lemma_1971" pos="VRB" corresp="variants.xml#type_6684">gebôt</w>
+          <w xml:id="OVG_2784800_3" lemmaRef="lexicon.xml#lemma_1978" pos="NOM" corresp="variants.xml#type_360859">gebôt</w>
           <pc xml:id="OVG_2784800_4" join="left">.</pc>
         </l>
         <l n="27849">
@@ -290735,7 +290736,7 @@
         <l n="38332">
           <w xml:id="OVG_3833200_0">in</w>
           <w xml:id="OVG_3833200_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="OVG_3833200_2" lemmaRef="lexicon.xml#lemma_2483" pos="NOM" ana="lexicon.xml#lemma_2483_sense_3983" corresp="variants.xml#type_149974">grâben</w>
+          <w xml:id="OVG_3833200_2" lemmaRef="lexicon.xml#lemma_2479" pos="ADJ" corresp="variants.xml#type_375589">grâben</w>
           <w xml:id="OVG_3833200_3" lemmaRef="lexicon.xml#lemma_4242" pos="NOM" ana="lexicon.xml#lemma_4242_sense_6640" corresp="variants.xml#type_100762">munich</w>
           <w xml:id="OVG_3833200_4" lemmaRef="lexicon.xml#lemma_4495" pos="NOM" corresp="variants.xml#type_15604">orden</w>
           <pc xml:id="OVG_3833200_5" join="left">.</pc>
@@ -326668,7 +326669,7 @@
           <w xml:id="OVG_4320700_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="OVG_4320700_1" lemmaRef="lexicon.xml#lemma_5396" pos="VRB" corresp="variants.xml#type_18800">sanden</w>
           <w xml:id="OVG_4320700_2" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-          <w xml:id="OVG_4320700_3" lemmaRef="lexicon.xml#lemma_1209" pos="NOM" ana="lexicon.xml#lemma_1209_sense_1903" corresp="variants.xml#type_3820">drât</w>
+          <w xml:id="OVG_4320700_3" lemmaRef="lexicon.xml#lemma_1213" pos="ADV" ana="lexicon.xml#lemma_1213_sense_1910" corresp="variants.xml#type_375476">drât</w>
         </l>
         <l n="43208">
           <w xml:id="OVG_4320800_0">ein</w>
@@ -362604,7 +362605,7 @@
         </l>
         <l n="48154">
           <w xml:id="OVG_4815400_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="OVG_4815400_1" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="OVG_4815400_1" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="OVG_4815400_2" lemmaRef="lexicon.xml#lemma_3437" pos="NOM" corresp="variants.xml#type_11854">kraft</w>
         </l>
         <l n="48155">
@@ -364851,7 +364852,7 @@
         </l>
         <l n="48465">
           <w xml:id="OVG_4846500_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="OVG_4846500_1" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="OVG_4846500_1" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="OVG_4846500_2" lemmaRef="lexicon.xml#lemma_3437" pos="NOM" corresp="variants.xml#type_11854">kraft</w>
         </l>
         <l n="48466">
@@ -383546,7 +383547,7 @@
         </l>
         <l n="51027">
           <w xml:id="OVG_5102700_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="OVG_5102700_1" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ ADV" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26539">werlichen</w>
+          <w xml:id="OVG_5102700_1" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375450">werlichen</w>
           <w xml:id="OVG_5102700_2" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8898">handen</w>
         </l>
         <l n="51028">
@@ -383879,7 +383880,7 @@
         </l>
         <l n="51073">
           <w xml:id="OVG_5107300_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="OVG_5107300_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_283975">wart</w>
+          <w xml:id="OVG_5107300_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="OVG_5107300_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="OVG_5107300_3" lemmaRef="lexicon.xml#lemma_3474" pos="NOM ADJ" ana="lexicon.xml#lemma_3474_sense_5501" corresp="variants.xml#type_12000">kristen</w>
           <w xml:id="OVG_5107300_4" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_8633">guot</w>
@@ -421955,7 +421956,7 @@
           <w xml:id="OVG_5626300_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="OVG_5626300_2" lemmaRef="lexicon.xml#lemma_4532" pos="NOM" ana="lexicon.xml#lemma_4532_sense_7070" corresp="variants.xml#type_197338">oun</w>
           <w xml:id="OVG_5626300_3" lemmaRef="lexicon.xml#lemma_2837" pos="ADV" ana="lexicon.xml#lemma_2837_sense_4558" corresp="variants.xml#type_9597">hin</w>
-          <w xml:id="OVG_5626300_4" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
+          <w xml:id="OVG_5626300_4" lemmaRef="lexicon.xml#lemma_2975" pos="ADV" corresp="variants.xml#type_375526">in</w>
         </l>
         <l n="56264">
           <w xml:id="OVG_5626400_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -454915,7 +454916,7 @@
         </l>
         <l n="60715">
           <w xml:id="OVG_6071500_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="OVG_6071500_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_80227">sî</w>
+          <w xml:id="OVG_6071500_1" lemmaRef="lexicon.xml#lemma_5454" pos="PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_168023">sî</w>
           <w xml:id="OVG_6071500_2" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273653">wârn</w>
           <w xml:id="OVG_6071500_3" lemmaRef="lexicon.xml#lemma_2021" pos="ADJ ADV" ana="lexicon.xml#lemma_2021_sense_3118" corresp="variants.xml#type_6845">gehaz</w>
           <pc xml:id="OVG_6071500_4" join="left">.</pc>
@@ -460127,7 +460128,7 @@
           <w xml:id="OVG_6143000_1" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11701">kom</w>
           <w xml:id="OVG_6143000_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
           <w xml:id="OVG_6143000_3" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-          <w xml:id="OVG_6143000_4" lemmaRef="lexicon.xml#lemma_1209" pos="NOM" ana="lexicon.xml#lemma_1209_sense_1903" corresp="variants.xml#type_3820">drât</w>
+          <w xml:id="OVG_6143000_4" lemmaRef="lexicon.xml#lemma_1213" pos="ADV" ana="lexicon.xml#lemma_1213_sense_1910" corresp="variants.xml#type_375476">drât</w>
         </l>
         <l n="61431">
           <w xml:id="OVG_6143100_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -474008,7 +474009,7 @@
           <w xml:id="OVG_6330000_1" lemmaRef="lexicon.xml#lemma_4238" pos="VRB VEM" corresp="variants.xml#type_14734">muost</w>
           <w xml:id="OVG_6330000_2">er</w>
           <w xml:id="OVG_6330000_3">in</w>
-          <w xml:id="OVG_6330000_4" lemmaRef="lexicon.xml#lemma_6727" pos="VRB" corresp="variants.xml#type_23515">vâren</w>
+          <w xml:id="OVG_6330000_4" lemmaRef="lexicon.xml#lemma_6761" pos="VRB" corresp="variants.xml#type_375590">vâren</w>
           <w xml:id="OVG_6330000_5" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_12416">lân</w>
           <pc xml:id="OVG_6330000_6" join="left">.</pc>
         </l>
@@ -479775,7 +479776,7 @@
         <l n="64104">
           <w xml:id="OVG_6410400_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="OVG_6410400_1" lemmaRef="lexicon.xml#lemma_3958" pos="PRO" ana="lexicon.xml#lemma_3958_sense_6240" corresp="variants.xml#type_13805">man</w>
-          <w xml:id="OVG_6410400_2" lemmaRef="lexicon.xml#lemma_5445" pos="PRO" ana="lexicon.xml#lemma_5445_sense_8495" corresp="variants.xml#type_260251">si</w>
+          <w xml:id="OVG_6410400_2" lemmaRef="lexicon.xml#lemma_5454" pos="PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_19043">si</w>
           <w xml:id="OVG_6410400_3" lemmaRef="lexicon.xml#lemma_5366" pos="VRB" ana="lexicon.xml#lemma_5366_sense_8382" corresp="variants.xml#type_18695">sach</w>
           <w xml:id="OVG_6410400_4" lemmaRef="lexicon.xml#lemma_1073" pos="ADV" ana="lexicon.xml#lemma_1073_sense_1716" corresp="variants.xml#type_3323">danne</w>
           <w xml:id="OVG_6410400_5" lemmaRef="lexicon.xml#lemma_4825" pos="VRB" ana="lexicon.xml#lemma_4825_sense_7467" corresp="variants.xml#type_93660">recken</w>
@@ -500465,7 +500466,7 @@
         <l n="66961">
           <w xml:id="OVG_6696100_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="OVG_6696100_1" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
-          <w xml:id="OVG_6696100_2" lemmaRef="lexicon.xml#lemma_3518" pos="NOM" corresp="variants.xml#type_68637">kur</w>
+          <w xml:id="OVG_6696100_2" lemmaRef="lexicon.xml#lemma_48338" pos="NAM" ana="lexicon.xml#lemma_48338_sense_75839" corresp="variants.xml#type_266194">kur</w>
           <w xml:id="OVG_6696100_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="OVG_6696100_4" lemmaRef="lexicon.xml#lemma_717" pos="NOM" ana="lexicon.xml#lemma_717_sense_1171" corresp="variants.xml#type_38828">bischolf</w>
         </l>
@@ -501581,7 +501582,7 @@
         <l n="67113">
           <w xml:id="OVG_6711300_0" lemmaRef="lexicon.xml#lemma_7285" pos="NUM" ana="lexicon.xml#lemma_7285_sense_11817" corresp="variants.xml#type_46818">funf</w>
           <w xml:id="OVG_6711300_1" lemmaRef="lexicon.xml#lemma_2953" pos="NUM" ana="lexicon.xml#lemma_2953_sense_4745" corresp="variants.xml#type_10052">hundert</w>
-          <w xml:id="OVG_6711300_2" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="OVG_6711300_2" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="OVG_6711300_3">man</w>
           <pc xml:id="OVG_6711300_4" join="left">.</pc>
         </l>
@@ -552550,7 +552551,7 @@
           <w xml:id="OVG_7415300_0" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_8253">got</w>
           <pc xml:id="OVG_7415300_1" join="left">,</pc>
           <w xml:id="OVG_7415300_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="OVG_7415300_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273621">wâren</w>
+          <w xml:id="OVG_7415300_3" lemmaRef="lexicon.xml#lemma_7338" pos="ADJ" corresp="variants.xml#type_287014">wâren</w>
           <w xml:id="OVG_7415300_4" lemmaRef="lexicon.xml#lemma_3472" pos="NAM" ana="lexicon.xml#lemma_3472_sense_5499" corresp="variants.xml#type_11993">krist</w>
           <pc xml:id="OVG_7415300_5" join="left">,</pc>
         </l>
@@ -616590,7 +616591,7 @@
         </l>
         <l n="82932">
           <w xml:id="OVG_8293200_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3739">dô</w>
-          <w xml:id="OVG_8293200_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_283975">wart</w>
+          <w xml:id="OVG_8293200_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="OVG_8293200_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="OVG_8293200_3" lemmaRef="lexicon.xml#lemma_3507" pos="NOM" ana="lexicon.xml#lemma_3507_sense_5555" corresp="variants.xml#type_43421">kunic</w>
           <w xml:id="OVG_8293200_4" lemmaRef="lexicon.xml#lemma_1406" pos="ADV NEG" ana="lexicon.xml#lemma_1406_sense_2171" corresp="variants.xml#type_4594">enein</w>
@@ -665423,7 +665424,7 @@
         <l n="89669">
           <w xml:id="OVG_8966900_0">an</w>
           <w xml:id="OVG_8966900_1">ir</w>
-          <w xml:id="OVG_8966900_2" lemmaRef="lexicon.xml#lemma_7340" pos="NOM" ana="lexicon.xml#lemma_7340_sense_11898" corresp="variants.xml#type_176387">gewârheit</w>
+          <w xml:id="OVG_8966900_2" lemmaRef="lexicon.xml#lemma_2333" pos="NOM" corresp="variants.xml#type_375591">gewârheit</w>
           <pc xml:id="OVG_8966900_3" join="left">.</pc>
         </l>
         <l n="89670">

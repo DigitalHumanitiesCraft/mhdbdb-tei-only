@@ -127,6 +127,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 3 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 24 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 16 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 6 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
@@ -2540,7 +2541,7 @@
           <w xml:id="SUS_705060_2" lemmaRef="lexicon.xml#lemma_3400" pos="NOM" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11708">komenne</w>
           <pc xml:id="SUS_705060_3" join="left">!</pc>
           <w xml:id="SUS_705060_4" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
-          <w xml:id="SUS_705060_5" lemmaRef="lexicon.xml#lemma_3905" pos="NOM" ana="lexicon.xml#lemma_3905_sense_6158" corresp="variants.xml#type_13624">mâc</w>
+          <w xml:id="SUS_705060_5" lemmaRef="lexicon.xml#lemma_4240" pos="VEM" corresp="variants.xml#type_375606">mâc</w>
           <w xml:id="SUS_705060_6" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
           <w xml:id="SUS_705060_7" lemmaRef="lexicon.xml#lemma_3595" pos="ADJ GRA" corresp="variants.xml#type_12538">langer</w>
           <w xml:id="SUS_705060_8">hie</w>
@@ -4516,7 +4517,7 @@
         </l>
         <l n="9">
           <w xml:id="SUS_1205090_0" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
-          <w xml:id="SUS_1205090_1" lemmaRef="lexicon.xml#lemma_3905" pos="NOM" ana="lexicon.xml#lemma_3905_sense_6158" corresp="variants.xml#type_13624">mâc</w>
+          <w xml:id="SUS_1205090_1" lemmaRef="lexicon.xml#lemma_4240" pos="VEM" corresp="variants.xml#type_375606">mâc</w>
           <w xml:id="SUS_1205090_2" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
           <w xml:id="SUS_1205090_3" lemmaRef="lexicon.xml#lemma_1323" pos="ADV" ana="lexicon.xml#lemma_1323_sense_2057" corresp="variants.xml#type_4296">eht</w>
           <w xml:id="SUS_1205090_4">hie</w>
@@ -4744,7 +4745,7 @@
           <w xml:id="SUS_1401060_1" lemmaRef="lexicon.xml#lemma_38389" pos="VRB" ana="lexicon.xml#lemma_38389_sense_59900" corresp="variants.xml#type_217216">widerjunge</w>
           <w xml:id="SUS_1401060_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <pc xml:id="SUS_1401060_3" join="left">,</pc>
-          <w xml:id="SUS_1401060_4" lemmaRef="lexicon.xml#lemma_9384" pos="PRO IPA" ana="lexicon.xml#lemma_9384_sense_98306" corresp="variants.xml#type_32290">swâz</w>
+          <w xml:id="SUS_1401060_4" lemmaRef="lexicon.xml#lemma_5941" pos="PRO" ana="lexicon.xml#lemma_5941_sense_9416" corresp="variants.xml#type_375514">swâz</w>
           <w xml:id="SUS_1401060_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="SUS_1401060_6" lemmaRef="lexicon.xml#lemma_68768" pos="VRB" ana="lexicon.xml#lemma_68768_sense_106162" corresp="variants.xml#type_344696">gealtet</w>
           <w xml:id="SUS_1401060_7">bin</w>

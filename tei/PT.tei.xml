@@ -132,6 +132,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 3 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 5 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 5 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -1744,7 +1745,7 @@
           <w xml:id="PT_210_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="PT_210_3">si</w>
           <w xml:id="PT_210_4" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
-          <w xml:id="PT_210_5" lemmaRef="lexicon.xml#lemma_2174" pos="VRB" ana="lexicon.xml#lemma_2174_sense_3404" corresp="variants.xml#type_7379">gerne</w>
+          <w xml:id="PT_210_5" lemmaRef="lexicon.xml#lemma_2175" pos="ADV" corresp="variants.xml#type_7388">gerne</w>
           <pc xml:id="PT_210_6" join="left">.</pc>
           <pc xml:id="PT_210_7" join="left">&gt;</pc>
         </l>
@@ -9775,7 +9776,7 @@
         </l>
         <l n="1254">
           <w xml:id="PT_1254_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="PT_1254_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18962">sîn</w>
+          <w xml:id="PT_1254_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_30925">sîn</w>
           <w xml:id="PT_1254_2" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3256">dâ</w>
           <w xml:id="PT_1254_3" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26938">wolten</w>
           <w xml:id="PT_1254_4" lemmaRef="lexicon.xml#lemma_6727" pos="VRB" corresp="variants.xml#type_23515">vâren</w>
@@ -10644,7 +10645,7 @@
           <w xml:id="PT_1366_1" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" ana="lexicon.xml#lemma_2731_sense_4403" corresp="variants.xml#type_9203">heizen</w>
           <w xml:id="PT_1366_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
           <w xml:id="PT_1366_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="PT_1366_4" lemmaRef="lexicon.xml#lemma_4034" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_4034_sense_6338" corresp="variants.xml#type_14082">mer</w>
+          <w xml:id="PT_1366_4" lemmaRef="lexicon.xml#lemma_4086" pos="NOM" ana="lexicon.xml#lemma_4086_sense_6421" corresp="variants.xml#type_38739">mer</w>
           <pc xml:id="PT_1366_5" join="left">;</pc>
         </l>
         <l n="1367">

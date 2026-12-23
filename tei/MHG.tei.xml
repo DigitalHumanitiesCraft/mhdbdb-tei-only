@@ -134,6 +134,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (1060 von 1060 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Lemmatisiert, aber noch nicht disambiguiert&#34;</change>
     </revisionDesc>
@@ -370,7 +371,7 @@
               <w xml:id="MHG_10402_1" lemmaRef="lexicon.xml#lemma_1169" pos="DET" ana="lexicon.xml#lemma_1169_sense_1850" corresp="variants.xml#type_3688">dise</w>
               <w xml:id="MHG_10402_2" lemmaRef="lexicon.xml#lemma_7494" pos="NOM" ana="lexicon.xml#lemma_7494_sense_12223" corresp="variants.xml#type_27107">welt</w>
               <w xml:id="MHG_10402_3" lemmaRef="lexicon.xml#lemma_1964" pos="VRB" ana="lexicon.xml#lemma_1964_sense_3013" corresp="variants.xml#type_6656">geborn</w>
-              <w xml:id="MHG_10402_4" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_283975">wart</w>
+              <w xml:id="MHG_10402_4" lemmaRef="lexicon.xml#lemma_7489" pos="VEX" corresp="variants.xml#type_49215">wart</w>
               <pc xml:id="MHG_10402_5" join="left">,</pc>
             </l>
             <l n="3">
@@ -414,7 +415,7 @@
             </l>
             <l n="7">
               <w xml:id="MHG_10407_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-              <w xml:id="MHG_10407_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_283975">wart</w>
+              <w xml:id="MHG_10407_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_49215">wart</w>
               <w xml:id="MHG_10407_2" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
               <w xml:id="MHG_10407_3" lemmaRef="lexicon.xml#lemma_1517" pos="POS" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_5014">sîner</w>
               <w xml:id="MHG_10407_4" lemmaRef="lexicon.xml#lemma_7270" pos="NOM" ana="lexicon.xml#lemma_7270_sense_11782" corresp="variants.xml#type_42313">vrumecheit</w>
@@ -1167,7 +1168,7 @@
               <w xml:id="MHG_40102_2" lemmaRef="lexicon.xml#lemma_7525" pos="VRB" ana="lexicon.xml#lemma_7525_sense_12286" corresp="variants.xml#type_27236">wîhen</w>
               <w xml:id="MHG_40102_3" lemmaRef="lexicon.xml#lemma_4303" pos="NOM" ana="lexicon.xml#lemma_4303_sense_6730" corresp="variants.xml#type_14981">naht</w>
               <w xml:id="MHG_40102_4" lemmaRef="lexicon.xml#lemma_1964" pos="VRB" ana="lexicon.xml#lemma_1964_sense_3014" corresp="variants.xml#type_6656">geborn</w>
-              <w xml:id="MHG_40102_5" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_273661">wârt</w>
+              <w xml:id="MHG_40102_5" lemmaRef="lexicon.xml#lemma_7489" pos="VEX" corresp="variants.xml#type_375567">wârt</w>
               <pc xml:id="MHG_40102_6" join="left">.</pc>
             </l>
             <l n="3">
@@ -1389,7 +1390,7 @@
               <w xml:id="MHG_40406_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
               <w xml:id="MHG_40406_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
               <w xml:id="MHG_40406_5" lemmaRef="lexicon.xml#lemma_3004" pos="ADV" ana="lexicon.xml#lemma_3004_sense_4808" corresp="variants.xml#type_10247">ie</w>
-              <w xml:id="MHG_40406_6" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_283975">wart</w>
+              <w xml:id="MHG_40406_6" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_49215">wart</w>
               <pc xml:id="MHG_40406_7" join="left">!</pc>
             </l>
             <l n="7">

@@ -152,6 +152,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (420 von 420 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Noch nicht disambiguiert.&#34;</change>
       <change when="2026-11-19" who="#editor">#262: Toten Link des Electronic Text Center (etext.lib.virginia.edu) in der elektronischen Zwischenstufe durch das Textarchiv des Mittelhochdeutschen Wörterbuchs (mhdwb-online.de) ersetzt, in dem das MHGTA aufgegangen ist.</change>
@@ -457,7 +458,7 @@
             <w xml:id="DTU_1540320_2" lemmaRef="lexicon.xml#lemma_5454" pos="POS PRO" ana="lexicon.xml#lemma_5454_sense_8506" corresp="variants.xml#type_19043">si</w>
             <w xml:id="DTU_1540320_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="DTU_1540320_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-            <w xml:id="DTU_1540320_5" lemmaRef="lexicon.xml#lemma_1978" pos="NOM" ana="lexicon.xml#lemma_1978_sense_3036" corresp="variants.xml#type_6703">gebot</w>
+            <w xml:id="DTU_1540320_5" lemmaRef="lexicon.xml#lemma_1971" pos="VRB" corresp="variants.xml#type_6685">gebot</w>
             <pc xml:id="DTU_1540320_6" join="left">:</pc>
           </l>
           <l n="33">

@@ -49,7 +49,7 @@ Am 18.12.2026 kommen zwei Skripte für #824 dazu, die falsche Lemmata suchen und
 | Datei | Rolle |
 |---|---|
 | `parallelstellen-824.py` | #824: sucht gleiche Wortfolgen in verschiedenen Texten, in denen ein Wort verschiedene Lemmata trägt, als TSV. Das Ergebnis ist eine Leseliste, keine Korrekturliste |
-| `korrigiere-lemmata-824.py` | #824: trägt eine geprüfte Korrekturliste in `tei/` ein (`@lemmaRef`, `@pos`, `@corresp`, `@ana`, `<change>`). **Ändert den Korpus**; ein Listenfehler bricht vor dem ersten Schreiben ab, `--trocken` schreibt nichts. Listen unter `ingest/review/824/` |
+| `korrigiere-lemmata-824.py` | #824: trägt eine geprüfte Korrekturliste in `tei/` ein (`@lemmaRef`, `@pos`, `@corresp`, `@ana`, `<change>`). **Ändert den Korpus**; ein Listenfehler bricht vor dem ersten Schreiben ab, `--trocken` schreibt nichts, `--verfahren` sagt im `<change>`, wie die Stellen gefunden wurden. Listen unter `ingest/review/824/` |
 
 Bei allen Gruppen liegen Material und Ausgabe nicht hier, sondern neben ihren
 Daten, etwa für #359 unter

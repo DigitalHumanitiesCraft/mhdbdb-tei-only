@@ -159,6 +159,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (421 von 421 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Lemmatisiert, nicht disambiguiert.&#34;</change>
@@ -616,7 +617,7 @@
           <w xml:id="AML_56_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="AML_56_1" lemmaRef="lexicon.xml#lemma_905" pos="NOM" ana="lexicon.xml#lemma_905_sense_1490" corresp="variants.xml#type_146116">brudern</w>
           <w xml:id="AML_56_2" lemmaRef="lexicon.xml#lemma_3542" pos="ADJ ADV" ana="lexicon.xml#lemma_3542_sense_5614" corresp="variants.xml#type_12319">kunt</w>
-          <w xml:id="AML_56_3" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" ana="lexicon.xml#lemma_7505_sense_12246" corresp="variants.xml#type_283975">wart</w>
+          <w xml:id="AML_56_3" lemmaRef="lexicon.xml#lemma_7489" pos="VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="AML_56_4" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_22297">getan</w>
           <pc xml:id="AML_56_5" join="left">,</pc>
         </l>

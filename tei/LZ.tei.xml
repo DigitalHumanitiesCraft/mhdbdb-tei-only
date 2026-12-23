@@ -124,6 +124,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 3 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 1 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -1076,7 +1077,7 @@
           <w xml:id="LZ_119_2" lemmaRef="lexicon.xml#lemma_944" pos="NOM" ana="lexicon.xml#lemma_944_sense_1574" corresp="variants.xml#type_2988">burc</w>
           <w xml:id="LZ_119_3" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2056">bî</w>
           <w xml:id="LZ_119_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="LZ_119_5" lemmaRef="lexicon.xml#lemma_4034" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_4034_sense_6338" corresp="variants.xml#type_14082">mer</w>
+          <w xml:id="LZ_119_5" lemmaRef="lexicon.xml#lemma_4086" pos="NOM" ana="lexicon.xml#lemma_4086_sense_6421" corresp="variants.xml#type_38739">mer</w>
           <pc xml:id="LZ_119_6" join="left">:</pc>
         </l>
         <l n="120">
@@ -20575,7 +20576,7 @@
           <w xml:id="LZ_2539_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
           <w xml:id="LZ_2539_2" lemmaRef="lexicon.xml#lemma_2750" pos="NOM" corresp="variants.xml#type_9306">helm</w>
           <w xml:id="LZ_2539_3" lemmaRef="lexicon.xml#lemma_6330" pos="ADV PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_22474">ûf</w>
-          <w xml:id="LZ_2539_4" lemmaRef="lexicon.xml#lemma_376" pos="NOM" ana="lexicon.xml#lemma_376_sense_501" corresp="variants.xml#type_1029">bant</w>
+          <w xml:id="LZ_2539_4" lemmaRef="lexicon.xml#lemma_709" pos="VRB" corresp="variants.xml#type_2185">bant</w>
         </l>
         <l n="2540">
           <w xml:id="LZ_2540_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
@@ -58008,7 +58009,7 @@
           <w xml:id="LZ_7257_2" lemmaRef="lexicon.xml#lemma_5445" pos="PRO" ana="lexicon.xml#lemma_5445_sense_8495" corresp="variants.xml#type_19017">sich</w>
           <w xml:id="LZ_7257_3" lemmaRef="lexicon.xml#lemma_5385" pos="ADJ" ana="lexicon.xml#lemma_5385_sense_8406" corresp="variants.xml#type_18766">selbe</w>
           <w xml:id="LZ_7257_4" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
-          <w xml:id="LZ_7257_5" lemmaRef="lexicon.xml#lemma_8240" pos="NEG VRB" corresp="variants.xml#type_29494">enstân</w>
+          <w xml:id="LZ_7257_5" lemmaRef="lexicon.xml#lemma_1484" pos="VRB" corresp="variants.xml#type_375562">enstân</w>
           <pc xml:id="LZ_7257_6" join="left">,</pc>
         </l>
         <l n="7258">
@@ -73124,7 +73125,7 @@
         </l>
         <l n="9215">
           <w xml:id="LZ_9215_0">was</w>
-          <w xml:id="LZ_9215_1" lemmaRef="lexicon.xml#lemma_2282" pos="VRB" ana="lexicon.xml#lemma_2282_sense_3641" corresp="variants.xml#type_7700">getriuwe</w>
+          <w xml:id="LZ_9215_1" lemmaRef="lexicon.xml#lemma_2278" pos="ADJ" ana="lexicon.xml#lemma_2278_sense_3637" corresp="variants.xml#type_7676">getriuwe</w>
           <w xml:id="LZ_9215_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22826">unde</w>
           <w xml:id="LZ_9215_3" lemmaRef="lexicon.xml#lemma_2893" pos="ADJ" ana="lexicon.xml#lemma_2893_sense_4644" corresp="variants.xml#type_9889">holt</w>
           <pc xml:id="LZ_9215_4" join="left">.</pc>

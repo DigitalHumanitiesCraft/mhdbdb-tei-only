@@ -998,7 +998,7 @@ Earlier errors (all fixed by migration):
 | File | Entries | Validation |
 |-------|----------|-------------|
 | lexicon.xml | 43,713 lemmata (+4 WZB 2026-05-08, +125 #115 stubs 2026-07-02, -1 hasenblâse #363 2026-09-10, -165 #228 2026-09-24, -3 #228 digits 2026-10-01, +1 briech #554 2026-10-15, +1 Minne #216 2026-11-08, +1 gesprinc #147 2026-11-27) | tei_all ✓ · mhdbdb-authority ✓ |
-| variants.xml | 42,461 variant entries (259,520 forms) | tei_all ✓ · mhdbdb-authority ✓ |
+| variants.xml | 42,461 variant entries (259,635 forms) | tei_all ✓ · mhdbdb-authority ✓ |
 | persons.xml | 211 persons | tei_all ✓ · mhdbdb-authority ✓ |
 | works.xml | 609 works (+1 work_WZB, +1 work_WLK #237 2026-09-24, +21 work_BRE_* #147 2026-11-27, +3 work_COR_* #139 2026-12-17) | tei_all ✓ · mhdbdb-authority ✓ |
 | concepts.xml | 568 categories | tei_all ✓ · mhdbdb-authority ✓ |
@@ -1025,8 +1025,8 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 |------------------|-----------|-------|-------------------|
 | schema GAPs 1 to 9 and 11 (`schema/mhdbdb.rnc`) | 39 corpus files (category table above) | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; every GAP is commented in the schema |
 | ARI/PD-001 domain elements | 6 ARITHMETIC manuscripts (not yet in the corpus) | 12 non-schema element classes + 24 `div/@type` + 7 `hi/@rend` values from Carina's arithmetic books; without PD-001 they would fail stage-2 validation | decided 2026-05-08: domain tags go into the schema (DECISIONS.md § PD-001); the schema extension is on `main` since `b59350bb5` and the six converted files lie in `ingest/ari/`; only the ingest is pending, waiting on Carina's metadata → #92 |
-| lexicon.xml backfill | remaining 396 dangling refs / 109 IDs (category B: sense curation, category C: typos/homographs) | the WZB forward ingest stamped lemma IDs into the corpus only; category A (125 entries) was stubbed on 2026-07-02 via `backfill-lexicon.py` | open → #115 (B/C curatorial, KZW/Julia) |
-| CoReMA annotation | COR_BS1, COR_GR1, COR_M11, COR_W1 | no `@pos`; `@ana` on 74,265 of 74,702 lemmatized words (2026-12-21): everywhere the lemma has exactly one sense, the others in context; without it 437 uncertain ones (129 in COR_BS1, 161 in COR_GR1, 58 in COR_M11, 89 in COR_W1); 992 lemmatized words without `@corresp` (2026-12-22) | open → #139 |
+| lexicon.xml backfill | remaining 395 dangling refs / 108 IDs (category B: sense curation, category C: typos/homographs) | the WZB forward ingest stamped lemma IDs into the corpus only; category A (125 entries) was stubbed on 2026-07-02 via `backfill-lexicon.py` | open → #115 (B/C curatorial, KZW/Julia) |
+| CoReMA annotation | COR_BS1, COR_GR1, COR_M11, COR_W1 | no `@pos`; `@ana` on 74,265 of 74,702 lemmatized words (2026-12-21): everywhere the lemma has exactly one sense, the others in context; without it 437 uncertain ones (129 in COR_BS1, 161 in COR_GR1, 58 in COR_M11, 89 in COR_W1); 912 lemmatized words without `@corresp` (2026-12-23) | open → #139 |
 | WVV stanza anchors | WVV, 23 stanzas | unusual Linecode template, anchors missing (#23 follow-up) | **solved** 2026-07-08 (#110): the 4 open places contained 11 header-separated verse blocks, each is now an `<lg type="stanza">` of its own; WVV has 489 stanzas, token stream byte-identical |
 | editorial `<div>` shell | HUG, KLA, PL1-PL3, MBS series | follow-up from the manual TEI review (#30) | **closed** 2026-11-13 (#138): VUS and RUR stay without a shell (KZW, 2026-11-11); the rest continues in #139 (MBS) and #470 (stanza numbers in the verse text) |
 | prose policy `<l>` vs. `<lb/>` | 3 texts (APO, HMT, HH) | phase C2 converted 18 texts, for the remaining candidates the policy was unclear | **solved** 2026-07-03 (#143): the 3 are converted, the other candidates are verified verse composition and keep `<l>` (§8.1) |
@@ -1042,8 +1042,8 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 |----------|---------|-------|
 | this document | 1.0.0 | 2026-04-10 |
 | POS tagset | 1.0 (19 tags) | 2026-03 |
-| Corpus Index | 4.5.5 | 2026-12-23 |
-| Authority Index | 1.11.11 | 2026-12-23 |
+| Corpus Index | 4.5.6 | 2026-12-23 |
+| Authority Index | 1.11.12 | 2026-12-23 |
 
 The two schemas (`schema/mhdbdb.rnc`, `schema/mhdbdb-authority.rnc`) carry no version number; their history is `git log schema/`. Until 2026-11-30 this table listed versions for them (1.0.0 and 1.2.0) that no file carried and nobody maintained, which is why "authority schema 1.2.0" still appears next to #378 elsewhere.
 

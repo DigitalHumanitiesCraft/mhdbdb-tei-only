@@ -125,6 +125,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 9 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
@@ -19805,7 +19806,7 @@
           <l n="2431">
             <w xml:id="BRF_24310_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="BRF_24310_1" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
-            <w xml:id="BRF_24310_2" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_20479">strîte</w>
+            <w xml:id="BRF_24310_2" lemmaRef="lexicon.xml#lemma_5818" pos="VRB" corresp="variants.xml#type_375527">strîte</w>
             <w xml:id="BRF_24310_3" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
             <w xml:id="BRF_24310_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
             <w xml:id="BRF_24310_5" lemmaRef="lexicon.xml#lemma_4034" pos="ADJ ADV GRA" ana="lexicon.xml#lemma_4034_sense_6338" corresp="variants.xml#type_14076">mê</w>
@@ -58827,7 +58828,7 @@
           <l n="7271">
             <w xml:id="BRF_72710_0" lemmaRef="lexicon.xml#lemma_6905" pos="VRB" corresp="variants.xml#type_24330">vernâmen</w>
             <w xml:id="BRF_72710_1" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
-            <w xml:id="BRF_72710_2" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273621">wâren</w>
+            <w xml:id="BRF_72710_2" lemmaRef="lexicon.xml#lemma_7338" pos="ADJ" corresp="variants.xml#type_287014">wâren</w>
             <w xml:id="BRF_72710_3">maere</w>
           </l>
           <l n="7272">
@@ -69790,7 +69791,7 @@
           </l>
           <l n="8617">
             <w xml:id="BRF_86170_0">holt</w>
-            <w xml:id="BRF_86170_1" lemmaRef="lexicon.xml#lemma_7644" pos="NOM" ana="lexicon.xml#lemma_7644_sense_12531" corresp="variants.xml#type_27658">wirde</w>
+            <w xml:id="BRF_86170_1" lemmaRef="lexicon.xml#lemma_7489" pos="VRB" corresp="variants.xml#type_290291">wirde</w>
             <w xml:id="BRF_86170_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
             <w xml:id="BRF_86170_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
             <w xml:id="BRF_86170_4" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_15249">nimmer</w>
@@ -95783,7 +95784,7 @@
             <w xml:id="BRF_119400_1" lemmaRef="lexicon.xml#lemma_5184" pos="VRB" ana="lexicon.xml#lemma_5184_sense_8063" corresp="variants.xml#type_17983">geschart</w>
             <w xml:id="BRF_119400_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
             <w xml:id="BRF_119400_3" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
-            <w xml:id="BRF_119400_4" lemmaRef="lexicon.xml#lemma_2761" pos="NOM" ana="lexicon.xml#lemma_2761_sense_4454" corresp="variants.xml#type_78460">har</w>
+            <w xml:id="BRF_119400_4" lemmaRef="lexicon.xml#lemma_2590" pos="NOM" corresp="variants.xml#type_80168">har</w>
           </l>
           <l n="11941">
             <w xml:id="BRF_119410_0" lemmaRef="lexicon.xml#lemma_2684" pos="NOM" ana="lexicon.xml#lemma_2684_sense_4322" corresp="variants.xml#type_9036">her</w>

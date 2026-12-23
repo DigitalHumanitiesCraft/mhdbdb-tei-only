@@ -9,8 +9,12 @@ Auftrag aus [#824](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/iss
 | `lemma-korrekturen-2026-12-18.tsv` | 2.533 korrigierte Wörter in 152 Texten, 250 verschiedene Paare aus altem und neuem Lemma. Spalten: `xml_id`, Form, altes und neues Lemma, Wortart, Kontext, Grund |
 | `lemma-offen-2026-12-18.tsv` | 208 Wörter, bei denen die Korrektur nicht eindeutig ist. Am Korpus unverändert, mit einer Frage je Zeile. Die Spalte `antwort` ist leer und für KZW |
 | `lemma-andere-issues-2026-12-18.tsv` | 64 Wörter, die beim Lesen auffielen, aber zu einem eigenen Issue gehören: GSP (#139) 35, *minne* (#216) 14, *stat* (#371) 6, Weingrüße (#788) 9. Am Korpus unverändert |
+| `lemma-korrekturen-2026-12-23.tsv` | zweite Lesung, engeres Fenster: 1.849 korrigierte Wörter in 251 Texten, 449 verschiedene Paare aus altem und neuem Lemma. Spalten wie oben |
+| `lemma-offen-2026-12-23.tsv` | zweite Lesung: 143 Wörter mit einer Frage je Zeile, am Korpus unverändert. 41 davon sind *in* unter der Präposition `lemma_3028`, meist in *dar in* |
+| `lemma-andere-issues-2026-12-23.tsv` | zweite Lesung: 4 Wörter aus den CoReMA-Büchern (#139), am Korpus unverändert |
+| `lemma-rest-2026-12-23.tsv` | was die zweite Lesung nicht gelesen hat: 237 Gruppen aus Text, Form und altem Lemma, in denen mindestens zwei Wörter korrigiert sind und weitere ungelesen unter demselben alten Lemma stehen (Spalte `ungelesen`, zusammen 37.661). Eine Leseliste, keine Fehlerzahl: Die meisten dieser Wörter können richtig sein |
 
-## Verfahren
+## Verfahren der ersten Lesung (18.12.2026)
 
 1. `scripts/review/parallelstellen-824.py` sucht gleiche Wortfolgen aus verschiedenen Texten, in denen ein Wort verschiedene Lemmata hat, hier mit zwei Wörtern davor und danach (`--fenster 2`, 858 Wortfolgen). Die Parallele zeigt, wo zu lesen ist, sie entscheidet nicht.
 2. Jede dieser Wortfolgen ist am Kontext gelesen (Claude Opus 5.5, Vorschläge aus Subagenten, jede Korrektur von der Session gegengelesen), mit den Bedeutungen in `lexicon.xml`.
@@ -20,7 +24,17 @@ Auftrag aus [#824](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/iss
 
 Kein Mensch hat die Korrekturen geprüft.
 
-## Die größten Gruppen
+## Verfahren der zweiten Lesung (23.12.2026)
+
+1. Dieselbe Suche mit einem Wort davor und danach (`--fenster 1`) gab am Korpus nach der ersten Lesung 3.257 Wortfolgen.
+2. Vor dem Lesen abgezogen sind Wörter, die schon in den Listen vom 18.12. stehen, GSP und die Weingrüße, *sine* unter `lemma_8699`, *stat* (#371) und die Lemmata aus #216, #460, #461 und #560. Es blieben 3.558 Stellen, jede mit einer Vergleichsstelle.
+3. Alle 3.558 sind am Kontext gelesen (Claude Opus 5.6, Vorschläge aus Subagenten, jede Korrektur von der Session gegengelesen). Meist sind beide Seiten richtig, weil derselbe Wortlaut Verschiedenes heißt.
+4. Korrigiert ist nur, was am Satz eindeutig ist, und nur das gelesene Wort selbst. Anders als bei der ersten Lesung sind die übrigen Stellen derselben Form im selben Text nicht nachgelesen. Sie stehen gezählt in `lemma-rest-2026-12-23.tsv`.
+5. Eingetragen mit demselben Skript, `--verfahren "Vergleich gleicher Wortfolgen"`.
+
+Auch diese Korrekturen hat kein Mensch geprüft.
+
+## Die größten Gruppen der ersten Lesung
 
 | Form | stand unter | steht jetzt unter | Wörter |
 |---|---|---|---:|
@@ -33,9 +47,21 @@ Kein Mensch hat die Korrekturen geprüft.
 | *gestift* (gestiftet) | Nomen `lemma_2256` | *stiften* `lemma_5771` | 90 |
 | *gabe* (Gabe) | *geben* `lemma_1961` | `lemma_1839` | 84 |
 
+## Die größten Gruppen der zweiten Lesung
+
+| Form | stand unter | steht jetzt unter | Wörter |
+|---|---|---|---:|
+| *sî* (sie) | *sîn* `lemma_5432` | *sie* `lemma_56116` (152, Femininum Singular), `lemma_5454` (76, Plural) | 228 |
+| *strite* (Streit) | *strîten* `lemma_5818` | *strît* `lemma_5815` | 82 |
+| *wart* (wurde) | *wesen* `lemma_7505` | *werden* `lemma_7489` | 50 |
+| *an* (ohne) | *an* `lemma_199` | *âne* `lemma_13` | 50 |
+| *wan* (Zweifel, Erwartung) | *wan* `lemma_7385` | *wân* `lemma_7336` | 41 |
+| *hant* (haben) | *hant* `lemma_2640` | *haben* `lemma_2598` | 40 |
+
 ## Nicht geprüft
 
-- Die Suche mit nur einem Wort davor und danach (`--fenster 1`) findet 3.862 Wortfolgen. Sie sind nicht durchgelesen.
+- **Das Pronomen *sî* unter dem Verb *sîn*.** Die Form steht im ganzen Korpus rund 9.000-mal unter `lemma_5432`, in vielen Texten (VIR, IW, WUT, FD, FLO) offenbar durchgehend, darunter echte Konjunktive („sei“). Das ist Stelle für Stelle zu lesen und ein eigenes Arbeitspaket.
+- Die übrigen Gruppen in `lemma-rest-2026-12-23.tsv`.
 - Fassungen desselben Werks (FD und FDS, NEI und NEIC, WRB und WRW, NBB, NLA, NLB und NLC) sind nicht eigens Zeile für Zeile verglichen.
 - Drei Formen sind nur in einem Teil der Texte nachgelesen: *kume* in FDS, FBS, FLD, EKL, REN und TR, *nit* in FDS, FBS, FLD, NBB, NLA, REN und TR, *wan* in FDS, FLD und FBS.
 

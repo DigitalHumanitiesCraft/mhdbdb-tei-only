@@ -158,6 +158,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 50 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 110 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben,
         Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND-
@@ -3475,7 +3476,7 @@
           <w xml:id="WVO_41900_1" lemmaRef="lexicon.xml#lemma_3507" pos="NOM" ana="lexicon.xml#lemma_3507_sense_5555" corresp="variants.xml#type_77862">kuenc</w>
           <w xml:id="WVO_41900_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="WVO_41900_3" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19957">sprach</w>
-          <w xml:id="WVO_41900_4" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="WVO_41900_4" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <w xml:id="WVO_41900_5" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
           <w xml:id="WVO_41900_6" lemmaRef="lexicon.xml#lemma_5686" pos="NOM" corresp="variants.xml#type_19931">spot</w>
           <pc xml:id="WVO_41900_7" join="left">:</pc>
@@ -6266,7 +6267,7 @@
         </l>
         <l n="751">
           <w xml:id="WVO_75100_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_75100_1" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_75100_1" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_75100_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="WVO_75100_3" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
           <w xml:id="WVO_75100_4" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
@@ -6853,7 +6854,7 @@
           <w xml:id="WVO_82500_2">sin</w>
           <pc xml:id="WVO_82500_3" join="left">,</pc>
           <w xml:id="WVO_82500_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_82500_5" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_82500_5" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_82500_6" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="WVO_82500_7" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
         </l>
@@ -7898,7 +7899,7 @@
         </l>
         <l n="959">
           <w xml:id="WVO_95900_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
-          <w xml:id="WVO_95900_1" lemmaRef="lexicon.xml#lemma_5090" pos="ADJ ADV" ana="lexicon.xml#lemma_5090_sense_7921" corresp="variants.xml#type_17644">samen</w>
+          <w xml:id="WVO_95900_1" lemmaRef="lexicon.xml#lemma_5039" pos="NOM" corresp="variants.xml#type_80192">samen</w>
           <w xml:id="WVO_95900_2" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="WVO_95900_3" lemmaRef="lexicon.xml#lemma_116" pos="ADV" ana="lexicon.xml#lemma_116_sense_150" corresp="variants.xml#type_289">alda</w>
           <w xml:id="WVO_95900_4" lemmaRef="lexicon.xml#lemma_4818" pos="VRB" corresp="variants.xml#type_221200">gerert</w>
@@ -8045,7 +8046,7 @@
         </l>
         <l n="977">
           <w xml:id="WVO_97700_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="WVO_97700_1" lemmaRef="lexicon.xml#lemma_3643" pos="ADJ ADV GRA" corresp="variants.xml#type_12644">laz</w>
+          <w xml:id="WVO_97700_1" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_80173">laz</w>
           <w xml:id="WVO_97700_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="WVO_97700_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="WVO_97700_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
@@ -8973,7 +8974,7 @@
           <w xml:id="WVO_109700_0" lemmaRef="lexicon.xml#lemma_3004" pos="ADV" ana="lexicon.xml#lemma_3004_sense_4808" corresp="variants.xml#type_10247">ie</w>
           <w xml:id="WVO_109700_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_186257">wesend</w>
           <w xml:id="WVO_109700_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-          <w xml:id="WVO_109700_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="WVO_109700_3" lemmaRef="lexicon.xml#lemma_13" pos="PRP" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <w xml:id="WVO_109700_4">ende</w>
           <pc xml:id="WVO_109700_5" join="left">,</pc>
         </l>
@@ -17262,7 +17263,7 @@
           <w xml:id="WVO_215700_2" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2055">bi</w>
           <w xml:id="WVO_215700_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
           <w xml:id="WVO_215700_4">sorgen</w>
-          <w xml:id="WVO_215700_5" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+          <w xml:id="WVO_215700_5" lemmaRef="lexicon.xml#lemma_13" pos="ADV" ana="lexicon.xml#lemma_13_sense_18" corresp="variants.xml#type_80156">an</w>
           <pc xml:id="WVO_215700_6" join="left">.</pc>
         </l>
         <l n="2158">
@@ -19618,7 +19619,7 @@
         </l>
         <l n="2466">
           <w xml:id="WVO_246600_0">sin</w>
-          <w xml:id="WVO_246600_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18957">pin</w>
+          <w xml:id="WVO_246600_1" lemmaRef="lexicon.xml#lemma_4664" pos="NOM" corresp="variants.xml#type_258734">pin</w>
           <w xml:id="WVO_246600_2" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="WVO_246600_3" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26937">wolte</w>
         </l>
@@ -20842,7 +20843,7 @@
           <w xml:id="WVO_262100_1" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="WVO_262100_2">hab</w>
           <w xml:id="WVO_262100_3">lieben</w>
-          <w xml:id="WVO_262100_4" lemmaRef="lexicon.xml#lemma_7385" pos="ADV CNJ" ana="lexicon.xml#lemma_7385_sense_11998" corresp="variants.xml#type_26640">wan</w>
+          <w xml:id="WVO_262100_4" lemmaRef="lexicon.xml#lemma_7336" pos="NOM" corresp="variants.xml#type_81485">wan</w>
           <pc xml:id="WVO_262100_5" join="left">,</pc>
         </l>
         <l n="2622">
@@ -26169,7 +26170,7 @@
           <w xml:id="WVO_329000_2" lemmaRef="lexicon.xml#lemma_4523" pos="CNJ" ana="lexicon.xml#lemma_4523_sense_7060" corresp="variants.xml#type_61484">auch</w>
           <w xml:id="WVO_329000_3">in</w>
           <w xml:id="WVO_329000_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="WVO_329000_5" lemmaRef="lexicon.xml#lemma_7334" pos="NOM" corresp="variants.xml#type_26410">wage</w>
+          <w xml:id="WVO_329000_5" lemmaRef="lexicon.xml#lemma_7326" pos="NOM" corresp="variants.xml#type_80535">wage</w>
           <w xml:id="WVO_329000_6">sin</w>
         </l>
         <l n="3291">
@@ -30148,7 +30149,7 @@
           <w xml:id="WVO_378900_1" lemmaRef="lexicon.xml#lemma_526" pos="ADJ ADV" corresp="variants.xml#type_45579">berait</w>
           <pc xml:id="WVO_378900_2" join="left">,</pc>
           <w xml:id="WVO_378900_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_378900_4" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_378900_4" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_378900_5">ir</w>
           <w xml:id="WVO_378900_6">went</w>
           <pc xml:id="WVO_378900_7" join="left">!</pc>
@@ -31450,7 +31451,7 @@
         </l>
         <l n="3955">
           <w xml:id="WVO_395500_0" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3255">da</w>
-          <w xml:id="WVO_395500_1" lemmaRef="lexicon.xml#lemma_4290" pos="VRB" corresp="variants.xml#type_14945">nahen</w>
+          <w xml:id="WVO_395500_1" lemmaRef="lexicon.xml#lemma_4281" pos="ADV" corresp="variants.xml#type_79970">nahen</w>
           <w xml:id="WVO_395500_2" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2055">bi</w>
           <w xml:id="WVO_395500_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
           <w xml:id="WVO_395500_4" lemmaRef="lexicon.xml#lemma_5010" pos="NOM" ana="lexicon.xml#lemma_5010_sense_7788" corresp="variants.xml#type_17344">rubin</w>
@@ -33220,7 +33221,7 @@
         </l>
         <l n="4181">
           <w xml:id="WVO_418100_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-          <w xml:id="WVO_418100_1" lemmaRef="lexicon.xml#lemma_3538" pos="VRB VEM" corresp="variants.xml#type_84039">kuend</w>
+          <w xml:id="WVO_418100_1" lemmaRef="lexicon.xml#lemma_3503" pos="VRB" ana="lexicon.xml#lemma_3503_sense_5551" corresp="variants.xml#type_375623">kuend</w>
           <w xml:id="WVO_418100_2" lemmaRef="lexicon.xml#lemma_56117" pos="PRO" ana="lexicon.xml#lemma_56117_sense_90961" corresp="variants.xml#type_304930">iu</w>
           <w xml:id="WVO_418100_3" lemmaRef="lexicon.xml#lemma_7725" pos="ADJ" corresp="variants.xml#type_27993">wunderlichiu</w>
           <w xml:id="WVO_418100_4" lemmaRef="lexicon.xml#lemma_1164" pos="NOM" corresp="variants.xml#type_3665">dinc</w>
@@ -36001,7 +36002,7 @@
         </l>
         <l n="4537">
           <w xml:id="WVO_453700_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_453700_1" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_453700_1" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_453700_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="WVO_453700_3" lemmaRef="lexicon.xml#lemma_18" pos="NOM" ana="lexicon.xml#lemma_18_sense_27" corresp="variants.xml#type_47045">atem</w>
           <w xml:id="WVO_453700_4" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2055">bi</w>
@@ -43122,7 +43123,7 @@
           <w xml:id="WVO_544400_2" lemmaRef="lexicon.xml#lemma_3503" pos="VRB" ana="lexicon.xml#lemma_3503_sense_5551" corresp="variants.xml#type_138976">kuendet</w>
           <w xml:id="WVO_544400_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="WVO_544400_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
-          <w xml:id="WVO_544400_5" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18957">pin</w>
+          <w xml:id="WVO_544400_5" lemmaRef="lexicon.xml#lemma_4664" pos="NOM" corresp="variants.xml#type_258734">pin</w>
         </l>
         <l n="5445">
           <w xml:id="WVO_544500_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
@@ -49133,7 +49134,7 @@
         <l n="6221">
           <w xml:id="WVO_622100_0">in</w>
           <w xml:id="WVO_622100_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
-          <w xml:id="WVO_622100_2" lemmaRef="lexicon.xml#lemma_7081" pos="VRB" corresp="variants.xml#type_25039">vinde</w>
+          <w xml:id="WVO_622100_2" lemmaRef="lexicon.xml#lemma_7048" pos="NOM" ana="lexicon.xml#lemma_7048_sense_11428" corresp="variants.xml#type_78452">vinde</w>
           <w xml:id="WVO_622100_3" lemmaRef="lexicon.xml#lemma_5184" pos="VRB" ana="lexicon.xml#lemma_5184_sense_8063" corresp="variants.xml#type_17987">scharn</w>
           <pc xml:id="WVO_622100_4" join="left">.</pc>
         </l>
@@ -50240,7 +50241,7 @@
           <w xml:id="WVO_636300_1">her</w>
           <w xml:id="WVO_636300_2" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="WVO_636300_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
-          <w xml:id="WVO_636300_4" lemmaRef="lexicon.xml#lemma_5505" pos="NOM" corresp="variants.xml#type_19219">siten</w>
+          <w xml:id="WVO_636300_4" lemmaRef="lexicon.xml#lemma_5435" pos="NOM" corresp="variants.xml#type_80558">siten</w>
           <pc xml:id="WVO_636300_5" join="left">,</pc>
         </l>
         <l n="6364">
@@ -54972,7 +54973,7 @@
           <w xml:id="WVO_695900_0">ir</w>
           <w xml:id="WVO_695900_1" lemmaRef="lexicon.xml#lemma_3964" pos="ADJ" corresp="variants.xml#type_87318">manicvaltig</w>
           <w xml:id="WVO_695900_2" lemmaRef="lexicon.xml#lemma_3089" pos="NOM" ana="lexicon.xml#lemma_3089_sense_4912" corresp="variants.xml#type_10600">jamers</w>
-          <w xml:id="WVO_695900_3" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18957">pin</w>
+          <w xml:id="WVO_695900_3" lemmaRef="lexicon.xml#lemma_4664" pos="NOM" corresp="variants.xml#type_258734">pin</w>
           <pc xml:id="WVO_695900_4" join="left">.</pc>
         </l>
         <l n="6960">
@@ -58537,7 +58538,7 @@
         </l>
         <l n="7402">
           <w xml:id="WVO_740200_0">ir</w>
-          <w xml:id="WVO_740200_1" lemmaRef="lexicon.xml#lemma_7672" pos="NOM VRB" corresp="variants.xml#type_27791">wizzen</w>
+          <w xml:id="WVO_740200_1" lemmaRef="lexicon.xml#lemma_7549" pos="ADJ" corresp="variants.xml#type_222322">wizzen</w>
           <w xml:id="WVO_740200_2" lemmaRef="lexicon.xml#lemma_2640" pos="NOM" ana="lexicon.xml#lemma_2640_sense_4250" corresp="variants.xml#type_8901">hende</w>
           <w xml:id="WVO_740200_3" lemmaRef="lexicon.xml#lemma_4848" pos="NOM ADJ" corresp="variants.xml#type_45668">raine</w>
           <pc xml:id="WVO_740200_4" join="left">,</pc>
@@ -60701,7 +60702,7 @@
         <l n="7679">
           <w xml:id="WVO_767900_0" lemmaRef="lexicon.xml#lemma_4152" pos="VRB" corresp="variants.xml#type_14478">misset</w>
           <w xml:id="WVO_767900_1" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_767900_2" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_767900_2" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_767900_3">sie</w>
           <w xml:id="WVO_767900_4" lemmaRef="lexicon.xml#lemma_3659" pos="NOM VRB" ana="lexicon.xml#lemma_3659_sense_5776" corresp="variants.xml#type_12708">leben</w>
           <pc xml:id="WVO_767900_5" join="left">.</pc>
@@ -61438,7 +61439,7 @@
         </l>
         <l n="7776">
           <w xml:id="WVO_777600_0" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
-          <w xml:id="WVO_777600_1" lemmaRef="lexicon.xml#lemma_5818" pos="VRB" corresp="variants.xml#type_20509">strite</w>
+          <w xml:id="WVO_777600_1" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_78763">strite</w>
           <w xml:id="WVO_777600_2">was</w>
           <w xml:id="WVO_777600_3" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
           <w xml:id="WVO_777600_4" lemmaRef="lexicon.xml#lemma_4435" pos="NOM ADJ" ana="lexicon.xml#lemma_4435_sense_6915" corresp="variants.xml#type_221694">nuetz</w>
@@ -62133,7 +62134,7 @@
         </l>
         <l n="7871">
           <w xml:id="WVO_787100_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="WVO_787100_1" lemmaRef="lexicon.xml#lemma_5818" pos="VRB" corresp="variants.xml#type_20509">strite</w>
+          <w xml:id="WVO_787100_1" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_78763">strite</w>
           <w xml:id="WVO_787100_2" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
           <w xml:id="WVO_787100_3" lemmaRef="lexicon.xml#lemma_1499" pos="VRB" ana="lexicon.xml#lemma_1499_sense_2327" corresp="variants.xml#type_54727">entworhten</w>
           <pc xml:id="WVO_787100_4" join="left">.</pc>
@@ -64082,7 +64083,7 @@
         </l>
         <l n="8133">
           <w xml:id="WVO_813300_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_813300_1" lemmaRef="lexicon.xml#lemma_7081" pos="VRB" corresp="variants.xml#type_25039">vinde</w>
+          <w xml:id="WVO_813300_1" lemmaRef="lexicon.xml#lemma_7048" pos="NOM" ana="lexicon.xml#lemma_7048_sense_11428" corresp="variants.xml#type_78452">vinde</w>
           <w xml:id="WVO_813300_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="WVO_813300_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="WVO_813300_4" lemmaRef="lexicon.xml#lemma_42010" pos="NOM" ana="lexicon.xml#lemma_42010_sense_65056" corresp="variants.xml#type_222088">cletten</w>
@@ -65578,7 +65579,7 @@
           <w xml:id="WVO_833100_4" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
           <pc xml:id="WVO_833100_5" join="left">!</pc>
           <w xml:id="WVO_833100_6">wes</w>
-          <w xml:id="WVO_833100_7" lemmaRef="lexicon.xml#lemma_722" pos="VRB" corresp="variants.xml#type_2232">bit</w>
+          <w xml:id="WVO_833100_7" lemmaRef="lexicon.xml#lemma_687" pos="VRB" ana="lexicon.xml#lemma_687_sense_1105" corresp="variants.xml#type_289343">bit</w>
           <w xml:id="WVO_833100_8">ir</w>
           <w xml:id="WVO_833100_9" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
           <pc xml:id="WVO_833100_10" join="left">?</pc>
@@ -65872,7 +65873,7 @@
         <l n="8370">
           <w xml:id="WVO_837000_0">in</w>
           <w xml:id="WVO_837000_1" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="WVO_837000_2" lemmaRef="lexicon.xml#lemma_5818" pos="VRB" corresp="variants.xml#type_20509">strite</w>
+          <w xml:id="WVO_837000_2" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_78763">strite</w>
           <w xml:id="WVO_837000_3" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" corresp="variants.xml#type_49215">wart</w>
           <w xml:id="WVO_837000_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4316">ain</w>
           <w xml:id="WVO_837000_5" lemmaRef="lexicon.xml#lemma_18137" pos="NOM" ana="lexicon.xml#lemma_18137_sense_30634" corresp="variants.xml#type_78647">gelm</w>
@@ -70558,7 +70559,7 @@
         </l>
         <l n="8974">
           <w xml:id="WVO_897400_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="WVO_897400_1" lemmaRef="lexicon.xml#lemma_3643" pos="ADJ ADV GRA" corresp="variants.xml#type_12644">laz</w>
+          <w xml:id="WVO_897400_1" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_80173">laz</w>
           <w xml:id="WVO_897400_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="WVO_897400_3" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
           <w xml:id="WVO_897400_4" lemmaRef="lexicon.xml#lemma_6835" pos="VRB" corresp="variants.xml#type_23960">verderben</w>
@@ -71118,7 +71119,7 @@
           <w xml:id="WVO_904200_1" lemmaRef="lexicon.xml#lemma_2684" pos="NOM" corresp="variants.xml#type_9039">herre</w>
           <pc xml:id="WVO_904200_2" join="left">,</pc>
           <w xml:id="WVO_904200_3">ir</w>
-          <w xml:id="WVO_904200_4" lemmaRef="lexicon.xml#lemma_4233" pos="VRB" corresp="variants.xml#type_58952">mueget</w>
+          <w xml:id="WVO_904200_4" lemmaRef="lexicon.xml#lemma_4240" pos="VEM" corresp="variants.xml#type_375545">mueget</w>
           <w xml:id="WVO_904200_5" lemmaRef="lexicon.xml#lemma_1971" pos="VRB" corresp="variants.xml#type_6677">gebieten</w>
         </l>
         <l n="9043">
@@ -72957,7 +72958,7 @@
         </l>
         <l n="9282">
           <w xml:id="WVO_928200_0">si</w>
-          <w xml:id="WVO_928200_1" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" corresp="variants.xml#type_26981">wanden</w>
+          <w xml:id="WVO_928200_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80589">wanden</w>
           <w xml:id="WVO_928200_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="WVO_928200_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="WVO_928200_4">waer</w>
@@ -78010,7 +78011,7 @@
           <w xml:id="WVO_992600_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="WVO_992600_1">in</w>
           <w xml:id="WVO_992600_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="WVO_992600_3" lemmaRef="lexicon.xml#lemma_7334" pos="NOM" corresp="variants.xml#type_26410">wage</w>
+          <w xml:id="WVO_992600_3" lemmaRef="lexicon.xml#lemma_7326" pos="NOM" corresp="variants.xml#type_80535">wage</w>
           <w xml:id="WVO_992600_4" lemmaRef="lexicon.xml#lemma_1672" pos="VRB" corresp="variants.xml#type_5681">ertrenket</w>
           <pc xml:id="WVO_992600_5" join="left">:</pc>
         </l>
@@ -79402,7 +79403,7 @@
         </l>
         <l n="10092">
           <w xml:id="WVO_1009200_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_1009200_1" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_1009200_1" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_1009200_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="WVO_1009200_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10237">mir</w>
           <w xml:id="WVO_1009200_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
@@ -80978,7 +80979,7 @@
           <w xml:id="WVO_1029000_0" lemmaRef="lexicon.xml#lemma_1556" pos="VRB" corresp="variants.xml#type_5200">erge</w>
           <pc xml:id="WVO_1029000_1" join="left">,</pc>
           <w xml:id="WVO_1029000_2" lemmaRef="lexicon.xml#lemma_1185" pos="CNJ" ana="lexicon.xml#lemma_1185_sense_1872" corresp="variants.xml#type_3758">doch</w>
-          <w xml:id="WVO_1029000_3" lemmaRef="lexicon.xml#lemma_6250" pos="VRB" corresp="variants.xml#type_22085">getruwe</w>
+          <w xml:id="WVO_1029000_3" lemmaRef="lexicon.xml#lemma_2282" pos="VRB" corresp="variants.xml#type_375542">getruwe</w>
           <w xml:id="WVO_1029000_4" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="WVO_1029000_5" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3963">dir</w>
         </l>
@@ -83772,7 +83773,7 @@
         </l>
         <l n="10646">
           <w xml:id="WVO_1064600_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="WVO_1064600_1" lemmaRef="lexicon.xml#lemma_3870" pos="NOM ADJ" corresp="variants.xml#type_78592">luter</w>
+          <w xml:id="WVO_1064600_1" lemmaRef="lexicon.xml#lemma_3867" pos="ADJ" corresp="variants.xml#type_78630">luter</w>
           <w xml:id="WVO_1064600_2" lemmaRef="lexicon.xml#lemma_5775" pos="NOM" corresp="variants.xml#type_20324">stimme</w>
           <w xml:id="WVO_1064600_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="WVO_1064600_4" lemmaRef="lexicon.xml#lemma_3325" pos="NOM ADJ" ana="lexicon.xml#lemma_3325_sense_5208" corresp="variants.xml#type_65737">kuesche</w>
@@ -84707,7 +84708,7 @@
           <w xml:id="WVO_1076300_1">man</w>
           <pc xml:id="WVO_1076300_2" join="left">,</pc>
           <w xml:id="WVO_1076300_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_1076300_4" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_1076300_4" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_1076300_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
           <w xml:id="WVO_1076300_6" lemmaRef="lexicon.xml#lemma_2044" pos="NOM" corresp="variants.xml#type_107143">gaist</w>
           <w xml:id="WVO_1076300_7" lemmaRef="lexicon.xml#lemma_678" pos="PRP" ana="lexicon.xml#lemma_678_sense_1096" corresp="variants.xml#type_2055">bi</w>
@@ -89245,7 +89246,7 @@
         </l>
         <l n="11309">
           <w xml:id="WVO_1130900_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_1130900_1" lemmaRef="lexicon.xml#lemma_4777" pos="VRB" corresp="variants.xml#type_16418">qual</w>
+          <w xml:id="WVO_1130900_1" lemmaRef="lexicon.xml#lemma_4771" pos="NOM" ana="lexicon.xml#lemma_4771_sense_7371" corresp="variants.xml#type_85836">qual</w>
           <w xml:id="WVO_1130900_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="WVO_1130900_3">si</w>
           <w xml:id="WVO_1130900_4">leit</w>
@@ -99981,7 +99982,7 @@
         </l>
         <l n="12725">
           <w xml:id="WVO_1272500_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="WVO_1272500_1" lemmaRef="lexicon.xml#lemma_3643" pos="ADJ ADV GRA" corresp="variants.xml#type_12644">laz</w>
+          <w xml:id="WVO_1272500_1" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_80173">laz</w>
           <w xml:id="WVO_1272500_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="WVO_1272500_3" lemmaRef="lexicon.xml#lemma_106" pos="ADJ ADV" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_263">alles</w>
           <w xml:id="WVO_1272500_4" lemmaRef="lexicon.xml#lemma_504" pos="VRB" ana="lexicon.xml#lemma_504_sense_722" corresp="variants.xml#type_1474">bliben</w>
@@ -108919,7 +108920,7 @@
         </l>
         <l n="13910">
           <w xml:id="WVO_1391000_0">si</w>
-          <w xml:id="WVO_1391000_1" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" corresp="variants.xml#type_26981">wanden</w>
+          <w xml:id="WVO_1391000_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80589">wanden</w>
           <w xml:id="WVO_1391000_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="WVO_1391000_3">in</w>
           <w xml:id="WVO_1391000_4" lemmaRef="lexicon.xml#lemma_3889" pos="NOM" corresp="variants.xml#type_13592">lufte</w>
@@ -110830,7 +110831,7 @@
         </l>
         <l n="14153">
           <w xml:id="WVO_1415300_0" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19596">so</w>
-          <w xml:id="WVO_1415300_1" lemmaRef="lexicon.xml#lemma_5350" pos="NOM ADJ" ana="lexicon.xml#lemma_5350_sense_8360" corresp="variants.xml#type_18612">ser</w>
+          <w xml:id="WVO_1415300_1" lemmaRef="lexicon.xml#lemma_5351" pos="ADV" ana="lexicon.xml#lemma_5351_sense_8362" corresp="variants.xml#type_80178">ser</w>
           <w xml:id="WVO_1415300_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
           <w xml:id="WVO_1415300_3" lemmaRef="lexicon.xml#lemma_2410" pos="NOM" ana="lexicon.xml#lemma_2410_sense_3884" corresp="variants.xml#type_8114">girde</w>
           <w xml:id="WVO_1415300_4">si</w>
@@ -111419,7 +111420,7 @@
           <w xml:id="WVO_1422900_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
           <w xml:id="WVO_1422900_1" lemmaRef="lexicon.xml#lemma_724" pos="ADJ ADV" corresp="variants.xml#type_2261">bitterlichen</w>
           <w xml:id="WVO_1422900_2" lemmaRef="lexicon.xml#lemma_6118" pos="NOM ADJ" ana="lexicon.xml#lemma_6118_sense_9650" corresp="variants.xml#type_21565">todes</w>
-          <w xml:id="WVO_1422900_3" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18957">pin</w>
+          <w xml:id="WVO_1422900_3" lemmaRef="lexicon.xml#lemma_4664" pos="NOM" corresp="variants.xml#type_258734">pin</w>
           <pc xml:id="WVO_1422900_4" join="left">,</pc>
         </l>
         <l n="14230">
@@ -111772,7 +111773,7 @@
         </l>
         <l n="14275">
           <w xml:id="WVO_1427500_0">si</w>
-          <w xml:id="WVO_1427500_1" lemmaRef="lexicon.xml#lemma_7479" pos="VRB" corresp="variants.xml#type_26981">wanden</w>
+          <w xml:id="WVO_1427500_1" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_80589">wanden</w>
           <w xml:id="WVO_1427500_2" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
           <w xml:id="WVO_1427500_3">si</w>
           <w xml:id="WVO_1427500_4" lemmaRef="lexicon.xml#lemma_4368" pos="ADV" ana="lexicon.xml#lemma_4368_sense_6825" corresp="variants.xml#type_44353">nymmer</w>
@@ -113077,7 +113078,7 @@
         <l n="14446">
           <w xml:id="WVO_1444600_0" lemmaRef="lexicon.xml#lemma_578" pos="VRB" corresp="variants.xml#type_1726">besetzet</w>
           <w xml:id="WVO_1444600_1" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="WVO_1444600_2" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="WVO_1444600_2" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="WVO_1444600_3" lemmaRef="lexicon.xml#lemma_3437" pos="NOM" corresp="variants.xml#type_11854">kraft</w>
           <pc xml:id="WVO_1444600_4" join="left">.</pc>
         </l>
@@ -113661,7 +113662,7 @@
           <w xml:id="WVO_1452300_0">min</w>
           <w xml:id="WVO_1452300_1">sin</w>
           <w xml:id="WVO_1452300_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_1452300_3" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_1452300_3" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_1452300_4" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_4999">er</w>
           <w xml:id="WVO_1452300_5">sinne</w>
           <w xml:id="WVO_1452300_6" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8758">hat</w>
@@ -123174,7 +123175,7 @@
         </l>
         <l n="15763">
           <w xml:id="WVO_1576300_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_1576300_1" lemmaRef="lexicon.xml#lemma_7473" pos="VRB VEM" corresp="variants.xml#type_26922">wil</w>
+          <w xml:id="WVO_1576300_1" lemmaRef="lexicon.xml#lemma_7529" pos="NOM" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_80147">wil</w>
           <w xml:id="WVO_1576300_2" lemmaRef="lexicon.xml#lemma_4281" pos="ADJ ADV" corresp="variants.xml#type_14891">nach</w>
           <w xml:id="WVO_1576300_3" lemmaRef="lexicon.xml#lemma_7623" pos="NAM" ana="lexicon.xml#lemma_7623_sense_12492" corresp="variants.xml#type_68052">wildhelm</w>
           <w xml:id="WVO_1576300_4">lait</w>
@@ -124723,7 +124724,7 @@
           <w xml:id="WVO_1595500_4" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_73012">lazz</w>
           <w xml:id="WVO_1595500_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="WVO_1595500_6">ane</w>
-          <w xml:id="WVO_1595500_7" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_158951">nit</w>
+          <w xml:id="WVO_1595500_7" lemmaRef="lexicon.xml#lemma_4350" pos="NOM" corresp="variants.xml#type_375437">nit</w>
           <pc xml:id="WVO_1595500_8" join="left">.</pc>
         </l>
         <l n="15956">
@@ -126590,7 +126591,7 @@
         <l n="16209">
           <w xml:id="WVO_1620900_0" lemmaRef="lexicon.xml#lemma_2598" pos="VRB VEX" corresp="variants.xml#type_8758">hat</w>
           <w xml:id="WVO_1620900_1" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="WVO_1620900_2" lemmaRef="lexicon.xml#lemma_7356" pos="ADJ" ana="lexicon.xml#lemma_7356_sense_11936" corresp="variants.xml#type_26540">werlicher</w>
+          <w xml:id="WVO_1620900_2" lemmaRef="lexicon.xml#lemma_7493" pos="ADJ" corresp="variants.xml#type_375500">werlicher</w>
           <w xml:id="WVO_1620900_3" lemmaRef="lexicon.xml#lemma_3437" pos="NOM" corresp="variants.xml#type_11854">kraft</w>
           <pc xml:id="WVO_1620900_4" join="left">.</pc>
         </l>
@@ -129418,7 +129419,7 @@
           <w xml:id="WVO_1658300_1" lemmaRef="lexicon.xml#lemma_6678" pos="ADJ NEG" corresp="variants.xml#type_23355">unwerder</w>
           <pc xml:id="WVO_1658300_2" join="left">,</pc>
           <w xml:id="WVO_1658300_3" lemmaRef="lexicon.xml#lemma_1185" pos="CNJ" ana="lexicon.xml#lemma_1185_sense_1872" corresp="variants.xml#type_3758">doch</w>
-          <w xml:id="WVO_1658300_4" lemmaRef="lexicon.xml#lemma_3643" pos="ADJ ADV GRA" corresp="variants.xml#type_12644">laz</w>
+          <w xml:id="WVO_1658300_4" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_80173">laz</w>
           <w xml:id="WVO_1658300_5" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="WVO_1658300_6" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
         </l>
@@ -139158,7 +139159,7 @@
           <w xml:id="WVO_1785300_2">si</w>
           <w xml:id="WVO_1785300_3" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
           <w xml:id="WVO_1785300_4" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="WVO_1785300_5" lemmaRef="lexicon.xml#lemma_7081" pos="VRB" corresp="variants.xml#type_25039">vinde</w>
+          <w xml:id="WVO_1785300_5" lemmaRef="lexicon.xml#lemma_7048" pos="NOM" ana="lexicon.xml#lemma_7048_sense_11428" corresp="variants.xml#type_78452">vinde</w>
           <pc xml:id="WVO_1785300_6" join="left">.</pc>
         </l>
         <l n="17854">
@@ -139715,7 +139716,7 @@
           <w xml:id="WVO_1792500_1" lemmaRef="lexicon.xml#lemma_2846" pos="ADV" ana="lexicon.xml#lemma_2846_sense_4571" corresp="variants.xml#type_90996">hinden</w>
           <w xml:id="WVO_1792500_2" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
           <w xml:id="WVO_1792500_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3504">dem</w>
-          <w xml:id="WVO_1792500_4" lemmaRef="lexicon.xml#lemma_5818" pos="VRB" corresp="variants.xml#type_20509">strite</w>
+          <w xml:id="WVO_1792500_4" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" corresp="variants.xml#type_78763">strite</w>
           <w xml:id="WVO_1792500_5">was</w>
           <pc xml:id="WVO_1792500_6" join="left">.</pc>
         </l>
@@ -142883,7 +142884,7 @@
         </l>
         <l n="18331">
           <w xml:id="WVO_1833100_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
-          <w xml:id="WVO_1833100_1" lemmaRef="lexicon.xml#lemma_3643" pos="ADJ ADV GRA" corresp="variants.xml#type_12644">laz</w>
+          <w xml:id="WVO_1833100_1" lemmaRef="lexicon.xml#lemma_3567" pos="VRB" corresp="variants.xml#type_80173">laz</w>
           <w xml:id="WVO_1833100_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="WVO_1833100_3" lemmaRef="lexicon.xml#lemma_6471" pos="ADJ ADV PRP" ana="lexicon.xml#lemma_6471_sense_10240" corresp="variants.xml#type_22836">under</w>
           <w xml:id="WVO_1833100_4">wegen</w>
@@ -147439,7 +147440,7 @@
           <pc xml:id="WVO_1890300_1" join="left">,</pc>
           <w xml:id="WVO_1890300_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
           <w xml:id="WVO_1890300_3" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-          <w xml:id="WVO_1890300_4" lemmaRef="lexicon.xml#lemma_3797" pos="NOM" corresp="variants.xml#type_13232">lide</w>
+          <w xml:id="WVO_1890300_4" lemmaRef="lexicon.xml#lemma_3730" pos="VRB" ana="lexicon.xml#lemma_3730_sense_5910" corresp="variants.xml#type_64637">lide</w>
           <w xml:id="WVO_1890300_5" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="WVO_1890300_6" lemmaRef="lexicon.xml#lemma_1242" pos="PRO" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_3963">dir</w>
           <pc xml:id="WVO_1890300_7" join="left">:</pc>
@@ -152435,7 +152436,7 @@
           <w xml:id="WVO_1954200_0">la</w>
           <w xml:id="WVO_1954200_1" lemmaRef="lexicon.xml#lemma_5445" pos="PRO" ana="lexicon.xml#lemma_5445_sense_8495" corresp="variants.xml#type_19017">sich</w>
           <w xml:id="WVO_1954200_2" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_66952">din</w>
-          <w xml:id="WVO_1954200_3" lemmaRef="lexicon.xml#lemma_2573" pos="NOM ADJ ADV" corresp="variants.xml#type_67738">guet</w>
+          <w xml:id="WVO_1954200_3" lemmaRef="lexicon.xml#lemma_2551" pos="NOM" ana="lexicon.xml#lemma_2551_sense_4091" corresp="variants.xml#type_81339">guet</w>
           <w xml:id="WVO_1954200_4" lemmaRef="lexicon.xml#lemma_1523" pos="VRB" ana="lexicon.xml#lemma_1523_sense_2365" corresp="variants.xml#type_5053">erbarmen</w>
         </l>
         <l n="19543">

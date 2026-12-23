@@ -115,6 +115,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 3 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 10 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2026-12-17" who="#editor">#139: 85 eindeutig falsche Lemmata korrigiert, gefunden im Vergleich der Parallelrezepte mit den CoReMA-Kochbüchern. Liste: ingest/cor/kochbuecher-korrekturen-2026-12-17.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
@@ -2099,7 +2100,7 @@
           <w xml:id="SUB1_14090_9" lemmaRef="lexicon.xml#lemma_7677" pos="NOM ADV" ana="lexicon.xml#lemma_7677_sense_12586" corresp="variants.xml#type_27811">wol</w>
           <w xml:id="SUB1_14090_10" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19968">sprechen</w>
           <w xml:id="SUB1_14090_11" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
-          <w xml:id="SUB1_14090_12" lemmaRef="lexicon.xml#lemma_5933" pos="ADV CNJ IPA" ana="lexicon.xml#lemma_5933_sense_9403" corresp="variants.xml#type_259850">wan</w>
+          <w xml:id="SUB1_14090_12" lemmaRef="lexicon.xml#lemma_9209" pos="IPA" ana="lexicon.xml#lemma_9209_sense_13741" corresp="variants.xml#type_375605">wan</w>
           <w xml:id="SUB1_14090_13" lemmaRef="lexicon.xml#lemma_3400" pos="VRB" ana="lexicon.xml#lemma_3400_sense_5361" corresp="variants.xml#type_11723">kumpt</w>
           <lb n="10"/>
           <w xml:id="SUB1_14100_0" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -6563,7 +6564,7 @@
           <hi rend="initial">
             <w xml:id="SUB1_49001_0">ein</w>
           </hi>
-          <w xml:id="SUB1_49001_1" lemmaRef="lexicon.xml#lemma_4215" pos="NOM" corresp="variants.xml#type_156479">gemuess</w>
+          <w xml:id="SUB1_49001_1" lemmaRef="lexicon.xml#lemma_48946" pos="NOM" corresp="variants.xml#type_375246">gemuess</w>
           <w xml:id="SUB1_49001_2" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="SUB1_49001_3">ein</w>
           <w xml:id="SUB1_49001_4" lemmaRef="lexicon.xml#lemma_7100" pos="NOM" ana="lexicon.xml#lemma_7100_sense_11499" corresp="variants.xml#type_25090">visch</w>
@@ -7313,7 +7314,7 @@
             <w xml:id="SUB1_54010_0" lemmaRef="lexicon.xml#lemma_9050" pos="PRO VEM" corresp="variants.xml#type_30687">wildu</w>
           </hi>
           <w xml:id="SUB1_54010_1">ein</w>
-          <w xml:id="SUB1_54010_2" lemmaRef="lexicon.xml#lemma_4215" pos="NOM" corresp="variants.xml#type_156479">gemuess</w>
+          <w xml:id="SUB1_54010_2" lemmaRef="lexicon.xml#lemma_48946" pos="NOM" corresp="variants.xml#type_375246">gemuess</w>
           <w xml:id="SUB1_54010_3" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="SUB1_54010_4" lemmaRef="lexicon.xml#lemma_4823" pos="VRB" corresp="variants.xml#type_284422">rehen</w>
           <w xml:id="SUB1_54010_5">han</w>

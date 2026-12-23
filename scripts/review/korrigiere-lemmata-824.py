@@ -14,7 +14,7 @@ unbekannte ID, andere Form, anderes altes Lemma, mehrteiliges @lemmaRef,
 fehlendes Ziellemma oder doppelte ID brechen ab, ohne etwas zu schreiben.
 
 Aufruf:
-    python scripts/review/korrigiere-lemmata-824.py --liste ingest/review/824/x.tsv --datum 2026-12-18 [--trocken]
+    python scripts/review/korrigiere-lemmata-824.py --liste ingest/review/824/x.tsv --datum 2026-12-18 --verfahren "Vergleich gleicher Wortfolgen" [--trocken]
 """
 import argparse
 import csv
@@ -75,6 +75,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--liste", required=True, type=Path)
     ap.add_argument("--datum", required=True)
+    ap.add_argument("--verfahren", required=True,
+                    help='wie die Stellen gefunden wurden, steht so im <change>, z. B. "Vergleich gleicher Wortfolgen"')
     ap.add_argument("--trocken", action="store_true")
     a = ap.parse_args()
 
@@ -111,8 +113,11 @@ def main():
     for sigle in sorted(je_datei):
         pfad = REPO / "tei" / f"{sigle}.tei.xml"
         text = pfad.read_bytes().decode("utf-8")
+        gesucht = {z["xml_id"] for z in je_datei[sigle]}
+        stellen = {m.group(1): m for m in re.finditer(r'<w xml:id="([^"]+)"[^>]*>', text) if m.group(1) in gesucht}
+        ersatz = []
         for z in je_datei[sigle]:
-            m = re.search(r'<w xml:id="' + re.escape(z["xml_id"]) + r'"[^>]*>', text)
+            m = stellen.get(z["xml_id"])
             if not m:
                 fehler.append(f"{z['xml_id']}: <w> nicht gefunden")
                 continue
@@ -139,11 +144,16 @@ def main():
             neu = attribut(neu, "pos", z["pos_neu"])
             neu = attribut(neu, "ana", ana)
             neu = attribut(neu, "corresp", f"variants.xml#{typ}")
-            text = text[:m.start()] + neu + text[m.end():]
+            ersatz.append((m.start(), m.end(), neu))
+        teile, ab = [], 0
+        for start, ende, neu in sorted(ersatz):
+            teile += [text[ab:start], neu]
+            ab = ende
+        text = "".join(teile) + text[ab:]
         n = len(je_datei[sigle])
         wort = "eindeutig falsches Lemma" if n == 1 else "eindeutig falsche Lemmata"
-        satz = (f"#824: {n} {wort} korrigiert, am Kontext gelesen (Vergleich gleicher "
-                f"Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: {a.liste.as_posix()}.")
+        satz = (f"#824: {n} {wort} korrigiert, am Kontext gelesen "
+                f"({a.verfahren}). Liste: {a.liste.as_posix()}.")
         text, k = re.subn(r"(<revisionDesc[^>]*>)(\r?\n\s*)",
                           lambda m: f'{m.group(1)}{m.group(2)}<change when="{a.datum}" who="#editor">'
                                     f"{escape(satz)}</change>{m.group(2)}", text, count=1)

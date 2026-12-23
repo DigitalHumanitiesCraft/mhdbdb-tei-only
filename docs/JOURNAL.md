@@ -4,6 +4,20 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-23: Gleiche Wortfolge, engeres Fenster (#824)
+
+**Was:** 3.558 Stellen gelesen, an denen dieselbe Folge aus drei Wörtern in einem anderen Text ein anderes Lemma hat. 1.849 Wörter in 251 Texten sind berichtigt, 143 stehen mit einer Frage in der offenen Liste, vier aus den CoReMA-Büchern sind für #139 notiert. Corpus 4.5.6, Authority 1.11.12. Listen und Verfahren in `ingest/review/824/`.
+
+**Was über den Einzelfall hinausgilt:**
+- Mit einem Wort weniger Kontext fand die Suche mehr Fehler als erwartet, nicht nur mehr Rauschen: Gut die Hälfte der gelesenen Stellen war falsch. Der Grund sind Formen, die in ganzen Texten am falschen Lemma hängen. Das größte Beispiel ist das Pronomen *sî*, das rund 9.000-mal unter dem Verb *sîn* steht. Korrigiert sind davon nur die 228 Stellen, die die Suche gezeigt hat.
+- Anders als am 18.12. sind die übrigen Stellen derselben Form nicht nachgelesen. `lemma-rest-2026-12-23.tsv` sagt je Text und Form, wie viele es sind. Ein Text kann dadurch dieselbe Form vorerst unter zwei Lemmata führen, das richtige nur dort, wo gelesen wurde.
+- `korrigiere-lemmata-824.py` schrieb das Verfahren des ersten Laufs fest in jeden Header. Es kommt jetzt über `--verfahren`, sonst hätten 251 Texte eine Nachlese behauptet, die es nicht gab.
+- Jede Lemmakorrektur im Korpus verändert das Nachschlagewerk der CoReMA-Bücher. Kein Gate merkt das: Erst `10-lemma.py assign apply pruefpaket --buch alle` brach ab, weil drei Formen neu mehrdeutig waren. An den Lemmata der vier Bücher änderte sich nichts, 80 Wörter bekamen einen Typ-Verweis.
+
+**Offen:** *sî* als eigenes Arbeitspaket, die übrigen Gruppen der Restliste, *kume*, *nit* und *wan* in den übrigen Texten, der Vergleich der Fassungen desselben Werks und die Fragen an KZW.
+
+---
+
 ## 2026-12-22: Variantentypen zu den berichtigten Lemmata (#139)
 
 **Was:** Phase 3 hat in `COR_BS1`, `COR_GR1` und `COR_W1` falsche Lemmata berichtigt, und 15 Wörter hatten danach keinen Variantentyp. Sie haben jetzt einen, angelegt in einem Lauf für alle Bücher statt dreimal einzeln. 992 von 74.702 Wörtern mit Lemma bleiben ohne Typ, weil das Lemma unsicher oder das Wort getrennt geschrieben ist. Authority 1.11.10, Corpus unverändert.

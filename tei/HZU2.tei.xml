@@ -108,6 +108,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 3 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 66 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 63 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/). 5 weitere Tokens der Form stat blieben bewusst unannotiert (Review).</change>
@@ -9666,7 +9667,7 @@
           <lb n="16"/>
           <w xml:id="HZU2_6313240424016_0">mier</w>
           <w xml:id="HZU2_6313240424016_1">hern</w>
-          <w xml:id="HZU2_6313240424016_2" lemmaRef="lexicon.xml#lemma_204" pos="NOM ADJ" ana="lexicon.xml#lemma_204_sense_256" corresp="variants.xml#type_545">andren</w>
+          <w xml:id="HZU2_6313240424016_2" lemmaRef="lexicon.xml#lemma_21581" pos="NAM" ana="lexicon.xml#lemma_21581_sense_35392" corresp="variants.xml#type_375554">andren</w>
           <w xml:id="HZU2_6313240424016_3" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
           <w xml:id="HZU2_6313240424016_4" lemmaRef="lexicon.xml#lemma_45453" pos="NAM" ana="lexicon.xml#lemma_45453_sense_70906" corresp="variants.xml#type_249740">sunnberch</w>
           <w xml:id="HZU2_6313240424016_5" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
@@ -115746,7 +115747,7 @@
           <w xml:id="HZU2_28214390817028_46" lemmaRef="lexicon.xml#lemma_7857" pos="NOM" ana="lexicon.xml#lemma_7857_sense_12879" corresp="variants.xml#type_82770">zeit</w>
           <w xml:id="HZU2_28214390817028_47" lemmaRef="lexicon.xml#lemma_7770" pos="PRP CNJ" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_28131">ze</w>
           <w xml:id="HZU2_28214390817028_48" lemmaRef="lexicon.xml#lemma_2065" pos="ADJ" corresp="variants.xml#type_102222">geleicher</w>
-          <w xml:id="HZU2_28214390817028_49" lemmaRef="lexicon.xml#lemma_7549" pos="NOM ADJ" corresp="variants.xml#type_150105">weiss</w>
+          <w xml:id="HZU2_28214390817028_49" lemmaRef="lexicon.xml#lemma_7538" pos="NOM" corresp="variants.xml#type_374299">weiss</w>
           <lb n="29"/>
           <w xml:id="HZU2_28214390817029_0" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="HZU2_28214390817029_1">sy</w>
@@ -116550,7 +116551,7 @@
           <w xml:id="HZU2_28314390902014_7" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_106438">dew</w>
           <w xml:id="HZU2_28314390902014_8" lemmaRef="lexicon.xml#lemma_7643" pos="PRO" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27647">wir</w>
           <w xml:id="HZU2_28314390902014_9" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
-          <w xml:id="HZU2_28314390902014_10" lemmaRef="lexicon.xml#lemma_7929" pos="ADJ NUM" ana="lexicon.xml#lemma_7929_sense_13005" corresp="variants.xml#type_155226">czwe</w>
+          <w xml:id="HZU2_28314390902014_10" lemmaRef="lexicon.xml#lemma_7770" pos="ADV" ana="lexicon.xml#lemma_7770_sense_12736" corresp="variants.xml#type_372979">czwe</w>
           <w xml:id="HZU2_28314390902014_11">haben</w>
           <w xml:id="HZU2_28314390902014_12" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_247019">aynem</w>
           <w xml:id="HZU2_28314390902014_13">geleichen</w>

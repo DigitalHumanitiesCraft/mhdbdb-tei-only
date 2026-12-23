@@ -127,6 +127,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 6 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 2 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 292 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 78 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
@@ -71761,7 +71762,7 @@
         </l>
         <l n="9372">
           <w xml:id="RVBR_9372_0">ir</w>
-          <w xml:id="RVBR_9372_1" lemmaRef="lexicon.xml#lemma_5434" pos="ADV PRP CNJ" ana="lexicon.xml#lemma_5434_sense_8481" corresp="variants.xml#type_18992">sît</w>
+          <w xml:id="RVBR_9372_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_375501">sît</w>
           <w xml:id="RVBR_9372_2" lemmaRef="lexicon.xml#lemma_6342" pos="ADV PRP" ana="lexicon.xml#lemma_6342_sense_9997" corresp="variants.xml#type_22500">ûz</w>
           <hi rend="upper_case_first_letter">
             <w xml:id="RVBR_9372_3">sahsen</w>
@@ -101721,7 +101722,7 @@
           <pc xml:id="RVBR_13317_1" join="left">,</pc>
           <w xml:id="RVBR_13317_2" lemmaRef="lexicon.xml#lemma_148" pos="CNJ" ana="lexicon.xml#lemma_148_sense_183" corresp="variants.xml#type_369">als</w>
           <w xml:id="RVBR_13317_3">in</w>
-          <w xml:id="RVBR_13317_4" lemmaRef="lexicon.xml#lemma_1256" pos="VRB" corresp="variants.xml#type_4012">bedûhte</w>
+          <w xml:id="RVBR_13317_4" lemmaRef="lexicon.xml#lemma_437" pos="VRB" ana="lexicon.xml#lemma_437_sense_597" corresp="variants.xml#type_375559">bedûhte</w>
           <pc xml:id="RVBR_13317_5" join="left">.</pc>
         </l>
         <l n="13318">
@@ -171294,7 +171295,7 @@
           <w xml:id="RVBR_22542_1" lemmaRef="lexicon.xml#lemma_3738" pos="NOM" ana="lexicon.xml#lemma_3738_sense_5924" corresp="variants.xml#type_13012">lîbe</w>
           <w xml:id="RVBR_22542_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="RVBR_22542_3">an</w>
-          <w xml:id="RVBR_22542_4" lemmaRef="lexicon.xml#lemma_2051" pos="VRB" corresp="variants.xml#type_6907">gelâze</w>
+          <w xml:id="RVBR_22542_4" lemmaRef="lexicon.xml#lemma_2050" pos="NOM" corresp="variants.xml#type_375428">gelâze</w>
           <pc xml:id="RVBR_22542_5" join="left">.</pc>
         </l>
         <l n="22543">
@@ -200843,7 +200844,7 @@
         <l n="26391">
           <w xml:id="RVBR_26391_0">wan</w>
           <w xml:id="RVBR_26391_1">sî</w>
-          <w xml:id="RVBR_26391_2" lemmaRef="lexicon.xml#lemma_5710" pos="VRB" corresp="variants.xml#type_115422">stæt</w>
+          <w xml:id="RVBR_26391_2" lemmaRef="lexicon.xml#lemma_5713" pos="ADV" corresp="variants.xml#type_287674">stæt</w>
           <w xml:id="RVBR_26391_3" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
           <w xml:id="RVBR_26391_4">inne</w>
           <w xml:id="RVBR_26391_5" lemmaRef="lexicon.xml#lemma_5943" pos="VRB" ana="lexicon.xml#lemma_5943_sense_9418" corresp="variants.xml#type_20954">swebt</w>
@@ -200934,7 +200935,7 @@
         </l>
         <l n="26403">
           <w xml:id="RVBR_26403_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
-          <w xml:id="RVBR_26403_1" lemmaRef="lexicon.xml#lemma_7529" pos="NOM ADV" ana="lexicon.xml#lemma_7529_sense_12293" corresp="variants.xml#type_27246">wîl</w>
+          <w xml:id="RVBR_26403_1" lemmaRef="lexicon.xml#lemma_7473" pos="VEM" corresp="variants.xml#type_375547">wîl</w>
           <w xml:id="RVBR_26403_2" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
           <w xml:id="RVBR_26403_3">inne</w>
           <w xml:id="RVBR_26403_4" lemmaRef="lexicon.xml#lemma_868" pos="VRB" corresp="variants.xml#type_2737">bringen</w>
@@ -202747,7 +202748,7 @@
         </l>
         <l n="26640">
           <w xml:id="RVBR_26640_0" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
-          <w xml:id="RVBR_26640_1" lemmaRef="lexicon.xml#lemma_4347" pos="ADJ" ana="lexicon.xml#lemma_4347_sense_6797" corresp="variants.xml#type_15169">nîde</w>
+          <w xml:id="RVBR_26640_1" lemmaRef="lexicon.xml#lemma_4350" pos="NOM" corresp="variants.xml#type_375511">nîde</w>
           <w xml:id="RVBR_26640_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
           <w xml:id="RVBR_26640_3">hazze</w>
           <w xml:id="RVBR_26640_4" lemmaRef="lexicon.xml#lemma_6380" pos="VRB" ana="lexicon.xml#lemma_6380_sense_10069" corresp="variants.xml#type_22602">überladen</w>

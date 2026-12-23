@@ -125,6 +125,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 4 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 18 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/). 32 weitere Tokens der Form minne blieben bewusst unannotiert (Review).</change>
       <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 27 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
@@ -8733,7 +8734,7 @@
           <l n="720">
             <w xml:id="LGR_720000_0" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3739">dô</w>
             <w xml:id="LGR_720000_1" lemmaRef="lexicon.xml#lemma_1842" pos="VRB" ana="lexicon.xml#lemma_1842_sense_2844" corresp="variants.xml#type_6272">gâhten</w>
-            <w xml:id="LGR_720000_2" lemmaRef="lexicon.xml#lemma_4112" pos="VRB" corresp="variants.xml#type_14321">mît</w>
+            <w xml:id="LGR_720000_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_375455">mît</w>
             <w xml:id="LGR_720000_3" lemmaRef="lexicon.xml#lemma_1517" pos="PRO" ana="lexicon.xml#lemma_1517_sense_2355" corresp="variants.xml#type_32780">im</w>
             <w xml:id="LGR_720000_4" lemmaRef="lexicon.xml#lemma_4886" pos="NOM" ana="lexicon.xml#lemma_4886_sense_7584" corresp="variants.xml#type_16870">ritter</w>
             <w xml:id="LGR_720000_5">unde</w>
@@ -58206,7 +58207,7 @@
           </l>
           <l n="5080">
             <w xml:id="LGR_5080000_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
-            <w xml:id="LGR_5080000_1" lemmaRef="lexicon.xml#lemma_5434" pos="ADV PRP CNJ" ana="lexicon.xml#lemma_5434_sense_8481" corresp="variants.xml#type_18992">sît</w>
+            <w xml:id="LGR_5080000_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_375501">sît</w>
             <w xml:id="LGR_5080000_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3510">des</w>
             <w xml:id="LGR_5080000_3" lemmaRef="lexicon.xml#lemma_4264" pos="NOM" corresp="variants.xml#type_14840">muotes</w>
             <w xml:id="LGR_5080000_4" lemmaRef="lexicon.xml#lemma_3975" pos="ADJ ADV" ana="lexicon.xml#lemma_3975_sense_6260" corresp="variants.xml#type_41341">menlîch</w>
@@ -62997,7 +62998,7 @@
             <supplied>
               <w xml:id="LGR_5522000_4">er</w>
             </supplied>
-            <w xml:id="LGR_5522000_5" lemmaRef="lexicon.xml#lemma_7695" pos="VRB" ana="lexicon.xml#lemma_7695_sense_12610" corresp="variants.xml#type_27851">wont</w>
+            <w xml:id="LGR_5522000_5" lemmaRef="lexicon.xml#lemma_7355" pos="VRB" corresp="variants.xml#type_257429">wont</w>
             <pc xml:id="LGR_5522000_6" join="left">,</pc>
             <w xml:id="LGR_5522000_7" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
             <w xml:id="LGR_5522000_8">er</w>
@@ -64269,7 +64270,7 @@
           <l n="5638">
             <w xml:id="LGR_5638000_0" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3256">dâ</w>
             <w xml:id="LGR_5638000_1" lemmaRef="lexicon.xml#lemma_7505" pos="VRB" corresp="variants.xml#type_273621">wâren</w>
-            <w xml:id="LGR_5638000_2" lemmaRef="lexicon.xml#lemma_22573" pos="NOM" ana="lexicon.xml#lemma_22573_sense_36727" corresp="variants.xml#type_102841">âl</w>
+            <w xml:id="LGR_5638000_2" lemmaRef="lexicon.xml#lemma_22020" pos="NOM" ana="lexicon.xml#lemma_22020_sense_35992" corresp="variants.xml#type_375561">âl</w>
             <w xml:id="LGR_5638000_3" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
             <w xml:id="LGR_5638000_4" lemmaRef="lexicon.xml#lemma_2975" pos="ADV PRP" corresp="variants.xml#type_10148">în</w>
             <w xml:id="LGR_5638000_5" lemmaRef="lexicon.xml#lemma_5570" pos="VRB" ana="lexicon.xml#lemma_5570_sense_8703" corresp="variants.xml#type_19490">gesmit</w>

@@ -130,6 +130,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 5 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2026-12-18" who="#editor">#824: 26 eindeutig falsche Lemmata korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen, Lesestichprobe, Nachlese gleicher Formen). Liste: ingest/review/824/lemma-korrekturen-2026-12-18.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 37 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
@@ -9591,7 +9592,7 @@
               <pc xml:id="NLC_16720_9" join="left">.</pc>
             </l>
             <l n="3">
-              <w xml:id="NLC_16730_0" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_66953">dine</w>
+              <w xml:id="NLC_16730_0" lemmaRef="lexicon.xml#lemma_8042" pos="ART" ana="lexicon.xml#lemma_8042_sense_1797" corresp="variants.xml#type_66989">dine</w>
               <w xml:id="NLC_16730_1" lemmaRef="lexicon.xml#lemma_6313" pos="VRB" ana="lexicon.xml#lemma_6313_sense_9942" corresp="variants.xml#type_22407">torsten</w>
               <w xml:id="NLC_16730_2" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
               <w xml:id="NLC_16730_3" lemmaRef="lexicon.xml#lemma_6968" pos="NOM VRB" corresp="variants.xml#type_24567">versprechen</w>
@@ -50898,7 +50899,7 @@
               <w xml:id="NLC_88910_3" lemmaRef="lexicon.xml#lemma_6200" pos="NOM" ana="lexicon.xml#lemma_6200_sense_9775" corresp="variants.xml#type_80729">trügenaere</w>
               <caesura/>
               <w xml:id="NLC_88910_4">zen</w>
-              <w xml:id="NLC_88910_5" lemmaRef="lexicon.xml#lemma_2766" pos="VRB" ana="lexicon.xml#lemma_2766_sense_4461" corresp="variants.xml#type_9370">herbergen</w>
+              <w xml:id="NLC_88910_5" lemmaRef="lexicon.xml#lemma_2765" pos="NOM" ana="lexicon.xml#lemma_2765_sense_4460" corresp="variants.xml#type_327141">herbergen</w>
               <w xml:id="NLC_88910_6" lemmaRef="lexicon.xml#lemma_6761" pos="VRB" corresp="variants.xml#type_23650">varn</w>
               <pc xml:id="NLC_88910_7" join="left">.</pc>
             </l>
@@ -51369,7 +51370,7 @@
               <pc xml:id="NLC_89720_6" join="left">,</pc>
             </l>
             <l n="3">
-              <w xml:id="NLC_89730_0" lemmaRef="lexicon.xml#lemma_1242" pos="POS" ana="lexicon.xml#lemma_1242_sense_1958" corresp="variants.xml#type_66953">dine</w>
+              <w xml:id="NLC_89730_0" lemmaRef="lexicon.xml#lemma_8042" pos="ART" ana="lexicon.xml#lemma_8042_sense_1797" corresp="variants.xml#type_66989">dine</w>
               <w xml:id="NLC_89730_1" lemmaRef="lexicon.xml#lemma_7672" pos="VRB" corresp="variants.xml#type_27771">wessen</w>
               <w xml:id="NLC_89730_2" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
               <w xml:id="NLC_89730_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
@@ -54594,7 +54595,7 @@
               <caesura/>
               <w xml:id="NLC_95240_5" lemmaRef="lexicon.xml#lemma_1055" pos="ADV CNJ" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3256">dâ</w>
               <w xml:id="NLC_95240_6">zen</w>
-              <w xml:id="NLC_95240_7" lemmaRef="lexicon.xml#lemma_2766" pos="VRB" ana="lexicon.xml#lemma_2766_sense_4461" corresp="variants.xml#type_9370">herbergen</w>
+              <w xml:id="NLC_95240_7" lemmaRef="lexicon.xml#lemma_2765" pos="NOM" ana="lexicon.xml#lemma_2765_sense_4460" corresp="variants.xml#type_327141">herbergen</w>
               <w xml:id="NLC_95240_8" lemmaRef="lexicon.xml#lemma_7081" pos="VRB" corresp="variants.xml#type_25036">vant</w>
               <pc xml:id="NLC_95240_9" join="left">.</pc>
             </l>
@@ -82993,7 +82994,7 @@
             </l>
             <l n="3">
               <w xml:id="NLC_145130_0" lemmaRef="lexicon.xml#lemma_4281" pos="ADJ ADV" corresp="variants.xml#type_14882">nâch</w>
-              <w xml:id="NLC_145130_1" lemmaRef="lexicon.xml#lemma_1082" pos="ADV" ana="lexicon.xml#lemma_1082_sense_1725" corresp="variants.xml#type_3351">drin</w>
+              <w xml:id="NLC_145130_1" lemmaRef="lexicon.xml#lemma_1216" pos="NUM" ana="lexicon.xml#lemma_1216_sense_1915" corresp="variants.xml#type_81480">drin</w>
               <w xml:id="NLC_145130_2" lemmaRef="lexicon.xml#lemma_1308" pos="ADJ" ana="lexicon.xml#lemma_1308_sense_2042" corresp="variants.xml#type_4258">edeln</w>
               <w xml:id="NLC_145130_3" lemmaRef="lexicon.xml#lemma_3507" pos="NOM" ana="lexicon.xml#lemma_3507_sense_5555" corresp="variants.xml#type_12159">künigen</w>
               <caesura/>

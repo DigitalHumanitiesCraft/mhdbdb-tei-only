@@ -150,6 +150,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-23" who="#editor">#824: 1 eindeutig falsches Lemma korrigiert, am Kontext gelesen (Vergleich gleicher Wortfolgen). Liste: ingest/review/824/lemma-korrekturen-2026-12-23.tsv.</change>
       <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
       <change when="2026-09-24" who="#editor">#237: Editionsnachweis aus Zotero (Z246QK62) nachgezogen: Josef Jireček als Mitherausgeber von FRB III, Titel mit "IV" statt "Iv". Korrigiert in Zotero durch KZW (23.09.2026), übernommen per Online-Sync über works.xml.</change>
       <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (13935 von 13935 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Nur teilweise lemmatisiert, nicht disambiguiert.&#34;</change>
@@ -4643,7 +4644,7 @@
             <pc xml:id="VTC_400050850_2" join="left">,</pc>
             <w xml:id="VTC_400050850_3" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
             <w xml:id="VTC_400050850_4" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
-            <w xml:id="VTC_400050850_5" lemmaRef="lexicon.xml#lemma_3691" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_3691_sense_5847" corresp="variants.xml#type_291770">leid</w>
+            <w xml:id="VTC_400050850_5" lemmaRef="lexicon.xml#lemma_3730" pos="VRB" ana="lexicon.xml#lemma_3730_sense_5910" corresp="variants.xml#type_293472">leid</w>
             <w xml:id="VTC_400050850_6" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
             <w xml:id="VTC_400050850_7" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_299683">meynen</w>
             <w xml:id="VTC_400050850_8" lemmaRef="lexicon.xml#lemma_7048" pos="NOM" ana="lexicon.xml#lemma_7048_sense_11428" corresp="variants.xml#type_93037">fynden</w>
