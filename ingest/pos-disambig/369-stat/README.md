@@ -123,8 +123,9 @@ Gate 3 verlangt höchstens 5 %. Beide Durchgänge liegen bei 0 %.
 
 **Ob der Prüfer ein Mensch oder ein Modell war, ist nicht mehr feststellbar** (chsteiner,
 23.12.2026). Gate 3 verlangt die Prüfung durch einen Menschen. Dass diese Bedingung erfüllt
-war, lässt sich deshalb nicht belegen. Belegt ist nur die Übereinstimmung zwischen
-Bearbeitung und Blindprüfung.
+war, lässt sich deshalb nicht belegen. Auch die Übereinstimmung steht nur in diesem Log:
+Die Antworten des Prüfers sind nicht abgelegt, die Spalten `pruefung` und `anmerkung` der
+beiden Stichprobendateien sind leer.
 
 **Die Zählvorschrift der schweren Stichprobe, und ein Fehler darin.** „Schwer" heißt: das
 unmittelbar vorangehende `<w>` trägt keine Wortart, die ein folgendes Substantiv bereits
@@ -136,7 +137,7 @@ sind reproduzierbar, die zweite ist die richtige.
 
 Von den geprüften 100 Fällen hat der Prüfer zwei als unsicher markiert, beide Ufer-Belege:
 er entschied die Wortart richtig und vermisste das dritte Lemma. Damit hat die Blindprüfung
-denselben Befund unabhängig erzeugt wie die Bearbeitung.
+denselben Befund ohne Sicht auf die Verdicts erzeugt wie die Bearbeitung.
 
 ## Data-Change-Lifecycle
 
@@ -188,7 +189,7 @@ schützt, gar nicht entstehen kann. Die eigentliche Absicherung ist ohnehin
 - `diff-liste.csv`: alle Fälle mit Aktion, Review-Grund, Verdict, Konfidenz, Begründung
   und Kontext (Semikolon, UTF-8-BOM für Excel)
 - `review-faelle.csv`: die 95 zurückgehaltenen Fälle
-- `stichprobe-50.csv`, `stichprobe-schwer-50.csv`: die beiden Prüfstichproben
+- `stichprobe-50.csv`, `stichprobe-schwer-50.csv`: die beiden Prüfstichproben, ohne Prüfergebnis
 - `kategorien-review.json`: die Klassifikation der 95 Review-Fälle am Beleg, mit
   Einordnungsbegründung und Kontext je Fall; Grundlage der Zahlen in „Zentraler Befund 2"
   und der Beleglisten in #371
