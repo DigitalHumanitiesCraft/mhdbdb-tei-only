@@ -95,8 +95,8 @@ Important for day-to-day operation (see [INDEX.md → Current Phase](INDEX.md#cu
 | lexicon.xml | `lemma` | numeric | `lemma_879` |
 | lexicon.xml | `lemma_N_sense` | numeric | `lemma_879_sense_1449` |
 | variants.xml | `type` | numeric | `type_2783` |
-| persons.xml | `person` | numeric | `person_1` |
-| works.xml | `work` | numeric | `work_89` |
+| persons.xml | `person` | numeric (one exception: `person_anonym`) | `person_1` |
+| works.xml | `work` | numeric in the migrated stock, except three that kept a UUID; works added since carry the sigle | `work_89`, `work_WZB` |
 | contributors.xml | `contrib` | 3 digits, zero-padded | `contrib_001` |
 | concepts.xml | `concept` | 8 digits, hierarchical | `concept_11200000` |
 | genres.xml | `genre` | UUID hash | `genre_2c9f837c` |
