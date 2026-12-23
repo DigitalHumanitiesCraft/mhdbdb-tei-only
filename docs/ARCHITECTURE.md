@@ -58,7 +58,7 @@ The MHDBDB project follows a **client-only architecture** with no backend server
 5. Create shared `TEICacheManager` (TEI DOM cache, IndexedDB)
 6. Create `TEITextReader(corpus, authority, cache)`
 7. Populate text list checkboxes from corpus index
-8. Check URL parameters (`?textId=...&lemmaIds=...&position=...`)
+8. Check URL parameters (`search`, `textId`, `lemmaIds`, `position`, `verse`, `verseId`)
 9. If no URL params, show empty state (no auto-load): a placeholder prompting the user to enter a word/lemma or click a text (`showEmptyState()` in app.js)
 
 ### Search Flow
@@ -89,7 +89,7 @@ The KWIC lines (±10 words) are not part of the SearchEngine: `assets/js/search/
 Allows users to include/exclude specific texts from search:
 - Checkboxes for each text (all selected by default)
 - Live filtering by title, sigle, or author
-- Bulk actions (Alle/Keine)
+- Bulk actions (Alle, Keine, and Nur diese for the filtered list)
 - Selected state stored in Set for fast membership checks
 
 ### Reading View
@@ -99,6 +99,7 @@ Allows users to include/exclude specific texts from search:
 - Full-text display with multi-lemma highlighting
 - Rich metadata panel (work/author info, Wikidata images)
 - Context navigation (prev/next occurrence)
+- Replaced texts (#139): a sigle missing from `texts` is looked up in the corpus index's `replacedTexts`, and the reader shows a banner linking `replacedBy`
 - URL parameter support (`?textId=ABG&lemmaIds=879,7532&position=310`)
 - Verse jump (#655): the field "Zu Vers" in the reading header, built per text by `setupVerseJump()` / `resetVerseJump()` on top of `lib/verse-jump.js` (`buildVerseJumpIndex`, `parseVerseInput`); it counts on the rendered text whether a verse number alone is unique or needs the number of its section, and offers no field when neither is
 - `closeReadingView()` (#434): resets the reader and discards a load still in flight (the load generation `_loadSeq` is bumped, so a late `await` renders nothing); `app.js` calls it from its `popstate` handler
