@@ -272,15 +272,16 @@ def test_neue_typen():
 
 def test_neue_typen_bricht_ab():
     """Ein unsicheres Lemma ohne Zeile im Pruefpaket gilt neue_typen() als sicher: Abbruch, bevor etwas geschrieben
-    ist. foo low und qux medium aus einer Korrektur sind Faelle, bar (medium), nim (hat einen Typ), eck (high
-    korrigiert) und baz (steht im Paket) nicht."""
-    refs_ = {1: "lemma_1", 2: "lemma_2", 3: "lemma_3", 4: "lemma_4", 5: "lemma_5", 6: "lemma_6"}
+    ist. Faelle sind foo (low), qux (Korrektur, medium), gar und hat (dasselbe je xml_id). Keine sind bar (medium), nim
+    (hat einen Typ), eck (high korrigiert), baz (steht im Paket) und alt (traegt ein anderes Lemma)."""
+    refs_ = {1: "lemma_1", 2: "lemma_2", 3: "lemma_3", 4: "lemma_4", 5: "lemma_5", 6: "lemma_6", 7: "lemma_7", 8: "lemma_8",
+             9: "lemma_2"}
     with umgebung("nim") as d:
         ba.lade_varianten = lambda: ({}, {"nim": [("type_7", "lemma_3", "nim")]})
         pfad = d / "tei" / "COR_W1.tei.xml"
         kopf = "<teiHeader><revisionDesc>\n  <change>a</change>\n</revisionDesc></teiHeader>"
         for sigle in lem.BUECHER.values():
-            t = text("foo bar nim baz qux eck", refs_, typ=False) if sigle == "COR_W1" else text("nim")
+            t = text("foo bar nim baz qux eck gar hat alt", refs_, typ=False) if sigle == "COR_W1" else text("nim")
             (d / "tei" / f"{sigle}.tei.xml").write_text(t.replace("<text>", kopf + "<text>"), encoding="utf-8")
             ba.schreibe_tsv(lem.tsv(sigle, "pruefpaket"), lem.PAKET, [])
 
@@ -304,16 +305,19 @@ def test_neue_typen_bricht_ab():
                 sys.argv = argv
         ba.schreibe_tsv(lem.tsv("COR_W1", "ohne"), lem.BULK, [
             zeile("foo", "lemma_1", "low"), zeile("bar", "lemma_2", "medium"), zeile("nim", "lemma_3", "low"),
-            zeile("baz", "lemma_4", "low"), zeile("eck", "lemma_6", "low")])
+            zeile("baz", "lemma_4", "low"), zeile("eck", "lemma_6", "low"), zeile("x_7", "lemma_7", "low"),
+            zeile("alt", "lemma_9", "low")])
         ba.schreibe_tsv(lem.tsv("COR_W1", "korrektur"), lem.KORREKTUR, [
-            {k: z[k] for k in lem.KORREKTUR} for z in (zeile("qux", "lemma_5", "medium"), zeile("eck", "lemma_6", "high"))])
+            {k: z[k] for k in lem.KORREKTUR} for z in (
+                zeile("qux", "lemma_5", "medium"), zeile("eck", "lemma_6", "high"), zeile("x_8", "lemma_8", "medium"))])
         paket(("baz", "lemma_4"))
         vorher, aus = pfad.read_bytes(), lauf()
-        assert aus.startswith("2 Woerter mit unsicherem Lemma") and aus.endswith(": x_1 foo (lemma_1), x_5 qux (lemma_5)"), aus
+        assert aus.startswith("4 Woerter mit unsicherem Lemma") and aus.endswith(
+            ": x_1 foo (lemma_1), x_5 qux (lemma_5), x_7 gar (lemma_7), x_8 hat (lemma_8)"), aus
         assert pfad.read_bytes() == vorher, "Abbruch nach dem Schreiben"
-        paket(("baz", "lemma_4"), ("foo", "lemma_1"), ("qux", "lemma_5"))
+        paket(("baz", "lemma_4"), ("foo", "lemma_1"), ("qux", "lemma_5"), ("gar", "lemma_7"), ("hat", "lemma_8"))
         aus = lauf()
-        assert "neue Typen 2 ab type_8" in aus and pfad.read_bytes() != vorher, aus
+        assert "neue Typen 3 ab type_8" in aus and pfad.read_bytes() != vorher, aus
 
 
 def test_assign_teilt_ein():

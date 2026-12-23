@@ -12,7 +12,7 @@ Nummer, ausser:
 - alle seine Belege sind Teil eines getrennt geschriebenen Worts (`er wallen`, beide Teile tragen dasselbe
   Lemma): `er` ist keine Schreibung von erwallen.
 Fehlt in den Pruefpaketen ein Wort, dessen Entscheidung in lemma-korrektur.tsv oder lemma-ohne.tsv unsicher ist und
-das einen neuen Typ bekaeme, bricht es ab und schreibt nichts (chsteiner, 23.12.2026).
+das noch keinen Typ hat, bricht es ab und schreibt nichts (chsteiner, 23.12.2026).
 Danach muessen scripts/sync/extract-variants.py --apply und der Rest des Data-Change-Lifecycle laufen.
 
 Es rechnet jedes Wort neu: ein @corresp, das nicht mehr zum Lemma passt, wird ersetzt oder entfernt.
@@ -65,7 +65,7 @@ def lade_unsichere():
 
 def fehlende_unsichere(sigle, baum, typen, unsicher):
     """Woerter, die ihr Lemma aus einer unsicheren Entscheidung haben, ohne dass ein Pruefpaket das Paar nennt, und
-    die noch keinen Typ haben: neue_typen() hielte sie fuer sicher. Unsicher heisst wie in pruefpaket() low, bei einer
+    die noch keinen Typ haben (auch Wortteile): neue_typen() hielte sie fuer sicher. Unsicher heisst wie in pruefpaket() low, bei einer
     Korrektur alles ausser high."""
     lexikon, aus = ba.lade_lexikon(), []
     korr, nachtrag = lem.korrekturen(sigle, lexikon), lem.korrekturen(sigle, lexikon, "ohne")
@@ -144,8 +144,8 @@ def main():
         unsicher = lade_unsichere()
         fehlt = [x for sigle, baum in baeume.items() for x in fehlende_unsichere(sigle, baum, typen, unsicher)]
         if fehlt:
-            raise lem.HarterFehler(f"{len(fehlt)} Woerter mit unsicherem Lemma fehlen in den Pruefpaketen und bekaemen einen "
-                                   f"neuen Typ, nichts geschrieben (Abhilfe: cor/README.md, Phase 1): {', '.join(fehlt)}")
+            raise lem.HarterFehler(f"{len(fehlt)} Woerter mit unsicherem Lemma fehlen in den Pruefpaketen und haben noch "
+                                   f"keinen Typ, nichts geschrieben (Abhilfe: cor/README.md, Phase 1): {', '.join(fehlt)}")
         z, hoechste = neue_typen(baeume.values(), typen, unsicher)
         print(f"neue Typen {z['neu']} ab type_{hoechste + 1} fuer {z['neu Belege']} Woerter; ohne Typ bleiben unsicher "
               f"{z['unsicher']} Paare/{z['unsicher Belege']} Woerter, Wortteil {z['Wortteil']} Paare/{z['Wortteil Belege']} Woerter")
