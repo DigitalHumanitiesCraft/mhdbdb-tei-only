@@ -494,7 +494,7 @@ In the corpus headers, by contrast, the same three fixed-slot persons (Schmidt, 
 </persName>
 ```
 
-This is deliberate: `contributors.xml` is the canonical semantic source (with `@xml:id` as identity), the header entry is a serialized rendering that the `scripts/_archived/migrate-header-credits.py` migration produced on 2026-04-15 from a hardcoded `CANONICAL_AUTHORITY` constant. The constant sits in the script file and was the simplest means of expression, because the split "forename | surname" was known and stable for three persons. The remaining editors have no header entry, only the collective `mhdbdb-team` reference.
+This is deliberate: `contributors.xml` is the canonical semantic source (with `@xml:id` as identity), the header entry is a serialized rendering that the `scripts/_archived/migrate-header-credits.py` migration produced on 2026-04-15 from a hardcoded `CANONICAL_AUTHORITY` constant. The constant sits in the script file and was the simplest means of expression, because the split "forename | surname" was known and stable for three persons. Apart from the lead editors named in their texts (Brom, Woesner) and Julia Hintersteiner in WZB, the remaining editors have no header entry, only the collective `mhdbdb-team` reference.
 
 **For future tools** that read contributors.xml and need structured names (for example a reader-view integration showing lead editors): the plain-text form has to be split on whitespace (last token = surname), with special handling for prefixes such as "van", "von" and so on. The fixed-slot entries in the script constant are not a reliable source for non-fixed contrib_NNN IDs.
 
