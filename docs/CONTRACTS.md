@@ -1040,7 +1040,7 @@ Same committed index state → byte-identical `api/` output (no timestamps, no r
 
 **Why this section exists:** §A to §C cover the search chain, which is where wrong behavior is *visible*. Analysis output is different: a keyness value computed against the wrong reference corpus looks exactly like one computed against the right one. The rebuild test ("could I delete every `.js`/`.py` and reconstruct it from the docs?") failed for these four, while it passed for search, build pipeline and reader.
 
-**Scope note, the single most misreadable property of the whole section:** the main-site checkbox selection filters *search results* and nothing here. Keyness (H.1) always counts against every text in the corpus index, the hapax list (H.2) is corpus-wide by definition, and the rhyme dictionary (H.3) is corpus-wide with a text filter of its own. Since #204 (2026-09-15) the verse-ending profile (H.4) and the tools of H.5 work on the **playground's** text selection instead (`selectedTextsThunk` in `playground/js/playground-main.js`, as against `corpusTextsThunk` for text comparison, hapax and rhyme).
+**Scope note, the single most misreadable property of the whole section:** the main-site checkbox selection filters *search results* and nothing here. Keyness (H.1) always counts against every text in the corpus index, the hapax list (H.2) is corpus-wide by definition, and the rhyme dictionary (H.3) is corpus-wide with a text filter of its own. Since #204 (2026-09-15) the verse-ending profile (H.4) and the tools of H.5, except the naming share, work on the **playground's** text selection instead (`selectedTextsThunk` in `playground/js/playground-main.js`, as against `corpusTextsThunk` for text comparison, hapax and rhyme).
 
 ### H.1 Keyness (signed log-likelihood, #114)
 
@@ -1182,7 +1182,7 @@ avgLemmaFreq = sum(len(text.lemmata[id])) / uniqueLemmata
 share = round(mentions of the figure / all mentions currently displayed for the term * 100)
 ```
 
-The naming share reads the curated `data/naming-index.json.gz`, not the corpus index, so the properties below do not apply to it. Its base changes with the filters.
+The naming share reads the curated `data/naming-index.json.gz`, not the corpus index, so neither the playground's text selection nor the properties below apply to it. Its base changes with the filters of its own view.
 
 Four properties that decide whether a comparison across texts is valid:
 
@@ -1214,7 +1214,7 @@ Four properties that decide whether a comparison across texts is valid:
 
 ### H.6 Deliberately not here
 
-The remaining tools carry no derived figure. Checked, not assumed: percentages that only size a progress bar do not count as output.
+The remaining tools carry no derived figure beyond the naming share of H.5. Checked, not assumed: percentages that only size a progress bar do not count as output.
 
 - **Plain counts over `text.lemmata`:** text comparison and co-occurrence ranking. They stay documented in prose in `docs/FEATURES.md`.
 - **Already under contract elsewhere:** multi-lemma search (document, proximity and same-verse) is §C.2. Its data path over `lineStarts[]`/`lineEnds[]`, like that of the verse-position search, follows the definition in H.2a.
