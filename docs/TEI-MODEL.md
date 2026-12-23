@@ -949,21 +949,21 @@ Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG valid
 
 **mhdbdb.rnc:** 692/692 valid against the project-specific schema (`schema/mhdbdb.rnc`).
 
-**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files deviate, and our custom schema accepts all of them. For 36 of them a GAP comment in the schema states the deviation (GAPs 1 to 9, 11, 13 and 14, as in stage 2 below). TKR, VOR and FDS have no such comment (measured 2026-12-23). Categories:
+**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files deviate, and our custom schema accepts all of them. Most deviations have a GAP comment in the schema; the ones without are marked in the table (measured 2026-12-23). Categories:
 
 | Category | Files | Count |
 |-----------|---------|-------:|
 | `@reason` on `<w>` (compound POS split such as `wiltu = wilt + du`) | ABS, AC1, AC2, AC3, ADP, AGS, ENE, FLG, FR1, FR3, JT, ROT | 12 |
 | `<hi>` directly in block context without a wrapper | DAL, DBK, DBS, DKA, DKF, DKI, DKM, DKR | 8 |
 | `<div>` in a position tei_all does not expect | DES2, DJEM, LVS, PUL, RDS, RDV, RVB | 7 |
-| `<w>` directly in block context without a wrapper | DDE, KAA, PKP, PUC | 4 |
+| `<w>` directly in block context without a wrapper; in PKP (1 place) and PUC (13 places) also `<head>` after other content in the same `<div>`, no GAP comment | DDE, KAA, PKP, PUC | 4 |
 | `<w>` directly in `<lg>`, after its last `<l>` (3 places, 18 words, no GAP comment) | FDS | 1 |
 | `<p>` in an unexpected position | LZT | 1 |
 | `<head>` after `<l>` in the same `<div>` (15 places, no GAP comment) | TKR | 1 |
-| empty `<listPerson/>` in the header (no GAP comment) | VOR | 1 |
+| empty `<listPerson/>` in the header (no GAP comment; whether the author is added is an open modelling question for KZW, see `LEERE_LISTPERSON` in `check-author-refs.py`) | VOR | 1 |
 | `<p>`, `<ab>` or `<head>` after a nested `<div>` (#139): the parent recipe goes on after the sub-recipe, and the segmentation of the source is kept (chsteiner, 2026-12-16) | COR_BS1, COR_GR1, COR_M11, COR_W1 | 4 |
 
-These 39 files are **not bugs** but documented deviations in the existing data. The MHDBDB model is deliberately more permissive than strict tei_all on these points: the GAP comments in the schema justify the deviations, except for TKR, VOR and FDS, where no reason is on record. (The former feature doc `032-schema-followup.md` was deleted when the issue closed; details in the git history.)
+The MHDBDB model is more permissive than strict tei_all on these points. Where a GAP comment stands in the schema, the deviation is deliberate and **not a bug**; where the table says "no GAP comment", no decision is on record. (The former feature doc `032-schema-followup.md` was deleted when the issue closed; details in the git history.)
 
 **Note on WZB (ingested 2026-05-08):** the 667th file, added with the Wenzelsbibel, conforms to both stage 1 (tei_all) and stage 2 (mhdbdb) and therefore does not fall under the baseline. WZB uses none of the GAP patterns from the table above.
 
@@ -990,7 +990,7 @@ Earlier errors (all fixed by migration):
 
 **Two-stage validation:**
 - **Stage 1:** `tei_all.rng` = the TEI P5 conformance test (criteria 1-4). Baseline: 653/692 green (653/688 until 2026-12-16, none of the four COR books validates; 632/667 until 2026-11-26, the 21 BRE witnesses validate).
-- **Stage 2:** `mhdbdb.rnc` = the MHDBDB stamp. It covers all patterns in the existing data, including the 39 tei_all deviations (GAPs 1 to 9, 11, 13 and 14, and three files without a GAP comment, see the table above). Baseline: 692/692 green.
+- **Stage 2:** `mhdbdb.rnc` = the MHDBDB stamp. It covers all patterns in the existing data, including the 39 tei_all deviations (table above). Baseline: 692/692 green.
 
 `mhdbdb.rnc` is **not a strict subset** of `tei_all.rng`: it is stricter on some points (enumerated `@type` values, more restrictive child elements) and more permissive on others (the GAPs). The two stages check different properties and are complementary, not redundant.
 
@@ -1024,7 +1024,7 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 
 | Exception / gap | Affected | Reason | Status / tracking |
 |------------------|-----------|-------|-------------------|
-| schema GAPs 1 to 9, 11, 13 and 14 (`schema/mhdbdb.rnc`) | 39 corpus files (category table above) | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; commented in the schema as GAP, except TKR, VOR and FDS |
+| schema GAPs 1 to 9, 11, 13 and 14 (`schema/mhdbdb.rnc`) | the corpus files in the category table above, except where it says "no GAP comment" | existing data; migration disproportionately expensive or semantically risky: documented exceptions to the data-before-schema rule | permanent; commented in the schema as GAP |
 | ARI/PD-001 domain elements | 6 ARITHMETIC manuscripts (not yet in the corpus) | 12 non-schema element classes + 24 `div/@type` + 7 `hi/@rend` values from Carina's arithmetic books; without PD-001 they would fail stage-2 validation | decided 2026-05-08: domain tags go into the schema (DECISIONS.md § PD-001); the schema extension is on `main` since `b59350bb5` and the six converted files lie in `ingest/ari/`; only the ingest is pending, waiting on Carina's metadata → #92 |
 | lexicon.xml backfill | remaining 395 dangling refs / 108 IDs (category B: sense curation, category C: typos/homographs) | the WZB forward ingest stamped lemma IDs into the corpus only; category A (125 entries) was stubbed on 2026-07-02 via `backfill-lexicon.py` | open → #115 (B/C curatorial, KZW/Julia) |
 | CoReMA annotation | COR_BS1, COR_GR1, COR_M11, COR_W1 | no `@pos`; `@ana` on 74,265 of 74,702 lemmatized words (2026-12-21): everywhere the lemma has exactly one sense, the others in context; without it 437 uncertain ones (129 in COR_BS1, 161 in COR_GR1, 58 in COR_M11, 89 in COR_W1); 912 lemmatized words without `@corresp` (2026-12-23) | open → #139 |

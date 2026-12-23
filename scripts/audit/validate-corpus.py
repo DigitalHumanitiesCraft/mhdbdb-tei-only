@@ -58,7 +58,7 @@ Exit code: 1 on any Stage-2 failure, and on a full run also on a
 Stage-1 failure of a file outside the known #30-baseline
 (docs/TEI-MODEL.md §10); 2 if the schemas do not load or there is
 nothing to validate; 0 otherwise. Baseline files do not fail the
-run: they carry deliberate GAP patterns the custom schema accepts. A
+run: they carry patterns the custom schema accepts. A
 file that newly fails tei_all (NEW) is red since 2026-11-03 (chsteiner;
 until then only a printed hint): fix the data, or add the file to
 KNOWN_TEI_ALL_BASELINE and TEI-MODEL.md §10 with its GAP category.
@@ -91,10 +91,9 @@ SCHEMA_TEI_ALL = str(REPO / 'schema' / 'tei_all.rng')
 SCHEMA_MHDBDB = str(REPO / 'schema' / 'mhdbdb.rng')
 SCHEMA_MHDBDB_AUTH = str(REPO / 'schema' / 'mhdbdb-authority.rng')
 
-# Known baseline (#30, since #139 with the four COR_* files): 39 corpus files that are not
-# strict-tei_all-valid because they contain patterns documented as
-# GAPs in mhdbdb.rnc (TKR, VOR and FDS: no GAP comment). They are listed in TEI-MODEL.md §10 with the
-# GAP-Kategorie they fall under. Keep this set in sync with that doc.
+# Known baseline (#30, since #139 with the four COR_* files): 39 corpus files that
+# are not strict-tei_all-valid. TEI-MODEL.md §10 lists them by category
+# and says which deviations have no GAP comment in mhdbdb.rnc. Keep this set in sync with that doc.
 KNOWN_TEI_ALL_BASELINE = frozenset({
     # @reason auf <w> (Compound-POS-Split wie wiltu = wilt + du)
     'ABS.tei.xml', 'AC1.tei.xml', 'AC2.tei.xml', 'AC3.tei.xml',
