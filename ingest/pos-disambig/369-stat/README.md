@@ -121,6 +121,11 @@ bricht ab, wenn die Mengen nicht deckungsgleich sind).
 
 Gate 3 verlangt höchstens 5 %. Beide Durchgänge liegen bei 0 %.
 
+**Ob der Prüfer ein Mensch oder ein Modell war, ist nicht mehr feststellbar** (chsteiner,
+23.12.2026). Gate 3 verlangt die Prüfung durch einen Menschen. Dass diese Bedingung erfüllt
+war, lässt sich deshalb nicht belegen. Belegt ist nur die Übereinstimmung zwischen
+Bearbeitung und Blindprüfung.
+
 **Die Zählvorschrift der schweren Stichprobe, und ein Fehler darin.** „Schwer" heißt: das
 unmittelbar vorangehende `<w>` trägt keine Wortart, die ein folgendes Substantiv bereits
 anzeigt (Markermenge `DET/ART/PRP/POS/PRO/ADJ/GRA`). Der erste Lauf verglich den ganzen
