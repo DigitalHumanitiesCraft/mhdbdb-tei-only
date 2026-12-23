@@ -111,9 +111,9 @@ Each `<w>` (and each `<pc>`) carries the same numeric portion for all tokens in 
 - *Same overall width, different field roles:* `tei/ALL.tei.xml` (verse, 13-digit Linecode encoding paragraph / parallel / line / head **per Julia's template gloss**; ALL's TEI body itself is flat `<l>` elements with no containing `<lg>`, `<p>`, or `<div>`) and `tei/BRIX.tei.xml` (recipe) both have 13-digit Linecodes, but BRIX encodes a recipe counter in positions where ALL encodes a paragraph counter.
 - *Different overall widths:* Julia's stanza fix script (`Stanza Problem/fix_tei_stanzas.py` in the handover folder) hard-codes per-text regex patterns with different widths – `0000000(\d{3})(\d{2})` for ANN (12-char Linecodes, 5 non-zero digits) versus `0000000000(\d{2})(\d)` for AT (13-char Linecodes, 3 non-zero digits). There is no single template that fits the whole corpus.
 
-**Julia's published example template** in the handover PDF – `0000000000aaau----h`, glossed as paragraph (3 digits) + parallel (1) + line (4) + head (1) = 9 active positions – is **illustrative only**. It does not match ALL's actual 13-digit layout, nor any single general pattern. Treat the PDF template as a teaching device, not as a mechanical decoder.
+**Julia's published example template** in the handover PDF, `0000000000aaau----h` (paragraph 3 digits, parallel 1, line 4, head 1), is the template of ALL. It holds for ALL, not for the corpus.
 
-**Consequence for decoding.** There is no single formula that turns `20100010` into "paragraph 2, parallel 1, line 1, head 0" without first knowing ALL's specific field layout. If mechanical decoding is needed, the per-text layout must be recovered by inspecting the raw `.txt` files in `OUTDATED-Texte-mit-Linecode/` and matching digit changes to observable structural boundaries in the plaintext. (`TEXT_DATA_TABLE.csv` has a `LINECODE` column but was empty in the rows sampled – see Source Material.)
+**Consequence for decoding.** Look up the template of the text in [`docs/data/linecode-templates.csv`](data/linecode-templates.csv) (column `LINECODE`) first and align it from the right: for ALL, `20100010` is `020|1|0001|0`, paragraph 20, parallel 1, line 1, head 0. Without the template of the text, the digits cannot be read.
 
 ## Reading `xml:id` Patterns in Practice
 
@@ -137,7 +137,7 @@ The recipes below avoid the decoding trap by working from the raw Linecoded plai
 
 **Preconditions:** Julia's raw `<SIG>.txt` file for the affected text (one line per verse, each prefixed with its Linecode) and the current `tei/<SIG>.tei.xml`.
 
-1. Open the raw `<SIG>.txt` file. Each line of text is prefixed with its Linecode. **Read the plaintext column, not the Linecode digits**, to identify where stanza boundaries occur in the text: use the usual philological cues – new topic, new verse group, rhyme or meter shift, or a stanza division from the source edition. Without the per-text field layout there is no reliable way to read boundaries from the Linecode digits alone, so plaintext stays the primary signal.
+1. Open the raw `<SIG>.txt` file. Each line of text is prefixed with its Linecode. **Read the plaintext column, not the Linecode digits**, to identify where stanza boundaries occur in the text: use the usual philological cues – new topic, new verse group, rhyme or meter shift, or a stanza division from the source edition. With the template of the text the digits can be decoded as well (see "Consequence for decoding" above) and serve as a cross-check.
 2. For each identified stanza boundary, note the Linecode prefix of the first line of the new stanza. That prefix becomes an anchor for cross-referencing against the TEI.
 3. Open `tei/<SIG>.tei.xml` and search for the anchor as an `xml:id` (Linecode with leading zeros stripped). The corresponding `<l>` should be wrapped in a `<lg type="stanza">` element.
 4. If the wrapper is missing, that is a case to fix. Repeat for every stanza boundary in the text.
@@ -158,7 +158,7 @@ The second documented case of a lost structural level after DUB in #85 – and t
 
 **Symptom.** FR3's handover Linecode is `0000000uddaaass---h`; the leading `u` is PARALLELUEBERLIEFERUNG. The ingest dropped that level, leaving 23 sibling `<div type="song">` with `@n` reused across witnesses: 28 (Ton, Strophe) pairs were multiply occupied, one stanza five times over. No passage in the text was uniquely addressable, and 1,563 of 9,595 `<l>` (16.3 %) entered every frequency, keyness and co-occurrence calculation as if they were independent text.
 
-**Why decoding worked here.** The sections above warn against positional decoding – rightly, because the per-text field layout is usually unknown. FR3 is the opposite case: its template is recorded in `docs/data/linecode-templates.csv`, so the field layout is *given*, not guessed. **When the template is known, decoding is exact and is the better tool.** The distinction is template-known vs. template-unknown, not "decoding is unreliable".
+**Why decoding worked here.** The sections above warn against positional decoding – rightly, as long as the template of the text has not been looked up. For FR3 it is recorded in `docs/data/linecode-templates.csv`, so the field layout is *given*, not guessed. **When the template is known, decoding is exact and is the better tool.** The distinction is template-known vs. template-unknown, not "decoding is unreliable".
 
 **Recipe.**
 
