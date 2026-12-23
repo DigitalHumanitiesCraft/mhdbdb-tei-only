@@ -988,7 +988,7 @@ Earlier errors (all fixed by migration):
 | 5 | documented via ODD or an equivalent | ✓ (TEI-MODEL.md + mhdbdb.rnc) |
 
 **Two-stage validation:**
-- **Stage 1:** `tei_all.rng` = the TEI P5 conformance test (criteria 1-4). Baseline: 653/692 green (653/688 until 2026-12-16, none of the four COR books validates; 632/667 until 2026-11-26, the 21 BRE witnesses validate).
+- **Stage 1:** `tei_all.rng` = the TEI P5 conformance test (criteria 1-4). Baseline: 654/692 green (653/692 until 2026-12-23, FDS validates since; 653/688 until 2026-12-16, none of the four COR books validates; 632/667 until 2026-11-26, the 21 BRE witnesses validate).
 - **Stage 2:** `mhdbdb.rnc` = the MHDBDB stamp. It covers all patterns in the existing data, including the 38 tei_all deviations (table above). Baseline: 692/692 green.
 
 `mhdbdb.rnc` is **not a strict subset** of `tei_all.rng`: it is stricter on some points (enumerated `@type` values, more restrictive child elements) and more permissive on others (the GAPs). The two stages check different properties and are complementary, not redundant.

@@ -8,7 +8,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 **Was:** In den Strophen 1357, 1519 und 1827 stand der zehnte Vers ohne Verselement direkt in der Strophe. Er ist jetzt als `<l n="10">` ausgezeichnet, wie es die Wort-IDs und die Linecode-Quelle vorgeben. Wortlaut, IDs, Annotation und die Versnummern im Text sind unverändert. Corpus 4.5.7.
 
-**Wer eine alte laufende Versnummer hat:** Die Hapax Legomena im Playground nennen eine Nummer, die alle Verse des Texts durchzählt. Für FDS ist sie ab dem ersten der drei Verse höher als bis Corpus 4.5.6, bei 3.935 von 14.781 Versen: alte Nummer 10.847 bis 12.137 plus 1, 12.138 bis 14.597 plus 2, ab 14.598 plus 3. Wörter aus den drei Versen selbst standen bisher unter der Nummer des Verses davor. Entschieden (chsteiner): Die Verschiebung wird in Kauf genommen, weil die alte Zählung drei Verse überging.
+**Wer eine alte laufende Versnummer hat:** Zwei Werkzeuge im Playground nennen eine Nummer, die die Verse eines Texts durchzählt: die Hapax Legomena und die Multi-Lemma-Suche mit „Im selben Vers“. Gezählt werden nur Verse mit mindestens einem lemmatisierten Wort (`docs/CONTRACTS.md` §H.2a). In FDS sind das jetzt 14.784, bis Corpus 4.5.6 waren es 14.781. Für 3.935 davon ist die Nummer jetzt höher: alte Nummer 10.847 bis 12.137 plus 1, 12.138 bis 14.597 plus 2, ab 14.598 plus 3. Die Wörter der drei Verse selbst standen bei den Hapax Legomena bisher unter der Nummer des Verses davor, die Suche „Im selben Vers“ fand sie gar nicht. Entschieden (chsteiner): Die Verschiebung wird in Kauf genommen, weil sonst drei Verse fehlen.
 
 ---
 
