@@ -88,7 +88,8 @@ Der Konverter ändert daran nichts. `02-pruefen.py` gibt die ersten drei Gruppen
 - 4 Wörter mit `=`: `zŭ=machen` (105), `Reu=pontica` (163) und `vor=bintung` (164) mitten in der Zeile, vermutlich fehlt dort ein Zeilenumbruch. `hiefft=` (143) am Zeilenende, dort fehlt `break="no"`, gemeint ist vermutlich `hiefften`.
 - 11 Wörter mit `[…]`: 134, 137, dreimal 139, 153, zweimal 162, 163, 166, 170.
 - 12 Zeichen für Maß oder Münze: `₰` und `℔` neunmal, `+` dreimal.
-- 5 Stellen, an denen eine Anmerkung der Quelle etwas anderes sagt als die Transkription. Bloße Erläuterungen zu einem vorhandenen `[?]` sind nicht aufgeführt. Gefunden unter den Anmerkungen, die als philologisch ausgezeichnet sind oder von Handschrift, Buchstaben oder Transkription sprechen (23.12.2026), vollständig muss die Liste nicht sein:
+- 6 Stellen, an denen eine Anmerkung der Quelle der Transkription widerspricht oder sie einschränkt. Bloße Erläuterungen zu einem vorhandenen `[?]` sind nicht aufgeführt. Gefunden unter den Anmerkungen, die als philologisch ausgezeichnet sind oder von Handschrift, Buchstaben oder Transkription sprechen (23.12.2026), vollständig muss die Liste nicht sein:
+  - 032: `stein,` am Zeilenende und `beissen` stehen als zwei Wörter, die Anmerkung liest „Ein Wort über das Zeilenende hinweg“.
   - 077: Die Streichung von `safft` ist „nicht ganz sicher“.
   - 111: `hinthŭn`, in der Handschrift stehe „eher herthün“.
   - 118: `vom fewer zŭm fewer`, die Handschrift habe „Vonn fernne zum fewer“.
