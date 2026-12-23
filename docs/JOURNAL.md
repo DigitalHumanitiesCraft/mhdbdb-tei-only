@@ -90,7 +90,7 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 - #824: Ob das ganze Korpus gelesen wird, entscheidet chsteiner. Vorschlag: zuerst die 3.862 Wortfolgen des engeren Fensters, die `scripts/review/parallelstellen-824.py` erzeugt.
 - #371: Offen ist, wer die Blindstichproben zu *stat* geprüft hat, ein Mensch oder ein Modell (Frage an chsteiner).
 - #802 liegt bei chsteiner.
-- #195: Von den zwei graphDB-Exporten vom Februar 2025 liegt einer seit 18.12. im Drive (`export_20250220.nt.gz`, Prüfsumme im Inventar), der andere fehlt. Die letzte Frage im Ticket bittet noch um `Oracle_XML_Export`, den Katharina am 15.12. hochgeladen hat. Die alte MHDBDB soll zum Jahresende abgeschaltet werden.
+- #195: Von den zwei graphDB-Exporten vom Februar 2025 liegt einer seit 18.12. im Drive (`export_20250220.nt.gz`, Prüfsumme im Inventar), der andere fehlt. Die letzte Frage im Ticket bittet noch um `Oracle_XML_Export`, den Katharina am 15.12. hochgeladen hat. Die alte MHDBDB soll zum Jahresende abgeschaltet werden. _Erledigt am 23.12.2026: Der zweite Export wird nicht gebraucht (chsteiner), die Sicherung ist vollständig._
 
 ---
 
