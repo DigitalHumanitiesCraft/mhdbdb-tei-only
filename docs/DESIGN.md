@@ -409,7 +409,7 @@ DEFAULT_STATE = {
 
 updateAutocomplete(query) {
   // Concept-Module: resolveQuery liefert candidates (substring+startsWith-scoring im Modul).
-  // Lemma-Module: authorityManager.getLemmaAutocompleteMatches() — prefix-search auf
+  // Lemma-Module: authorityManager.getLemmaAutocompleteMatches(): Treffer am Anfang und im Inneren von
   // l.normalized (mhd-norm „ere" → matcht „êre") + length-Sort, weil resolveQuery
   // bei exact-match Stage-1-early-returnt und nur 1 Treffer liefert.
   this.state.autocompleteItems = this.authorityManager.getLemmaAutocompleteMatches(query, 8);
