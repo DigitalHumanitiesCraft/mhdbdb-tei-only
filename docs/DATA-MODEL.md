@@ -657,7 +657,7 @@ Stage 2 is also asked when no stage-1 hit has a corpus attestation (#463, CONTRA
 
 ### Cross-Reference Integrity
 
-The index builds check only one kind of cross-reference: the authority build aborts when the `@resp` of a curated statement does not resolve in `contributors.xml`. Two audits check the rest:
+The authority build aborts on some unresolved references inside the authority files, for example when the `@resp` of a curated statement does not resolve in `contributors.xml`. The systematic check is done by two audits:
 - **Corpus to authority files** (`@lemmaRef`, `@ana`, `@corresp`, `@ref`, `@target` in `tei/`): `scripts/audit/check-authority-cross-refs.py --check`, a step of `data-integrity.yml`. Every reference into variants, persons, works, concepts, genres and names has to resolve; dangling references into `lexicon.xml` pass only within the committed baseline `scripts/audit/lexicon-baseline.json` (#152 ratchet; the remainder is the open gap of #44/#115, see "Open gap" below).
 - **Authority file to authority file** (every `@ref`, `@target`, `@corresp` and `@resp` between them): `scripts/audit/audit-authority-files.py`, run by hand, not in CI.
 
