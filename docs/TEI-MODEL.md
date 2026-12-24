@@ -945,11 +945,11 @@ A snapshot of 2026-05-11, kept as it stood. Since then the 21 Weingrüße witnes
 Migration scripts: run once in phases A-E, since the close of #32 they live in `scripts/_archived/` or in the git history.
 Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG validation (stage 1 `tei_all.rng`, stage 2 `mhdbdb.rng`/`mhdbdb-authority.rng`). The earlier structural Python check (5 checks) was retired on 2026-04-15 and is covered by `schema/mhdbdb.rnc`.
 
-### Validation result (last full run 2026-12-17, #139)
+### Validation result (last full run 2026-12-23)
 
 **mhdbdb.rnc:** 692/692 valid against the project-specific schema (`schema/mhdbdb.rnc`).
 
-**tei_all.rng:** 653/692 valid against TEI P5 4.11.0. 39 files deviate, and our custom schema accepts all of them. Most deviations have a GAP comment in the schema; the ones without are marked in the table (measured 2026-12-23). Categories:
+**tei_all.rng:** 654/692 valid against TEI P5 4.11.0. 38 files deviate, and our custom schema accepts all of them. Most deviations have a GAP comment in the schema; the ones without are marked in the table (measured 2026-12-23). Categories:
 
 | Category | Files | Count |
 |-----------|---------|-------:|
@@ -957,7 +957,6 @@ Validation script: `scripts/audit/validate-corpus.py`, a two-stage RelaxNG valid
 | `<hi>` directly in block context without a wrapper | DAL, DBK, DBS, DKA, DKF, DKI, DKM, DKR | 8 |
 | `<div>` in a position tei_all does not expect | DES2, DJEM, LVS, PUL, RDS, RDV, RVB | 7 |
 | `<w>` directly in block context without a wrapper; in PKP (1 place) and PUC (13 places) also `<head>` after other content in the same `<div>`, no GAP comment | DDE, KAA, PKP, PUC | 4 |
-| `<w>` directly in `<lg>`, after its last `<l>` (3 places, 18 words, no GAP comment) | FDS | 1 |
 | `<p>` in an unexpected position | LZT | 1 |
 | `<head>` after `<l>` in the same `<div>` (15 places, no GAP comment) | TKR | 1 |
 | empty `<listPerson/>` in the header (no GAP comment; whether the author is added is an open modelling question for KZW, see `LEERE_LISTPERSON` in `check-author-refs.py`) | VOR | 1 |
@@ -989,8 +988,8 @@ Earlier errors (all fixed by migration):
 | 5 | documented via ODD or an equivalent | ✓ (TEI-MODEL.md + mhdbdb.rnc) |
 
 **Two-stage validation:**
-- **Stage 1:** `tei_all.rng` = the TEI P5 conformance test (criteria 1-4). Baseline: 653/692 green (653/688 until 2026-12-16, none of the four COR books validates; 632/667 until 2026-11-26, the 21 BRE witnesses validate).
-- **Stage 2:** `mhdbdb.rnc` = the MHDBDB stamp. It covers all patterns in the existing data, including the 39 tei_all deviations (table above). Baseline: 692/692 green.
+- **Stage 1:** `tei_all.rng` = the TEI P5 conformance test (criteria 1-4). Baseline: 654/692 green (653/692 until 2026-12-23, FDS validates since; 653/688 until 2026-12-16, none of the four COR books validates; 632/667 until 2026-11-26, the 21 BRE witnesses validate).
+- **Stage 2:** `mhdbdb.rnc` = the MHDBDB stamp. It covers all patterns in the existing data, including the 38 tei_all deviations (table above). Baseline: 692/692 green.
 
 `mhdbdb.rnc` is **not a strict subset** of `tei_all.rng`: it is stricter on some points (enumerated `@type` values, more restrictive child elements) and more permissive on others (the GAPs). The two stages check different properties and are complementary, not redundant.
 
@@ -1044,7 +1043,7 @@ A consolidated list of all deliberately non-normalized islands of data and of th
 |----------|---------|-------|
 | this document | 1.0.0 | 2026-04-10 |
 | POS tagset | 1.0 (19 tags) | 2026-03 |
-| Corpus Index | 4.5.6 | 2026-12-23 |
+| Corpus Index | 4.5.7 | 2026-12-23 |
 | Authority Index | 1.11.12 | 2026-12-23 |
 
 The two schemas (`schema/mhdbdb.rnc`, `schema/mhdbdb-authority.rnc`) carry no version number; their history is `git log schema/`. Until 2026-11-30 this table listed versions for them (1.0.0 and 1.2.0) that no file carried and nobody maintained, which is why "authority schema 1.2.0" still appears next to #378 elsewhere.

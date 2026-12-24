@@ -4,6 +4,14 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-23: Drei fehlende Verse im Frauendienst (FDS)
+
+**Was:** In den Strophen 1357, 1519 und 1827 stand der zehnte Vers ohne Verselement direkt in der Strophe. Er ist jetzt als `<l n="10">` ausgezeichnet, wie es die Wort-IDs und die Linecode-Quelle vorgeben. Wortlaut, IDs, Annotation und die Versnummern im Text sind unverändert. Corpus 4.5.7.
+
+**Wer eine alte laufende Versnummer hat:** Zwei Werkzeuge im Playground nennen eine Nummer, die die Verse eines Texts durchzählt: die Hapax Legomena und die Multi-Lemma-Suche mit „Im selben Vers“. Gezählt werden nur Verse mit mindestens einem lemmatisierten Wort (`docs/CONTRACTS.md` §H.2a). In FDS sind das jetzt 14.784, bis Corpus 4.5.6 waren es 14.781. Für 3.935 davon ist die Nummer jetzt höher: alte Nummer 10.847 bis 12.137 plus 1, 12.138 bis 14.597 plus 2, ab 14.598 plus 3. Die Wörter der drei Verse selbst fand die Suche „Im selben Vers“ bisher gar nicht. Entschieden (chsteiner): Die Verschiebung wird in Kauf genommen, weil sonst drei Verse fehlen.
+
+---
+
 ## 2026-12-23: Gleiche Wortfolge, engeres Fenster (#824)
 
 **Was:** 3.558 Stellen gelesen, an denen dieselbe Folge aus drei Wörtern in einem anderen Text ein anderes Lemma hat. 1.832 Wörter in 249 Texten sind berichtigt, 143 stehen mit einer Frage in der offenen Liste, vier aus den CoReMA-Büchern sind für #139 notiert. Corpus 4.5.6, Authority 1.11.12. Listen und Verfahren in `ingest/review/824/`.
