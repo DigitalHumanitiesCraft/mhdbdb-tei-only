@@ -94,4 +94,11 @@ metadata:
 - Agententext trägt Arbeitsnotizen (`von Claude …`, `Wie B23`, `ev_clean/…`): in `Bedeutung` und `Hinweis` greppen, bevor „geprüfte Fassung" stehen bleibt.
 - `api.woerterbuchnetz.de/open-api/dictionaries/<SIGLE>/`: `lemmata/<lemma>` liefert `bookref`, `fulltext/<form>` die textids (auch aus Verweisartikeln), `kwic/<textid>` den Wortlaut. Einen `wbnetzid`-Endpunkt gibt es nicht (400).
 
+**Rontzier RON (#730, `scripts/ingest/ron/`)**
+- Quelle `temp/ron/rontzier.xml` (gitignoriert, sha256 im Konverter). `02-pruefen.py` rund 45 s, davon 37 s `tei_all.rng`. Proben im Clone mit `sparse-checkout set ingest/ron scripts/ingest/ron schema` plus kopierter Quelle.
+- **Der Rundlauf gegen die Quelle zeigt nicht, was der Quelle gegen den Druck fehlt.** Dafür `sources/rontzier/protokoll/ron_start_fixes.tsv` (Zeilen `x`: Kraken-Text von Vorbemerkungen, Scan = Seite + 14) mit OCR-festen Teilstrings gegen `div[@type='original']` halten, und die Anmerkungen im `<back>` nach „Vorbemerkung“ und „Überschrift“ greppen.
+- Konverter-Wächter immer mit Mini-TEI neben `<body>` proben (`<front>`, `<back>`, zweites `<head>`, `xml:lang`), nicht nur im `<p>`. Sie prüfen Namen, nicht Werte: ein neuer `note/@type` im `<back>` und Drucktext im selben `<p>` laufen durch.
+- „Alle Überschriften fehlen“ gegen das Register halten: Gruppenbeginn = kumulierte `anzahl` in `ron_register.tsv`, Titelwörter am Anfang des ersten Rezepts suchen. `ron-2411` („Schmaltz oder Milchfladen.“) trägt seine Überschrift im Rezepttext, `ron-1321` („Von Hirſch/ … Paſteten/“) auch, dort steht der Titel aber nicht so im Register. Ein Scan aller 2.636 Rezeptanfänge (kurzer Titelsatz vor `Man`, `Von …`, Registertitel im Wortlaut) fand am 23.12.2026 sonst keine.
+- Konverter liest auch über `test_ron.quelle(...)` plus `conv.lies_rezepte` in-process, Neuerzeugen mit `--ausgabe-dir` in Temp dauert Sekunden (Blobvergleich mit `tr -d '\r'`).
+
 **Textreihen (#93, `textreihen/`):** Treue gegen marketext.at per `curl` und Skriptvergleich messen, nicht per WebFetch (fasst zusammen). Den Verzeichnisbaum in `CLAUDE.md` liest kein Skript, sein Spiegel ist der Baum in `docs/DEVELOPMENT.md`.
