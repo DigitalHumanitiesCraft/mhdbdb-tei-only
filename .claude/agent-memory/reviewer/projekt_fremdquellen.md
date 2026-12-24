@@ -94,4 +94,10 @@ metadata:
 - Agententext trägt Arbeitsnotizen (`von Claude …`, `Wie B23`, `ev_clean/…`): in `Bedeutung` und `Hinweis` greppen, bevor „geprüfte Fassung" stehen bleibt.
 - `api.woerterbuchnetz.de/open-api/dictionaries/<SIGLE>/`: `lemmata/<lemma>` liefert `bookref`, `fulltext/<form>` die textids (auch aus Verweisartikeln), `kwic/<textid>` den Wortlaut. Einen `wbnetzid`-Endpunkt gibt es nicht (400).
 
+**fyndling-TEI, Stufe 0 (MEK #803, RON #730, `scripts/ingest/{mek,ron}/`)**
+- Neubau: `01 --datum <change-Datum> --ausgabe-dir <Temp>`, `cmp` gegen `git show HEAD:`. Fixtures ohne Schreiben: `sys.path` auf den Skriptordner, `import test_mek as t`, `t.lauf("…")`.
+- Der Rundlauf in 02 beweist Treue zur Quelle ohne Leerraum. Bei MEK sieht er seit Runde 2 auch `@join`. Nicht gesehen: der Header und ein Fehler der Quelle selbst, etwa `break="no"` zwischen zwei Wörtern (`Nach=`/`vf` in 132 ergibt `Nachvf`): `umbrueche.tsv` ganz lesen.
+- Die weggelassenen Anmerkungen (`back//note[@type="interpretive_choice"]`, `@n` = Textstelle) berichtigen die Transkription stellenweise selbst (118, 123) oder ziehen eine Streichung in Zweifel (077): `@n` gegen den Text halten, `subtype="philological"` ganz lesen. Vor „steht nur in der Anmerkung" nachsehen, ob an der Stelle ein `[?]` steht (bei 123 und 153 ja).
+- Vorbehalte im `editorialDecl` und `langUsage` der Quelle gegen den neuen Header lesen, sie fallen beim Zusammenfassen weg.
+
 **Textreihen (#93, `textreihen/`):** Treue gegen marketext.at per `curl` und Skriptvergleich messen, nicht per WebFetch (fasst zusammen). Den Verzeichnisbaum in `CLAUDE.md` liest kein Skript, sein Spiegel ist der Baum in `docs/DEVELOPMENT.md`.
