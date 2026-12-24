@@ -32,6 +32,8 @@ metadata:
 
 **Layout messen nach `innerHTML`** ist auf der Lemmaseite wirkungslos, solange `#lemmaContent` `hidden` trägt (`renderLemma` läuft vor dem Aufdecken). Aufrufpfad bis zum `classList.remove('hidden')` verfolgen. Schwellen-Specs mit null Zeilen Marge prüfen bei anderer Schrift (Linux-CI) still nichts.
 
+**Laufende Versnummern (Index statt `l/@n`)** zeigen genau zwei Werkzeuge: Hapax (`verseForPosition`) und die Suche „Im selben Vers" (`verseN`, „Gemeinsam in Vers N"). Gezählt werden nur Verse mit mindestens einem lemmatisierten Wort. Reimwörterbuch, KWIC und Reader nennen `l/@n`. Ein Wort außerhalb jedes `<l>` bekäme bei Hapax die Nummer des Verses davor, die Vers-Suche findet es gar nicht. **Hapax zeigt nur Lemmata mit Korpusfrequenz ≤ 3** (`FREQ_OPTIONS`): vor „stand dort unter Nummer N" die Korpusfrequenz der Wörter zählen. Bei FDS (23.12.2026) hatte Runde 1 den Satz aus dem Code gefolgert, keins der 15 Wörter konnte je erscheinen.
+
 **Korpusauswahl (#204):** `selectedTextsThunk` liefert nur die Auswahl, Instanzzustand (`state.scope`, `state.result`, `this.selected`) überlebt die Verengung: `this.state`/`this._*` je Werkzeug durchgehen. `_corpusAgg` (Hapax) und `_textById` (Reim) hängen am ungefilterten Thunk. Leer-Guard (#539): Werkzeuge mit Suchfeld löschen, die ohne stempeln.
 
 **Lesepanel (#434):** populateModal setzt vier Kopffelder, `showEmptyState` leert nur Titel und Body: neue Schließpfade gegen alle vier halten. `lastSearchTerm` wird vor dem `try` gesetzt.
