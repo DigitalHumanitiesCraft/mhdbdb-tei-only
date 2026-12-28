@@ -126,8 +126,8 @@ neuen und ueberarbeiteten Text und schreibt bestehende Projektdokumente
 nicht rueckwirkend um. Der Bestand am 2026-08-02, gezaehlt mit
 `git grep -h -P` auf U+2014 ueber die getrackten `.md`: 468 Zeilen mit
 Em-Dash, davon 278 allein in `docs/journal-archive.md`. Die Zahl ist hier
-datiert und darf altern; an den drei anderen Stellen, die diesen
-Umfang erklaeren (docs/AGENTS-BELEG.md, no-cdn-check.yml, Playbook-Regel 32),
+datiert und darf altern; an den zwei anderen Stellen, die diesen
+Umfang erklaeren (no-cdn-check.yml, Playbook-Regel 32),
 steht bewusst nur „rund 470": die exakte Zahl war dort schon falsch,
 bevor der PR fertig war, weil er vier der gezaehlten Zeilen selbst
 umgeschrieben hat (472 vor dem Commit, 468 danach).

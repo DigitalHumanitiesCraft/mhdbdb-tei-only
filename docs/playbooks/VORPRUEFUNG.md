@@ -29,7 +29,7 @@ Wie `BALL-RUECKGABE.md` Abschnitt 2: Betriebsvertrag vollständig, die drei Clou
 1. **Den Thread ganz lesen**, Body und alle Kommentare über `gh api --paginate`.
 2. **Die Quellen in dieser Reihenfolge:**
    - **Andere Threads und Commits:** Ist die Frage anderswo schon entschieden? `gh api "search/issues?q=repo:DigitalHumanitiesCraft/mhdbdb-tei-only+<Stichwort>"`, `git log origin/main --grep=<Stichwort>` (eine Issue-Nummer mit Wortgrenze, `-E --grep="#N([^0-9]|$)"`), und jedes Ticket, das der Thread verlinkt. Das ist der Fall aus #406.
-   - **Die Daten:** Belege **mit Kontext**, nicht das Stichwort allein. Für ein Lemma die Belegstellen in `tei/` über `@lemmaRef` samt Vers davor und danach, die bestehende Annotation (`@ana`, `@pos`), den Eintrag in `authority-files/lexicon.xml`. Für Werke und Personen `works.xml` und `persons.xml`. Der Fall „Alanya“ in `AGENTS.md` zeigt, was ein Urteil vom Stichwort allein kostet.
+   - **Die Daten:** Belege **mit Kontext**, nicht das Stichwort allein. Für ein Lemma die Belegstellen in `tei/` über `@lemmaRef` samt Vers davor und danach, die bestehende Annotation (`@ana`, `@pos`), den Eintrag in `authority-files/lexicon.xml`. Für Werke und Personen `works.xml` und `persons.xml`. Der Fall „Alanya“ in `docs/AGENTS-BELEG.md` zeigt, was ein Urteil vom Stichwort allein kostet.
    - **Die Doku:** `docs/`, besonders `TEI-MODEL.md`, `POS-TAGSET.md`, `DECISIONS.md`.
 3. **Einordnen in genau eine Klasse:**
    - **1, anderswo entschieden:** mit dem Link auf die Entscheidung. Vorschlag: Frage zurückziehen.

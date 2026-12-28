@@ -81,25 +81,25 @@ python scripts/build-authority-index.py   # likewise build-corpus-index.py, buil
 - **Merge as a squash** with a message of its own and no closing keyword, then fast-forward the local `main`. The message carries over every marker line from the PR body and branch commits (`Ohne Review:`, `Chrome-Prüfung` with the exception above). An issue whose acceptance is still owed stays open.
 - **Concurrent sessions share the working directory**: never `git add -A` or `git add .`, always stage files by name.
 - Never force push to `main`.
-- **Small changes go straight to `main`**: no branch, PR, CI wait or `reviewer` round. Small is what the `description` in `.claude/agents/reviewer.md` says: a single spot that is neither code, data, a hook nor rule text (this file included) and no hard-to-reverse step. Its other two cases (a purely mechanical diff, entries in the directory tree of this file) skip only the `reviewer` round. Everything else takes branch, PR and review.
+- **Small changes go straight to `main`**: no branch, PR, CI wait or `reviewer` round. Small is what the `description` in `.claude/agents/reviewer.md` says: a single spot that is neither code, data, a hook nor rule text (this file included) and no hard-to-reverse step. Its other two cases (a purely mechanical diff, entries in the directory tree of this file) skip only the `reviewer` round. Everything else takes branch, PR and review, in particular code, data, build scripts and anything a gate or test can catch.
 - **A commit without any `reviewer` round carries a line starting with `Ohne Review: <reason>`.** Not needed: a commit that touches only the reviewer's memory, and the push after the second narrow round, which says so in its own words.
 - **Evergreen issue #44: NEVER close**, no `Closes #44` or `Fixes #44`.
 - **A closing keyword (`Close`, `Fix`, `Resolve`, any inflection) never stands in front of an issue number, not even negated**, neither in a commit nor in a PR body: GitHub reads no "not". Write "Bezug: #N, bleibt offen".
-- **`reviewer` before the first push of every PR branch, mandatory**, except for the cases above. It runs on Opus, in autonomous runs too; `model: fable` only when chsteiner calls for it. Follow-up rounds and the handover are defined in `.claude/agents/reviewer.md`. Never `advisor` for a diff.
+- **`reviewer` before the first push of every PR branch, mandatory**, except for the cases above. It runs on Opus, in autonomous runs too; `model: fable` only when chsteiner calls for it. Follow-up rounds and the handover are defined in `.claude/agents/reviewer.md`. Whoever pushes after the second narrow round without a further one says so in the commit. Never `advisor` for a diff.
   - **On a diff that fixes something, the handover asks: what has this change made true that could be false before?** A check built on the opposite may have lost its subject.
   - **If a session may not spawn agents**, ask for the review **before** pushing, not after.
 - **The local review carries every PR, data PRs included. A red CI review bot is neither a finding nor proof that there is none: open its comment.** No rerun, no splitting the PR into a corpus and an index commit, no hunting for a config switch. The bot cannot execute Python: the numbers of a measurement PR are for the local round.
 - **Which files a PR changes** comes from `git diff --name-only origin/main...<branch>`, or `<squash>~1 <squash>` once merged, never from `changed_files` in the API or `gh pr view --json files` (cap of 100). Whether the platform computed a diff shows only in the `<changed_files>` block of the job log. `skipped` or `cancelled` says nothing about the review.
 - **If a PR's checks stay empty, read `gh pr view N --json mergeable` before waiting**: a conflicting PR runs nothing at all. `UNKNOWN` is normal for a few seconds. More: [DEVELOPMENT.md → CI: Claude Review Bot](docs/DEVELOPMENT.md#ci-claude-review-bot).
 - Rebuild indexes after modifying XML in `authority-files/` or `tei/`.
-- **Tests never need permission** (chsteiner, 2026-08-24), and they run before every push. A green test run alone is no release: that is the first rule here.
+- **Tests never need permission, nor does any other check worth running** (chsteiner, 2026-08-24): before a push, after a data change, as a verification at the end of a task. Tests run before every push. A green test run alone is no release: that is the first rule here.
 - **Before every push, run `python scripts/audit/ci-lokal.py`** (`--ereignis push` for a direct push to `main`). It checks `HEAD`, not the working tree: commit first. A step without a class in its table is a hard error: classify it there. **`--lang` is mandatory whenever the diff triggers a long step** (the script warns), and runs with `run_in_background`. `npm test` is not included.
 - **A red `Laufzeitbudget (#564)` step on a PR is not noise**: fix the slowdown, or raise the budget in `scripts/audit/runtime-budget.json` in the same PR with a reason line. For `Messung nicht moeglich` (exit 2) no budget increase helps. One restart for runner noise is allowed. On `main` and in scheduled runs the step blocks nothing and comments in #574.
 - Update `docs/` when architecture changes.
 
 ### Commit Format
 
-Brief description, blank line, `## Changes` with bullets, blank line, `Co-Authored-By: Claude <noreply@anthropic.com>` (or the agent that wrote it).
+Brief description, blank line, `## Changes` with bullets, blank line, `Co-Authored-By: Claude <noreply@anthropic.com>`.
 
 ### Branches
 
@@ -148,7 +148,7 @@ Brief description, blank line, `## Changes` with bullets, blank line, `Co-Author
 
 **Who is on turn is computed from the thread, not kept in a label:**
 
-- **To ask a person, start a comment with `@<login> Frage:` or `@<login> Abnahme:`**, the rest of that line being the question in one sentence that ends in `?` and makes sense without the thread. An acceptance adds the live URL and test steps. Two people get one such line each. On an old thread, edit the line onto the top of our latest comment only if that comment is newer than the person's last one, otherwise post a new comment. A ticket without such a question to them stands in nobody's list, but under "Frage fehlt" with us.
+- **To ask a person, start a comment with `@<login> Frage:` or `@<login> Abnahme:`**, the rest of that line being the question in one sentence that ends in `?` and makes sense without the thread. An acceptance adds the live URL and test steps. Two people get one such line each. On an old thread, edit the line onto the top of our latest comment only if that comment is newer than the person's last one, otherwise post a new comment. A ticket without such a question to them stands in nobody's list: under "Frage fehlt" if they have never written there, under "Ball bei uns" if they have.
 - **Their reply puts the ball with us**, and a status note does not move it back: ask anew, relabel or close. An acceptance to Julia after KZW's reply counts as our answer to it. More than 7 days turns the daily run red.
 
 **In #44, everything between the `PERSONEN` and `MATRIX` markers is generated** (`scripts/audit/build-issue-matrix.py`, daily). The rest is hand-written and dated. **Re-label every issue a session touches, in the same session.**

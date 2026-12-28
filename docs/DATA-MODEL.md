@@ -734,7 +734,7 @@ The index builds abort on specific inconsistencies (an unresolvable `@resp`, a `
 
 ## Ingest procedure (taking in new texts)
 
-> Normative, internal procedural documentation (#132). It describes the phase pattern developed during the Wenzelsbibel ingest (#34, 2026-04) and reused for ARITHMETIC (#92) in a way that makes it **reconstructible without the scripts** (the rebuild test, AGENTS.md). Delimitation: `hilfe-daten-beitragen.html` is the user-facing guide for external contributors (#68); `scripts/ingest/<sigle>/README.md` documents the text-specific instantiation including its end state; this section is the pattern itself.
+> Normative, internal procedural documentation (#132). It describes the phase pattern developed during the Wenzelsbibel ingest (#34, 2026-04) and reused for ARITHMETIC (#92) in a way that makes it **reconstructible without the scripts** (the rebuild test, `docs/playbooks/DOKU-CHECK.md`). Delimitation: `hilfe-daten-beitragen.html` is the user-facing guide for external contributors (#68); `scripts/ingest/<sigle>/README.md` documents the text-specific instantiation including its end state; this section is the pattern itself.
 
 **The scripts are not plug and play.** For every new text the three canonical scripts (`wzb-auto-match.py`, `wzb-pos-assign.py`, `wzb-sense-assign.py`) are copied into `scripts/ingest/<sigle>/` as a template; sigle constants, paths and text-specific heuristics (spelling conventions, language stage) are adapted. See [`scripts/ingest/wzb/README.md`](../scripts/ingest/wzb/README.md).
 

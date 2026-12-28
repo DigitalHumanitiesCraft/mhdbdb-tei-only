@@ -626,7 +626,7 @@ npm test
 # 5. Commit with descriptive message
 # Stage specific files BY NAME — never `git add .` / `git add -A`.
 # Concurrent sessions share the working dir; a blanket add captures another
-# session's staged files (see AGENTS.md Git Rules, commit 8b5d0e6ac mishap).
+# session's staged files (see docs/AGENTS-BELEG.md Git Rules, commit 8b5d0e6ac mishap).
 git add path/to/file1 path/to/file2
 git commit -m "Add feature: description
 
