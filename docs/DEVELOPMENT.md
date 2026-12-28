@@ -740,3 +740,13 @@ For data structures, see [DATA-MODEL.md](DATA-MODEL.md).
 For technical architecture, see [ARCHITECTURE.md](ARCHITECTURE.md).
 For user-facing features, see [FEATURES.md](FEATURES.md).
 For architecture decisions, see [DECISIONS.md](DECISIONS.md).
+
+## Schneller Testlauf
+
+Wer nur schnell prüfen will, ob die Tests laufen, startet sie direkt im Hauptordner:
+
+```bash
+npx playwright test
+```
+
+Entscheidend ist dabei die Zusammenfassung am Ende der Konsole.
