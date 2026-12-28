@@ -876,7 +876,7 @@ for every <w> with an @lemmaRef to lemma L:
     0 hits → the form is missing from variants.xml → editorial list; >1 → manual review
 ```
 
-Candidate senses are presented to the LLM as `sense_id :: concept label DE (EN)` (the labels via `<sense>` → `<ptr target="concepts.xml#…">` → `catDesc/term`). Resolution is either bulk (one sense per lemma where the context of the work forces it, e.g. „bruoder" always meaning a blood relative in the Old Testament) or per instance; `abstain` is a legitimate decision and stays unannotated. **Reference value:** the majority-sense baseline over the annotated corpus is 66.7 % (weighted accuracy, `wzb-sense-baseline.py`); a full pre-registered evaluation protocol (stratification, metrics, blind review) sits in the git history of the feature doc for #34 and in `publications/BLOG-POST-WZB-PIPELINE.md`.
+Candidate senses are presented to the LLM as `sense_id :: concept label DE (EN)` (the labels via `<sense>` → `<ptr target="concepts.xml#…">` → `catDesc/term`). Resolution is either bulk (one sense per lemma where the context of the work forces it, e.g. „bruoder" always meaning a blood relative in the Old Testament) or per instance; `abstain` is a legitimate decision and stays unannotated. **Reference value:** the majority-sense baseline over the annotated corpus was 66.7 % on 2026-04-24 (accuracy weighted by the WZB tokens pending then, `wzb-sense-baseline.py`, table in `ingest/wzb/phase3/wzb-sense-majority-baseline.tsv`); a full pre-registered evaluation protocol (stratification, metrics, blind review) sits in the git history of the feature doc for #34 and in `publications/BLOG-POST-WZB-PIPELINE.md`.
 
 ### Backward sync and registration (the mandatory closing steps)
 
