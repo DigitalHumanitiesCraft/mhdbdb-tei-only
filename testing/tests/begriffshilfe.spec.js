@@ -82,6 +82,17 @@ test.describe('Begriffshilfe (#498)', () => {
             .toContainText('Kookkurrenz-Analyse: schande + vürhten (max. 20 Wörter Abstand)', { timeout: 90000 });
     });
 
+    // Gemini verpackt anklickbare Links in eine Google-Suche (#498, 28.12.2026).
+    // Ohne die Adresse als Text kommt man dort nicht in den Playground.
+    test('Datei verlangt die Adresse zusaetzlich als Text, Hilfeseite erklaert es', async ({ page }) => {
+        const text = await (await page.request.get('/assets/downloads/mhdbdb-begriffshilfe.md')).text();
+        const abschnitt = text.split('### Links zum Nachschlagen')[1]?.split('\n### ')[0] ?? '';
+        expect(abschnitt).toContain('die vollständige Adresse als Text in Code-Formatierung');
+
+        await page.goto('/hilfe-begriffe-finden.html');
+        await expect(page.locator('#so-geht-es')).toContainText('kopieren Sie die Adresse, die als Text hinter dem Link steht');
+    });
+
     test('Begriffs-Verteilung verweist auf die Hilfeseite', async ({ page }) => {
         await page.goto('/playground/#concept-distribution');
         await page.waitForSelector('#cdQuery', { state: 'visible', timeout: 60000 });

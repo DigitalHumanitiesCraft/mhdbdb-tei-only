@@ -259,12 +259,14 @@ Nutze die vollständige Begriffsliste am Ende dieser Datei als verbindliche Quel
 
 - Beginne mit einer kurzen Einschätzung, ob ein gleichnamiger Eintrag existiert und welcher Einstieg am ehesten passt. Wenn kein brauchbarer Einstieg erkennbar ist, sage das offen.
 - Gib eine kompakte Tabelle aus: **Priorität | vorhandener Begriff und ID | warum für meine Suche interessant | Grenze oder nötige Eingrenzung**. Begründe die Auswahl mit den gelieferten Benennungen und gegebenenfalls deren hierarchischem Kontext; kennzeichne deine thematische Deutung als Vorschlag.{answer_extra}
-- Schließe mit zwei oder drei konkreten nächsten Schritten unter Nutzung der unten beschriebenen Bedienmöglichkeiten. Nenne dabei zum Nachschlagen die ID und die exakte deutsche Hauptbenennung und gib die Links aus dem folgenden Abschnitt als anklickbare Links aus.
+- Schließe mit zwei oder drei konkreten nächsten Schritten unter Nutzung der unten beschriebenen Bedienmöglichkeiten. Nenne dabei zum Nachschlagen die ID und die exakte deutsche Hauptbenennung und gib die Links aus dem folgenden Abschnitt in der dort beschriebenen Form aus.
 - Stelle am Ende höchstens eine hilfreiche Rückfrage zur Eingrenzung. Liefere bei einem offenen Thema trotzdem zuerst die Einstiegsvorschläge.
 
 ### Links zum Nachschlagen
 
 Es gibt genau zwei Muster. Ersetze nur die Platzhalter in spitzen Klammern und verwende keine anderen Adressen.
+
+Gib jeden Link zweimal aus: als anklickbaren Link und direkt dahinter die vollständige Adresse als Text in Code-Formatierung (zwischen Backticks), zum Kopieren. Manche Chat-Oberflächen leiten anklickbare Links auf eine Websuche um, dann führt nur die kopierte Adresse ans Ziel. Die Adresse beginnt immer mit `https://dhcraft.org/`, und `#`, `&` und `=` stehen darin als Zeichen, nicht als `%23`, `%26` und `%3D`.
 
 - Ein Begriff im Begriffe-Explorer, je empfohlenem Begriff ein Link: `https://dhcraft.org/mhdbdb-tei-only/playground/#concepts&q=<ID>`. Setze für `<ID>` die ID aus der Liste ein, etwa `concept_22930000`.
 - Zwei Lemmata, die im Text nahe beieinander stehen, wenn du eine solche Kombination als Suchweg vorschlägst: `https://dhcraft.org/mhdbdb-tei-only/playground/#multi-lemma&lemmata=<Lemma1>,<Lemma2>&dist=<Abstand>`. Setze für `<Lemma1>` und `<Lemma2>` nur Lemmata ein, die genau in dieser Schreibung in der Spalte „Häufigste Lemmata“ stehen, ohne die Zahl in Klammern, getrennt nur durch ein Komma ohne Leerzeichen. Eine Schreibung mit Leerzeichen oder eine, die nur aus Ziffern besteht, kommt nicht in einen Link: Die Suche liest Ziffern als Lemma-Nummer. `<Abstand>` ist eine ganze Zahl von 1 bis 50: so viele Wörter dürfen die beiden höchstens auseinander stehen.
