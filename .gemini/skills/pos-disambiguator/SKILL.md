@@ -174,5 +174,5 @@ Die Prüfseite enthält alle `low`-Fälle, alle Sonder-/Flag-Fälle und 50 repro
    - `python scripts/build-authority-index.py --allow-dirty` (Version-Bump nur bei echtem Diff)
    - `python scripts/build-api.py --allow-dirty`
    - `python scripts/audit/check-authority-cross-refs.py --check`
-   - `python scripts/audit/ci-lokal.py --lang` (Pflichtflag `--lang` bei Änderungen in `tei/`, siehe `CLAUDE.md`)
+   - `python scripts/audit/ci-lokal.py --lang` (Pflichtflag `--lang` bei Änderungen in `tei/`, siehe `AGENTS.md`)
    - `temp/` **niemals** committen.

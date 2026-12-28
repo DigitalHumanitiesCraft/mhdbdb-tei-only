@@ -3,7 +3,8 @@
 # internal knowledge stay in the repository but are not part of the site.
 # Setting exclude replaces Jekyll's defaults, so they are repeated.
 exclude:
-  - CLAUDE.md
+  - AGENTS.md
+  - docs/AGENTS-BELEG.md
   - GEMINI.md
   - fehlerjournal.md
   - docs/JOURNAL.md

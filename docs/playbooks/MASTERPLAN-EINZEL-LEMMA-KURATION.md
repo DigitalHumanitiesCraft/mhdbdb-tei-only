@@ -89,7 +89,7 @@ Was die Session in diesem Fall abliefert:
 4. **Den Umfang der Erweiterung beziffert**: RNC **und** RNG, Beispieldatei, Doku-Abschnitt, getypte Attribute, Negativtest. Das sind die 7 Dateien aus der Tabelle in Abschnitt 1, und das ist die Zahl, um die es bei der Entscheidung geht.
 5. **Ob die Erweiterung eine offene Entscheidung eines anderen Tickets mitentscheidet.** Beim Abba-Fall legte sie die Kodierung für #28 Schicht B fest, die der Phasenplan ausdrücklich offengelassen hatte. Ein Ein-Wort-Auftrag hat damit eine Phase-0-Entscheidung eines Umbrella-Issues erledigt. Das war vertretbar, weil am echten Fall billiger als am Reißbrett, aber es war nicht beauftragt, und **genau das gehört in den Vorschlag statt in den Diff.**
 
-Ein Schema ist kein Implementierungsdetail: es wird publiziert (`tei/`, `api/`, Zenodo) und Dritte richten sich danach. Deshalb die Sonderbehandlung, und deshalb gilt hier ausdrücklich auch **„Daten vor Schema"** (CLAUDE.md, ADR-013): wo die vorhandenen Daten mit dem Schema kollidieren, wird zuerst die Datenmigration geprüft, nicht die Lockerung.
+Ein Schema ist kein Implementierungsdetail: es wird publiziert (`tei/`, `api/`, Zenodo) und Dritte richten sich danach. Deshalb die Sonderbehandlung, und deshalb gilt hier ausdrücklich auch **„Daten vor Schema"** (AGENTS.md, ADR-013): wo die vorhandenen Daten mit dem Schema kollidieren, wird zuerst die Datenmigration geprüft, nicht die Lockerung.
 
 ---
 

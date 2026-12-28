@@ -20,7 +20,7 @@ Dieser Plan autorisiert NICHTS. Eine Carearbeit-Session startet erst mit einem K
 - **Lösch-Policy:** klar Totes löschen (Git-History = Archiv), nur erledigte Einmal-Migrationen mit Doku-Wert nach `scripts/_archived/`.
 - **Health-Check:** als eigenes Arbeitspaket integriert ja/nein.
 
-`npm test` ist keine Weiche mehr: Tests brauchen seit dem 24.08.2026 keine Freigabe (CLAUDE.md → Git Rules).
+`npm test` ist keine Weiche mehr: Tests brauchen seit dem 24.08.2026 keine Freigabe (AGENTS.md → Git Rules).
 
 **Der gemeinsame Teil des Vertrags steht in [`BETRIEBSVERTRAG.md`](BETRIEBSVERTRAG.md)** und wird beim Kickoff in den Prompt kopiert ([`KICKOFF-VORLAGE.md`](KICKOFF-VORLAGE.md)). Dazu kommen zwei Regeln, die nur für die Pflegearbeit gelten und genau das Gegenteil dessen sagen, was ein Aufräum-Reflex nahelegt:
 
