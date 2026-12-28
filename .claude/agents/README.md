@@ -4,7 +4,7 @@ Zwei Subagenten, die dieses Projekt in seinen Regeln namentlich nennt:
 
 | Datei | Agent | Wofür |
 |---|---|---|
-| `reviewer.md` | `reviewer` | Der Review-Lauf vor dem ersten Push jedes PR-Zweigs (`CLAUDE.md` → Git Rules, `docs/playbooks/BETRIEBSVERTRAG.md` Regel 11) |
+| `reviewer.md` | `reviewer` | Der Review-Lauf vor dem ersten Push jedes PR-Zweigs (`AGENTS.md` → Git Rules, `docs/playbooks/BETRIEBSVERTRAG.md` Regel 11) |
 | `advisor.md` | `advisor` | Zweitmeinung bei offenen Entwurfsfragen, per Vorgabe auf Opus (bis 16.10.2026 `fable-advisor` auf Fable). **Nicht** auf einem fertigen Diff: dort erzeugt er Runden ohne Verhaltensänderung |
 
 ## Warum das eingecheckt ist

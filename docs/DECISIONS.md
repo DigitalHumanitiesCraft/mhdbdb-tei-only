@@ -753,7 +753,7 @@ For development workflow, see [DEVELOPMENT.md](DEVELOPMENT.md).
 ## ADR-013: Data Consolidation Before Schema Relaxation
 
 **Date:** 2026-04-15
-**Status:** Accepted (codified as Hard Constraint in `CLAUDE.md`, commit `9ab92cdb2`)
+**Status:** Accepted (codified as Hard Constraint in `AGENTS.md`, commit `9ab92cdb2`)
 **Context:** Schema/data conflicts discovered during #32-followup cleanup
 
 ### Problem
@@ -781,7 +781,7 @@ Two concrete cases forced the decision on 2026-04-15:
 
 **Approach B** is the project default for all future schema/data conflicts. Schema relaxation is only acceptable as a documented `GAP` comment in the RNC source when a data migration would be disproportionately expensive or semantically dangerous (e.g., GAPs 1 to 9, 11, 13 and 14, which represent intentional encoding choices).
 
-The policy is codified in `CLAUDE.md` under "Hard Constraints":
+The policy was codified in `CLAUDE.md` under "Hard Constraints" (since 2026-12-28 in `AGENTS.md`, shortened):
 
 > **Data before schema**: when existing data (corpus, authority files) conflicts with the schema, migrate the data first, do not loosen the schema. Loosening is admissible only where the data migration would be disproportionately expensive or semantically dangerous, and then it is documented explicitly as a `GAP` comment in the schema (see the `GAP` comments in `schema/mhdbdb.rnc`).
 
@@ -1253,7 +1253,7 @@ Three things follow, and the third is the one that is easy to lose:
 
 - **Disambiguation runs over names have to carry the sense question.** „Dann muss man eben zwei Bedeutungsfelder aufmachen und beim Disambiguieren aufpassen." A run that assigns `@lemmaRef` and leaves `@ana` to the existing single sense silently asserts the wrong referent class. This is the operational half of the decision and the half a script will skip.
 - **It does not settle §F.2.** Sense meanings stay curatorial: this ADR says a second sense is required, not what it means. The concept assignment is still the team's.
-- **It compounds with the `Alanya` lesson in CLAUDE.md.** There, a lemma was characterised from the headword alone and the attestations said otherwise. Here the attestations say two things at once, and the correct answer is to record both rather than to choose. Both cases have the same root: the headword is not the evidence.
+- **It compounds with the `Alanya` lesson in [AGENTS-BELEG.md](AGENTS-BELEG.md#asking-and-what-has-to-happen-before-you-ask).** There, a lemma was characterised from the headword alone and the attestations said otherwise. Here the attestations say two things at once, and the correct answer is to record both rather than to choose. Both cases have the same root: the headword is not the evidence.
 - **The remaining work in #357 was mechanical in shape and curatorial in substance:** `lemma_3036` needed a second sense for the person reading, and `REN_242090_0` had to point at it. The sense meaning was KZW's to assign.
 - **Implemented 2026-09-23 (Authority Index 1.9.11).** `lemma_3036_sense_119195` carries `concept_21012000` and `concept_23112500`, the two concepts that every person name in the same *Rennewart* catalogue carries (verses 24206 to 24220: fifteen person tokens, all fifteen with both concepts, among them `lemma_22280`, `lemma_22282` and `lemma_22283`). The assignment is derived from those neighbours, not chosen, and it stays KZW's to overrule in #357.
 
@@ -1322,3 +1322,32 @@ Three parts, all binding:
 - **The gate exists:** `scripts/audit/check-variants-flips.py` in `data-integrity.yml`. A wanted flip is acknowledged in `scripts/audit/variants-flips-ack.json` for exactly one version pair and one count (see the Data-Change-Lifecycle in DATA-MODEL.md). The 2,063 flips of this change are the first acknowledged ones.
 - **Interface:** the note asked for in part 3 stands on the search page (`korpus.html`, `#lemmaAmbiguityNote`) with the lemma badges in rank order; the playground returns all candidates and its `matches[0]` callers take the first. The chip of the multi-lemma search holds one id per term and therefore shows only the first candidate, without the note.
 - **Open:** the form chips on the lemma page and in the search panel invert `variants`, so a form appears only under its first candidate, as before under first-wins. Listing it under every candidate means reading `variantCandidates` there.
+
+---
+
+## ADR-022: one instruction file, `AGENTS.md`, that carries only the rules
+
+**Status:** Accepted (2026-12-28, chsteiner)
+**Context:** chsteiner works on this repository with Claude Code, and often with Codex and Antigravity as well.
+
+### Problem
+
+The project rules stood in `CLAUDE.md`, 45,264 bytes. Codex and Antigravity do not read that file in a project. Antigravity also cuts off any rule file above 24,000 bytes, so renaming alone would have dropped the second half of the rules without a message. Much of the file was not rule but reason: measurements, incidents, earlier versions of a rule.
+
+### Alternatives Evaluated
+
+- **Keep `CLAUDE.md` and add an `AGENTS.md` that points to it.** Rejected: two files for one content, and an agent that cuts at 24,000 bytes would still lose half.
+- **Keep both names, `CLAUDE.md` importing `AGENTS.md`.** Needed only for Claude Code before 2.1.277, which could not load `AGENTS.md` itself. Rejected as a second file without a use.
+
+### Decision
+
+1. The instruction file is `AGENTS.md`, below 24,000 bytes, and there is no `CLAUDE.md` next to it. Claude Code would load only that one, unless it imports `AGENTS.md`.
+2. `AGENTS.md` carries the rules and at most half a sentence of reason. Reasons, measurements and incidents stand under the same headings in [AGENTS-BELEG.md](AGENTS-BELEG.md), in the wording of the old file.
+3. No rule was meant to change. Where the short wording and the old one differ, that is an error in the short one.
+
+### Consequences
+
+- **Claude Code before 2.1.277 loads no project rules here.** Everyone who works on this repository with it needs that version or a later one.
+- A local checkout that still has the old `CLAUDE.md` in its root switches `AGENTS.md` off in every worktree below it. Fast-forward the local `main` after the merge.
+- The review bot's plugin looks for `CLAUDE.md` only. `claude-code-review.yml` tells it the new name.
+- Sources, read on 2026-12-28: Claude Code (https://code.claude.com/docs/en/memory), Antigravity (https://antigravity.google/docs/rules/ and https://antigravity.google/docs/migration/claude-code/), Codex (https://learn.chatgpt.com/docs/agent-configuration/agents-md).

@@ -734,7 +734,7 @@ The index builds abort on specific inconsistencies (an unresolvable `@resp`, a `
 
 ## Ingest procedure (taking in new texts)
 
-> Normative, internal procedural documentation (#132). It describes the phase pattern developed during the Wenzelsbibel ingest (#34, 2026-04) and reused for ARITHMETIC (#92) in a way that makes it **reconstructible without the scripts** (the rebuild test, CLAUDE.md). Delimitation: `hilfe-daten-beitragen.html` is the user-facing guide for external contributors (#68); `scripts/ingest/<sigle>/README.md` documents the text-specific instantiation including its end state; this section is the pattern itself.
+> Normative, internal procedural documentation (#132). It describes the phase pattern developed during the Wenzelsbibel ingest (#34, 2026-04) and reused for ARITHMETIC (#92) in a way that makes it **reconstructible without the scripts** (the rebuild test, AGENTS.md). Delimitation: `hilfe-daten-beitragen.html` is the user-facing guide for external contributors (#68); `scripts/ingest/<sigle>/README.md` documents the text-specific instantiation including its end state; this section is the pattern itself.
 
 **The scripts are not plug and play.** For every new text the three canonical scripts (`wzb-auto-match.py`, `wzb-pos-assign.py`, `wzb-sense-assign.py`) are copied into `scripts/ingest/<sigle>/` as a template; sigle constants, paths and text-specific heuristics (spelling conventions, language stage) are adapted. See [`scripts/ingest/wzb/README.md`](../scripts/ingest/wzb/README.md).
 
@@ -971,7 +971,7 @@ Whether step 5 is needed can be measured instead of guessed: run `extract-varian
 | 7 | Regenerate the API: `python scripts/build-api.py` (it reads both `data/*.json.gz`, hence after steps 4 and 6; the freshly built, still uncommitted indexes require `--allow-dirty` locally) | the static JSON API under `api/` serves stale or orphaned records | CI (freshness gate in data-integrity.yml) |
 | 8 | Regenerate the Begriffshilfe: `python scripts/build-begriffshilfe.py` (about 25 s; it reads `concepts.xml`, the `sense/ptr` of `lexicon.xml` and `w/@ana`, not the indexes and not `variants.xml`, so its place in the order is free) | the downloadable concept help under `assets/downloads/` carries stale attestation counts or lemmata | CI (freshness gate in data-integrity.yml) |
 | 9 | Cross-ref audit: `python scripts/audit/check-authority-cross-refs.py --check` | dangling refs (lemma or variant not found, empty panels) | CI (in `data-integrity.yml`) |
-| 10 | `python scripts/validate-indices.py` plus `npm test` (needs no permission, see CLAUDE.md) | structural index or frontend regression | `validate-indices.py` in CI (`data-integrity.yml`, since #653); `npm test` manual, plus nightly against `main` (`nightly-tests.yml`) |
+| 10 | `python scripts/validate-indices.py` plus `npm test` (needs no permission, see AGENTS.md) | structural index or frontend regression | `validate-indices.py` in CI (`data-integrity.yml`, since #653); `npm test` manual, plus nightly against `main` (`nightly-tests.yml`) |
 | 11 | Commit **the TEI, the built `data/*.json.gz`, `api/`, `assets/downloads/mhdbdb-begriffshilfe.md` and the bumps together**, staging files by name (never `git add -A`, the working dir is shared) | production serves a stale search or an old cache | manual |
 | 12 | Push to main, GitHub Pages deploys statically (~2 to 5 min, no Pages build) | it never reaches production; what is committed is what ships | CI (auto deploy) |
 

@@ -1,6 +1,6 @@
 # Fremdsprachen-Annotation: Daten-Phasenplan (#28)
 
-Temporal Artifact zu Issue #28 (Suche nach fremdsprachigen Passagen). Grundlage: KZW-Freigabe vom 29.05. für den Weg „LLM + Begriffssystem `concept_23123000` + externe Wörterbücher", der Audit-Befund „0 Token-Annotationen im Korpus", Julias Bestätigung, dass auch WZB kein `xml:lang` auf Token-Ebene trägt, sowie die KZW-Entscheidungen vom 29.07. (siehe „Entscheidungen"). Nach Umsetzung: Kernwissen in DATA-MODEL/TEI-MODEL/CONTRACTS überführen, Datei löschen (CLAUDE.md → Temporal Artifacts).
+Temporal Artifact zu Issue #28 (Suche nach fremdsprachigen Passagen). Grundlage: KZW-Freigabe vom 29.05. für den Weg „LLM + Begriffssystem `concept_23123000` + externe Wörterbücher", der Audit-Befund „0 Token-Annotationen im Korpus", Julias Bestätigung, dass auch WZB kein `xml:lang` auf Token-Ebene trägt, sowie die KZW-Entscheidungen vom 29.07. (siehe „Entscheidungen"). Nach Umsetzung: Kernwissen in DATA-MODEL/TEI-MODEL/CONTRACTS überführen, Datei löschen (AGENTS.md → Temporal Artifacts).
 
 ## Ausgangslage (verifiziert)
 

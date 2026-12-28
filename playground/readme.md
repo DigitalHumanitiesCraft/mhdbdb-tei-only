@@ -206,4 +206,4 @@ Research project with over 50 years of medieval text and concept research at the
 
 ---
 
-For technical implementation details, see [CLAUDE.md](../CLAUDE.md) in the repository root.
+For technical implementation details, see [AGENTS.md](../AGENTS.md) in the repository root.

@@ -5,7 +5,7 @@ neu hinzugefuegter Markdown-Prosa.
 
 Hausregel des Projekts: statt eines Em-Dashes steht ein Doppelpunkt, ein
 Komma, eine Klammer oder ein eigener Satz. Sie gilt fuer jede `.md` im Repo
-und fuer alles, was Nutzende im Browser sehen (CLAUDE.md -> Language and
+und fuer alles, was Nutzende im Browser sehen (AGENTS.md -> Language and
 constraints). Ein En-Dash (–) mit Leerzeichen ist erlaubt, ebenso
 Em-Dashes in Code-Kommentaren: das ist die einzige Ausnahme.
 
@@ -23,7 +23,7 @@ Review-Runden gekostet hat. Gemessene Kosten der stumpfen Regel dagegen:
 5 von 100 Commits der letzten zwei Wochen, zusammen 6 Zeilen.
 
 Die Regel gilt deshalb fuer JEDE `.md` im Repo, ohne Ordner-Ausnahme, und
-weiterhin nur fuer hinzugefuegte Zeilen (CLAUDE.md -> Language and
+weiterhin nur fuer hinzugefuegte Zeilen (AGENTS.md -> Language and
 constraints).
 
 Anlass ist wiederkehrend: KZW hat am 28.07. zum wiederholten Mal einen
@@ -127,7 +127,7 @@ nicht rueckwirkend um. Der Bestand am 2026-08-02, gezaehlt mit
 `git grep -h -P` auf U+2014 ueber die getrackten `.md`: 468 Zeilen mit
 Em-Dash, davon 278 allein in `docs/journal-archive.md`. Die Zahl ist hier
 datiert und darf altern; an den drei anderen Stellen, die diesen
-Umfang erklaeren (CLAUDE.md, no-cdn-check.yml, Playbook-Regel 32),
+Umfang erklaeren (docs/AGENTS-BELEG.md, no-cdn-check.yml, Playbook-Regel 32),
 steht bewusst nur „rund 470": die exakte Zahl war dort schon falsch,
 bevor der PR fertig war, weil er vier der gezaehlten Zeilen selbst
 umgeschrieben hat (472 vor dem Commit, 468 danach).
@@ -192,7 +192,7 @@ EM_DASH = '—'
 
 # Auch die Umschreibungen fangen. Im Bestand gibt es davon aktuell null
 # Vorkommen; die Erweiterung kostet also nichts und schliesst die Tuer,
-# bevor jemand die Gotcha in CLAUDE.md als Zeichen- statt Typografie-Regel
+# bevor jemand die Gotcha in AGENTS.md als Zeichen- statt Typografie-Regel
 # liest und zur Entity greift.
 # Die beiden CSS-Escapes stehen mit dabei, seit assets/css/ im Umfang ist:
 # `content: "\2014"` rendert denselben Strich wie das Literalzeichen.

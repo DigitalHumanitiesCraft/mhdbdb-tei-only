@@ -4,6 +4,16 @@ Chronological log of development decisions, dead ends, and savepoints. Not a cha
 
 ---
 
+## 2026-12-28: `AGENTS.md` statt `CLAUDE.md`, gekürzt auf die Regeln
+
+**Was:** Die Anweisungsdatei heißt `AGENTS.md` und trägt nur noch die Regeln. Gründe, Messungen und Vorfälle stehen im alten Wortlaut in `docs/AGENTS-BELEG.md` unter denselben Überschriften (ADR-022). Codex und Antigravity lesen `AGENTS.md`, `CLAUDE.md` lasen sie nicht, und Antigravity schneidet eine Regeldatei über 24.000 Bytes ab. Die alte Datei hatte 45.264.
+
+**Was über den Einzelfall hinausgilt:**
+- Eine Umbenennung trifft auch, was den Namen erst zur Laufzeit sucht. Das Plugin hinter dem Review-Bot liest nur `CLAUDE.md`, deshalb nennt ihm `claude-code-review.yml` jetzt den neuen Namen. Ob das im Lauf greift, zeigt erst der erste PR nach dem Merge.
+- `GEMINI.md` bleibt daneben: Sie trägt den Ablauf der PoS-Disambiguierung für Antigravity, nicht die Projektregeln.
+
+---
+
 ## 2026-12-23: Drei fehlende Verse im Frauendienst (FDS)
 
 **Was:** In den Strophen 1357, 1519 und 1827 stand der zehnte Vers ohne Verselement direkt in der Strophe. Er ist jetzt als `<l n="10">` ausgezeichnet, wie es die Wort-IDs und die Linecode-Quelle vorgeben. Wortlaut, IDs, Annotation und die Versnummern im Text sind unverändert. Corpus 4.5.7.

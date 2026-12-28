@@ -41,7 +41,7 @@ Beide Interfaces nutzen vorgebaute Indizes für die Suche und laden TEI-Dateien 
 ## Dokumentation
 
 ### Für Entwickler:innen
-- **[CLAUDE.md](CLAUDE.md)**: primäres Entwickler-Briefing und Projekt-Überblick
+- **[AGENTS.md](AGENTS.md)**: primäres Entwickler-Briefing und Projekt-Überblick, für jeden Agenten
 - **[docs/INDEX.md](docs/INDEX.md)**: Wissensbasis mit Verweisen auf alle Spezial-Dokumente
 
 ### Für Nutzer:innen

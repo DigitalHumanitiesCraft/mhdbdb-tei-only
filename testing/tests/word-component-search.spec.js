@@ -406,7 +406,7 @@ test.describe('#251: Homographen mit gleicher Schreibform', () => {
 
         const salBoxen = page.locator('.component-pick[value="sal"]');
         // Keine feste Kardinalitaet: das Lexikon waechst durch laufenden Ingest
-        // (CLAUDE.md), und ein neues sal-Lemma wuerde diesen Test aus einem
+        // (AGENTS.md), und ein neues sal-Lemma wuerde diesen Test aus einem
         // Grund rot machen, der nichts mit dem gesicherten Verhalten zu tun hat.
         // Abgesichert wird „alle Boxen derselben Form schalten gemeinsam und
         // zaehlen als eine". Heute sind es vier.

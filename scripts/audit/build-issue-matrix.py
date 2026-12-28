@@ -442,7 +442,7 @@ def art(kommentar, konto=None):
 
     Nur der Zeilenanfang zaehlt. "Das ist noch keine Abnahme: ..." mitten im
     Satz darf nicht treffen, sonst passiert hier, was GitHub mit "Kein
-    Closes: #235" gemacht hat (CLAUDE.md, Git Rules).
+    Closes: #235" gemacht hat (AGENTS.md, Git Rules).
     """
     if not kommentar:
         return 'ohne'
