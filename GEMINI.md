@@ -3,7 +3,7 @@
 Projekt-Briefing für Gemini CLI und Antigravity (AGY) im MHDBDB TEI Repository.
 
 ## Allgemeine Projektregeln
-- Die zentrale Projektdokumentation liegt unter `CLAUDE.md` und `docs/INDEX.md`; die kanonische `@pos`-Referenz ist `docs/POS-TAGSET.md`.
+- Die zentrale Projektdokumentation liegt unter `AGENTS.md` (Regeln, mitgeladen) und `docs/INDEX.md`; die kanonische `@pos`-Referenz ist `docs/POS-TAGSET.md`.
 - **Umgebung:** Windows (PowerShell 5.1 in AGY; Python 3.13+ mit `lxml`).
 - **`temp/` niemals committen.** Arbeitsdateien für Disambiguierungs-Läufe gehören nach `temp/disambiguation/{SIGLE}/`.
 - **Keine Em-Dashes (U+2014)** in `.md`-Dateien und user-sichtbarem HTML (`scripts/audit/check-no-em-dash.py`).

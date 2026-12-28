@@ -11,7 +11,7 @@ Messung und fasst zwei Arten von Liegengebliebenem mit an:
        Check, Vorrang). Dazu ein schmaler Zahlen-Nachlauf: mindestens ein Commit
        (--first-parent) auf tei/ oder authority-files/ seit daten_commit.
     b) Feature-Docs (docs/features/*.md), deren Issue geschlossen ist: laut
-       CLAUDE.md "Temporal Artifacts" leben sie nur, solange das Issue offen ist.
+       AGENTS.md "Temporal Artifacts" leben sie nur, solange das Issue offen ist.
     c) docs/JOURNAL.md ueber der Zeilenschwelle (Verdichten ist Sache von chsteiner).
 
 ## Wer was darf
@@ -93,8 +93,9 @@ STABILE_DOCS = (
     'RESEARCH', 'DECISIONS', 'CONTRACTS', 'TEI-MODEL', 'TEI-MODEL-AUTH-FILES',
     'LINECODE', 'POS-TAGSET', 'ROADMAP',
 )
-# Bekannt ausgenommen: das 15. promptotyping-Dokument und sein Archiv.
-AUSGENOMMEN = ('JOURNAL.md', 'journal-archive.md')
+# Bekannt ausgenommen: das 15. promptotyping-Dokument und sein Archiv, dazu
+# der Beleg zu AGENTS.md (ADR-022), der nicht zu den 15 gehoert.
+AUSGENOMMEN = ('JOURNAL.md', 'journal-archive.md', 'AGENTS-BELEG.md')
 
 STATE_FELDER = ('commit', 'date', 'daten_commit', 'daten_date', 'scorecard', '_comment')
 

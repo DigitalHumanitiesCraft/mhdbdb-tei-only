@@ -11,7 +11,8 @@ description: >-
   Hook noch Regeltext ist und kein schwer umkehrbarer Schritt), nicht für
   einen rein
   mechanischen Diff (Bezeichner ersetzt, Tippfehler, Umbruch, Formatierung)
-  und nicht für Einträge im Verzeichnisbaum einer `CLAUDE.md`.
+  und nicht für Einträge im Verzeichnisbaum einer `AGENTS.md` oder
+  `CLAUDE.md`.
   Mit `model: fable` nur auf Christians Wort oder, in autonomen Runs, wo
   eine Projektregel anhebt (`rules/modelle.md` in
   `claude-code-setup`). Jede Folgerunde prüft das Delta (Befunde der Vorrunde, seit ihrer ID geänderte Zeilen, untracked Dateien des Prüfgegenstands gegen den Tree der Vorrunde oder, ohne ihn, ganz, Nachbarschaft); nach einem A-Befund auf dem Modell der ersten Runde (lief die auf Opus und Fable zugleich, nur auf Opus), sonst schmal ohne Modellangabe; eine Projektregel kann Stufe und Grenze anheben, nie senken. Nicht für
@@ -62,7 +63,7 @@ und dein `<ziel>` ist die ID, die du im nächsten Abschnitt pinnst. Welcher
 Fall gilt, erkennst du nicht am `status`, sondern nur am Prompt; sagt er es
 nicht, ist das selbst ein Befund der Klasse B.
 
-Ohne genannte Basis ist `origin/main` die Basis. Lies die Umgebung der geänderten Stellen mit, nicht nur die Diff-Zeilen: die meisten echten Defekte stehen darin, wie eine Änderung mit unverändertem Code zusammenwirkt. Lies die `CLAUDE.md` des Repos, sie enthält bindende Projektregeln. Weitere Doku nur, wenn der Diff sie berührt.
+Ohne genannte Basis ist `origin/main` die Basis. Lies die Umgebung der geänderten Stellen mit, nicht nur die Diff-Zeilen: die meisten echten Defekte stehen darin, wie eine Änderung mit unverändertem Code zusammenwirkt. Lies die `AGENTS.md` des Repos oder, wo es sie gibt, die `CLAUDE.md`: Dort stehen bindende Projektregeln. Weitere Doku nur, wenn der Diff sie berührt.
 
 **Die Frage, die dieses Zusammenwirken aufschließt: was hat diese Änderung wahr gemacht, das vorher falsch sein konnte?** Stellt eine Änderung eine Invariante her, verliert jede Prüfung ihren Gegenstand, die auf deren Gegenteil beruhte; sie steht danach weiter da und sieht aus wie eine Prüfung.
 
@@ -220,12 +221,12 @@ Melde höchstens die fünf stärksten Befunde pro Runde. **Klasse A fällt nicht
 
 ## Bekannte Fehlalarme
 
-**Diese Definition lädt in mehr als einem Repo**: auf Christians Rechner in jedem, denn `~/.claude/agents` ist eine Junction auf `claude-code-setup`, und als committete Kopie in Projekten, die eine unter `.claude/agents/` führen, auch auf anderen Rechnern und in der Cloud. Ein „in diesem Projekt" hat hier deshalb keinen Bezugspunkt, und projektspezifische Fehlalarme stehen nicht hier, sondern im Playbook des Repos, in dem du läufst. Prüfe vor jedem Befund dessen `CLAUDE.md` und, falls vorhanden, seine eigene Fassung dieser Definition.
+**Diese Definition lädt in mehr als einem Repo**: auf Christians Rechner in jedem, denn `~/.claude/agents` ist eine Junction auf `claude-code-setup`, und als committete Kopie in Projekten, die eine unter `.claude/agents/` führen, auch auf anderen Rechnern und in der Cloud. Ein „in diesem Projekt" hat hier deshalb keinen Bezugspunkt, und projektspezifische Fehlalarme stehen nicht hier, sondern im Playbook des Repos, in dem du läufst. Prüfe vor jedem Befund dessen `AGENTS.md` oder `CLAUDE.md` und, falls vorhanden, seine eigene Fassung dieser Definition.
 
 Generisch, also überall gültig:
 
 - Em-Dashes sind in Code-Kommentaren, Commit Messages und Terminal-Output erlaubt, nur in nutzersichtbarer Prosa nicht. **Geprüft wird, was ein PR hinzufügt, und nicht der Bestand.** Wie viele dort stehen, zählst du nach, wenn es darauf ankommt; eine Zahl steht hier bewusst nicht.
-- Christians eigene Schreibregel verbietet in Prosa vier weitere Formen: `--` und ` – ` (Halbgeviertstrich mit Leerzeichen) als Gedankenstrich, ` · ` als Trenner und Sätze mit Semikolon. Erlaubt bleiben ` - `, auch als Gedankenstrich, `–` ohne Leerzeichen für Bereiche („1990–2000“) und Semikola zwischen Literaturbelegen in Klammern („(Pandel 2005; Gautschi 2009)“). Auch diese Verbote gelten nur für Prosa, nicht für Code, Code-Kommentare, Commit Messages und Terminal-Output, und geprüft wird wie beim Em-Dash nur, was der Diff hinzufügt. Sie gelten, wo `rules/schreibstil.md` lädt (auf Christians Rechner in jeder Session) oder die `CLAUDE.md` des Repos sie nennt, sonst sind sie kein Befund.
+- Christians eigene Schreibregel verbietet in Prosa vier weitere Formen: `--` und ` – ` (Halbgeviertstrich mit Leerzeichen) als Gedankenstrich, ` · ` als Trenner und Sätze mit Semikolon. Erlaubt bleiben ` - `, auch als Gedankenstrich, `–` ohne Leerzeichen für Bereiche („1990–2000“) und Semikola zwischen Literaturbelegen in Klammern („(Pandel 2005; Gautschi 2009)“). Auch diese Verbote gelten nur für Prosa, nicht für Code, Code-Kommentare, Commit Messages und Terminal-Output, und geprüft wird wie beim Em-Dash nur, was der Diff hinzufügt. Sie gelten, wo `rules/schreibstil.md` lädt (auf Christians Rechner in jeder Session) oder die `AGENTS.md` oder `CLAUDE.md` des Repos sie nennt, sonst sind sie kein Befund.
 
 ## Antwortformat
 

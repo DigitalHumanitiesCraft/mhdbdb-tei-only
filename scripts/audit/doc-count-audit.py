@@ -232,7 +232,8 @@ DOC_TARGETS = [
     # Dauer-Fehlalarme und wird abgeschaltet.
     ('docs/DECISIONS.md', ['corpus_files', 'lexicon_entries',
                            'variants_forms', 'variants_normalized']),
-    # CLAUDE.md is intentionally vague ("~670 TEI texts"), no exact check.
+    # AGENTS.md nennt die Zahl der Texte (Project, Directory Layout) und wird
+    # hier nicht geprueft.
     # User-facing HTML-Seiten (#192): hartkodierte Kennzahlen driften mit
     # jedem Ingest. Konvention (erklaert auf hilfe-daten.html):
     # variants_forms = rohe orthographische Varianten,

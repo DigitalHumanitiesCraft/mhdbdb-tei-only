@@ -5,7 +5,7 @@
 Die Pruefseite aus #443 zeigt Belege, keine Stichwoerter. Dieses Skript holt
 die Belege aus dem Korpus, damit ein Vorschlag aus dem Gelesenen entstehen kann
 und nicht aus dem Lemmanamen. Der Fall, gegen den das geschrieben ist, steht in
-CLAUDE.md: `Alanya` wurde am 10.09.2026 aus dem Stichwort heraus fuer einen
+docs/AGENTS-BELEG.md: `Alanya` wurde am 10.09.2026 aus dem Stichwort heraus fuer einen
 tuerkischen Ortsnamen gehalten, waehrend die sieben Belege sechsmal
 "der kuenc von alanye" lesen.
 

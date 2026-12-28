@@ -9,7 +9,7 @@
 - #603, 15.10.2026: „Erst Claude alle, die er automatisiert schafft - dann der Rest als EIL-Prüfung.“
 - #406, 17.09.2026: „Bereits beantwortete Fragen dürfen nicht erneut als Entscheidungsrückstand bei mir erscheinen.“
 
-Dazu kommt die Regel in `CLAUDE.md` unter „Asking“: erst die Quellen, dann der Mensch. Dieser Lauf holt die Quellenprüfung für Fragen nach, die schon gestellt sind. **Er senkt ihre Last, er erzeugt keine.** Eine Frage, die sie heute nicht hat, entsteht hier nicht.
+Dazu kommt die Regel in `AGENTS.md` unter „Asking“: erst die Quellen, dann der Mensch. Dieser Lauf holt die Quellenprüfung für Fragen nach, die schon gestellt sind. **Er senkt ihre Last, er erzeugt keine.** Eine Frage, die sie heute nicht hat, entsteht hier nicht.
 
 Wie `DOKU-CHECK.md` muss diese Datei ohne persönliche Skills und Regeln auskommen.
 
@@ -29,7 +29,7 @@ Wie `BALL-RUECKGABE.md` Abschnitt 2: Betriebsvertrag vollständig, die drei Clou
 1. **Den Thread ganz lesen**, Body und alle Kommentare über `gh api --paginate`.
 2. **Die Quellen in dieser Reihenfolge:**
    - **Andere Threads und Commits:** Ist die Frage anderswo schon entschieden? `gh api "search/issues?q=repo:DigitalHumanitiesCraft/mhdbdb-tei-only+<Stichwort>"`, `git log origin/main --grep=<Stichwort>` (eine Issue-Nummer mit Wortgrenze, `-E --grep="#N([^0-9]|$)"`), und jedes Ticket, das der Thread verlinkt. Das ist der Fall aus #406.
-   - **Die Daten:** Belege **mit Kontext**, nicht das Stichwort allein. Für ein Lemma die Belegstellen in `tei/` über `@lemmaRef` samt Vers davor und danach, die bestehende Annotation (`@ana`, `@pos`), den Eintrag in `authority-files/lexicon.xml`. Für Werke und Personen `works.xml` und `persons.xml`. Der Fall „Alanya“ in `CLAUDE.md` zeigt, was ein Urteil vom Stichwort allein kostet.
+   - **Die Daten:** Belege **mit Kontext**, nicht das Stichwort allein. Für ein Lemma die Belegstellen in `tei/` über `@lemmaRef` samt Vers davor und danach, die bestehende Annotation (`@ana`, `@pos`), den Eintrag in `authority-files/lexicon.xml`. Für Werke und Personen `works.xml` und `persons.xml`. Der Fall „Alanya“ in `docs/AGENTS-BELEG.md` zeigt, was ein Urteil vom Stichwort allein kostet.
    - **Die Doku:** `docs/`, besonders `TEI-MODEL.md`, `POS-TAGSET.md`, `DECISIONS.md`.
 3. **Einordnen in genau eine Klasse:**
    - **1, anderswo entschieden:** mit dem Link auf die Entscheidung. Vorschlag: Frage zurückziehen.
@@ -43,6 +43,6 @@ Wie `BALL-RUECKGABE.md` Abschnitt 2: Betriebsvertrag vollständig, die drei Clou
 1. **Branch** `claude/vorpruefung-JJJJ-MM-TT` von `origin/main`, die Basis gemessen nach Regel 7 des Betriebsvertrags.
 2. **Eine Datei** `docs/playbooks/routinen/JJJJ-MM-TT-vorpruefung.md` mit dem Laufdatum:
    - Erste Zeile: dass die Datei das Ergebnis des Laufs vom JJJJ-MM-TT ist, mit dem Datum des #44-Stands (wie in `BALL-RUECKGABE.md` Abschnitt 1 gemessen) und der Zahl der Fragen samt Menge (`9 von 34 Fragen geprüft, 25 jünger als 14 Tage oder schon vorgeprüft`).
-   - Je Klasse ein Abschnitt, je Frage: Ticket, die heutige Fragezeile, Klasse, Belege, Vorschlag. Für Klasse 3 die neue Zeile fertig zum Einsetzen. Hinweis aus `CLAUDE.md`: Eine Frage wird nur dann oben auf unseren letzten Kommentar editiert, wenn der neuer ist als ihre letzte Antwort, sonst als neuer Kommentar gepostet.
+   - Je Klasse ein Abschnitt, je Frage: Ticket, die heutige Fragezeile, Klasse, Belege, Vorschlag. Für Klasse 3 die neue Zeile fertig zum Einsetzen. Hinweis aus `AGENTS.md`: Eine Frage wird nur dann oben auf unseren letzten Kommentar editiert, wenn der neuer ist als ihre letzte Antwort, sonst als neuer Kommentar gepostet.
 3. **Gates und Review vor dem Push** wie in `DOKU-CHECK.md` Abschnitt 4, Punkt 4.
 4. **PR über REST**, Titel `Vorprüfung JJJJ-MM-TT: <Zahl> Fragen`, Body mit einer Tabelle Ticket, Klasse und ein Satz. Kein Closing-Keyword vor einer Issue-Nummer. Gemergt wird von Hand.

@@ -80,7 +80,7 @@ Liste im Kopf entfaellt.
 5. Loest der Diff ohne `--lang` mindestens einen Schritt der Klasse
    `lokal-lang` aus (paths-Filter und `if` wie oben), steht eine Zeile
    `WARNUNG` mit ihrer Zahl davor (Pflicht ist `--lang`, im Hintergrund,
-   CLAUDE.md, #726). Welche Pfade das sind, sagen die Workflows, keine Liste
+   AGENTS.md, #726). Welche Pfade das sind, sagen die Workflows, keine Liste
    hier. Der Exit-Code aendert sich nicht, die Summe nennt die fehlenden
    `lokal-lang`-Schritte wie sonst.
 6. Die Schritte laufen in Git Bash (`bash -e <datei>`, wie der GitHub-Default),
@@ -110,7 +110,7 @@ Tests: python scripts/audit/test_ci_lokal.py
   committen, wie es die Meldung des Schritts sagt.
 - Abhaengigkeiten (lxml, rnc2rng aus requirements.txt) werden nie installiert.
   Fehlt eine, ist der Schritt rot mit der Fehlermeldung des Schritts.
-- `npm test` hat in CLAUDE.md eine eigene Pflicht und steht in keinem
+- `npm test` hat in AGENTS.md eine eigene Pflicht und steht in keinem
   PR-Workflow. Kaeme ein solcher Schritt dazu, gehoert er in `lokal-lang`.
 - Braucht PyYAML (steht in der Python-Installation). Fehlt es: Meldung, Exit 2,
   kein pip install. Dann entscheidet die aufrufende Session, ob ein minimaler
@@ -1011,7 +1011,7 @@ def _lauf(args, repo, tabelle):
         n_lang = sum(1 for z in plan.zeilen if z[0] == 'lang')
         if n_lang:
             print(f'WARNUNG: der Diff loest {n_lang} Schritt(e) der Klasse lokal-lang aus und --lang fehlt: '
-                  'Pflicht ist --lang (CLAUDE.md, #726), im Hintergrund fahren')
+                  'Pflicht ist --lang (AGENTS.md, #726), im Hintergrund fahren')
         for w in plan.warnungen:
             print(f'WARNUNG: {w}')
         if plan.fehler:
