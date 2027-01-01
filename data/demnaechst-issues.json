@@ -1,5 +1,5 @@
 {
- "abgerufen": "2026-12-02",
+ "abgerufen": "2027-01-01",
  "issues": [
   {
    "nummer": 92,
@@ -17,9 +17,11 @@
    "titel": "CoReMA-Korpus systematisch ingesten (Follow-up #34)",
    "labels": [
     "area:data",
-    "auto:pair",
+    "auto:blocked",
     "effort:large",
-    "ingest"
+    "ingest",
+    "wait:julia",
+    "wait:kzw"
    ]
   },
   {
@@ -31,16 +33,6 @@
     "effort:large",
     "ingest",
     "wait:kzw"
-   ]
-  },
-  {
-   "nummer": 147,
-   "titel": "Ingest: Weingrüße (Silvan Wagner, Uni Bayreuth) — kleinepische Texte",
-   "labels": [
-    "area:data",
-    "auto:pair",
-    "effort:large",
-    "ingest"
    ]
   },
   {
@@ -91,7 +83,7 @@
    "titel": "Ingest-Kandidaten (Sammel): Lyrik und Spruchdichtung aus dem Legacy-Archiv",
    "labels": [
     "area:data",
-    "auto:pair",
+    "auto:frozen",
     "effort:large",
     "ingest"
    ]
@@ -112,7 +104,7 @@
    "titel": "Ingest-Kandidaten (Sammel): Prosa, Chroniken und Fachtexte aus dem Legacy-Archiv, plus FnhdC-Lizenzsperre",
    "labels": [
     "area:data",
-    "auto:pair",
+    "auto:frozen",
     "effort:large",
     "ingest"
    ]
@@ -165,9 +157,10 @@
    "titel": "Ingest-Desiderata aus dem Mantis-Projekt MHDBDB_TEXTE (2015 bis 2017): 38 Texte ohne Korpus-Zuordnung",
    "labels": [
     "area:data",
-    "auto:pair",
+    "auto:blocked",
     "effort:large",
-    "ingest"
+    "ingest",
+    "wait:kzw"
    ]
   },
   {
@@ -175,10 +168,9 @@
    "titel": "Ingest-Kandidat: Rontzier, Kunstbuch von mancherley Essen (Wolfenbüttel 1598), Transkription Ralf Vitasek",
    "labels": [
     "area:data",
-    "auto:blocked",
+    "auto:pair",
     "effort:large",
-    "ingest",
-    "wait:extern"
+    "ingest"
    ]
   },
   {
@@ -223,6 +215,16 @@
     "effort:large",
     "ingest",
     "wait:extern"
+   ]
+  },
+  {
+   "nummer": 803,
+   "titel": "Ingest-Kandidat: Meißnisches Küchenbuch (München, BSB, Cgm 4128, 1571), Transkription Ralf Vitasek",
+   "labels": [
+    "area:data",
+    "auto:pair",
+    "effort:large",
+    "ingest"
    ]
   }
  ]
