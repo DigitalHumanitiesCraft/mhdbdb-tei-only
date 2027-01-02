@@ -4,7 +4,7 @@ Herkunft der Zahlen: Abschnitt „Für Katharina“ im Body von #44, 48 Zeilen m
 
 Gelaufen als monatliche Cloud-Routine. Geschrieben wurde nichts außer dieser Datei. Acht Fragen (#371, #216, #237, #262, #139, #27, #702, #710) haben vier Unteragenten vorgeprüft, der Lauf hat einen Teil ihrer Belege nachgemessen. Gesperrt waren woerterbuchnetz.de (Lexer, DWB, BMZ, MWB), mhdwb-online.de und archive.org; wo das zählt, steht es bei der Frage. „Gelesen“ heißt in dieser Datei: von einem Sprachmodell gelesen.
 
-**Ergebnis:** Keine Frage ist anderswo ganz entschieden. Eine ist aus den Quellen beantwortbar, dreizehn lassen sich enger fassen, fünf bleiben offen. Bei #27, #788 und #807 hat Katharina einen Teil schon selbst entschieden oder begründet, ohne dass die Frage es erwähnt.
+**Ergebnis:** Keine Frage ist anderswo ganz entschieden. Eine ist aus den Quellen beantwortbar, dreizehn lassen sich enger fassen, fünf bleiben offen. Bei #27, #788, #797 und #807 hat Katharina einen Teil schon selbst entschieden oder begründet, ohne dass die Fragezeile es erwähnt.
 
 ## Übersicht
 
@@ -19,7 +19,7 @@ Gelaufen als monatliche Cloud-Routine. Geschrieben wurde nichts außer dieser Da
 | #460 | 3 | jagenes folgt ihrer Entscheidung zu jagennes, jaget bleibt eine Lesefrage. |
 | #788 | 3 | moß hat sie am 26.11. selbst für mâz entschieden; die Datierung gehört zu #118. |
 | #789 | 3 | 17 von 30 klären die Parallelzeugen; offen ist die Regel für zu mal und zu samen. |
-| #797 | 3 | Zwei Regeln mit Ausnahmen statt 60 Einzelurteilen; darzuo müsste mitgehen. |
+| #797 | 3 | Den Grundsatz hat sie für die Weingrüße entschieden; offen sind der übrige Korpus und darzuo. |
 | #807 | 3 | MAI und NEI trennen: Zu NEI hat sie am 10.09. einen eigenen Grund genannt. |
 | #710 | 3 | Von 38 Texten bleiben 25, oder einfrieren wie #266. |
 | #139 | 3 | Wortlaut zur Bestätigung, mit dem dritten Vermerk, der seither dazukam. |
@@ -46,7 +46,7 @@ Keine.
 - Belege:
   - Die Hälfte der Frage ist erledigt: aͤ, oͤ und uͤ faltet die Suche seit PR #792 wie ä, ö und ü, von Julia am [28.12.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/780#issuecomment-8144343523) abgenommen. Offen sind nur uͦ und ů; beide hat der Abschlusskommentar von #780 ausdrücklich hierher verwiesen.
   - Die Annotation liest beide schon als uo (`FALTUNGEN` in `scripts/ingest/bre/bre_annot.py`). Die Daten geben ihr recht, gemessen über die `<w>` in `tei/BRE_*.tei.xml`: uͦ steht 87-mal, davon 72-mal an einem Lemma mit uo (zuͦ 51-mal an zuo, guͦten, suͦchen, bruͦder) und 8-mal an einem mit üe, meist *muͦß* an müezen. ů steht 149-mal, davon 117-mal an uo (zů 68-mal) und 8-mal an üe.
-  - Der Rest sind 7 Wörter mit uͦ und 24 mit ů. 18 davon haben noch kein Lemma (9-mal *grůsz*), andere stehen an Lemmata ohne uo in der Ansetzung, obwohl die Form eines hat (*schůff*, *zůsamen*). Echte Gegenbeispiele sind *gluͦck* (gelücke), *thuͦr* (tür), *kůmen* (komen) und *eůch* (ir). Außerhalb der Weingrüße enthält kein `<w>` eines der beiden Zeichen.
+  - Der Rest sind 7 Wörter mit uͦ und 24 mit ů. 18 davon haben noch kein Lemma (9-mal *grůsz*), andere stehen an Lemmata ohne uo in der Ansetzung, obwohl die Form eines hat (*schůff*, *zůsamen*). Echte Gegenbeispiele sind etwa *gluͦck* (gelücke), *thuͦr* (tür), *kůmen* (komen) und *eůch* (ir). Außerhalb der Weingrüße enthält kein `<w>` eines der beiden Zeichen.
 - Vorschlag: Zur Bestätigung verkürzen, uͤ aus der Frage streichen. Die Entscheidung bleibt bei ihr, weil es eine editorische ist, wie bei ADR-017.
 - Neue Zeile: `@wachauer Frage: Soll die Suche in den Weingrüßen uͦ und ů als uo lesen (zuͦ wie zuo), so wie es die Annotation schon tut?`
 - Zeitpunkte: unser letzter Kommentar 2026-11-30, von ihr keiner im Thread.
@@ -154,6 +154,7 @@ Keine.
 - Frage heute: Welche der 60 Belege unten sind adverbiales *zuo* und sollen `ADV` werden, und gibt es Folgewort-Klassen, die du pauschal so entscheiden würdest? ([Kommentar](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/797#issuecomment-7671753803))
 - Klasse: 3
 - Belege:
+  - Den Grundsatz hat sie am [24.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7128831889) für die Weingrüße entschieden: *zuo* „darf zusätzlich `ADV` bekommen, aber nur bei den Belegen, wo das im Kontext die richtige Wortart ist“. Offen ist, ob das auch im übrigen Korpus gilt, und nach welchen Regeln.
   - Solche Klassen gibt es, wenn man zusätzlich auf die Schreibung achtet. Gemessen an den unentschiedenen `PRP CNJ` nach *da*, *dar*, *hin*, Stichproben vom Sprachmodell dieses Laufs gelesen, nicht von einem Menschen:
   - **zuo am Vers- oder Zeilenende: in der Regel ADV.** 687 Belege (dar 619, da 49, hin 19), 42 zufällig gezogene gelesen, alle adverbial, etwa IW_5864_6 „waz ob iu got dâ zuo / selbe sînen rât gît“.
   - **ze am Vers- oder Zeilenende: PRP.** 14 Belege (da 11, hin 3), alle gelesen, etwa PKP_1900800260_12 „da ze / jerusalem“.
@@ -161,8 +162,8 @@ Keine.
   - **Ausnahmen gibt es in beiden Klassen**, vor allem in Prosa und in Texten, die *ze* als *zu* schreiben: PL3_359411_16 „als der da zu / dem tode arbeit“ ist Präposition am Zeilenende, PL2_204530_2 „vil geringer dan dar zu faren“ ist *zu* mit Infinitiv. Wie viele es sind, ist nicht gezählt. Pauschal nach Skript geht es also nicht, die Ausnahmen müssen vorher heraus.
   - **Nicht pauschal** geht es vor Nomen, Artikel und Pronomen: Nr. 25 der Liste, ROT_34800_1 „dar zo niuele hat sie hus“, ist Präposition mit Ortsname, Nr. 28, TRO_27117_1 „dar zuo daz er si raeche“, nicht.
   - **Ein Widerspruch, den die Frage nicht nennt:** Zusammengeschriebenes *darzuo* (`lemma_1095`) kennt im Lexikon nur PRP, und alle 2.845 Belege sind PRP. Würde nur das getrennte *dar zuo* ADV, trügen zwei Schreibungen desselben Worts verschiedene Wortarten. *hinzuo* (`lemma_20523`, 24 Belege) ist ADV. Für *hinze* hat sie in #27 PRP festgelegt.
-- Vorschlag: Statt 60 Einzelurteilen zwei Regeln zur Bestätigung vorlegen, dazu *darzuo*. Sie gelten nur für adverbiale Belege; Infinitive und Präpositionen wie oben sortieren wir vorher aus, und das gehört in den Kommentar. Der Rest bleibt `PRP CNJ` bis zum Durchgang in #27.
-- Neue Zeile: `@wachauer Frage: Darf adverbiales zuo (dar zuo gehôrte, gienc hin zuo) ADV werden, und mit ihm auch darzuo (heute PRP)?`
+- Vorschlag: Statt 60 Einzelurteilen nach der Geltung ihrer Entscheidung fragen, dazu nach *darzuo*. Die zwei Regeln stehen im Kommentar darunter, sie kann widersprechen. Sie gelten nur für adverbiale Belege; Infinitive und Präpositionen wie oben sortieren wir vorher aus, und das gehört in den Kommentar. Der Rest bleibt `PRP CNJ` bis zum Durchgang in #27.
+- Neue Zeile: `@wachauer Frage: Gilt dein ADV für adverbiales zuo auch außerhalb der Weingrüße, und soll auch darzuo (heute PRP) ADV werden?`
 - Zeitpunkte: unser letzter Kommentar 2026-12-13, von ihr keiner im Thread.
 
 ### #807 (seit 2026-12-15)
