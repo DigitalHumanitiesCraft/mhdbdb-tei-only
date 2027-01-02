@@ -10,7 +10,7 @@ Gelaufen als monatliche Cloud-Routine. Geschrieben wurde nichts außer dieser Da
 
 | Ticket | Klasse | Vorschlag |
 |---|---|---|
-| #762 | 2 | uͤ ist seit #792 erledigt, uͦ und ů stehen in den Daten fast immer für uo; Bestätigung genügt. |
+| #762 | 2 | uͤ ist seit #792 erledigt, uͦ und ů stehen in den Daten ganz überwiegend für uo; Bestätigung genügt. |
 | #371 | 3 | Elf statt sechs der offenen Belege sind belegbar; die Notizen stammen wohl von Alan, nicht von ihr. |
 | #237 | 3 | Die Hystoria nova ist ein Werk, keine Gattung; zur Wahl stehen Heiligenlegende und Chronik. |
 | #560 | 3 | Unverändert seit dem 02.12., die Zeile von damals gilt. |
@@ -19,7 +19,7 @@ Gelaufen als monatliche Cloud-Routine. Geschrieben wurde nichts außer dieser Da
 | #460 | 3 | jagenes folgt ihrer Entscheidung zu jagennes, jaget bleibt eine Lesefrage. |
 | #788 | 3 | moß hat sie am 26.11. selbst für mâz entschieden; die Datierung gehört zu #118. |
 | #789 | 3 | 17 von 30 klären die Parallelzeugen; offen ist die Regel für zu mal und zu samen. |
-| #797 | 3 | Zwei Klassen mit 1.929 Belegen statt 60 Einzelurteilen; darzuo müsste mitgehen. |
+| #797 | 3 | Zwei Regeln mit Ausnahmen statt 60 Einzelurteilen; darzuo müsste mitgehen. |
 | #807 | 3 | MAI und NEI trennen: Zu NEI hat sie am 10.09. einen eigenen Grund genannt. |
 | #710 | 3 | Von 38 Texten bleiben 25, oder einfrieren wie #266. |
 | #139 | 3 | Wortlaut zur Bestätigung, mit dem dritten Vermerk, der seither dazukam. |
@@ -46,7 +46,7 @@ Keine.
 - Belege:
   - Die Hälfte der Frage ist erledigt: aͤ, oͤ und uͤ faltet die Suche seit PR #792 wie ä, ö und ü, von Julia am [28.12.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/780#issuecomment-8144343523) abgenommen. Offen sind nur uͦ und ů; beide hat der Abschlusskommentar von #780 ausdrücklich hierher verwiesen.
   - Die Annotation liest beide schon als uo (`FALTUNGEN` in `scripts/ingest/bre/bre_annot.py`). Die Daten geben ihr recht, gemessen über die `<w>` in `tei/BRE_*.tei.xml`: uͦ steht 87-mal, davon 72-mal an einem Lemma mit uo (zuͦ 51-mal an zuo, guͦten, suͦchen, bruͦder) und 8-mal an einem mit üe, meist *muͦß* an müezen. ů steht 149-mal, davon 117-mal an uo (zů 68-mal) und 8-mal an üe.
-  - Gegenbeispiele sind selten: *gluͦck* (gelücke), *thuͦr* (tür), *kůmen* (komen), *eůch* (ir). Außerhalb der Weingrüße enthält kein `<w>` eines der beiden Zeichen.
+  - Der Rest sind 7 Wörter mit uͦ und 24 mit ů. 18 davon haben noch kein Lemma (9-mal *grůsz*), andere stehen an Lemmata ohne uo in der Ansetzung, obwohl die Form eines hat (*schůff*, *zůsamen*). Echte Gegenbeispiele sind *gluͦck* (gelücke), *thuͦr* (tür), *kůmen* (komen) und *eůch* (ir). Außerhalb der Weingrüße enthält kein `<w>` eines der beiden Zeichen.
 - Vorschlag: Zur Bestätigung verkürzen, uͤ aus der Frage streichen. Die Entscheidung bleibt bei ihr, weil es eine editorische ist, wie bei ADR-017.
 - Neue Zeile: `@wachauer Frage: Soll die Suche in den Weingrüßen uͦ und ů als uo lesen (zuͦ wie zuo), so wie es die Annotation schon tut?`
 - Zeitpunkte: unser letzter Kommentar 2026-11-30, von ihr keiner im Thread.
@@ -77,7 +77,7 @@ Keine.
   - Ihr eigener Auftrag AA-3 in [diesem Kommentar](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/237#issuecomment-5661240471) sagt, die Gattung sei analog PUC zu prüfen. Deshalb nicht Klasse 2, obwohl Titel und Inhalt für Heiligenlegende sprechen.
 - Vorschlag: Die Hystoria nova aus der Frage streichen und die beiden Gattungen zur Wahl stellen, die es gibt. Unser Vorschlag bleibt Heiligenlegende.
 - Neue Zeile: `@wachauer Frage: Soll WLK (Wenzelslegende) als Gattung Heiligenlegende tragen wie VTC, Landeschronik wie PUC oder beides?`
-- Zeitpunkte: unser letzter Kommentar 2026-12-23, ihr letzter 2026-09-23. Die alte Fragezeile steht im Kommentar vom 28.09.
+- Zeitpunkte: unser letzter Kommentar 2026-12-23, ihr letzter 2026-09-23. Die alte Fragezeile steht im Kommentar vom 28.09. Direkt darunter steht eine zweite Frage (GND- oder Wikidata-Kennung, Handschriftencensus 7412 weglassen), sie muss erhalten bleiben.
 
 ### #560 (seit 2026-11-08)
 - Frage heute: Wie sollen Sigel (66), das buchstabenweise Alphabet (43) und die Währungskürzel in HZU2 (72) am Lemma abc behandelt werden? ([Kommentar](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/560#issuecomment-6722481021))
@@ -107,8 +107,8 @@ Keine.
 - Belege:
   - Gelesen im Entwurf `ingest/apk/APK.tei.xml` auf `claude/262-apk-ingest` (PR #724). V. 13293 bis 13296: „Sente Peter und sin bruder / Der cristenheite ruder / Worden irhangen crn cewis / Durch Got und durch sin paradis“. Das Wort passt zum Inhalt und steht im Reim auf -is.
   - V. 13045 bis 13047: „Und von des priesters worten / Der sich zu den zwein orten / Des altares crucewis denet“, dort ein Wort an `lemma_3479` (kriuzewîse), ADV. Die Stelle belegt Wort und Schreibung, meint aber die Haltung des Priesters.
-  - Die in der Frage genannte Form „cruͤcewis“ hat im Entwurf keinen Beleg: Er schreibt durchgehend *cruce* (40), *cruces* (24) und *crucewis* (1). „crn“ für „cru“ wäre ein u/n-Fehler, wie ihn der Entwurf auch in V. 17149 „Uud“ und wohl in V. 3889 „gerue“ zeigt. Das ist ein Schluss, kein Beleg.
-- Vorschlag: Vorher in Helm 1907 (archive.org, `dieapokalypsehe00heslgoog`) bei V. 13295 Text und Apparat ansehen: Das könnte die Frage erledigen. Für den Lauf war die Seite gesperrt. Sonst die Form in der Frage berichtigen. „Uud“ und „gerue“ gehören auf die Korrekturliste zu PR #724.
+  - Die in der Frage genannte Form „cruͤcewis“ hat im Entwurf keinen Beleg: Er schreibt durchgehend *cruce* (40), *cruces* (24) und *crucewis* (1). „crn“ für „cru“ wäre ein u/n-Fehler, wie ihn der Entwurf auch in V. 17149 „Uud“ zeigt. Das ist ein Schluss, kein Beleg.
+- Vorschlag: Vorher in Helm 1907 (archive.org, `dieapokalypsehe00heslgoog`) bei V. 13295 Text und Apparat ansehen: Das könnte die Frage erledigen. Für den Lauf war die Seite gesperrt. Sonst die Form in der Frage berichtigen. „Uud“ gehört auf die Korrekturliste zu PR #724.
 - Neue Zeile: `@wachauer Frage: Soll V. 13295 „crn cewis“ als crucewis (ein Wort, Lemma kriuzewîse) in den Text oder unverändert bleiben?`
 - Zeitpunkte: unser letzter Kommentar 2026-12-07, ihr letzter 2026-11-16. Derselbe Kommentar vom 01.12. enthält eine Abnahmezeile zum Prüfpaket, sie muss erhalten bleiben.
 
@@ -155,13 +155,14 @@ Keine.
 - Klasse: 3
 - Belege:
   - Solche Klassen gibt es, wenn man zusätzlich auf die Schreibung achtet. Gemessen an den unentschiedenen `PRP CNJ` nach *da*, *dar*, *hin*, Stichproben vom Sprachmodell dieses Laufs gelesen, nicht von einem Menschen:
-  - **zuo am Versende: ADV.** 687 Belege (dar 619, da 49, hin 19), 42 gelesen, alle adverbial, etwa IW_5864_6 „waz ob iu got dâ zuo / selbe sînen rât gît“.
-  - **ze am Versende: PRP.** 14 Belege (da 11, hin 3), alle gelesen, etwa PKP_1900800260_12 „da ze / jerusalem“.
-  - **dar zuo vor Verb im selben Vers: ADV.** 1.242 Belege, 30 gelesen, alle adverbial, etwa HTR_188380_4 „swenne man in dar zuo twinget“. *dar ze* vor Verb (13 Belege, alle gelesen) ist dagegen *ze* mit Infinitiv, etwa GL_4008_0 „dar ze komen willen haete“.
+  - **zuo am Vers- oder Zeilenende: in der Regel ADV.** 687 Belege (dar 619, da 49, hin 19), 42 zufällig gezogene gelesen, alle adverbial, etwa IW_5864_6 „waz ob iu got dâ zuo / selbe sînen rât gît“.
+  - **ze am Vers- oder Zeilenende: PRP.** 14 Belege (da 11, hin 3), alle gelesen, etwa PKP_1900800260_12 „da ze / jerusalem“.
+  - **dar zuo vor Verb im selben Vers: in der Regel ADV.** 1.242 Belege, 30 zufällig gezogene gelesen, alle adverbial, etwa HTR_188380_4 „swenne man in dar zuo twinget“. *dar ze* vor Verb (13 Belege, auch über die Versgrenze, alle gelesen) ist dagegen *ze* mit Infinitiv, etwa OVG_3716000_1 „dar ze komen geladen“.
+  - **Ausnahmen gibt es in beiden Klassen**, vor allem in Prosa und in Texten, die *ze* als *zu* schreiben: PL3_359411_16 „als der da zu / dem tode arbeit“ ist Präposition am Zeilenende, PL2_204530_2 „vil geringer dan dar zu faren“ ist *zu* mit Infinitiv. Wie viele es sind, ist nicht gezählt. Pauschal nach Skript geht es also nicht, die Ausnahmen müssen vorher heraus.
   - **Nicht pauschal** geht es vor Nomen, Artikel und Pronomen: Nr. 25 der Liste, ROT_34800_1 „dar zo niuele hat sie hus“, ist Präposition mit Ortsname, Nr. 28, TRO_27117_1 „dar zuo daz er si raeche“, nicht.
   - **Ein Widerspruch, den die Frage nicht nennt:** Zusammengeschriebenes *darzuo* (`lemma_1095`) kennt im Lexikon nur PRP, und alle 2.845 Belege sind PRP. Würde nur das getrennte *dar zuo* ADV, trügen zwei Schreibungen desselben Worts verschiedene Wortarten. *hinzuo* (`lemma_20523`, 24 Belege) ist ADV. Für *hinze* hat sie in #27 PRP festgelegt.
-- Vorschlag: Statt 60 Einzelurteilen zwei Klassen mit zusammen 1.929 Belegen zur Bestätigung vorlegen, dazu *darzuo*. Der Rest bleibt `PRP CNJ` bis zum Durchgang in #27.
-- Neue Zeile: `@wachauer Frage: Darf zuo in dar zuo vor Verb und in da, dar, hin zuo am Versende ADV werden, und auch darzuo (heute PRP)?`
+- Vorschlag: Statt 60 Einzelurteilen zwei Regeln zur Bestätigung vorlegen, dazu *darzuo*. Sie gelten nur für adverbiale Belege; Infinitive und Präpositionen wie oben sortieren wir vorher aus, und das gehört in den Kommentar. Der Rest bleibt `PRP CNJ` bis zum Durchgang in #27.
+- Neue Zeile: `@wachauer Frage: Darf adverbiales zuo (dar zuo gehôrte, gienc hin zuo) ADV werden, und mit ihm auch darzuo (heute PRP)?`
 - Zeitpunkte: unser letzter Kommentar 2026-12-13, von ihr keiner im Thread.
 
 ### #807 (seit 2026-12-15)
@@ -208,13 +209,13 @@ Keine.
 - Klasse: 3
 - Belege:
   - **CNJ ist entschieden**, von ihr am [10.07.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/27#issuecomment-4933985662): „wir lassen all diejenigen als CNJ …, die wir nicht sicher taggen können. Setz dir eine Erinnerung und geh im Dezember 2026 nochmal durch die CNJ.“ Was den Durchgang aufhält, ist das Golden Set aus `docs/POS-TAGSET.md` §6.3: 200 von Menschen geprüfte Fälle. Die Prüfseite liegt seit 17.12. bereit, eine ausgefüllte ist im Thread nicht zurückgekommen.
-  - ***wan* (Frage vom 12.12.)** führt ihre Tabelle im Body unter `SCNJ`. Im Korpus sind *wan*, *wande* und Varianten 414-mal `SCNJ` und nie `CCNJ`.
+  - ***wan* (Frage vom 12.12.)** führt ihre Tabelle im Body unter `SCNJ`. Ob das auch für kausales *wande* gilt, sagt sie dort nicht.
   - **Regel 1 (Wörter ohne Lemma aussparen) ist offen, aber falsch begründet.** Die Frage spricht von unlemmatisierten Texten. Nach der Zählung des Laufs hat kein Text 50 % oder mehr Wörter ohne Lemma. Es sind häufige mehrdeutige Formen mitten im Vers: *in*, *ir*, *er*, *si*, *man*, *was*.
   - **Regel 2 (`@comp`, `@needsSplit` zurückstellen)** weicht von ihrem Body vom November 2025 ab. Ihre spätere Entscheidung in [#464](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/464#issuecomment-5776443538) nennt nur Doppeltagging und Dokumentation. Kein Text verwendet die Attribute.
   - **Regel 3 (Verbpartikel vorerst nur ADV):** Den Tag hat sie am 08.07. festgelegt („Konvention (ADV + `@ana`)“). Nur der Aufschub der `@ana`-Markierung ist neu.
   - **Regel 4 (`@reason` und `tei_all`)** ist eine Schemafrage für Christian. Für `ADJ NOM` hat sie `@reason` in [#387](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/387#issuecomment-6121680313) schon verlangt. Der Verweis auf „GAP 1“ stimmt nicht, gemeint ist GAP 13 in `schema/mhdbdb.rnc`.
   - Zum Ganzen ihr Wort vom [29.05.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/27#issuecomment-4576872233): Sie möchte, dass die Policy-Entscheidungen bei uns liegen, „Mir wird das Thema hier zu fachlich intensiv“.
-- Vorschlag: Nur Regel 1 fragen. *wan*, Regel 2 und Regel 3 als unsere Absicht darunterschreiben, der sie widersprechen kann. CNJ und Regel 4 aus der Frage nehmen. Das Golden Set als eigene Bitte nennen.
+- Vorschlag: Nur Regel 1 fragen. *wan* als `SCNJ`, Regel 2 und Regel 3 als unsere Absicht darunterschreiben, der sie widersprechen kann. CNJ und Regel 4 aus der Frage nehmen. Das Golden Set als eigene Bitte nennen.
 - Neue Zeile: `@wachauer Frage: Sollen auch Wörter ohne Lemma (oft in, ir, er) schon eine Wortart bekommen, oder erst nach der Lemmatisierung?`
 - Zeitpunkte: unser letzter Kommentar 2026-12-17, ihr letzter 2026-07-30.
 
