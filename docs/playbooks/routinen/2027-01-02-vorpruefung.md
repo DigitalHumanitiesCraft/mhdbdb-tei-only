@@ -19,7 +19,7 @@ Gelaufen als monatliche Cloud-Routine. Geschrieben wurde nichts außer dieser Da
 | #460 | 3 | jagenes folgt ihrer Entscheidung zu jagennes, jaget bleibt eine Lesefrage. |
 | #788 | 3 | moß hat sie am 26.11. selbst für mâz entschieden; die Datierung gehört zu #118. |
 | #789 | 3 | 17 von 30 klären die Parallelzeugen; offen ist die Regel für zu mal und zu samen. |
-| #797 | 3 | Den Grundsatz hat sie für die Weingrüße entschieden; offen sind der übrige Korpus und darzuo. |
+| #797 | 3 | Den Grundsatz hat sie für die Weingrüße entschieden; offen sind das übrige Korpus und darzuo. |
 | #807 | 3 | MAI und NEI trennen: Zu NEI hat sie am 10.09. einen eigenen Grund genannt. |
 | #710 | 3 | Von 38 Texten bleiben 25, oder einfrieren wie #266. |
 | #139 | 3 | Wortlaut zur Bestätigung, mit dem dritten Vermerk, der seither dazukam. |
@@ -155,14 +155,14 @@ Keine.
 - Klasse: 3
 - Belege:
   - Den Grundsatz hat sie am [24.11.](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/issues/147#issuecomment-7128831889) für die Weingrüße entschieden: *zuo* „darf zusätzlich `ADV` bekommen, aber nur bei den Belegen, wo das im Kontext die richtige Wortart ist“. Offen ist, ob das auch im übrigen Korpus gilt, und nach welchen Regeln.
-  - Solche Klassen gibt es, wenn man zusätzlich auf die Schreibung achtet. Gemessen an den unentschiedenen `PRP CNJ` nach *da*, *dar*, *hin*, Stichproben vom Sprachmodell dieses Laufs gelesen, nicht von einem Menschen:
+  - Folgewort-Klassen gibt es, wenn man zusätzlich auf die Schreibung achtet. Gemessen an den unentschiedenen `PRP CNJ` nach *da*, *dar*, *hin*, Stichproben vom Sprachmodell dieses Laufs gelesen, nicht von einem Menschen:
   - **zuo am Vers- oder Zeilenende: in der Regel ADV.** 687 Belege (dar 619, da 49, hin 19), 42 zufällig gezogene gelesen, alle adverbial, etwa IW_5864_6 „waz ob iu got dâ zuo / selbe sînen rât gît“.
   - **ze am Vers- oder Zeilenende: PRP.** 14 Belege (da 11, hin 3), alle gelesen, etwa PKP_1900800260_12 „da ze / jerusalem“.
   - **dar zuo vor Verb im selben Vers: in der Regel ADV.** 1.242 Belege, 30 zufällig gezogene gelesen, alle adverbial, etwa HTR_188380_4 „swenne man in dar zuo twinget“. *dar ze* vor Verb (13 Belege, auch über die Versgrenze, alle gelesen) ist dagegen *ze* mit Infinitiv, etwa OVG_3716000_1 „dar ze komen geladen“.
   - **Ausnahmen gibt es in beiden Klassen**, vor allem in Prosa und in Texten, die *ze* als *zu* schreiben: PL3_359411_16 „als der da zu / dem tode arbeit“ ist Präposition am Zeilenende, PL2_204530_2 „vil geringer dan dar zu faren“ ist *zu* mit Infinitiv. Wie viele es sind, ist nicht gezählt. Pauschal nach Skript geht es also nicht, die Ausnahmen müssen vorher heraus.
   - **Nicht pauschal** geht es vor Nomen, Artikel und Pronomen: Nr. 25 der Liste, ROT_34800_1 „dar zo niuele hat sie hus“, ist Präposition mit Ortsname, Nr. 28, TRO_27117_1 „dar zuo daz er si raeche“, nicht.
   - **Ein Widerspruch, den die Frage nicht nennt:** Zusammengeschriebenes *darzuo* (`lemma_1095`) kennt im Lexikon nur PRP, und alle 2.845 Belege sind PRP. Würde nur das getrennte *dar zuo* ADV, trügen zwei Schreibungen desselben Worts verschiedene Wortarten. *hinzuo* (`lemma_20523`, 24 Belege) ist ADV. Für *hinze* hat sie in #27 PRP festgelegt.
-- Vorschlag: Statt 60 Einzelurteilen nach der Geltung ihrer Entscheidung fragen, dazu nach *darzuo*. Die zwei Regeln stehen im Kommentar darunter, sie kann widersprechen. Sie gelten nur für adverbiale Belege; Infinitive und Präpositionen wie oben sortieren wir vorher aus, und das gehört in den Kommentar. Der Rest bleibt `PRP CNJ` bis zum Durchgang in #27.
+- Vorschlag: Statt 60 Einzelurteilen nach der Geltung ihrer Entscheidung fragen, dazu nach *darzuo*. Die zwei Regeln gehören in den Kommentar darunter, sie kann widersprechen. Sie gelten nur für adverbiale Belege; Infinitive und Präpositionen wie oben sortieren wir vorher aus, auch das steht dann dort. Der Rest bleibt `PRP CNJ` bis zum Durchgang in #27.
 - Neue Zeile: `@wachauer Frage: Gilt dein ADV für adverbiales zuo auch außerhalb der Weingrüße, und soll auch darzuo (heute PRP) ADV werden?`
 - Zeitpunkte: unser letzter Kommentar 2026-12-13, von ihr keiner im Thread.
 
